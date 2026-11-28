@@ -901,7 +901,7 @@ i32 flow_watch(i32 st, char *flow)
 #ifdef KUF_TESTKILL
 #define KUF_MP_VERSION "v74 TEST (instant kill by your troops, F9 = lose)"
 #else   /* USER 2026-11-26: Encablossa merged into the main build - no E suffix any more (was "v1.5E" for KUF_ENCA) */
-#define KUF_MP_VERSION "Battle for Bersia MP v1.5"   /* USER 2026-11-07: renamed from v100q - networking largely working */
+#define KUF_MP_VERSION "Battle for Bersia MP v1.5.01"   /* USER 2026-11-07: renamed from v100q - networking largely working */
 #endif
 void *cr_ctrl[3];
 void title_credit(void)

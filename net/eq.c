@@ -1140,7 +1140,18 @@ static int ls_stage(int s) { if (s >= 0 && s < 6 && inv_st[s] >= 0) return inv_s
 int ls_p2stage(void) { return ls_stage(1); }
 static int ls_lobby_of(int st) { for (int s = 0; s < 6; s++) if (ls_stage(s) == st) return s; return -1; }
 static const signed char sup_jobs[5][2] = { {-1,-1}, {12,31}, {9,32}, {13,30}, {14,29} };   /* human, dark legion */
-static int is_sup(int j) { return j == 9 || j == 12 || j == 13 || j == 14 || j == 16 || (j >= 29 && j <= 32); }
+/* v94 list: the jobs the Create Game "Support" option may replace in a mission (and its choices, sup_jobs) */
+static int is_sup94(int j) { return j == 9 || j == 12 || j == 13 || j == 14 || j == 16 || (j >= 29 && j <= 32); }
+/* v1.5.1 (USER 2026-11-27: "mortars, catapults and ballista are normal ground units"): a support troop is what the game itself
+   calls one - the job's troop type (0x583F60, new jobs mapped to their base) with the game's support flag (0x5839F0), the same
+   test the Battle Order screen uses for the yellow slot: Storm Rider, Bomber Wing, Battaloon, Swamp Mammoth, Dirigible, Wyvern
+   and Bone Dragon. Used by the co-op army rules (send trimming, P2's support copy, extra support placements). */
+static int is_sup(int j)
+{
+    if (j < 0 || j > 255) return 0;
+    int ty = ((int (*)(int))0x583F60)(j);
+    return ((unsigned char (*)(int))0x5839F0)(ty) & 1;
+}
 static const signed char sup_sk[64][4] = {   /* skill id, weight % (2 skills) */
     [9] = {3,50,2,50}, [12] = {6,60,4,40}, [13] = {6,60,1,40}, [14] = {4,60,1,40},
     [29] = {7,70,0,30}, [30] = {7,70,0,30}, [31] = {7,60,8,40}, [32] = {7,60,3,40} };
@@ -1814,7 +1825,7 @@ KTEXT void *stg_fopen(const char *path, const char *mode)
     for (u32 i = 0; i < cnt; i++) {
         unsigned char *t = stg_buf + 588 + i * 548;
         int j = *(short *)(t + 0x1c4);
-        if (t[0x24] != 0 || !is_sup(j)) continue;
+        if (t[0x24] != 0 || !is_sup94(j)) continue;
         int nj = coop_sup ? sup_jobs[coop_sup][j >= 29 ? 1 : 0] : -1;
         if (nj < 0) continue;
         *(short *)(t + 0x1c4) = (short)nj;
