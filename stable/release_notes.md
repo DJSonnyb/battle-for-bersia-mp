@@ -1,10 +1,20 @@
 ```
-KINGDOM UNDER FIRE: HEROES - BATTLE FOR BERSIA MP v1.5
-=================================================
+KINGDOM UNDER FIRE: HEROES - BATTLE FOR BERSIA MP v1.5.01
+====================================================
 
 Online multiplayer for Kingdom Under Fire: Heroes (Steam PC).
 
 Please report any bug, desync or crash (see "Reporting problems").
+
+What's new in v1.5.01
+---------------------
+- Co-op: support troops are now the game's own support types (Storm Riders,
+  Bomber Wings, Battaloon, Swamp Mammoths, Dirigibles, Wyverns and Bone
+  Dragons). Mortars, Ballistas, Catapults and Scorpions count as normal troops,
+  so they're no longer cut from player 2's army as if they were the support
+  troop, and player 2 gets a copy of the host's support troop when they bring
+  no real one.
+- Everyone needs v1.5.01 to play together (the launcher updates you).
 
 What's new in v1.5
 ------------------
@@ -101,7 +111,7 @@ Installing
 1. Open your KUF Heroes folder. In Steam: right-click KUF Heroes >
    Manage > Browse local files. It is usually:
      C:\Program Files (x86)\Steam\steamapps\common\KUF Heroes\
-2. Copy BattleForBersiaMP_v1.5_Install.bat into that folder (next to Heroes.exe)
+2. Copy BattleForBersiaMP_v1.5.01_Install.bat into that folder (next to Heroes.exe)
    and double-click it. Close the game first.
    It checks that your Heroes.exe is the Steam version, keeps it as
    Heroes_original.exe and turns it into Battle for Bersia MP v1.5.
@@ -109,7 +119,7 @@ Installing
    your old copy of that file is kept as Interface_Misc_original.txt,
    plus the Encablossa barracks/portrait pictures and Keaton's camera fix.
 3. Start the game from Steam as usual. The title screen shows
-   "Battle for Bersia MP v1.5" when the mod is active.
+   "Battle for Bersia MP v1.5.01" when the mod is active.
 
 Updating to a newer Battle for Bersia MP version: just run the newer installer - it
 builds from your Heroes_original.exe backup.
@@ -176,7 +186,7 @@ If the game freezes without crashing: Task Manager > right-click Heroes >
 
 Uninstalling
 ------------
-Run "BattleForBersiaMP_v1.5_Install.bat uninstall" from a command prompt in the
+Run "BattleForBersiaMP_v1.5.01_Install.bat uninstall" from a command prompt in the
 Heroes folder (restores Heroes.exe and Interface_Misc.txt), or use
 Steam > Verify integrity of game files.
 Remove the Crusaders missions with the uninstall command above.
