@@ -1,9 +1,15 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 1** (everyone in a game must be on v1.5.1 Test 1)
+**REQUIRED TESTS FOR v1.5.1 TEST 2** (everyone in a game must be on v1.5.1 Test 2)
 
-The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus one new feature:
+The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 1:
+New in v1.5.1 Test 2:
+- Games with 3 or more players no longer go out of sync when the connection between two players breaks. Their orders now get through via the other players, and a player who really has gone is dropped at the same moment on every PC.
+
+From Test 1:
 - Dwarf troops speak with their own voices (recorded by Admiral Iddy) instead of the Heavy Infantry voices.
+
+N1. Play a game with 3 or more players (Versus or Invasion), ideally including someone whose connection has been dropping out. Does it stay in sync? If the battle pauses for a few seconds and then carries on, that's the fix working - please send everyone's KUF_netlog.txt (look for lines starting "relay:").
+N2. Have one player quit or close the game mid-battle. Do the others carry on together without going out of sync?
 
 D1. Make an army with a Dwarf troop and play a battle (any mode). Select the Dwarves and give them orders: move, attack, stop, retreat and the three formations. Do they answer with the new lines?
 D2. Fight with them until they report being attacked, take heavy losses, and win a fight. Do those lines play?
