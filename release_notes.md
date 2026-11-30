@@ -1,11 +1,18 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 4** (everyone in a game must be on v1.5.1 Test 4)
+**REQUIRED TESTS FOR v1.5.1 TEST 5** (everyone in a game must be on v1.5.1 Test 5)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 4:
-- Extra desync logging for co-op (Morene 2 goes out of sync a few seconds in).
+New in v1.5.1 Test 5:
+- Co-op desync fix (Leinhart 1): spells that hit units the moment they are cast, or while they last (Lightning Bolt, Electric Shock, Blizzard, Poison Needle, Shock Wave and others), are now worked out on the host's PC only and shared with player 2, like the other spell hits already were. Enemy officers cast these in co-op, which could put the game out of sync.
+- More detail in the desync log.
 
-C1. Play Morene 2 in co-op (two players). If it goes OUT OF SYNC, send KUF_netlog.txt from BOTH players straight after the battle.
+C1. Play Leinhart 1 in co-op (two players) right through, and fight near enemy officers while they cast spells. Does it stay in sync? If it goes OUT OF SYNC, send KUF_netlog.txt from BOTH players straight after the battle.
+C2. Play Morene 2 in co-op. Same as above.
+C3. Do spells (yours and the enemy's) still hit and look right? Damage may land a fraction of a second after the effect.
+C4. Enemy officers: is their red HP bar showing? If not, please send a screenshot.
+
+From Test 4:
+- Extra desync logging for co-op.
 
 From Test 3:
 - Dwarf voices reworked after Admiral Iddy's feedback: a bit louder, slightly compressed and less bright so they sit with the game's own voices, and "spread out" (open formation) no longer starts late.
