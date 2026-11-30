@@ -1,8 +1,13 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 3** (everyone in a game must be on v1.5.1 Test 3)
+**REQUIRED TESTS FOR v1.5.1 TEST 4** (everyone in a game must be on v1.5.1 Test 4)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 3:
+New in v1.5.1 Test 4:
+- Extra desync logging for co-op (Morene 2 goes out of sync a few seconds in).
+
+C1. Play Morene 2 in co-op (two players). If it goes OUT OF SYNC, send KUF_netlog.txt from BOTH players straight after the battle.
+
+From Test 3:
 - Dwarf voices reworked after Admiral Iddy's feedback: a bit louder, slightly compressed and less bright so they sit with the game's own voices, and "spread out" (open formation) no longer starts late.
 
 From Test 2:
