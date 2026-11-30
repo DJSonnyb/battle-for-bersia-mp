@@ -584,13 +584,13 @@ let downloadsNS = null;
 const PROPNAME = { 1: 'Cliff', 7: 'Ruin piece', 8: 'Ruin piece', 9: 'Kallishire wall piece', 10: 'Kallishire wall piece', 11: 'Kallishire wall piece', 12: 'Kallishire wall piece', 13: 'Bones', 14: 'Bones',
   16: 'Tombstone', 167: 'Tombstone', 213: 'Tombstone', 401: 'Kallishire castle wall', 402: 'Kallishire wall, broken', 421: 'Ruin (small)', 422: 'Ruin (medium)', 423: 'Ruin (large)',
   425: 'Hironeiden castle wall', 426: 'Hironeiden wall, broken', 427: 'Hironeiden wall rubble', 430: 'Esse castle wall', 431: 'Esse wall, broken', 432: 'Esse wall rubble', 434: 'Ecclesia castle wall',
-  458: 'Camp piece', 459: 'Camp piece', 460: 'Camp piece', 461: 'Camp piece', 462: 'Camp piece', 463: 'Camp piece', 464: 'Camp piece', 465: 'Camp piece', 466: 'Camp piece', 467: 'Camp piece', 468: 'Camp piece', 469: 'Camp piece' };
+  480: 'Bridge', 484: 'Bridge', 458: 'Camp piece', 459: 'Camp piece', 460: 'Camp piece', 461: 'Camp piece', 462: 'Camp piece', 463: 'Camp piece', 464: 'Camp piece', 465: 'Camp piece', 466: 'Camp piece', 467: 'Camp piece', 468: 'Camp piece', 469: 'Camp piece' };
 /* gates and the dam need scripts, a river or the campaign's path data: not offered */
 const PROP_HIDDEN = new Set([403, 424, 428, 429, 433]);
 function propGroup(id) {
   const k = propKind(id);
   if (k === 'Tree' || k === 'Undergrowth' || k === 'Small plant or prop') return k === 'Small plant or prop' ? 'other' : 'plants';
-  if (/wall|Ruin|Camp|Tombstone/.test(k)) return 'build';
+  if (/wall|Ruin|Camp|Tombstone|Bridge/.test(k)) return 'build';
   if (k === 'Rock or cliff' || k === 'Cliff' || k === 'Bones') return 'rocks';
   return 'other';
 }
@@ -911,6 +911,7 @@ function propPicker(trees) {
   if (m) for (const p of m.props) inMap.set(p.id, (inMap.get(p.id) || 0) + 1);
   let ids = Object.keys(PROPCAT).map(Number);
   if (!ids.includes(420)) ids.push(420);
+  for (const b of [480, 484]) if (!ids.includes(b)) ids.push(b);   /* bridges (Keaton): in the game's prop table, used in no shipped map */
   ids = ids.filter(id => !PROP_HIDDEN.has(id) && (trees ? isTreeLike(id) : (S.propGroup === 'all' || propGroup(id) === S.propGroup)));
   if (!trees && S.propFind) { const q = S.propFind.toLowerCase(); ids = ids.filter(id => String(id) === q || propKind(id).toLowerCase().includes(q)); }
   ids.sort((a, b) => ((inMap.has(b) ? 2 : 0) + (propTileset(b) === ts ? 1 : 0)) - ((inMap.has(a) ? 2 : 0) + (propTileset(a) === ts ? 1 : 0)) || a - b);
@@ -922,7 +923,7 @@ function propPicker(trees) {
   if (!trees) {
     const bar = document.createElement('div'); bar.className = 'row';
     const sel = document.createElement('select'); sel.id = 'o_pgroup'; sel.setAttribute('aria-label', 'Prop type');
-    for (const [v, t] of [['build', 'Walls, ruins and camps'], ['rocks', 'Rocks and cliffs'], ['plants', 'Trees and plants'], ['other', 'Other props'], ['all', 'Everything']]) { const o = document.createElement('option'); o.value = v; o.textContent = t; sel.append(o); }
+    for (const [v, t] of [['build', 'Walls, ruins, camps and bridges'], ['rocks', 'Rocks and cliffs'], ['plants', 'Trees and plants'], ['other', 'Other props'], ['all', 'Everything']]) { const o = document.createElement('option'); o.value = v; o.textContent = t; sel.append(o); }
     sel.value = S.propGroup; sel.onchange = () => { S.propGroup = sel.value; buildToolOpts(); };
     const find = document.createElement('input'); find.type = 'text'; find.id = 'o_pfind'; find.placeholder = 'Search name or number'; find.value = S.propFind || '';
     find.oninput = () => { S.propFind = find.value; const keep = find.selectionStart; buildToolOpts(); const f = $('o_pfind'); if (f) { f.focus(); f.setSelectionRange(keep, keep); } };
