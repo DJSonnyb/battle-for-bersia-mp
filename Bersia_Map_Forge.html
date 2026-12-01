@@ -586,7 +586,7 @@ const PROPNAME = { 1: 'Cliff', 7: 'Ruin piece', 8: 'Ruin piece', 9: 'Kallishire 
   425: 'Hironeiden castle wall', 426: 'Hironeiden wall, broken', 427: 'Hironeiden wall rubble', 430: 'Esse castle wall', 431: 'Esse wall, broken', 432: 'Esse wall rubble', 434: 'Ecclesia castle wall',
   480: 'Bridge', 484: 'Bridge', 458: 'Camp piece', 459: 'Camp piece', 460: 'Camp piece', 461: 'Camp piece', 462: 'Camp piece', 463: 'Camp piece', 464: 'Camp piece', 465: 'Camp piece', 466: 'Camp piece', 467: 'Camp piece', 468: 'Camp piece', 469: 'Camp piece' };
 /* gates and the dam need scripts, a river or the campaign's path data: not offered */
-const PROP_HIDDEN = new Set([403, 424, 428, 429, 433]);
+const PROP_HIDDEN = new Set([403, 424, 428, 429, 433, 480, 484]);
 function propGroup(id) {
   const k = propKind(id);
   if (k === 'Tree' || k === 'Undergrowth' || k === 'Small plant or prop') return k === 'Small plant or prop' ? 'other' : 'plants';
