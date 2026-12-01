@@ -1,8 +1,15 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 7** (everyone in a game must be on v1.5.1 Test 7)
+**REQUIRED TESTS FOR v1.5.1 TEST 8** (everyone in a game must be on v1.5.1 Test 8)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 7:
+New in v1.5.1 Test 8:
+- Custom maps show up in Create Game: map files you put in the Live folder (for example from Bersia Map Forge) can now be picked for Versus and Invasion under their own names. Before, a custom map only worked if it was named after one of the game's own maps.
+- Maps that use bridge props (with a modded prop table) should no longer crash the game. Not tested yet.
+
+M1. Put a custom map (its .map, .stg and .dds files) in Data\Mission\Live, start Create Game and step through the maps for Versus and for Invasion. Does your map show up under its own name, and does the battle load on it?
+M2. Play a whole game on the custom map with another player (both need the map files and Test 8). Does it stay in sync?
+
+From Test 7:
 - Co-op desync fix (Gerald 8 and others): officer spells that pick their own targets (Chilling Ice, Fire Ball, Meteor, Poison Needle and one more) now aim around the hero the officer belongs to on both PCs. Before, each PC aimed around its own player's hero, so player 2's officer spells could hit different units on each PC and put the game out of sync at once.
 - Gerald 8 co-op: both players no longer get a stray 3rd unit on the far side of the map. It was a hidden marker the mission uses, not a real troop.
 
