@@ -1,8 +1,14 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 5** (everyone in a game must be on v1.5.1 Test 5)
+**REQUIRED TESTS FOR v1.5.1 TEST 6** (everyone in a game must be on v1.5.1 Test 6)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 5:
+New in v1.5.1 Test 6:
+- Extra desync logging for co-op: it records every soldier of both players' armies, so a desync log now shows exactly which soldier went out of sync first and what it was doing. This is for the desync where your army drifts out of sync just after an enemy troop is wiped out (Gerald 7, Morene 2).
+
+G1. Play any co-op missions as normal. If one goes OUT OF SYNC, send KUF_netlog.txt from BOTH players straight after the battle. Every log helps.
+G2. Gerald 7 in co-op: fight the first orc group (it went out of sync there in Test 5). Send both logs if it does again.
+
+From Test 5:
 - Launcher 1.0.4: the MAP EDITOR tab always fetches the newest Bersia Map Forge, even when it is updated in the same release.
 - Co-op desync fix (Leinhart 1): spells that hit units the moment they are cast, or while they last (Lightning Bolt, Electric Shock, Blizzard, Poison Needle, Shock Wave and others), are now worked out on the host's PC only and shared with player 2, like the other spell hits already were. Enemy officers cast these in co-op, which could put the game out of sync.
 - More detail in the desync log.
