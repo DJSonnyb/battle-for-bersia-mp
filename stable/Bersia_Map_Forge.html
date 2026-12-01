@@ -149,11 +149,13 @@ dialog form { display: grid; gap: 10px; }
     <button class="btn" id="bOpen" type="button" title="Pick a map's .map, .stg and .dds files (all three) from Data\Mission\Live in your game folder">Open map files…</button>
     <button class="btn" id="bNew" type="button" title="Replace the ground with a flat empty map (your troops and spawn areas are kept)">New flat map…</button>
     <button class="btn" id="b3d" type="button" aria-pressed="false" title="Fly over the map in 3D and edit it there with the same tools">3D view</button>
+    <button class="btn" id="bLook" type="button" title="3D view: use the ground textures and prop models from your own game (pick your game's Data folder)">Game look…</button>
     <button class="btn" id="bWaves" type="button" aria-pressed="false" title="Invasion maps only: which enemy troops come in each wave">Waves</button>
     <button class="btn" id="bUndo" type="button" title="Undo (Ctrl+Z)">Undo</button>
     <button class="btn" id="bRedo" type="button" title="Redo (Ctrl+Y)">Redo</button>
     <button class="btn" id="bProject" type="button" title="Save your work so you can carry on later (not playable - use Export for that)">Save project</button>
     <button class="btn primary" id="bExport" type="button" title="Make the playable map: a .zip to unzip into your game folder">Export for the game</button>
+    <input class="hidden-file" type="file" id="gameIn" webkitdirectory multiple>
     <input class="hidden-file" type="file" id="fileIn" multiple accept=".map,.stg,.dds,.json">
     <input class="hidden-file" type="file" id="aiIn" accept=".txt">
     <input class="hidden-file" type="file" id="impIn" accept=".stg">
@@ -224,7 +226,7 @@ dialog form { display: grid; gap: 10px; }
     <ol>
       <li><b>Open a map to start from.</b> Press <b>Open map files…</b> and pick all three files of one map from your game folder, <b>Data\Mission\Live</b>: the <b>.map</b> (the ground), the <b>.stg</b> (troops, starts, spawn areas and waves) and the <b>.dds</b> (the minimap). Start from a map of the mode you want: the 4_ and 6_ maps are Versus, 8_Ruin and 9_IceStorm are Invasion. The map shown before you open anything is a made-up example for trying the tools.</li>
       <li><b>Change it with the tools on the left.</b> Click a tool, and the panel on the right says what it does and shows its settings. Mouse wheel zooms; drag with the right mouse button to move the view. <b>Ctrl+Z</b> undoes, <b>Ctrl+Y</b> redoes.</li>
-      <li><b>3D view</b> (top bar) shows the map in 3D, and every tool works there too: paint, raise hills, plant trees, place props and drag troops right on the ground. Right-drag turns the camera, middle-drag moves it, the wheel zooms, and W A S D fly around (Q / E turn, R / F tilt). With <b>Prop</b>, you see the prop under the pointer before you place it, and Q / E turn it.</li>
+      <li><b>3D view</b> (top bar) shows the map in 3D, and every tool works there too: paint, raise hills, plant trees, place props and drag troops right on the ground. Right-drag turns the camera, middle-drag moves it, the wheel zooms, and W A S D fly around (Q / E turn, R / F tilt). With <b>Prop</b>, you see the prop under the pointer before you place it, and Q / E turn it. Press <b>Game look…</b> and pick your game's <b>Data</b> folder to see the real ground textures, trees, rocks and walls (read from your own game files, nothing is uploaded; the editor remembers the folder for next time).</li>
       <li><b>Place the troops.</b> With <b>Select</b> (the top tool), drag a player's troops or a blue spawn area. Q and E turn the selected troop. Versus maps: choose the number of players under <b>Sides and spawn areas</b>.</li>
       <li><b>Invasion maps: set the waves.</b> Press <b>Waves</b> to choose which enemy troops come in each wave. The waves page has its own guide.</li>
       <li><b>Save project</b> keeps your work so you can carry on another day. It only holds your changes, so to reopen it, open the same three original map files and the project file together.</li>
@@ -562,6 +564,176 @@ if (typeof module !== 'undefined') module.exports = { parseMap, buildMap, newMap
 </script>
 <script>
 const PROPCAT = {"1":[509,0.0,0.99,0,0.0],"3":[152,0.0,0.98,0,0.01],"4":[98,0.0,0.99,0,0.0],"5":[159,0.0,0.99,0,0.0],"6":[104,0.0,0.99,0,0.0],"7":[95,0.0,1.0,0,0.0],"8":[51,0.0,1.0,0,0.0],"9":[48,0.0,1.0,0,0.0],"10":[2,0.0,1.0,0,0.0],"11":[61,0.0,0.97,0,0.0],"12":[20,0.0,1.0,0,0.0],"13":[30,0.0,0.0,0,0.0],"14":[23,0.0,0.0,0,0.0],"16":[10,0.0,1.0,0,0.0],"19":[45,0.0,0.02,0,0.0],"20":[75,0.0,0.11,0,0.84],"21":[28,0.0,0.21,0,0.79],"22":[8,0.0,0.0,0,0.0],"23":[3485,0.0,0.04,0,0.08],"24":[6750,0.0,0.02,0,0.0],"25":[336,0.0,0.03,0,0.0],"26":[90,0.0,0.02,0,0.0],"27":[34,0.0,0.03,0,0.0],"51":[48,1.0,1.0,2,0.0],"52":[42,1.0,1.0,1,0.0],"53":[51,1.0,1.0,1,0.0],"54":[22,1.0,1.0,3,0.0],"55":[37,1.0,1.0,3,0.0],"56":[21,1.0,1.0,1,0.0],"57":[28338,1.0,1.0,1,0.0],"58":[2319,1.0,1.0,1,0.0],"59":[1770,1.0,1.0,1,0.0],"60":[214,1.0,1.0,1,0.0],"61":[10493,0.48,0.09,1,0.01],"63":[852,0.05,0.62,1,0.0],"74":[8,1.0,1.0,1,0.0],"77":[94,0.32,0.02,1,0.0],"78":[189,0.19,0.03,1,0.19],"80":[598,0.02,0.04,1,0.0],"82":[490,0.4,1.0,1,0.08],"83":[18,1.0,1.0,1,0.0],"84":[4247,0.42,0.04,1,0.0],"85":[40,0.53,0.55,1,0.0],"86":[7973,0.87,0.07,1,0.0],"87":[2489,0.89,0.1,1,0.0],"88":[998,0.81,0.02,1,0.0],"89":[119,0.96,0.16,1,0.0],"90":[60,1.0,0.07,1,0.0],"91":[35,0.94,0.03,1,0.0],"101":[114,1.0,1.0,2,0.0],"102":[37,0.51,0.51,3,0.0],"103":[65,1.0,1.0,2,0.0],"104":[62,1.0,1.0,2,0.0],"105":[45,1.0,1.0,2,0.0],"106":[23970,1.0,0.99,2,0.0],"107":[2557,1.0,1.0,2,0.0],"108":[2721,0.95,0.05,1,0.0],"110":[5,0.8,0.0,2,0.0],"112":[14788,0.57,0.09,2,0.0],"113":[4705,0.67,0.11,2,0.0],"114":[1989,0.63,0.03,2,0.0],"115":[2219,0.9,0.2,2,0.0],"116":[169,0.22,0.02,2,0.0],"117":[165,0.38,0.05,2,0.0],"118":[400,0.7,0.03,2,0.0],"120":[294,0.71,0.02,2,0.0],"121":[132,0.89,0.08,1,0.0],"122":[90,0.4,0.0,2,0.0],"127":[105,0.9,0.07,2,0.0],"128":[50,0.44,0.0,2,0.0],"129":[21,0.33,0.14,1,0.0],"130":[105,0.81,0.0,2,0.0],"131":[61,0.46,0.1,2,0.0],"132":[132,0.83,0.04,2,0.0],"133":[819,0.2,1.0,2,0.0],"135":[1,0.0,0.0,3,0.0],"151":[280,1.0,1.0,3,0.0],"152":[64,1.0,1.0,3,0.0],"153":[165,1.0,1.0,3,0.0],"154":[91,1.0,1.0,3,0.0],"155":[64,1.0,1.0,3,0.0],"156":[43,0.72,0.72,3,0.0],"157":[22234,1.0,1.0,3,0.0],"158":[712,1.0,1.0,3,0.0],"159":[75,1.0,1.0,3,0.0],"160":[95,1.0,1.0,3,0.0],"161":[7236,0.66,0.17,3,0.01],"165":[46,0.2,0.0,3,0.0],"167":[20,1.0,1.0,3,0.1],"168":[15,0.93,0.07,3,0.0],"169":[9,0.33,0.0,3,0.0],"170":[117,0.25,0.99,3,0.0],"201":[1428,0.99,0.99,4,0.01],"202":[3451,0.99,0.99,4,0.01],"203":[2537,1.0,1.0,4,0.0],"204":[8371,1.0,1.0,4,0.0],"211":[1303,0.97,0.09,4,0.29],"212":[232,0.11,1.0,4,0.0],"213":[6,1.0,1.0,4,0.0],"264":[236,0.0,1.0,8,0.0],"265":[39,0.0,1.0,8,0.0],"266":[33,0.0,1.0,8,0.0],"267":[106,0.19,1.0,8,0.0],"268":[63,0.03,0.94,8,0.0],"269":[45,0.02,1.0,8,0.0],"270":[9,0.0,0.89,8,0.0],"271":[48,0.0,1.0,8,0.0],"272":[48,0.0,0.5,8,0.0],"273":[28,0.0,1.0,8,0.0],"274":[89,0.0,1.0,8,0.0],"275":[125,0.0,1.0,8,0.0],"276":[15,0.0,0.0,0,0.0],"277":[4,0.0,0.0,0,0.0],"278":[10,0.3,0.0,7,0.0],"279":[7,0.14,0.0,7,0.0],"280":[2,0.0,0.0,7,0.0],"281":[271,0.08,0.0,7,0.0],"283":[398,0.01,0.0,7,0.0],"301":[11,0.0,0.0,6,0.0],"302":[11,0.0,0.0,6,0.0],"303":[11,0.0,0.0,6,0.0],"304":[11,0.0,0.0,6,0.0],"305":[11,0.0,0.0,6,0.0],"306":[11,0.0,0.0,6,0.0],"307":[11,0.0,0.0,6,0.0],"308":[2997,0.0,0.0,6,0.03],"309":[12294,0.0,0.0,6,0.04],"310":[3084,0.0,0.0,6,0.01],"311":[1,0.0,0.0,6,0.0],"350":[37,0.0,0.0,1,0.86],"351":[8,0.12,0.0,3,0.5],"352":[17,0.12,0.0,3,1.0],"353":[1,0.0,1.0,2,0.0],"354":[19,0.0,0.0,1,0.79],"355":[52,0.19,0.04,3,0.85],"356":[21,0.1,0.14,3,0.57],"360":[81,0.33,0.0,3,0.42],"362":[1,0.0,0.0,0,0.0],"394":[17,0.0,0.53,2,0.0],"395":[20,0.1,0.6,2,0.0],"396":[10,0.4,0.1,1,0.1],"397":[16,0.38,0.31,1,0.31],"398":[26,0.46,0.08,3,0.12],"399":[62,0.37,0.32,1,0.0],"400":[1,0.0,0.0,0,0.0],"401":[42,0.14,1.0,1,0.1],"402":[1,0.0,0.0,2,0.0],"403":[1,0.0,0.0,1,0.0],"404":[34,0.06,0.0,0,0.0],"420":[9,0.67,0.78,4,0.0],"421":[39,0.03,0.9,1,0.0],"422":[108,0.32,0.52,3,0.0],"423":[123,0.0,0.27,3,0.0],"425":[45,0.07,1.0,3,0.0],"426":[10,0.5,0.5,1,0.0],"427":[6,0.5,0.17,1,0.0],"428":[1,0.0,1.0,2,0.0],"429":[3,0.0,0.0,1,0.0],"430":[73,0.22,1.0,1,0.0],"431":[3,0.67,1.0,1,0.0],"432":[13,0.08,0.38,1,0.0],"434":[10,0.1,1.0,4,0.0],"456":[21,0.0,0.0,6,0.0],"457":[16,0.0,0.0,6,0.0],"458":[14,0.07,1.0,1,0.0],"459":[27,0.07,1.0,2,0.0],"460":[130,0.01,0.98,1,0.0],"461":[21,0.24,1.0,1,0.0],"462":[22,0.14,0.95,1,0.0],"463":[35,0.11,1.0,1,0.0],"464":[53,0.13,1.0,2,0.0],"465":[59,0.14,0.95,2,0.0],"466":[75,0.24,0.99,2,0.0],"467":[21,0.1,1.0,2,0.0],"468":[16,0.19,0.94,2,0.0],"469":[23,0.0,1.0,2,0.0],"471":[103,0.23,0.15,7,0.0],"472":[1435,0.0,0.0,7,0.0],"473":[350,0.01,0.01,7,0.0],"474":[14,0.07,0.0,7,0.0],"476":[11,0.0,0.0,7,0.0],"477":[1,0.0,0.0,7,0.0],"478":[1,0.0,0.0,7,0.0]};
+/* ===== Game look for the 3D view (USER 2026-12-01) =====
+   Reads the player's own game files in the browser - nothing from the game ships with the editor:
+   - Data\data2.dat: the mesh pack ("Crusader Resource File"): the ground atlases data\Map\areaNN_maptile.dds and the prop
+     models data\Map\Prop\*.SMFX with their DXT1 / DXT3 textures;
+   - Data\Map\K2PropData.txt: which model each prop id uses.
+   The chosen files are remembered in the browser (IndexedDB) so the next visit can use them without picking again. */
+const GA = (() => {
+  let data2 = null, propFile = null, idx = null, propModel = null, ready = false, name = '';
+  const cache = new Map();   /* name -> Promise<Uint8Array|null> */
+
+  const cstr = (u8, p, n) => { let s = ''; for (let i = 0; i < n && u8[p + i]; i++) s += String.fromCharCode(u8[p + i]); return s; };
+  async function slice(f, a, b) { return new Uint8Array(await f.slice(a, b).arrayBuffer()); }
+
+  /* pack index: u32 at the end -> directory; folders (u32 count, 260-byte name) of 40-byte entries (32-byte name, off, size) */
+  async function openPack(f) {
+    const t = new DataView((await slice(f, f.size - 4, f.size)).buffer), d = t.getUint32(0, true);
+    if (d <= 0 || d >= f.size) throw new Error(f.name + ' is not a game data pack.');
+    const h = new DataView((await slice(f, d, d + 0x44)).buffer), nf = h.getUint32(0x24, true);
+    const b = await slice(f, d + 0x40, f.size - 4), v = new DataView(b.buffer), out = new Map();
+    let p = 0;
+    for (let i = 0; i < nf && p + 264 <= b.length; i++) {
+      const n = v.getUint32(p, true); p += 264;
+      for (let k = 0; k < n && p + 40 <= b.length; k++, p += 40) {
+        const nm = cstr(b, p, 32).toLowerCase(), off = v.getUint32(p + 32, true), sz = v.getUint32(p + 36, true);
+        if (sz && !out.has(nm)) out.set(nm, [off, sz]);
+      }
+    }
+    if (!out.size) throw new Error(f.name + ' has no files in it.');
+    return out;
+  }
+  function read(nm) {
+    nm = nm.toLowerCase();
+    if (!cache.has(nm)) {
+      const e = idx && idx.get(nm);
+      cache.set(nm, e ? slice(data2, e[0], e[0] + e[1]).catch(() => null) : Promise.resolve(null));
+    }
+    return cache.get(nm);
+  }
+
+  /* DDS -> RGBA (top level only): DXT1, DXT3, DXT5 and 32-bit BGRA */
+  function c565(c) { return [((c >> 11) & 31) * 255 / 31 | 0, ((c >> 5) & 63) * 255 / 63 | 0, (c & 31) * 255 / 31 | 0]; }
+  function dds(u8) {
+    const v = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+    if (u8.length < 128 || v.getUint32(0, true) !== 0x20534444) return null;
+    const h = v.getUint32(12, true), w = v.getUint32(16, true), four = v.getUint32(84, true), bits = v.getUint32(88, true);
+    const out = new Uint8Array(w * h * 4);
+    const F = { 0x31545844: 1, 0x33545844: 3, 0x35545844: 5 }[four];
+    if (!F) {
+      if (bits !== 32) return null;
+      for (let i = 0; i < w * h; i++) { const o = 128 + i * 4; out[i * 4] = u8[o + 2]; out[i * 4 + 1] = u8[o + 1]; out[i * 4 + 2] = u8[o]; out[i * 4 + 3] = u8[o + 3]; }
+      return { w, h, rgba: out };
+    }
+    let o = 128;
+    const bw = Math.max(1, w >> 2), bh = Math.max(1, h >> 2);
+    for (let by = 0; by < bh; by++) for (let bx = 0; bx < bw; bx++) {
+      let alpha = null;
+      if (F === 3) { alpha = []; for (let k = 0; k < 16; k++) alpha.push(((u8[o + (k >> 1)] >> ((k & 1) * 4)) & 15) * 17); o += 8; }
+      else if (F === 5) {
+        const a0 = u8[o], a1 = u8[o + 1], pal = [a0, a1];
+        if (a0 > a1) for (let i = 1; i < 7; i++) pal.push(((7 - i) * a0 + i * a1) / 7 | 0); else { for (let i = 1; i < 5; i++) pal.push(((5 - i) * a0 + i * a1) / 5 | 0); pal.push(0, 255); }
+        let lo = u8[o + 2] | (u8[o + 3] << 8) | (u8[o + 4] << 16), hi = u8[o + 5] | (u8[o + 6] << 8) | (u8[o + 7] << 16);
+        alpha = []; for (let k = 0; k < 16; k++) { const idx3 = k < 8 ? (lo >> (3 * k)) & 7 : (hi >> (3 * (k - 8))) & 7; alpha.push(pal[idx3]); }
+        o += 8;
+      }
+      const a = v.getUint16(o, true), b = v.getUint16(o + 2, true), bt = v.getUint32(o + 4, true); o += 8;
+      const ca = c565(a), cb = c565(b), pal = [ca, cb];
+      if (a > b || F !== 1) pal.push(ca.map((x, i) => (2 * x + cb[i]) / 3 | 0), ca.map((x, i) => (x + 2 * cb[i]) / 3 | 0));
+      else pal.push(ca.map((x, i) => (x + cb[i]) / 2 | 0), null);
+      for (let k = 0; k < 16; k++) {
+        const px = bx * 4 + (k & 3), py = by * 4 + (k >> 2); if (px >= w || py >= h) continue;
+        const ci = (bt >>> (2 * k)) & 3, c = pal[ci], q = (py * w + px) * 4;
+        if (!c) { out[q + 3] = 0; continue; }
+        out[q] = c[0]; out[q + 1] = c[1]; out[q + 2] = c[2]; out[q + 3] = alpha ? alpha[k] : 255;
+      }
+    }
+    return { w, h, rgba: out };
+  }
+
+  /* SMFX mesh (docs: strident-mesh.md): objects with position, normal, uv and triangles; skins are drawn in bind pose */
+  function smfx(u8) {
+    const v = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+    const ver = v.getInt32(0x20, true), cnt = u8[0x24], msize = ver >= 15 ? 0x850 : 0x84C;
+    let p = 0x30; const objs = [];
+    for (let o = 0; o < cnt; o++) {
+      const flags = v.getUint32(p, true); let nuv = u8[p + 4]; const prim = u8[p + 5]; p += 12;
+      p += 255; const nm = cstr(u8, p, 255); p += 255;
+      const V = v.getUint32(p, true), I = v.getUint32(p + 4, true), hasmat = v.getUint32(p + 8, true); p += 12;
+      let tex = null;
+      if (hasmat) { tex = cstr(u8, p + 0x150, 255) || null; p += msize; } else nuv = 1;
+      const st = 24 + 8 * Math.max(1, nuv);
+      const pos = new Float32Array(V * 3), nrm = new Float32Array(V * 3), uv = new Float32Array(V * 2);
+      for (let i = 0; i < V; i++) {
+        const q = p + i * st;
+        pos[i * 3] = v.getFloat32(q, true); pos[i * 3 + 1] = v.getFloat32(q + 4, true); pos[i * 3 + 2] = v.getFloat32(q + 8, true);
+        nrm[i * 3] = v.getFloat32(q + 12, true); nrm[i * 3 + 1] = v.getFloat32(q + 16, true); nrm[i * 3 + 2] = v.getFloat32(q + 20, true);
+        uv[i * 2] = v.getFloat32(q + 24, true); uv[i * 2 + 1] = v.getFloat32(q + 28, true);
+      }
+      p += V * st;
+      let tris;
+      if (prim === 0) { tris = new Uint16Array(3 * I); for (let i = 0; i < 3 * I; i++) tris[i] = v.getUint16(p + i * 2, true); p += 6 * I; }
+      else {
+        const s = []; for (let i = 0; i < I; i++) s.push(v.getUint16(p + i * 2, true)); p += 2 * I;
+        const t = [];
+        for (let k = 0; k + 2 < s.length; k++) { const a = s[k], b = s[k + 1], c = s[k + 2]; if (a === b || b === c || a === c) continue; if (k % 2 === 0) t.push(a, b, c); else t.push(b, a, c); }
+        tris = new Uint16Array(t);
+      }
+      if (flags) { const B = v.getUint32(p, true); p += 4 + 255 * B; const W = v.getUint32(p, true); p += 4 + 12 * W; }
+      if (!nm.startsWith('booking') && tris.length) objs.push({ name: nm, tex, pos, nrm, uv, tris });
+    }
+    return objs;
+  }
+
+  /* K2PropData.txt: "id "model.smf" KIND ..." rows between BEGIN_MESH_LIST and END_MESH_LIST */
+  function parseProps(text) {
+    const out = new Map(); let inList = false;
+    for (let line of text.split(/\r?\n/)) {
+      line = line.replace(/\/\/.*$/, '');
+      if (/BEGIN_MESH_LIST/.test(line)) { inList = true; continue; }
+      if (/END_MESH_LIST/.test(line)) { inList = false; continue; }
+      if (!inList) continue;
+      const m = line.match(/^\s*(\d+)\s+"([^"]*)"/);
+      if (m && m[2]) out.set(+m[1], m[2].toLowerCase().replace(/\.smf$/, '.smfx'));
+    }
+    return out;
+  }
+
+  /* ---------- remembering the picked files ---------- */
+  function db() {
+    return new Promise((res, rej) => { const r = indexedDB.open('bersia-map-forge', 1); r.onupgradeneeded = () => r.result.createObjectStore('files'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  }
+  async function remember() {
+    try { const d = await db(); const tx = d.transaction('files', 'readwrite'); tx.objectStore('files').put({ data2, propFile }, 'game'); await new Promise(r => { tx.oncomplete = r; tx.onerror = r; }); } catch (_) {}
+  }
+  async function recall() {
+    try {
+      const d = await db(); const tx = d.transaction('files', 'readonly'), rq = tx.objectStore('files').get('game');
+      const v = await new Promise(r => { rq.onsuccess = () => r(rq.result); rq.onerror = () => r(null); });
+      return v && v.data2 ? v : null;
+    } catch (_) { return null; }
+  }
+  async function forget() { try { const d = await db(); const tx = d.transaction('files', 'readwrite'); tx.objectStore('files').delete('game'); } catch (_) {} }
+
+  /* use: data2.dat (required) and K2PropData.txt (for the props); returns a short report */
+  async function use(d2, pf, quiet) {
+    const i = await openPack(d2);
+    if (!i.has('area02_maptile.dds') && !i.has('area01_maptile.dds')) throw new Error(d2.name + ' does not hold the map textures - pick Data\\data2.dat.');
+    data2 = d2; idx = i; cache.clear(); propFile = pf || null; propModel = null;
+    if (pf) propModel = parseProps(new TextDecoder('latin1').decode(await pf.arrayBuffer()));
+    ready = true; name = d2.name;
+    if (!quiet) await remember();
+    return { textures: true, props: propModel ? propModel.size : 0 };
+  }
+  /* files from a folder pick (or several files): find Data\data2.dat and Data\Map\K2PropData.txt by path */
+  function findIn(files) {
+    let d2 = null, pf = null;
+    for (const f of files) {
+      const p = (f.webkitRelativePath || f.name).toLowerCase().replace(/\\/g, '/');
+      if (/(^|\/)data2\.dat$/.test(p) && (!d2 || p.length < (d2.webkitRelativePath || d2.name).length)) d2 = f;
+      else if (/(^|\/)k2propdata\.txt$/.test(p)) pf = f;
+    }
+    return { d2, pf };
+  }
+
+  return {
+    get ready() { return ready; }, get name() { return name; }, get hasProps() { return !!propModel; },
+    use, findIn, recall, forget, read, dds, smfx,
+    modelFor: id => propModel ? propModel.get(id) || null : null,
+  };
+})();
+
 /* ===== Bersia Map Forge app ===== */
 const $ = id => document.getElementById(id);
 const BASE_COL = [[196,170,120],[96,132,62],[66,92,52],[112,92,64],[222,230,236],[120,56,60],[110,140,90],[70,104,58],[90,52,40]];
@@ -1017,7 +1189,7 @@ function buildTroopList() {
   }
 }
 function selectObj(s) { S.sel = s; if (S.tool !== 'select') setTool('select'); else buildToolOpts(); buildTroopList(); needDraw = true; }
-function centerOn(x, y) { const [cx, cy] = worldToCell(x, y); S.ox = view.clientWidth / 2 - cx * S.zoom; S.oy = view.clientHeight / 2 - cy * S.zoom; needDraw = true; }
+function centerOn(x, y) { if (S.v3) { V3.focus(x, y); return; } const [cx, cy] = worldToCell(x, y); S.ox = view.clientWidth / 2 - cx * S.zoom; S.oy = view.clientHeight / 2 - cy * S.zoom; needDraw = true; }
 
 /* ---------- Versus player count ---------- */
 function isVersusStage(s) { return s.playerType.every(x => x === 0 || x === 1) && !waveModel(s).lines.length && s.troops.length && s.troops.every(t => s.playerType[t.player] === 1); }
@@ -1249,6 +1421,7 @@ async function openFiles(files) {
   $('drop').hidden = true;
   const arr = [...files]; if (!arr.length) return;
   const by = ext => arr.find(f => f.name.toLowerCase().endsWith(ext));
+  if (arr.some(f => /^(data2\.dat|k2propdata\.txt)$/i.test(f.name))) { await useGameFiles(arr); if (!arr.some(f => /\.(map|stg|json)$/i.test(f.name))) return; }
   const fm = by('.map'), fs = by('.stg'), fd = by('.dds'), fj = by('.json');
   try {
     if (fm) {
@@ -1715,6 +1888,20 @@ function initWaves() {
 
 /* ---------- start ---------- */
 buildRail(); buildLayers(); fillSelects(); initWaves();
+async function useGameFiles(files, quiet) {
+  const { d2, pf } = GA.findIn(files);
+  if (!d2) { if (!quiet) toast('Pick your game\'s Data folder (the one with data2.dat in it).', 7000); return false; }
+  try {
+    const r = await GA.use(d2, pf);
+    V3.resetGame();
+    toast(r.props ? `Using your game's ground textures and ${r.props} prop models in the 3D view.` : 'Using your game\'s ground textures in the 3D view. (Map\\K2PropData.txt was not in the picked folder, so props stay as simple shapes.)', 8000);
+    if (!S.v3) $('b3d').click();
+    return true;
+  } catch (e) { toast(e.message, 8000); return false; }
+}
+$('bLook').onclick = () => $('gameIn').click();
+$('gameIn').onchange = async e => { const f = [...e.target.files]; e.target.value = ''; await useGameFiles(f); };
+GA.recall().then(async v => { if (!v) return; try { await GA.use(v.data2, v.propFile, true); V3.resetGame(); } catch (_) { GA.forget(); } });
 $('b3d').onclick = () => { const v = !S.v3; if (V3.set(v)) { $('b3d').setAttribute('aria-pressed', v ? 'true' : 'false'); $('b3d').textContent = v ? '2D map' : '3D view'; $('hud3d').hidden = !v; } };
 S.m = exampleMap(); S.example = true; S.tplName = 'example (made up)';
 computeTileColours();
@@ -1736,7 +1923,8 @@ const V3 = (() => {
   const cv = document.getElementById('view3');
   let gl = null, ok = false, on = false;
   const cam = { tx: 0, tz: 0, ty: 0, yaw: 0.6, pitch: 0.75, dist: 20000 };
-  let progT, progP, progL, hTex, cTex, oTex, texW = 0, texH = 0, shapes = {}, instBuf, lineBuf, lineVao;
+  let progT, progP, progL, progM, hTex, cTex, oTex, tTex, aTex, aName = '', aWant = '', aSize = [1024, 512], texW = 0, texH = 0, shapes = {}, instBuf, lineBuf, lineVao;
+  const models = new Map(), texs = new Map();   /* prop id -> { state, parts }, texture name -> GL texture */
   let proj = new Float32Array(16), viewM = new Float32Array(16), vp = new Float32Array(16), eye = [0, 0, 0];
   let camDrag = null, keys = new Set(), last = 0, mouse3 = null;
   const SKY = [0.42, 0.52, 0.62];
@@ -1781,13 +1969,26 @@ const V3 = (() => {
   const FT = `#version 300 es
   precision highp float;
   uniform sampler2D uC; uniform sampler2D uO; uniform vec2 uSize; uniform vec3 uEye; uniform vec3 uSky; uniform float uEdge; uniform float uFog;
+  uniform highp usampler2D uT; uniform sampler2D uA; uniform float uUseA; uniform vec2 uAS;
   in vec2 vUV; in vec3 vN; in vec3 vP; out vec4 o;
   float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
   void main() {
     vec2 uv = vUV / uSize;
-    vec3 col = texture(uC, uv).rgb;
-    vec2 q = floor(vP.xz / 31.25);
-    col *= 0.93 + 0.12 * hash(q) + 0.05 * hash(floor(vP.xz / 125.0));
+    vec3 col;
+    if (uUseA > 0.5) {   /* the game's own ground atlas: 14 x 6 tiles, flip code in bits 14-15 (docs map.md) */
+      ivec2 cell = ivec2(clamp(floor(vUV), vec2(0.0), uSize - 1.0));
+      uint t = texelFetch(uT, cell, 0).r;
+      int i = int(t & 0x3fffu), fl = int(t >> 14u);
+      vec2 f = clamp(vUV - vec2(cell), 0.0, 1.0);
+      float du = 0.0625 - 2.0 / uAS.x, dv = 0.125 - 2.0 / uAS.y;
+      float u0 = float(i - (i / 14) * 14) * 0.0703125 + 0.0078125 + 1.0 / uAS.x, v0 = float(i / 14) * 0.15625 + 0.03125 + 1.0 / uAS.y;
+      float uu = (fl == 1 || fl == 3) ? 1.0 - f.x : f.x, vv = (fl == 0 || fl == 1) ? 1.0 - f.y : f.y;
+      col = textureGrad(uA, vec2(u0 + uu * du, v0 + vv * dv), dFdx(vUV) * vec2(du, dv), dFdy(vUV) * vec2(du, dv)).rgb;
+    } else {
+      col = texture(uC, uv).rgb;
+      vec2 q = floor(vP.xz / 31.25);
+      col *= 0.93 + 0.12 * hash(q) + 0.05 * hash(floor(vP.xz / 125.0));
+    }
     vec4 ov = texture(uO, uv);
     col = mix(col, ov.rgb, ov.a * 0.85);
     vec3 L = normalize(vec3(-0.45, 0.8, 0.4));
@@ -1817,6 +2018,31 @@ const V3 = (() => {
   void main() {
     vec3 L = normalize(vec3(-0.45, 0.8, 0.4));
     vec3 col = vC.rgb * (0.45 + 0.7 * max(dot(normalize(vN), L), 0.0));
+    float dist = length(vW - uEye);
+    col = mix(col, uSky, clamp((dist - uFog) / (uFog * 2.5), 0.0, 0.75));
+    o = vec4(col, vC.a);
+  }`;
+  const VM = `#version 300 es
+  precision highp float;
+  layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=5) in vec2 aUV;
+  layout(location=2) in vec4 iP; layout(location=3) in vec3 iS; layout(location=4) in vec4 iC;
+  uniform mat4 uVP; out vec3 vN; out vec4 vC; out vec3 vW; out vec2 vT;
+  void main() {
+    float c = cos(iP.w), s = sin(iP.w);
+    vec3 p = aP * iS; p = vec3(c * p.x + s * p.z, p.y, -s * p.x + c * p.z);
+    vN = vec3(c * aN.x + s * aN.z, aN.y, -s * aN.x + c * aN.z);
+    vW = p + iP.xyz; vC = iC; vT = aUV;
+    gl_Position = uVP * vec4(vW, 1.0);
+  }`;
+  const FM = `#version 300 es
+  precision highp float;
+  uniform vec3 uEye; uniform vec3 uSky; uniform float uFog; uniform sampler2D uTx; uniform float uHasTx;
+  in vec3 vN; in vec4 vC; in vec3 vW; in vec2 vT; out vec4 o;
+  void main() {
+    vec4 t = uHasTx > 0.5 ? texture(uTx, vT) : vec4(0.62, 0.6, 0.55, 1.0);
+    if (t.a < 0.45) discard;
+    vec3 L = normalize(vec3(-0.45, 0.8, 0.4)), n = normalize(vN);
+    vec3 col = t.rgb * vC.rgb * (0.5 + 0.65 * abs(dot(n, L)));
     float dist = length(vW - uEye);
     col = mix(col, uSky, clamp((dist - uFog) / (uFog * 2.5), 0.0, 0.75));
     o = vec4(col, vC.a);
@@ -1888,10 +2114,10 @@ const V3 = (() => {
     gl = cv.getContext('webgl2', { antialias: true });
     if (!gl) { toast('3D needs a browser with WebGL 2 (Chrome, Edge or Firefox).', 7000); return false; }
     try {
-      progT = prog(VT, FT); progP = prog(VP, FP); progL = prog(VL, FL);
+      progT = prog(VT, FT); progP = prog(VP, FP); progL = prog(VL, FL); progM = prog(VM, FM);
       instBuf = gl.createBuffer();
       shapes = { box: makeShape(meshBox()), cone: makeShape(meshCone(9)), rock: makeShape(meshRock()) };
-      hTex = gl.createTexture(); cTex = gl.createTexture(); oTex = gl.createTexture();
+      hTex = gl.createTexture(); cTex = gl.createTexture(); oTex = gl.createTexture(); tTex = gl.createTexture(); aTex = gl.createTexture();
       lineBuf = gl.createBuffer(); lineVao = gl.createVertexArray(); gl.bindVertexArray(lineVao); gl.bindBuffer(gl.ARRAY_BUFFER, lineBuf);
       gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 12, 0); gl.bindVertexArray(null);
       ok = true;
@@ -1914,6 +2140,10 @@ const V3 = (() => {
       const t = m.tiles[i], col = S.tileCol[Math.min(83, t & 0x3fff)], fl = (t >> 14) & 3, j = fl === 1 ? 0.97 : fl === 2 ? 1.02 : fl === 3 ? 0.99 : 1;
       d[i * 4] = Math.min(255, col[0] * j); d[i * 4 + 1] = Math.min(255, col[1] * j); d[i * 4 + 2] = Math.min(255, col[2] * j); d[i * 4 + 3] = 255;
     }
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    gl.bindTexture(gl.TEXTURE_2D, tTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16UI, m.W, m.H, 0, gl.RED_INTEGER, gl.UNSIGNED_SHORT, m.tiles);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
     gl.bindTexture(gl.TEXTURE_2D, cTex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, m.W, m.H, 0, gl.RGBA, gl.UNSIGNED_BYTE, d);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
@@ -1928,11 +2158,75 @@ const V3 = (() => {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   }
 
+  /* ---------- the game's own look (GA, gameassets.js) ---------- */
+  function glTex(img, rep, maxLevel) {
+    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, img.w, img.h, 0, gl.RGBA, gl.UNSIGNED_BYTE, img.rgba);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, rep ? gl.REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, rep ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+    if (maxLevel != null) gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAX_LEVEL, maxLevel);
+    return t;
+  }
+  function wantAtlas() {
+    const nm = GA.ready ? S.m.tileset.toLowerCase().replace(/\.tga$/, '.dds') : '';
+    if (nm === aWant) return; aWant = nm;
+    if (!nm) { aName = ''; return; }
+    GA.read(nm).then(b => {
+      if (aWant !== nm) return;
+      const img = b && GA.dds(b); if (!img) { aName = ''; return; }
+      if (aTex) gl.deleteTexture(aTex); aTex = glTex(img, false, 3); aSize = [img.w, img.h]; aName = nm; needDraw = true;
+    });
+  }
+  function texFor(name) {
+    if (!name) return null;
+    const key = name.toLowerCase().replace(/\.[a-z0-9]+$/, '') + '.dds';
+    if (!texs.has(key)) { texs.set(key, null); GA.read(key).then(b => { const img = b && GA.dds(b); if (img) { texs.set(key, glTex(img, true)); needDraw = true; } }); }
+    return texs.get(key);
+  }
+  function model(id) {
+    let e = models.get(id); if (e) return e;
+    e = { state: 'loading', parts: [], list: [] }; models.set(id, e);
+    const nm = GA.modelFor(id);
+    if (!nm) { e.state = 'none'; return e; }
+    GA.read(nm).then(b => {
+      if (!b) { e.state = 'none'; return; }
+      let objs; try { objs = GA.smfx(b); } catch (_) { e.state = 'none'; return; }
+      for (const o of objs) {
+        const V = o.pos.length / 3, d = new Float32Array(V * 8);
+        for (let i = 0; i < V; i++) {   /* model z points north; the 3D view's z points south */
+          d.set([o.pos[i * 3], o.pos[i * 3 + 1], -o.pos[i * 3 + 2], o.nrm[i * 3], o.nrm[i * 3 + 1], -o.nrm[i * 3 + 2], o.uv[i * 2], o.uv[i * 2 + 1]], i * 8);
+        }
+        const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+        const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 32, 0);
+        gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 32, 12);
+        gl.enableVertexAttribArray(5); gl.vertexAttribPointer(5, 2, gl.FLOAT, false, 32, 24);
+        const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, o.tris, gl.STATIC_DRAW);
+        gl.bindBuffer(gl.ARRAY_BUFFER, instBuf);
+        gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 44, 0); gl.vertexAttribDivisor(2, 1);
+        gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 3, gl.FLOAT, false, 44, 16); gl.vertexAttribDivisor(3, 1);
+        gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 4, gl.FLOAT, false, 44, 28); gl.vertexAttribDivisor(4, 1);
+        gl.bindVertexArray(null);
+        e.parts.push({ vao, n: o.tris.length, tex: o.tex });
+      }
+      e.state = e.parts.length ? 'ok' : 'none'; needDraw = true;
+    });
+    return e;
+  }
+  function resetGame() { models.clear(); texs.clear(); aWant = ''; aName = ''; needDraw = true; }
+
   /* ---------- props, troops -> instances ---------- */
   const hex = h => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255];
   const Z = y => S.m.H * CELL - y;   /* north (map y) -> 3D z */
   function addI(shape, x, h, z, yaw, sx, sy, sz, c, a) { shapes[shape].list.push(x, h, z, yaw, sx, sy, sz, c[0], c[1], c[2], a == null ? 1 : a); }
   function propInst(p, al) {
+    if (GA.ready && GA.hasProps) {
+      const e = model(p.id);
+      if (e.state === 'ok') { e.list.push(p.x, p.h, Z(p.y), (p.rot & 0x3ff) / 1024 * 6.2832, 1, 1, 1, 1, 1, 1, al); return; }
+      if (e.state === 'loading') return;
+    }
     const k = propKind(p.id), g = propGroup(p.id), z = Z(p.y), yaw = (p.rot & 0x3ff) / 1024 * 6.2832, v = 0.85 + (((p.rot >>> 16) & 15) / 15) * 0.3;
     const A = (sh, x, h, zz, yw, sx, sy, sz, c) => addI(sh, x, h, zz, yw, sx, sy, sz, c, al);
     if (p.id === 420) { A('box', p.x, p.h, z, yaw, 90, 170, 50, [0.45, 0.95, 0.78]); return; }
@@ -1952,6 +2246,7 @@ const V3 = (() => {
   }
   function buildInstances() {
     for (const k in shapes) shapes[k].list = [];
+    for (const e of models.values()) e.list = [];
     const m = S.m, L = S.layers;
     if (L.props) for (const p of m.props) propInst(p, 1);
     /* the prop tool shows the chosen prop under the pointer before it is placed */
@@ -2093,6 +2388,10 @@ const V3 = (() => {
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, hTex); gl.uniform1i(progT.u.uH, 0);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, cTex); gl.uniform1i(progT.u.uC, 1);
     gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, oTex); gl.uniform1i(progT.u.uO, 2);
+    wantAtlas();
+    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, tTex); gl.uniform1i(progT.u.uT, 3);
+    gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, aTex); gl.uniform1i(progT.u.uA, 4);
+    gl.uniform1f(progT.u.uUseA, aName ? 1 : 0); gl.uniform2f(progT.u.uAS, aSize[0], aSize[1]);
     gl.bindVertexArray(null);
     gl.drawArrays(gl.TRIANGLES, 0, m.W * m.H * 6);
     /* props and troops */
@@ -2104,6 +2403,21 @@ const V3 = (() => {
       const s = shapes[k]; if (!s.list.length) continue;
       gl.bindBuffer(gl.ARRAY_BUFFER, instBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(s.list), gl.DYNAMIC_DRAW);
       gl.bindVertexArray(s.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, s.n, s.list.length / 11);
+    }
+    /* the game's own prop models */
+    let any = false; for (const e of models.values()) if (e.list.length) { any = true; break; }
+    if (any) {
+      gl.useProgram(progM.p);
+      gl.uniformMatrix4fv(progM.u.uVP, false, vp); gl.uniform3fv(progM.u.uEye, eye); gl.uniform3fv(progM.u.uSky, SKY); gl.uniform1f(progM.u.uFog, fog);
+      gl.activeTexture(gl.TEXTURE0); gl.uniform1i(progM.u.uTx, 0);
+      for (const e of models.values()) {
+        if (!e.list.length) continue;
+        gl.bindBuffer(gl.ARRAY_BUFFER, instBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(e.list), gl.DYNAMIC_DRAW);
+        for (const pt of e.parts) {
+          const t = texFor(pt.tex); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1f(progM.u.uHasTx, t ? 1 : 0);
+          gl.bindVertexArray(pt.vao); gl.drawElementsInstanced(gl.TRIANGLES, pt.n, gl.UNSIGNED_SHORT, 0, e.list.length / 11);
+        }
+      }
     }
     /* lines */
     gl.useProgram(progL.p); gl.uniformMatrix4fv(progL.u.uVP, false, vp);
@@ -2169,7 +2483,12 @@ const V3 = (() => {
     else { redrawAll(); $('hudZoom').textContent = Math.round(S.zoom * 100 / 3) + '%'; }
     return true;
   }
-  return { set, draw, get on() { return on; }, fit };
+  function focus(x, y, dist, pitch) {
+    if (!S.m) return;
+    cam.tx = x; cam.tz = Z(y); cam.ty = groundHeight(S.m, x, y);
+    if (dist) cam.dist = dist; if (pitch) cam.pitch = pitch; needDraw = true;
+  }
+  return { set, draw, get on() { return on; }, fit, resetGame, focus };
 })();
 
 </script>
