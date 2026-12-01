@@ -3,6 +3,7 @@
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 New in v1.5.1 Test 5:
+- Launcher 1.0.4: the MAP EDITOR tab always fetches the newest Bersia Map Forge, even when it is updated in the same release.
 - Co-op desync fix (Leinhart 1): spells that hit units the moment they are cast, or while they last (Lightning Bolt, Electric Shock, Blizzard, Poison Needle, Shock Wave and others), are now worked out on the host's PC only and shared with player 2, like the other spell hits already were. Enemy officers cast these in co-op, which could put the game out of sync.
 - More detail in the desync log.
 
