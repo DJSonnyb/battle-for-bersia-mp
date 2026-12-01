@@ -1,8 +1,15 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 6** (everyone in a game must be on v1.5.1 Test 6)
+**REQUIRED TESTS FOR v1.5.1 TEST 7** (everyone in a game must be on v1.5.1 Test 7)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 6:
+New in v1.5.1 Test 7:
+- Co-op desync fix (Gerald 8 and others): officer spells that pick their own targets (Chilling Ice, Fire Ball, Meteor, Poison Needle and one more) now aim around the hero the officer belongs to on both PCs. Before, each PC aimed around its own player's hero, so player 2's officer spells could hit different units on each PC and put the game out of sync at once.
+- Gerald 8 co-op: both players no longer get a stray 3rd unit on the far side of the map. It was a hidden marker the mission uses, not a real troop.
+
+G3. Play Gerald 8 in co-op and use the officer assist with ice spells (and Fire Ball if you have it), as both host and player 2. Does it stay in sync? If not, send KUF_netlog.txt from BOTH players.
+G4. Gerald 8: do both players start with only their real troops, next to each other?
+
+From Test 6:
 - Extra desync logging for co-op: it records every soldier of both players' armies, so a desync log now shows exactly which soldier went out of sync first and what it was doing. This is for the desync where your army drifts out of sync just after an enemy troop is wiped out (Gerald 7, Morene 2).
 
 G1. Play any co-op missions as normal. If one goes OUT OF SYNC, send KUF_netlog.txt from BOTH players straight after the battle. Every log helps.
