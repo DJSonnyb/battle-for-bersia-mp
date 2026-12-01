@@ -748,7 +748,7 @@ const S = {
   tool: 'select', brush: 8, strength: 40, density: 35, level: 300,
   tileSel: new Set([0, 1, 2, 3]), randFlip: true,
   propSel: null, treeSel: new Set(), facing: 0, eraseTreesOnly: true, propGroup: 'build', propFind: '',
-  moveSide: false, sel: null,
+  moveSide: false, sel: null, psel: new Set(), clip: null,
   layers: { shade: true, blocked: true, obstacle: false, forest: true, slow: false, props: true, edge: true, troops: true, later: true, areas: true },
   undo: [], redo: [], dirtyForest: false,
 };
@@ -895,6 +895,15 @@ function draw() {
       if (k === 'Tree' || k === 'Undergrowth') { vctx.beginPath(); vctx.arc(sx, sy, r, 0, 6.283); vctx.fill(); } else vctx.fillRect(sx - r, sy - r, 2 * r, 2 * r);
     }
   }
+  if (S.psel.size && L.props) {
+    vctx.strokeStyle = '#ffd36b'; vctx.lineWidth = 1.6;
+    for (const q of S.psel) { const [sx, sy] = toScreen(...worldToCell(q.x, q.y)); vctx.beginPath(); vctx.arc(sx, sy, Math.max(5, Z * 0.6), 0, 6.283); vctx.stroke(); }
+  }
+  if (drag && drag.box) {
+    const [x1, y1] = toScreen(...drag.c0), [x2, y2] = toScreen(...drag.c1);
+    vctx.fillStyle = 'rgba(255,211,107,.10)'; vctx.fillRect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1));
+    vctx.strokeStyle = '#ffd36b'; vctx.lineWidth = 1; vctx.setLineDash([5, 4]); vctx.strokeRect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1)); vctx.setLineDash([]);
+  }
   if (S.stg && L.areas) {
     vctx.font = '11px "IBM Plex Mono", monospace';
     for (const a of S.stg.rects) {
@@ -945,8 +954,9 @@ const ICON = {
   block: '<rect x="4" y="4" width="16" height="16"/><path d="M4 4l16 16M20 4L4 20"/>', unblock: '<rect x="4" y="4" width="16" height="16" stroke-dasharray="3 3"/>',
   forest: '<path d="M12 3l5 8h-3l4 6H6l4-6H7z"/><path d="M12 17v4"/>', clearforest: '<path d="M12 3l5 8h-3l4 6H6l4-6H7z" stroke-dasharray="2 2"/><path d="M4 20L20 4"/>',
   prop: '<circle cx="12" cy="10" r="5"/><path d="M12 15v6M8 21h8"/>', eraseprop: '<path d="M7 17l-3-3 9-9 7 7-6 6H8z"/><path d="M11 21h9"/>',
+  selprop: '<rect x="3.5" y="3.5" width="17" height="17" rx="1" stroke-dasharray="3 2.5"/><circle cx="12" cy="12" r="3.5"/>',
 };
-const SHORT = { select: 'Select', pan: 'Move view', raise: 'Raise', lower: 'Lower', flatten: 'Flatten', smooth: 'Smooth', level: 'Set height', paint: 'Paint', pick: 'Pick', block: 'Block', unblock: 'Unblock', forest: 'Trees', clearforest: 'Clear trees', prop: 'Prop', eraseprop: 'Erase prop' };
+const SHORT = { select: 'Select', pan: 'Move view', raise: 'Raise', lower: 'Lower', flatten: 'Flatten', smooth: 'Smooth', level: 'Set height', paint: 'Paint', pick: 'Pick', block: 'Block', unblock: 'Unblock', forest: 'Trees', clearforest: 'Clear trees', prop: 'Prop', selprop: 'Select props', eraseprop: 'Erase prop' };
 const GROUPS = ['Troops', 'Height', 'Ground', 'Marks & trees'];
 const TOOLS = [
   ['select', 'Select: troops and areas', 'Drag a troop or a spawn area to move it. Drag an area\'s corner square to resize it. With a troop selected, press Q or E to turn it.'],
@@ -966,6 +976,7 @@ const TOOLS = [
   ['forest', 'Plant forest', 'Plants trees and marks forest cover (troops hide, arrows hit less, fire spreads).'],
   ['clearforest', 'Clear forest', 'Removes trees and forest cover.'],
   ['prop', 'Place a prop', 'Click to place the chosen prop: rocks, ruins, the healing tombstone and more.'],
+  ['selprop', 'Select props', 'Click a prop to select it; Shift-click adds or removes one. Drag on empty ground to select every prop in a box. Drag a selected prop to move the selection. Ctrl+C copies, Ctrl+V pastes at the pointer, Delete removes, Q / E turn the selection, Esc clears it.'],
   ['eraseprop', 'Remove props', 'Paint over props to remove them.'],
 ];
 const brushTools = new Set(['raise', 'lower', 'flatten', 'smooth', 'level', 'paint', 'pick', 'block', 'unblock', 'forest', 'clearforest', 'eraseprop']);
@@ -1046,6 +1057,17 @@ function buildToolOpts() {
     r.innerHTML = '<label><input type="checkbox" id="o_tro"> Trees and undergrowth only</label>';
     const cb = r.querySelector('input'); cb.checked = S.eraseTreesOnly; cb.onchange = () => S.eraseTreesOnly = cb.checked;
     if (id === 'eraseprop') box.append(r);
+  }
+  if (id === 'selprop') {
+    const n = S.psel.size, r = document.createElement('div'); r.className = 'row';
+    const info = document.createElement('span'); info.className = 'val'; info.style.flex = '1';
+    info.textContent = n ? n + ' prop' + (n === 1 ? '' : 's') + ' selected' : 'Nothing selected';
+    r.append(info); box.append(r);
+    const r2 = document.createElement('div'); r2.className = 'row';
+    const b = (t, fn, dis) => { const x = document.createElement('button'); x.type = 'button'; x.className = 'btn'; x.textContent = t; x.onclick = fn; x.disabled = !!dis; r2.append(x); };
+    b('Copy', copyProps, !n); b('Paste', () => pasteProps(), !S.clip); b('Delete', deleteProps, !n); b('Clear', () => { S.psel.clear(); buildToolOpts(); needDraw = true; }, !n);
+    box.append(r2);
+    if (S.clip) { const r3 = document.createElement('div'); r3.className = 'row'; r3.textContent = 'Copied: ' + S.clip.length + ' prop' + (S.clip.length === 1 ? '' : 's') + '. Paste lands where the pointer is.'; box.append(r3); }
   }
   if (id === 'select') {
     const r = document.createElement('div'); r.className = 'layers';
@@ -1223,6 +1245,7 @@ function snapshot() {
 }
 function restore(s) {
   const m = S.m;
+  S.psel.clear();
   m.tiles = s.tiles; m.heights = s.heights; m.attr = s.attr; m.props = s.props; m.tileset = s.tileset; m.tilesetChanged = s.tsc;
   if (s.open) m.open.data = s.open; if (s.fuel) m.fuel.data = s.fuel;
   if (s.stg) { S.stg = parseStg(s.stg); S.sel = null; buildTroopList(); if (!$('waves').hidden) buildWaves(); }
@@ -1332,6 +1355,71 @@ function hitTest(sx, sy) {
 const clampW = v => Math.max(0, Math.min(S.m.W * CELL, v));
 const clampH = v => Math.max(0, Math.min(S.m.H * CELL, v));
 
+/* ---------- prop selection, copy and paste ---------- */
+let lastCell = null;   /* map cell under the pointer in either view: where Ctrl+V pastes */
+function propHit2(p) {
+  let best = null, bd = Math.max(7, S.zoom * 0.6);
+  for (const q of S.m.props) { const [x, y] = toScreen(...worldToCell(q.x, q.y)), d = Math.hypot(x - p.sx, y - p.sy); if (d < bd) { bd = d; best = q; } }
+  return best;
+}
+const blocksCell = id => propGroup(id) === 'rocks' || propGroup(id) === 'build';
+function markProp(q) { const m = S.m, c = Math.floor(q.x / CELL), r = Math.floor(m.H - q.y / CELL); if (blocksCell(q.id) && c >= 0 && r >= 0 && c < m.W && r < m.H) m.attr[attrIndex(r, c)] |= 0x20; }
+function endPropDrag() {
+  if (!drag) return;
+  if (drag.props && drag.moved) { for (const q of S.psel) markProp(q); needOver = true; refreshInfoSoon(); }
+  if (drag.box) {
+    const x0 = Math.min(drag.c0[0], drag.c1[0]), x1 = Math.max(drag.c0[0], drag.c1[0]), y0 = Math.min(drag.c0[1], drag.c1[1]), y1 = Math.max(drag.c0[1], drag.c1[1]);
+    if (x1 - x0 > 0.05 || y1 - y0 > 0.05) for (const q of S.m.props) { const [cx, cy] = worldToCell(q.x, q.y); if (cx >= x0 && cx <= x1 && cy >= y0 && cy <= y1) S.psel.add(q); }
+    buildToolOpts();
+  }
+  if (drag.props || drag.box) { drag = null; needDraw = true; }
+}
+function copyProps() {
+  if (!S.psel.size) return;
+  const a = [...S.psel], cx = a.reduce((s, q) => s + q.x, 0) / a.length, cy = a.reduce((s, q) => s + q.y, 0) / a.length;
+  S.clip = a.map(q => ({ id: q.id, dx: q.x - cx, dy: q.y - cy, rot: q.rot >>> 0 }));
+  toast('Copied ' + a.length + ' prop' + (a.length === 1 ? '' : 's') + '. Ctrl+V pastes them where the pointer is.');
+  buildToolOpts();
+}
+function pasteProps(at) {
+  const m = S.m; if (!m || !S.clip) return;
+  let [wx, wy] = at || (lastCell ? cellToWorld(lastCell[0], lastCell[1]) : [m.W * CELL / 2, m.H * CELL / 2]);
+  if (!(wx >= 0 && wy >= 0 && wx <= m.W * CELL && wy <= m.H * CELL)) [wx, wy] = [m.W * CELL / 2, m.H * CELL / 2];
+  pushUndo();
+  let inst = m.props.reduce((a, q) => Math.max(a, q.inst), 0);
+  S.psel.clear();
+  for (const c of S.clip) {
+    const x = Math.max(0, Math.min(m.W * CELL, wx + c.dx)), y = Math.max(0, Math.min(m.H * CELL, wy + c.dy));
+    const q = { id: c.id, inst: ++inst, x, y, h: groundHeight(m, x, y), rot: c.rot };
+    m.props.push(q); markProp(q); S.psel.add(q);
+  }
+  if (S.tool !== 'selprop') setTool('selprop'); else buildToolOpts();
+  needOver = true; needDraw = true; refreshInfoSoon();
+  toast('Pasted ' + S.clip.length + ' prop' + (S.clip.length === 1 ? '' : 's') + '. Drag them to fine-tune.');
+}
+function deleteProps() {
+  if (!S.psel.size) return;
+  pushUndo(); const n = S.psel.size;
+  S.m.props = S.m.props.filter(q => !S.psel.has(q)); S.psel.clear();
+  buildToolOpts(); needOver = true; needDraw = true; refreshInfoSoon();
+  toast('Removed ' + n + ' prop' + (n === 1 ? '' : 's') + '. Ctrl+Z brings them back.');
+}
+/* turn the selection by 15 degrees: each prop turns and the group turns around its centre (the 3D view's convention) */
+function turnProps(dir) {
+  if (!S.psel.size) return;
+  pushUndo();
+  const a = [...S.psel], m = S.m, cx = a.reduce((s, q) => s + q.x, 0) / a.length, cy = a.reduce((s, q) => s + q.y, 0) / a.length;
+  const d = dir * 1024 / 24, ang = d / 1024 * 2 * Math.PI, c = Math.cos(ang), s = Math.sin(ang);
+  for (const q of a) {
+    const dx = q.x - cx, dy = q.y - cy;
+    if (a.length > 1) { q.x = Math.max(0, Math.min(m.W * CELL, cx + c * dx - s * dy)); q.y = Math.max(0, Math.min(m.H * CELL, cy + s * dx + c * dy)); q.h = groundHeight(m, q.x, q.y); }
+    q.rot = ((q.rot & ~0x3ff) | ((Math.round((q.rot & 0x3ff) + d) % 1024 + 1024) & 0x3ff)) >>> 0;
+    delete q.orig;
+  }
+  if (a.length > 1) { for (const q of a) markProp(q); needOver = true; }
+  needDraw = true;
+}
+
 /* ---------- pointer ---------- */
 let drag = null;
 function cellAt(e) { const r = view.getBoundingClientRect(); const sx = e.clientX - r.left, sy = e.clientY - r.top; return { sx, sy, cx: (sx - S.ox) / S.zoom, cy: (sy - S.oy) / S.zoom }; }
@@ -1339,6 +1427,15 @@ view.addEventListener('contextmenu', e => e.preventDefault());
 /* toolDown / toolMove: the tool logic shared by the 2D map and the 3D view. p = { sx, sy, cx, cy } (screen px, map cells);
    hit(p) finds a troop or spawn area under the pointer in that view. */
 function toolDown(p, e, hit) {
+  if (S.tool === 'selprop') {
+    const h = S.layers.props ? hit(p, 'prop') : null, add = e.shiftKey || e.ctrlKey || e.metaKey, [wx, wy] = cellToWorld(p.cx, p.cy);
+    if (h) {
+      if (add) { if (S.psel.has(h)) S.psel.delete(h); else S.psel.add(h); }
+      else if (!S.psel.has(h)) { S.psel.clear(); S.psel.add(h); }
+      if (S.psel.has(h)) drag = { props: true, wx, wy, moved: false };
+    } else { if (!add) S.psel.clear(); drag = { box: true, c0: [p.cx, p.cy], c1: [p.cx, p.cy] }; }
+    buildToolOpts(); needDraw = true; return;
+  }
   if (S.tool === 'select') {
     const h = hit(p);
     S.sel = h; buildToolOpts(); buildTroopList();
@@ -1364,11 +1461,21 @@ function toolDown(p, e, hit) {
 }
 function showPos(p) {
   if (!S.m) return;
+  lastCell = [p.cx, p.cy];
   const [wx, wy] = cellToWorld(p.cx, p.cy);
   if (p.cx >= 0 && p.cy >= 0 && p.cx < S.m.W && p.cy < S.m.H) $('hudPos').textContent = `${(wx / 100).toFixed(1)} m E · ${(wy / 100).toFixed(1)} m N · height ${Math.round(groundHeight(S.m, wx, wy))} cm`;
   else $('hudPos').textContent = 'outside the map';
 }
 function toolMove(p) {
+  if (drag && drag.props) {
+    const [wx, wy] = cellToWorld(p.cx, p.cy), m = S.m;
+    if (!drag.moved) { if (Math.hypot(wx - drag.wx, wy - drag.wy) < 20) return; pushUndo(); drag.moved = true; }
+    let dx = wx - drag.wx, dy = wy - drag.wy;
+    for (const q of S.psel) { dx = Math.max(-q.x, Math.min(m.W * CELL - q.x, dx)); dy = Math.max(-q.y, Math.min(m.H * CELL - q.y, dy)); }
+    for (const q of S.psel) { q.x += dx; q.y += dy; q.h = groundHeight(m, q.x, q.y); delete q.orig; }
+    drag.wx += dx; drag.wy += dy; needDraw = true; return;
+  }
+  if (drag && drag.box) { drag.c1 = [p.cx, p.cy]; needDraw = true; return; }
   if (drag && drag.sel) {
     const [wx, wy] = cellToWorld(p.cx, p.cy), dx = wx - drag.wx, dy = wy - drag.wy; drag.wx = wx; drag.wy = wy;
     const s = drag.sel;
@@ -1387,7 +1494,7 @@ view.addEventListener('pointerdown', e => {
   view.setPointerCapture(e.pointerId);
   const p = cellAt(e);
   if (e.button === 1 || e.button === 2 || S.tool === 'pan') { drag = { pan: true, sx: p.sx, sy: p.sy, ox: S.ox, oy: S.oy }; view.style.cursor = 'grabbing'; return; }
-  toolDown(p, e, q => hitTest(q.sx, q.sy));
+  toolDown(p, e, (q, k) => k === 'prop' ? propHit2(q) : hitTest(q.sx, q.sy));
 });
 view.addEventListener('pointermove', e => {
   const p = cellAt(e); mouse = { sx: p.sx, sy: p.sy, inside: true };
@@ -1395,7 +1502,7 @@ view.addEventListener('pointermove', e => {
   if (drag && drag.pan) { S.ox = drag.ox + p.sx - drag.sx; S.oy = drag.oy + p.sy - drag.sy; needDraw = true; return; }
   toolMove(p);
 });
-const endPointer = () => { if (drag && drag.sel) { buildToolOpts(); buildTroopList(); } drag = null; endStroke(); view.style.cursor = S.tool === 'pan' ? 'grab' : S.tool === 'select' ? 'default' : 'crosshair'; };
+const endPointer = () => { endPropDrag(); if (drag && drag.sel) { buildToolOpts(); buildTroopList(); } drag = null; endStroke(); view.style.cursor = S.tool === 'pan' ? 'grab' : S.tool === 'select' ? 'default' : 'crosshair'; };
 view.addEventListener('pointerup', endPointer);
 view.addEventListener('pointercancel', endPointer);
 view.addEventListener('pointerleave', () => { mouse.inside = false; needDraw = true; });
@@ -1410,6 +1517,12 @@ window.addEventListener('keydown', e => {
   else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); doRedo(); }
   else if (e.key === '[') { S.brush = Math.max(1, S.brush - 1); buildToolOpts(); needDraw = true; }
   else if (e.key === ']') { S.brush = Math.min(40, S.brush + 1); buildToolOpts(); needDraw = true; }
+  else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c' && S.psel.size) { e.preventDefault(); copyProps(); }
+  else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'v' && S.clip && S.m) { e.preventDefault(); pasteProps(); }
+  else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a' && S.tool === 'selprop' && S.m) { e.preventDefault(); for (const q of S.m.props) S.psel.add(q); buildToolOpts(); needDraw = true; }
+  else if ((e.key === 'Delete' || e.key === 'Backspace') && S.tool === 'selprop' && S.psel.size) { e.preventDefault(); deleteProps(); }
+  else if (e.key === 'Escape' && S.psel.size) { S.psel.clear(); buildToolOpts(); needDraw = true; }
+  else if ((e.key === 'q' || e.key === 'e') && S.tool === 'selprop' && S.psel.size && !e.ctrlKey && !e.metaKey) { e.preventDefault(); turnProps(e.key === 'q' ? 1 : -1); }
   else if ((e.key === 'Delete' || e.key === 'Backspace') && S.sel && S.sel.type === 'rect') { e.preventDefault(); deleteArea(); }
   else if ((e.key === 'q' || e.key === 'e') && S.sel && S.sel.type === 'troop') { pushUndo(); const t = S.sel.obj; t.dir = (t.dir + (e.key === 'q' ? 1 : 7)) & 7; buildToolOpts(); needDraw = true; }
 });
@@ -2334,7 +2447,12 @@ const V3 = (() => {
     if (d[1] < -1e-4) { const t = (cam.ty - a[1]) / d[1], x = a[0] + d[0] * t, z = a[2] + d[2] * t; return { x, z, cx: x / CELL, cy: z / CELL }; }
     return null;
   }
-  function hit3(p) {
+  function hit3(p, kind) {
+    if (kind === 'prop') {
+      let best = null, bd = 18;
+      for (const q of S.m.props) { const pr = project(q.x, q.h + 80, Z(q.y)); if (!pr) continue; const d = Math.hypot(pr[0] - p.sx, pr[1] - p.sy); if (d < bd) { bd = d; best = q; } }
+      return best;
+    }
     if (!S.stg) return null;
     if (S.layers.troops) {
       let best = null, bd = 18;
@@ -2422,6 +2540,8 @@ const V3 = (() => {
     /* lines */
     gl.useProgram(progL.p); gl.uniformMatrix4fv(progL.u.uVP, false, vp);
     if (S.stg && S.layers.areas) for (const a of S.stg.rects) { const sel = S.sel && S.sel.type === 'rect' && S.sel.obj === a; drawLine(rectLine(a), sel ? [0.84, 0.64, 0.37, 1] : [0.42, 0.65, 0.78, 1]); }
+    if (S.psel.size && S.layers.props) for (const q of S.psel) drawLine(ringAt(q.x / CELL, S.m.H - q.y / CELL, 0.9), [1, 0.83, 0.42, 1]);
+    if (drag && drag.box) { const [ax, ay] = cellToWorld(...drag.c0), [bx, by] = cellToWorld(...drag.c1); drawLine(rectLine({ l: ax, r: bx, t: ay, b: by }), [1, 0.83, 0.42, 1]); }
     if (mouse3 && mouse3.cx != null && brushTools.has(S.tool)) drawLine(ringAt(mouse3.cx, mouse3.cy, S.brush), [1, 1, 1, 0.9]);
     gl.bindVertexArray(null);
   }
@@ -2456,7 +2576,7 @@ const V3 = (() => {
     if (p.cx < -1e5) return;
     toolMove(p);
   });
-  const up = () => { if (camDrag) { camDrag = null; cv.style.cursor = 'crosshair'; return; } if (drag && drag.sel) { buildToolOpts(); buildTroopList(); } drag = null; endStroke(); };
+  const up = () => { if (camDrag) { camDrag = null; cv.style.cursor = 'crosshair'; return; } endPropDrag(); if (drag && drag.sel) { buildToolOpts(); buildTroopList(); } drag = null; endStroke(); };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   cv.addEventListener('pointerleave', () => { mouse3 = null; });
   cv.addEventListener('wheel', e => {
@@ -2469,6 +2589,7 @@ const V3 = (() => {
     if (!on || e.target.matches('input, select, textarea') || e.ctrlKey || e.metaKey) return;
     const k = e.key.toLowerCase();
     if ((k === 'q' || k === 'e') && S.sel && S.sel.type === 'troop') return;   /* Q / E turn the selected troop */
+    if ((k === 'q' || k === 'e') && S.tool === 'selprop' && S.psel.size) return;   /* Q / E turn the selected props */
     if ((k === 'q' || k === 'e') && S.tool === 'prop') { S.facing = (S.facing + (k === 'q' ? 345 : 15)) % 360; buildToolOpts(); e.preventDefault(); return; }   /* Q / E turn the prop to place */
     if (['w', 'a', 's', 'd', 'q', 'e', 'r', 'f', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) { keys.add(k); e.preventDefault(); }
   });
