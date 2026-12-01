@@ -39,7 +39,8 @@ h1 { font: 700 19px/1 var(--display); letter-spacing: .06em; margin: 0; color: v
 .tool:hover { color: var(--fg); background: var(--raised); }
 .tool[aria-pressed="true"] { color: var(--bronze); border-color: var(--bronze); background: var(--raised); }
 .stage { position: relative; min-width: 0; min-height: 0; background: #0b0908; overflow: hidden; }
-#view { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+#view, #view3 { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+#view3:focus { outline: none; }
 .hud { position: absolute; left: 10px; bottom: 10px; display: flex; gap: 8px; flex-wrap: wrap; pointer-events: none; }
 .chip { background: rgba(20,16,14,.82); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; font: 12px var(--mono); color: var(--dim); font-variant-numeric: tabular-nums; }
 .banner { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); max-width: min(560px, calc(100% - 24px)); background: rgba(29,24,21,.94); border: 1px solid var(--bronze); border-radius: 8px; padding: 8px 14px; font-size: 13px; text-align: center; }
@@ -147,6 +148,7 @@ dialog form { display: grid; gap: 10px; }
     <button class="btn help-btn" id="bHelp" type="button" title="How to make a map, step by step">Help</button>
     <button class="btn" id="bOpen" type="button" title="Pick a map's .map, .stg and .dds files (all three) from Data\Mission\Live in your game folder">Open map files…</button>
     <button class="btn" id="bNew" type="button" title="Replace the ground with a flat empty map (your troops and spawn areas are kept)">New flat map…</button>
+    <button class="btn" id="b3d" type="button" aria-pressed="false" title="Fly over the map in 3D and edit it there with the same tools">3D view</button>
     <button class="btn" id="bWaves" type="button" aria-pressed="false" title="Invasion maps only: which enemy troops come in each wave">Waves</button>
     <button class="btn" id="bUndo" type="button" title="Undo (Ctrl+Z)">Undo</button>
     <button class="btn" id="bRedo" type="button" title="Redo (Ctrl+Y)">Redo</button>
@@ -160,13 +162,14 @@ dialog form { display: grid; gap: 10px; }
     <nav class="rail" id="rail" aria-label="Tools"></nav>
     <div class="stage" id="stage">
       <canvas id="view"></canvas>
+      <canvas id="view3" tabindex="0" hidden></canvas>
       <div class="banner" id="banner" hidden></div>
       <div class="waves" id="waves" hidden>
         <div class="wv-top"><h2>Invasion waves</h2><div class="grow"></div><button class="btn" id="bAI" type="button" title="Optional: Data\AI\AI2_Ruin.txt from your game folder names what each AI number does">Explain the AI numbers…</button><button class="btn" id="bImp" type="button" title="Pick any other .stg file (e.g. a campaign mission in Data\Mission) to use its kinds of troops in your waves">Borrow troop types from another map…</button></div>
         <div id="wavesBody" class="wv-body"></div>
       </div>
       <div class="drop" id="drop" hidden>Drop the .map, .stg and .dds files here</div>
-      <div class="hud"><span class="chip" id="hudPos">–</span><span class="chip" id="hudZoom">–</span></div>
+      <div class="hud"><span class="chip" id="hudPos">–</span><span class="chip" id="hudZoom">–</span><span class="chip" id="hud3d" hidden>Right-drag turn · Middle-drag move · Wheel zoom · WASD fly · Q/E turn · R/F tilt</span></div>
     </div>
     <aside>
       <section id="secWvHelp" class="wv-guide">
@@ -221,6 +224,7 @@ dialog form { display: grid; gap: 10px; }
     <ol>
       <li><b>Open a map to start from.</b> Press <b>Open map files…</b> and pick all three files of one map from your game folder, <b>Data\Mission\Live</b>: the <b>.map</b> (the ground), the <b>.stg</b> (troops, starts, spawn areas and waves) and the <b>.dds</b> (the minimap). Start from a map of the mode you want: the 4_ and 6_ maps are Versus, 8_Ruin and 9_IceStorm are Invasion. The map shown before you open anything is a made-up example for trying the tools.</li>
       <li><b>Change it with the tools on the left.</b> Click a tool, and the panel on the right says what it does and shows its settings. Mouse wheel zooms; drag with the right mouse button to move the view. <b>Ctrl+Z</b> undoes, <b>Ctrl+Y</b> redoes.</li>
+      <li><b>3D view</b> (top bar) shows the map in 3D, and every tool works there too: paint, raise hills, plant trees, place props and drag troops right on the ground. Right-drag turns the camera, middle-drag moves it, the wheel zooms, and W A S D fly around (Q / E turn, R / F tilt). With <b>Prop</b>, you see the prop under the pointer before you place it, and Q / E turn it.</li>
       <li><b>Place the troops.</b> With <b>Select</b> (the top tool), drag a player's troops or a blue spawn area. Q and E turn the selected troop. Versus maps: choose the number of players under <b>Sides and spawn areas</b>.</li>
       <li><b>Invasion maps: set the waves.</b> Press <b>Waves</b> to choose which enemy troops come in each wave. The waves page has its own guide.</li>
       <li><b>Save project</b> keeps your work so you can carry on another day. It only holds your changes, so to reopen it, open the same three original map files and the project file together.</li>
@@ -586,6 +590,7 @@ const PROPNAME = { 1: 'Cliff', 7: 'Ruin piece', 8: 'Ruin piece', 9: 'Kallishire 
   425: 'Hironeiden castle wall', 426: 'Hironeiden wall, broken', 427: 'Hironeiden wall rubble', 430: 'Esse castle wall', 431: 'Esse wall, broken', 432: 'Esse wall rubble', 434: 'Ecclesia castle wall',
   480: 'Bridge', 484: 'Bridge', 458: 'Camp piece', 459: 'Camp piece', 460: 'Camp piece', 461: 'Camp piece', 462: 'Camp piece', 463: 'Camp piece', 464: 'Camp piece', 465: 'Camp piece', 466: 'Camp piece', 467: 'Camp piece', 468: 'Camp piece', 469: 'Camp piece' };
 /* gates and the dam need scripts, a river or the campaign's path data: not offered */
+/* 480 / 484 bridges: their prop class loads the bridge code and crashes the game (KeatonKuF) - hidden until the class is handled */
 const PROP_HIDDEN = new Set([403, 424, 428, 429, 433, 480, 484]);
 function propGroup(id) {
   const k = propKind(id);
@@ -754,7 +759,7 @@ function draw() {
     vctx.beginPath(); vctx.arc(mouse.sx, mouse.sy, Math.max(2, S.brush * Z), 0, 6.283); vctx.stroke();
   }
 }
-function frame() { if (needDraw || needBase || needOver) draw(); requestAnimationFrame(frame); }
+function frame(now) { if (S.v3) V3.draw(now || performance.now()); else if (needDraw || needBase || needOver) draw(); requestAnimationFrame(frame); }
 const redrawAll = () => { needBase = needOver = needDraw = true; };
 
 /* ---------- tools ---------- */
@@ -1159,22 +1164,20 @@ const clampH = v => Math.max(0, Math.min(S.m.H * CELL, v));
 let drag = null;
 function cellAt(e) { const r = view.getBoundingClientRect(); const sx = e.clientX - r.left, sy = e.clientY - r.top; return { sx, sy, cx: (sx - S.ox) / S.zoom, cy: (sy - S.oy) / S.zoom }; }
 view.addEventListener('contextmenu', e => e.preventDefault());
-view.addEventListener('pointerdown', e => {
-  if (!S.m) return;
-  view.setPointerCapture(e.pointerId);
-  const p = cellAt(e);
-  if (e.button === 1 || e.button === 2 || S.tool === 'pan') { drag = { pan: true, sx: p.sx, sy: p.sy, ox: S.ox, oy: S.oy }; view.style.cursor = 'grabbing'; return; }
+/* toolDown / toolMove: the tool logic shared by the 2D map and the 3D view. p = { sx, sy, cx, cy } (screen px, map cells);
+   hit(p) finds a troop or spawn area under the pointer in that view. */
+function toolDown(p, e, hit) {
   if (S.tool === 'select') {
-    const h = hitTest(p.sx, p.sy);
+    const h = hit(p);
     S.sel = h; buildToolOpts(); buildTroopList();
     if (h) { pushUndo(); const [wx, wy] = cellToWorld(p.cx, p.cy); drag = { sel: h, wx, wy }; }
     needDraw = true; return;
   }
   if (S.tool === 'prop') {
     if (S.propSel == null) return;
-    pushUndo();
     const m = S.m, c = Math.floor(p.cx), r = Math.floor(p.cy);
     if (c < 0 || r < 0 || c >= m.W || r >= m.H) return;
+    pushUndo();
     const [x, y] = e.shiftKey ? cellToWorld(p.cx, p.cy) : [(c + 0.5) * CELL, (m.H - r - 0.5) * CELL];
     const inst = m.props.reduce((a, q) => Math.max(a, q.inst), 0) + 1, yaw = Math.round(S.facing / 360 * 1024) & 0x3ff;
     m.props.push({ id: S.propSel, inst, x, y, h: groundHeight(m, x, y), rot: S.propSel === 420 ? (0x00640000 | yaw) >>> 0 : yaw });
@@ -1186,15 +1189,14 @@ view.addEventListener('pointerdown', e => {
     stroke = { done: new Set(), target: groundHeight(S.m, ...cellToWorld(p.cx, p.cy)) };
     dab(p.cx, p.cy);
   }
-});
-view.addEventListener('pointermove', e => {
-  const p = cellAt(e); mouse = { sx: p.sx, sy: p.sy, inside: true };
-  if (S.m) {
-    const [wx, wy] = cellToWorld(p.cx, p.cy);
-    if (p.cx >= 0 && p.cy >= 0 && p.cx < S.m.W && p.cy < S.m.H) $('hudPos').textContent = `${(wx / 100).toFixed(1)} m E · ${(wy / 100).toFixed(1)} m N · height ${Math.round(groundHeight(S.m, wx, wy))} cm`;
-    else $('hudPos').textContent = 'outside the map';
-  }
-  if (drag && drag.pan) { S.ox = drag.ox + p.sx - drag.sx; S.oy = drag.oy + p.sy - drag.sy; needDraw = true; return; }
+}
+function showPos(p) {
+  if (!S.m) return;
+  const [wx, wy] = cellToWorld(p.cx, p.cy);
+  if (p.cx >= 0 && p.cy >= 0 && p.cx < S.m.W && p.cy < S.m.H) $('hudPos').textContent = `${(wx / 100).toFixed(1)} m E · ${(wy / 100).toFixed(1)} m N · height ${Math.round(groundHeight(S.m, wx, wy))} cm`;
+  else $('hudPos').textContent = 'outside the map';
+}
+function toolMove(p) {
   if (drag && drag.sel) {
     const [wx, wy] = cellToWorld(p.cx, p.cy), dx = wx - drag.wx, dy = wy - drag.wy; drag.wx = wx; drag.wy = wy;
     const s = drag.sel;
@@ -1207,6 +1209,19 @@ view.addEventListener('pointermove', e => {
   }
   if (stroke) dab(p.cx, p.cy);
   needDraw = true;
+}
+view.addEventListener('pointerdown', e => {
+  if (!S.m) return;
+  view.setPointerCapture(e.pointerId);
+  const p = cellAt(e);
+  if (e.button === 1 || e.button === 2 || S.tool === 'pan') { drag = { pan: true, sx: p.sx, sy: p.sy, ox: S.ox, oy: S.oy }; view.style.cursor = 'grabbing'; return; }
+  toolDown(p, e, q => hitTest(q.sx, q.sy));
+});
+view.addEventListener('pointermove', e => {
+  const p = cellAt(e); mouse = { sx: p.sx, sy: p.sy, inside: true };
+  showPos(p);
+  if (drag && drag.pan) { S.ox = drag.ox + p.sx - drag.sx; S.oy = drag.oy + p.sy - drag.sy; needDraw = true; return; }
+  toolMove(p);
 });
 const endPointer = () => { if (drag && drag.sel) { buildToolOpts(); buildTroopList(); } drag = null; endStroke(); view.style.cursor = S.tool === 'pan' ? 'grab' : S.tool === 'select' ? 'default' : 'crosshair'; };
 view.addEventListener('pointerup', endPointer);
@@ -1255,7 +1270,7 @@ async function openFiles(files) {
       if (!$('waves').hidden) buildWaves();
     }
     if (fd) { try { S.mini = decodeDDS(await fd.arrayBuffer()); } catch (e) { toast('Minimap not used: ' + e.message); } }
-    if (S.m) { computeTileColours(); fitView(); redrawAll(); refreshInfo(); buildTroopList(); buildToolOpts(); updUndo(); }
+    if (S.m) { computeTileColours(); fitView(); redrawAll(); refreshInfo(); buildTroopList(); buildToolOpts(); updUndo(); if (fm) S.v3fitted = false; if (S.v3 && fm) V3.fit(); }
     if (fj) await loadProject(fj);
     const got = [fm && 'map', fs && 'stage', fd && 'minimap', fj && 'project'].filter(Boolean);
     if (got.length) toast('Opened ' + got.join(', ') + '.' + (fm && !fs ? ' Add the .stg to edit troops and spawn areas.' : '') + (fm && !fd ? ' Add the .dds for true ground colours.' : ''), 6000);
@@ -1700,6 +1715,7 @@ function initWaves() {
 
 /* ---------- start ---------- */
 buildRail(); buildLayers(); fillSelects(); initWaves();
+$('b3d').onclick = () => { const v = !S.v3; if (V3.set(v)) { $('b3d').setAttribute('aria-pressed', v ? 'true' : 'false'); $('b3d').textContent = v ? '2D map' : '3D view'; $('hud3d').hidden = !v; } };
 S.m = exampleMap(); S.example = true; S.tplName = 'example (made up)';
 computeTileColours();
 $('banner').innerHTML = 'This is a made-up example map for trying the tools. <b>Open map files…</b> to load a real one from your game folder (<span style="font-family:var(--mono)">Data\\Mission\\Live</span>: the .map, .stg and .dds), or drop them here. New here? Press <b>Help</b>.';
@@ -1710,6 +1726,451 @@ $('bHelp').onclick = () => { try { $('helpNoShow').checked = localStorage.getIte
 $('dlgHelp').addEventListener('close', () => { try { localStorage.setItem('bmf.helpSeen', $('helpNoShow').checked ? '1' : '0'); } catch (_) {} });
 try { if (localStorage.getItem('bmf.helpSeen') !== '1') setTimeout(() => $('bHelp').click(), 400); } catch (_) { }
 requestAnimationFrame(() => { fitView(); redrawAll(); $('hudZoom').textContent = Math.round(S.zoom * 100 / 3) + '%'; frame(); });
+
+/* ===== 3D view (USER 2026-11-30: "more hands-on than the 2D editor") =====
+   A WebGL2 view of the same map: the ground from the height grid (heights in cm, a cell is 125 cm), its tile colours and the
+   map layers, props as simple shapes (trees, rocks, walls, bridges...), troops as banners and spawn areas as outlines.
+   Every tool works here too: the pointer is traced onto the ground and handed to the same tool code as the 2D map
+   (toolDown / toolMove / endStroke), so 2D and 3D always edit the same map. No game files are used or needed. */
+const V3 = (() => {
+  const cv = document.getElementById('view3');
+  let gl = null, ok = false, on = false;
+  const cam = { tx: 0, tz: 0, ty: 0, yaw: 0.6, pitch: 0.75, dist: 20000 };
+  let progT, progP, progL, hTex, cTex, oTex, texW = 0, texH = 0, shapes = {}, instBuf, lineBuf, lineVao;
+  let proj = new Float32Array(16), viewM = new Float32Array(16), vp = new Float32Array(16), eye = [0, 0, 0];
+  let camDrag = null, keys = new Set(), last = 0, mouse3 = null;
+  const SKY = [0.42, 0.52, 0.62];
+
+  /* ---------- small matrix helpers ---------- */
+  function persp(o, fy, a, n, f) { const t = 1 / Math.tan(fy / 2); o.fill(0); o[0] = t / a; o[5] = t; o[10] = (f + n) / (n - f); o[11] = -1; o[14] = 2 * f * n / (n - f); }
+  function lookAt(o, e, c) {
+    let fx = c[0] - e[0], fy = c[1] - e[1], fz = c[2] - e[2], l = Math.hypot(fx, fy, fz); fx /= l; fy /= l; fz /= l;
+    let sx = -fz, sz = fx; l = Math.hypot(sx, sz) || 1; sx /= l; sz /= l;            /* s = f x up(0,1,0) */
+    const ux = -sz * fy, uy = sz * fx - sx * fz, uz = sx * fy;                         /* u = s x f (s.y = 0) */
+    o.set([sx, ux, -fx, 0, 0, uy, -fy, 0, sz, uz, -fz, 0, -(sx * e[0] + sz * e[2]), -(ux * e[0] + uy * e[1] + uz * e[2]), fx * e[0] + fy * e[1] + fz * e[2], 1]);
+  }
+  function mul(o, a, b) { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } }
+  function inv(m) {
+    const o = new Float32Array(16), a = m;
+    const b00 = a[0] * a[5] - a[1] * a[4], b01 = a[0] * a[6] - a[2] * a[4], b02 = a[0] * a[7] - a[3] * a[4], b03 = a[1] * a[6] - a[2] * a[5], b04 = a[1] * a[7] - a[3] * a[5], b05 = a[2] * a[7] - a[3] * a[6];
+    const b06 = a[8] * a[13] - a[9] * a[12], b07 = a[8] * a[14] - a[10] * a[12], b08 = a[8] * a[15] - a[11] * a[12], b09 = a[9] * a[14] - a[10] * a[13], b10 = a[9] * a[15] - a[11] * a[13], b11 = a[10] * a[15] - a[11] * a[14];
+    const d = 1 / (b00 * b11 - b01 * b10 + b02 * b09 + b03 * b08 - b04 * b07 + b05 * b06);
+    o[0] = (a[5] * b11 - a[6] * b10 + a[7] * b09) * d; o[1] = (a[2] * b10 - a[1] * b11 - a[3] * b09) * d; o[2] = (a[13] * b05 - a[14] * b04 + a[15] * b03) * d; o[3] = (a[10] * b04 - a[9] * b05 - a[11] * b03) * d;
+    o[4] = (a[6] * b08 - a[4] * b11 - a[7] * b07) * d; o[5] = (a[0] * b11 - a[2] * b08 + a[3] * b07) * d; o[6] = (a[14] * b02 - a[12] * b05 - a[15] * b01) * d; o[7] = (a[8] * b05 - a[10] * b02 + a[11] * b01) * d;
+    o[8] = (a[4] * b10 - a[5] * b08 + a[7] * b06) * d; o[9] = (a[1] * b08 - a[0] * b10 - a[3] * b06) * d; o[10] = (a[12] * b04 - a[13] * b02 + a[15] * b00) * d; o[11] = (a[9] * b02 - a[8] * b04 - a[11] * b00) * d;
+    o[12] = (a[5] * b07 - a[4] * b09 - a[6] * b06) * d; o[13] = (a[0] * b09 - a[1] * b07 + a[2] * b06) * d; o[14] = (a[13] * b01 - a[12] * b03 - a[14] * b00) * d; o[15] = (a[8] * b03 - a[9] * b01 + a[10] * b00) * d;
+    return o;
+  }
+
+  /* ---------- shaders ---------- */
+  const VT = `#version 300 es
+  precision highp float; precision highp int;
+  uniform highp sampler2D uH; uniform mat4 uVP; uniform int uW; uniform int uHh;
+  out vec2 vUV; out vec3 vN; out vec3 vP;
+  float hh(int c, int r) { return texelFetch(uH, ivec2(clamp(c, 0, uW), clamp(r, 0, uHh)), 0).r; }
+  void main() {
+    int cell = gl_VertexID / 6, k = gl_VertexID - cell * 6;
+    int dx = (k == 1 || k == 3 || k == 4) ? 1 : 0, dz = (k == 2 || k == 4 || k == 5) ? 1 : 0;
+    int c = cell - (cell / uW) * uW + dx, r = cell / uW + dz;
+    float h = hh(c, r);
+    vN = normalize(vec3(hh(c - 1, r) - hh(c + 1, r), 250.0, hh(c, r - 1) - hh(c, r + 1)));
+    vP = vec3(float(c) * 125.0, h, float(r) * 125.0);
+    vUV = vec2(float(c), float(r));
+    gl_Position = uVP * vec4(vP, 1.0);
+  }`;
+  const FT = `#version 300 es
+  precision highp float;
+  uniform sampler2D uC; uniform sampler2D uO; uniform vec2 uSize; uniform vec3 uEye; uniform vec3 uSky; uniform float uEdge; uniform float uFog;
+  in vec2 vUV; in vec3 vN; in vec3 vP; out vec4 o;
+  float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+  void main() {
+    vec2 uv = vUV / uSize;
+    vec3 col = texture(uC, uv).rgb;
+    vec2 q = floor(vP.xz / 31.25);
+    col *= 0.93 + 0.12 * hash(q) + 0.05 * hash(floor(vP.xz / 125.0));
+    vec4 ov = texture(uO, uv);
+    col = mix(col, ov.rgb, ov.a * 0.85);
+    vec3 L = normalize(vec3(-0.45, 0.8, 0.4));
+    float d = max(dot(normalize(vN), L), 0.0);
+    col *= 0.42 + 0.72 * d;
+    if (uEdge > 0.5) { vec2 e = min(vUV, uSize - vUV); if (min(e.x, e.y) < 24.0) col *= 0.55; }
+    float dist = length(vP - uEye);
+    col = mix(col, uSky, clamp((dist - uFog) / (uFog * 2.5), 0.0, 0.75));
+    o = vec4(col, 1.0);
+  }`;
+  const VP = `#version 300 es
+  precision highp float;
+  layout(location=0) in vec3 aP; layout(location=1) in vec3 aN;
+  layout(location=2) in vec4 iP; layout(location=3) in vec3 iS; layout(location=4) in vec4 iC;
+  uniform mat4 uVP; out vec3 vN; out vec4 vC; out vec3 vW;
+  void main() {
+    float c = cos(iP.w), s = sin(iP.w);
+    vec3 p = aP * iS; p = vec3(c * p.x + s * p.z, p.y, -s * p.x + c * p.z);
+    vN = vec3(c * aN.x + s * aN.z, aN.y, -s * aN.x + c * aN.z);
+    vW = p + iP.xyz; vC = iC;
+    gl_Position = uVP * vec4(vW, 1.0);
+  }`;
+  const FP = `#version 300 es
+  precision highp float;
+  uniform vec3 uEye; uniform vec3 uSky; uniform float uFog;
+  in vec3 vN; in vec4 vC; in vec3 vW; out vec4 o;
+  void main() {
+    vec3 L = normalize(vec3(-0.45, 0.8, 0.4));
+    vec3 col = vC.rgb * (0.45 + 0.7 * max(dot(normalize(vN), L), 0.0));
+    float dist = length(vW - uEye);
+    col = mix(col, uSky, clamp((dist - uFog) / (uFog * 2.5), 0.0, 0.75));
+    o = vec4(col, vC.a);
+  }`;
+  const VL = `#version 300 es
+  layout(location=0) in vec3 aP; uniform mat4 uVP; void main() { gl_Position = uVP * vec4(aP, 1.0); gl_Position.z -= 0.0004 * gl_Position.w; }`;
+  const FL = `#version 300 es
+  precision highp float; uniform vec4 uC; out vec4 o; void main() { o = uC; }`;
+
+  function prog(vs, fs) {
+    const mk = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+    const p = gl.createProgram(); gl.attachShader(p, mk(gl.VERTEX_SHADER, vs)); gl.attachShader(p, mk(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name); }
+    return { p, u };
+  }
+
+  /* ---------- shapes: unit meshes, base at y = 0 ---------- */
+  function meshBox() {
+    const P = [], N = [];
+    const f = (n, a, b, c, d) => { for (const v of [a, b, c, a, c, d]) { P.push(...v); N.push(...n); } };
+    const x0 = -0.5, x1 = 0.5, z0 = -0.5, z1 = 0.5;
+    f([0, 1, 0], [x0, 1, z0], [x0, 1, z1], [x1, 1, z1], [x1, 1, z0]);
+    f([0, -1, 0], [x0, 0, z0], [x1, 0, z0], [x1, 0, z1], [x0, 0, z1]);
+    f([1, 0, 0], [x1, 0, z0], [x1, 1, z0], [x1, 1, z1], [x1, 0, z1]);
+    f([-1, 0, 0], [x0, 0, z0], [x0, 0, z1], [x0, 1, z1], [x0, 1, z0]);
+    f([0, 0, 1], [x0, 0, z1], [x1, 0, z1], [x1, 1, z1], [x0, 1, z1]);
+    f([0, 0, -1], [x0, 0, z0], [x0, 1, z0], [x1, 1, z0], [x1, 0, z0]);
+    return { P, N };
+  }
+  function meshCone(seg) {
+    const P = [], N = [];
+    for (let i = 0; i < seg; i++) {
+      const a0 = i / seg * 6.2832, a1 = (i + 1) / seg * 6.2832, am = (a0 + a1) / 2;
+      const p0 = [Math.cos(a0), 0, Math.sin(a0)], p1 = [Math.cos(a1), 0, Math.sin(a1)];
+      const n = [Math.cos(am) * 0.8, 0.6, Math.sin(am) * 0.8];
+      P.push(...p0, 0, 1, 0, ...p1); N.push(...n, ...n, ...n);
+      P.push(...p0, ...p1, 0, 0, 0); N.push(0, -1, 0, 0, -1, 0, 0, -1, 0);
+    }
+    return { P, N };
+  }
+  function meshRock() {   /* a lumpy octahedron-ish boulder */
+    const t = [[1, .35, 0], [0, .35, 1], [-1, .35, 0], [0, .35, -1]].map((v, i) => [v[0] * (0.85 + 0.2 * (i % 2)), v[1], v[2] * (0.9 + 0.15 * ((i + 1) % 2))]);
+    const top = [0.1, 1, -0.05], bot = [0, 0, 0], P = [], N = [];
+    const tri = (a, b, c) => { const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]]; let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; const l = Math.hypot(...n) || 1; n = n.map(x => x / l); P.push(...a, ...b, ...c); N.push(...n, ...n, ...n); };
+    for (let i = 0; i < 4; i++) { const a = t[i], b = t[(i + 1) % 4]; tri(a, top, b); tri(a, b, bot); }
+    return { P, N };
+  }
+  function makeShape(m) {
+    const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    const d = new Float32Array(m.P.length * 2);
+    for (let i = 0; i < m.P.length / 3; i++) { d.set(m.P.slice(i * 3, i * 3 + 3), i * 6); d.set(m.N.slice(i * 3, i * 3 + 3), i * 6 + 3); }
+    gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+    gl.bindBuffer(gl.ARRAY_BUFFER, instBuf);
+    const st = 44;
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, st, 0); gl.vertexAttribDivisor(2, 1);
+    gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 3, gl.FLOAT, false, st, 16); gl.vertexAttribDivisor(3, 1);
+    gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 4, gl.FLOAT, false, st, 28); gl.vertexAttribDivisor(4, 1);
+    gl.bindVertexArray(null);
+    return { vao, n: m.P.length / 3, list: [] };
+  }
+
+  function init() {
+    if (gl) return ok;
+    gl = cv.getContext('webgl2', { antialias: true });
+    if (!gl) { toast('3D needs a browser with WebGL 2 (Chrome, Edge or Firefox).', 7000); return false; }
+    try {
+      progT = prog(VT, FT); progP = prog(VP, FP); progL = prog(VL, FL);
+      instBuf = gl.createBuffer();
+      shapes = { box: makeShape(meshBox()), cone: makeShape(meshCone(9)), rock: makeShape(meshRock()) };
+      hTex = gl.createTexture(); cTex = gl.createTexture(); oTex = gl.createTexture();
+      lineBuf = gl.createBuffer(); lineVao = gl.createVertexArray(); gl.bindVertexArray(lineVao); gl.bindBuffer(gl.ARRAY_BUFFER, lineBuf);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 12, 0); gl.bindVertexArray(null);
+      ok = true;
+    } catch (e) { toast('3D view could not start: ' + e.message, 9000); ok = false; }
+    return ok;
+  }
+
+  /* ---------- map data -> textures ---------- */
+  function upHeights() {
+    const m = S.m, w = m.W + 1, h = m.H + 1, f = new Float32Array(w * h);
+    for (let i = 0; i < f.length; i++) f[i] = m.heights[i];
+    gl.bindTexture(gl.TEXTURE_2D, hTex);
+    if (texW !== m.W || texH !== m.H) gl.texImage2D(gl.TEXTURE_2D, 0, gl.R32F, w, h, 0, gl.RED, gl.FLOAT, f);
+    else gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, w, h, gl.RED, gl.FLOAT, f);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  }
+  function upColours() {
+    const m = S.m, d = new Uint8Array(m.W * m.H * 4);
+    for (let i = 0; i < m.W * m.H; i++) {
+      const t = m.tiles[i], col = S.tileCol[Math.min(83, t & 0x3fff)], fl = (t >> 14) & 3, j = fl === 1 ? 0.97 : fl === 2 ? 1.02 : fl === 3 ? 0.99 : 1;
+      d[i * 4] = Math.min(255, col[0] * j); d[i * 4 + 1] = Math.min(255, col[1] * j); d[i * 4 + 2] = Math.min(255, col[2] * j); d[i * 4 + 3] = 255;
+    }
+    gl.bindTexture(gl.TEXTURE_2D, cTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, m.W, m.H, 0, gl.RGBA, gl.UNSIGNED_BYTE, d);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  }
+  function upOverlay() {
+    renderOver();
+    gl.bindTexture(gl.TEXTURE_2D, oTex);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, overCv);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  }
+
+  /* ---------- props, troops -> instances ---------- */
+  const hex = h => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255];
+  const Z = y => S.m.H * CELL - y;   /* north (map y) -> 3D z */
+  function addI(shape, x, h, z, yaw, sx, sy, sz, c, a) { shapes[shape].list.push(x, h, z, yaw, sx, sy, sz, c[0], c[1], c[2], a == null ? 1 : a); }
+  function propInst(p, al) {
+    const k = propKind(p.id), g = propGroup(p.id), z = Z(p.y), yaw = (p.rot & 0x3ff) / 1024 * 6.2832, v = 0.85 + (((p.rot >>> 16) & 15) / 15) * 0.3;
+    const A = (sh, x, h, zz, yw, sx, sy, sz, c) => addI(sh, x, h, zz, yw, sx, sy, sz, c, al);
+    if (p.id === 420) { A('box', p.x, p.h, z, yaw, 90, 170, 50, [0.45, 0.95, 0.78]); return; }
+    if (k === 'Tree') { A('box', p.x, p.h, z, yaw, 55 * v, 320 * v, 55 * v, [0.33, 0.22, 0.13]); A('cone', p.x, p.h + 220 * v, z, yaw, 250 * v, 820 * v, 250 * v, [0.12, 0.3, 0.13]); }
+    else if (k === 'Undergrowth') A('cone', p.x, p.h, z, yaw, 150 * v, 210 * v, 150 * v, [0.24, 0.42, 0.18]);
+    else if (k === 'Bridge') A('box', p.x, p.h + 40, z, yaw, 420, 70, 1000, [0.45, 0.32, 0.2]);
+    else if (g === 'rocks') A('rock', p.x, p.h - 20, z, yaw, 240 * v, 230 * v, 240 * v, [0.55, 0.53, 0.5]);
+    else if (g === 'build') {
+      if (/Camp/.test(k)) A('cone', p.x, p.h, z, yaw, 230, 320, 230, [0.72, 0.62, 0.45]);
+      else if (/Tombstone/.test(k)) A('box', p.x, p.h, z, yaw, 70, 140, 40, [0.6, 0.6, 0.58]);
+      else if (/Ruin/.test(k)) A('box', p.x, p.h, z, yaw, /large/.test(k) ? 700 : /medium/.test(k) ? 500 : 320, 260, 260, [0.62, 0.58, 0.5]);
+      else A('box', p.x, p.h, z, yaw, 520, 450, 180, [0.7, 0.64, 0.54]);
+    }
+    else if (k === 'Fire or smoke') A('cone', p.x, p.h, z, yaw, 70, 160, 70, [0.95, 0.5, 0.15]);
+    else if (k === 'Corpse' || k === 'Bones') A('box', p.x, p.h, z, yaw, 160, 30, 80, [0.5, 0.45, 0.38]);
+    else A('box', p.x, p.h, z, yaw, 90, 90, 90, [0.8, 0.76, 0.6]);
+  }
+  function buildInstances() {
+    for (const k in shapes) shapes[k].list = [];
+    const m = S.m, L = S.layers;
+    if (L.props) for (const p of m.props) propInst(p, 1);
+    /* the prop tool shows the chosen prop under the pointer before it is placed */
+    if (S.tool === 'prop' && S.propSel != null && mouse3) {
+      const c = Math.floor(mouse3.cx), r = Math.floor(mouse3.cy);
+      if (c >= 0 && r >= 0 && c < m.W && r < m.H) {
+        const x = (c + 0.5) * CELL, y = (m.H - r - 0.5) * CELL;
+        propInst({ id: S.propSel, x, y, h: groundHeight(m, x, y), rot: Math.round(S.facing / 360 * 1024) & 0x3ff }, 0.55);
+      }
+    }
+    if (S.stg && L.troops) for (const t of S.stg.troops) {
+      if (!t.start && !L.later) continue;
+      const h = groundHeight(m, t.x, t.y), z = Z(t.y), col = hex(PLAYER_COL[t.player] || '#ffffff'), sel = S.sel && S.sel.type === 'troop' && S.sel.obj === t;
+      const pt = S.stg.playerType[t.player] || 0, big = pt === 1 || pt === 2, a = t.start ? 1 : 0.55, k = Math.max(1, Math.min(4, cam.dist / 9000));
+      const ang = -t.dir * Math.PI / 4;   /* dir 0 = east, 2 = north */
+      addI('box', t.x, h, z, 0, (sel ? 40 : 26) * k, (big ? 620 : 460) * k, (sel ? 40 : 26) * k, sel ? [1, 1, 1] : [0.2, 0.17, 0.14]);
+      addI('box', t.x + Math.cos(ang) * 110 * k, h + (big ? 440 : 300) * k, z + Math.sin(ang) * 110 * k, -ang, 220 * k, 160 * k, 12 * k, col.map(c => c * a + (sel ? 0.15 : 0)));
+      addI('cone', t.x, h, z, 0, (big ? 130 : 95) * k, 30 * k, (big ? 130 : 95) * k, col.map(c => c * 0.8 * a));
+    }
+  }
+
+  /* ---------- lines: brush ring, spawn areas ---------- */
+  function ringAt(cx, cy, rad) {
+    const m = S.m, out = [];
+    for (let i = 0; i <= 64; i++) {
+      const a = i / 64 * 6.2832, x = (cx + Math.cos(a) * rad) * CELL, z = (cy + Math.sin(a) * rad) * CELL;
+      out.push(x, groundHeight(m, Math.max(0, Math.min(m.W * CELL, x)), Math.max(0, Math.min(m.H * CELL, m.H * CELL - z))) + 15, z);
+    }
+    return out;
+  }
+  function rectLine(a) {
+    const m = S.m, x0 = Math.min(a.l, a.r), x1 = Math.max(a.l, a.r), y0 = Math.min(a.t, a.b), y1 = Math.max(a.t, a.b), out = [];
+    const seg = (xa, ya, xb, yb) => { const n = Math.max(2, Math.ceil(Math.hypot(xb - xa, yb - ya) / 250)); for (let i = 0; i <= n; i++) { const x = xa + (xb - xa) * i / n, y = ya + (yb - ya) * i / n; out.push(x, groundHeight(m, x, y) + 20, Z(y)); } };
+    seg(x0, y0, x1, y0); seg(x1, y0, x1, y1); seg(x1, y1, x0, y1); seg(x0, y1, x0, y0);
+    return out;
+  }
+  function drawLine(pts, col) {
+    if (pts.length < 6) return;
+    gl.bindBuffer(gl.ARRAY_BUFFER, lineBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pts), gl.DYNAMIC_DRAW);
+    gl.uniform4fv(progL.u.uC, col); gl.bindVertexArray(lineVao); gl.drawArrays(gl.LINE_STRIP, 0, pts.length / 3);
+  }
+
+  /* ---------- camera ---------- */
+  function fit() {
+    const m = S.m; if (!m) return;
+    cam.tx = m.W * CELL / 2; cam.tz = m.H * CELL / 2; cam.ty = groundHeight(m, cam.tx, m.H * CELL - cam.tz);
+    cam.dist = Math.max(m.W, m.H) * CELL * 0.9; cam.pitch = 0.8; cam.yaw = 0.5;
+  }
+  function updCam(w, h) {
+    const cp = Math.cos(cam.pitch);
+    eye = [cam.tx + cam.dist * cp * Math.sin(cam.yaw), cam.ty + cam.dist * Math.sin(cam.pitch), cam.tz + cam.dist * cp * Math.cos(cam.yaw)];
+    const m = S.m, gx = Math.max(0, Math.min(m.W * CELL, eye[0])), gz = Math.max(0, Math.min(m.H * CELL, eye[2]));
+    eye[1] = Math.max(eye[1], groundHeight(m, gx, m.H * CELL - gz) + 180);   /* never below the ground */
+    const size = Math.max(S.m.W, S.m.H) * CELL;
+    persp(proj, 0.9, w / Math.max(1, h), Math.max(20, cam.dist * 0.02), cam.dist * 3 + size * 2);
+    lookAt(viewM, eye, [cam.tx, cam.ty, cam.tz]); mul(vp, proj, viewM);
+  }
+  function project(x, y, z) {
+    const r = cv.getBoundingClientRect(), v = vp;
+    const X = v[0] * x + v[4] * y + v[8] * z + v[12], Y = v[1] * x + v[5] * y + v[9] * z + v[13], W = v[3] * x + v[7] * y + v[11] * z + v[15];
+    if (W <= 0) return null;
+    return [(X / W * 0.5 + 0.5) * r.width, (0.5 - Y / W * 0.5) * r.height];
+  }
+  /* trace a screen point onto the ground: march along the ray, then refine */
+  function pick(sx, sy) {
+    const m = S.m, r = cv.getBoundingClientRect(), iv = inv(vp);
+    const nx = sx / r.width * 2 - 1, ny = 1 - sy / r.height * 2;
+    const un = (z) => { const x = iv[0] * nx + iv[4] * ny + iv[8] * z + iv[12], y = iv[1] * nx + iv[5] * ny + iv[9] * z + iv[13], zz = iv[2] * nx + iv[6] * ny + iv[10] * z + iv[14], w = iv[3] * nx + iv[7] * ny + iv[11] * z + iv[15]; return [x / w, y / w, zz / w]; };
+    const a = un(-1), b = un(1), d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], len = Math.hypot(...d); d[0] /= len; d[1] /= len; d[2] /= len;
+    const gh = (x, z) => groundHeight(m, Math.max(0, Math.min(m.W * CELL, x)), Math.max(0, Math.min(m.H * CELL, m.H * CELL - z)));
+    const step = 60, maxT = Math.min(len, cam.dist * 4 + Math.max(m.W, m.H) * CELL * 2);
+    let t0 = 0, prevAbove = true;
+    for (let t = 0; t < maxT; t += step * (1 + t / 20000)) {
+      const x = a[0] + d[0] * t, y = a[1] + d[1] * t, z = a[2] + d[2] * t;
+      const above = y > gh(x, z);
+      if (!above && prevAbove && t > 0) {
+        let lo = t0, hi = t;
+        for (let i = 0; i < 20; i++) { const mid = (lo + hi) / 2, mx = a[0] + d[0] * mid, my = a[1] + d[1] * mid, mz = a[2] + d[2] * mid; if (my > gh(mx, mz)) lo = mid; else hi = mid; }
+        const x2 = a[0] + d[0] * hi, z2 = a[2] + d[2] * hi;
+        return { x: x2, z: z2, cx: x2 / CELL, cy: z2 / CELL };
+      }
+      prevAbove = above; t0 = t;
+    }
+    /* no ground hit (looking at the sky): use the plane at the camera target height */
+    if (d[1] < -1e-4) { const t = (cam.ty - a[1]) / d[1], x = a[0] + d[0] * t, z = a[2] + d[2] * t; return { x, z, cx: x / CELL, cy: z / CELL }; }
+    return null;
+  }
+  function hit3(p) {
+    if (!S.stg) return null;
+    if (S.layers.troops) {
+      let best = null, bd = 18;
+      for (const t of S.stg.troops) {
+        if (!t.start && !S.layers.later) continue;
+        const h = groundHeight(S.m, t.x, t.y);
+        for (const yy of [h + 60, h + 350 * Math.max(1, Math.min(4, cam.dist / 9000))]) { const q = project(t.x, yy, Z(t.y)); if (!q) continue; const dd = Math.hypot(q[0] - p.sx, q[1] - p.sy); if (dd < bd) { bd = dd; best = t; } }
+      }
+      if (best) return { type: 'troop', obj: best };
+    }
+    if (S.layers.areas) {
+      const [wx, wy] = cellToWorld(p.cx, p.cy), tol = Math.max(160, cam.dist * 0.012);
+      for (const a of S.stg.rects) if (Math.abs(wx - Math.max(a.l, a.r)) < tol && Math.abs(wy - Math.min(a.t, a.b)) < tol) return { type: 'rect', obj: a, corner: true };
+      for (const a of S.stg.rects.slice().reverse()) if (wx >= Math.min(a.l, a.r) && wx <= Math.max(a.l, a.r) && wy >= Math.min(a.t, a.b) && wy <= Math.max(a.t, a.b)) return { type: 'rect', obj: a };
+    }
+    return null;
+  }
+
+  /* ---------- frame ---------- */
+  function draw(now) {
+    const m = S.m; if (!m || !ok) return;
+    const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now;
+    if (keys.size) {
+      const sp = cam.dist * 1.1 * dt, fx = -Math.sin(cam.yaw), fz = -Math.cos(cam.yaw);
+      if (keys.has('w') || keys.has('arrowup')) { cam.tx += fx * sp; cam.tz += fz * sp; }
+      if (keys.has('s') || keys.has('arrowdown')) { cam.tx -= fx * sp; cam.tz -= fz * sp; }
+      if (keys.has('a') || keys.has('arrowleft')) { cam.tx += fz * sp; cam.tz -= fx * sp; }
+      if (keys.has('d') || keys.has('arrowright')) { cam.tx -= fz * sp; cam.tz += fx * sp; }
+      if (keys.has('q')) cam.yaw += 1.6 * dt; if (keys.has('e')) cam.yaw -= 1.6 * dt;
+      if (keys.has('r')) cam.pitch = Math.min(1.5, cam.pitch + 1.2 * dt); if (keys.has('f')) cam.pitch = Math.max(0.08, cam.pitch - 1.2 * dt);
+      clampTarget();
+    }
+    const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    if (texW !== m.W || texH !== m.H || needBase) {
+      const heightsOnly = stroke && ['raise', 'lower', 'flatten', 'smooth', 'level'].includes(S.tool) && texW === m.W && texH === m.H;
+      upHeights(); if (!heightsOnly) upColours(); texW = m.W; texH = m.H; needBase = false;
+    }
+    if (needOver) { upOverlay(); needOver = false; }
+    needDraw = false;
+    updCam(w, h);
+    gl.viewport(0, 0, cv.width, cv.height);
+    gl.clearColor(SKY[0], SKY[1], SKY[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+    const fog = Math.max(8000, cam.dist * 1.6);
+    /* ground */
+    gl.useProgram(progT.p);
+    gl.uniformMatrix4fv(progT.u.uVP, false, vp); gl.uniform1i(progT.u.uW, m.W); gl.uniform1i(progT.u.uHh, m.H);
+    gl.uniform2f(progT.u.uSize, m.W, m.H); gl.uniform3fv(progT.u.uEye, eye); gl.uniform3fv(progT.u.uSky, SKY);
+    gl.uniform1f(progT.u.uEdge, S.layers.edge ? 1 : 0); gl.uniform1f(progT.u.uFog, fog);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, hTex); gl.uniform1i(progT.u.uH, 0);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, cTex); gl.uniform1i(progT.u.uC, 1);
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, oTex); gl.uniform1i(progT.u.uO, 2);
+    gl.bindVertexArray(null);
+    gl.drawArrays(gl.TRIANGLES, 0, m.W * m.H * 6);
+    /* props and troops */
+    buildInstances();
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.useProgram(progP.p);
+    gl.uniformMatrix4fv(progP.u.uVP, false, vp); gl.uniform3fv(progP.u.uEye, eye); gl.uniform3fv(progP.u.uSky, SKY); gl.uniform1f(progP.u.uFog, fog);
+    for (const k in shapes) {
+      const s = shapes[k]; if (!s.list.length) continue;
+      gl.bindBuffer(gl.ARRAY_BUFFER, instBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(s.list), gl.DYNAMIC_DRAW);
+      gl.bindVertexArray(s.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, s.n, s.list.length / 11);
+    }
+    /* lines */
+    gl.useProgram(progL.p); gl.uniformMatrix4fv(progL.u.uVP, false, vp);
+    if (S.stg && S.layers.areas) for (const a of S.stg.rects) { const sel = S.sel && S.sel.type === 'rect' && S.sel.obj === a; drawLine(rectLine(a), sel ? [0.84, 0.64, 0.37, 1] : [0.42, 0.65, 0.78, 1]); }
+    if (mouse3 && mouse3.cx != null && brushTools.has(S.tool)) drawLine(ringAt(mouse3.cx, mouse3.cy, S.brush), [1, 1, 1, 0.9]);
+    gl.bindVertexArray(null);
+  }
+  function clampTarget() {
+    const m = S.m; cam.tx = Math.max(0, Math.min(m.W * CELL, cam.tx)); cam.tz = Math.max(0, Math.min(m.H * CELL, cam.tz));
+    cam.ty += (groundHeight(m, cam.tx, m.H * CELL - cam.tz) - cam.ty) * 0.25;
+  }
+
+  /* ---------- input ---------- */
+  const pt = e => { const r = cv.getBoundingClientRect(); return { sx: e.clientX - r.left, sy: e.clientY - r.top }; };
+  function toP(e) { const q = pt(e), g = pick(q.sx, q.sy); return g ? { sx: q.sx, sy: q.sy, cx: g.cx, cy: g.cy } : { sx: q.sx, sy: q.sy, cx: -1e6, cy: -1e6 }; }
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+  cv.addEventListener('pointerdown', e => {
+    if (!S.m || !ok) return;
+    cv.setPointerCapture(e.pointerId); cv.focus();
+    const q = pt(e);
+    if (e.button === 2 || (e.button === 0 && e.altKey)) { camDrag = { rot: true, sx: q.sx, sy: q.sy, yaw: cam.yaw, pitch: cam.pitch }; cv.style.cursor = 'grabbing'; return; }
+    if (e.button === 1 || S.tool === 'pan') { const g = pick(q.sx, q.sy); camDrag = { pan: true, g }; cv.style.cursor = 'grabbing'; return; }
+    const p = toP(e); if (p.cx < -1e5) return;
+    toolDown(p, e, hit3);
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!S.m || !ok) return;
+    const q = pt(e);
+    if (camDrag && camDrag.rot) { cam.yaw = camDrag.yaw - (q.sx - camDrag.sx) * 0.006; cam.pitch = Math.max(0.08, Math.min(1.5, camDrag.pitch + (q.sy - camDrag.sy) * 0.005)); needDraw = true; return; }
+    if (camDrag && camDrag.pan) {
+      if (camDrag.g) { const g = pick(q.sx, q.sy); if (g) { cam.tx += camDrag.g.x - g.x; cam.tz += camDrag.g.z - g.z; clampTarget(); } }
+      needDraw = true; return;
+    }
+    const p = toP(e); mouse3 = p.cx < -1e5 ? null : p;
+    if (mouse3) showPos(p); else $('hudPos').textContent = 'outside the map';
+    if (p.cx < -1e5) return;
+    toolMove(p);
+  });
+  const up = () => { if (camDrag) { camDrag = null; cv.style.cursor = 'crosshair'; return; } if (drag && drag.sel) { buildToolOpts(); buildTroopList(); } drag = null; endStroke(); };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('pointerleave', () => { mouse3 = null; });
+  cv.addEventListener('wheel', e => {
+    if (!S.m) return; e.preventDefault();
+    const q = pt(e), g = pick(q.sx, q.sy), f = Math.exp(e.deltaY * 0.0015), nd = Math.max(600, Math.min(Math.max(S.m.W, S.m.H) * CELL * 2.5, cam.dist * f));
+    if (g && f < 1) { const k = 1 - nd / cam.dist; cam.tx += (g.x - cam.tx) * k; cam.tz += (g.z - cam.tz) * k; clampTarget(); }
+    cam.dist = nd; needDraw = true;
+  }, { passive: false });
+  window.addEventListener('keydown', e => {
+    if (!on || e.target.matches('input, select, textarea') || e.ctrlKey || e.metaKey) return;
+    const k = e.key.toLowerCase();
+    if ((k === 'q' || k === 'e') && S.sel && S.sel.type === 'troop') return;   /* Q / E turn the selected troop */
+    if ((k === 'q' || k === 'e') && S.tool === 'prop') { S.facing = (S.facing + (k === 'q' ? 345 : 15)) % 360; buildToolOpts(); e.preventDefault(); return; }   /* Q / E turn the prop to place */
+    if (['w', 'a', 's', 'd', 'q', 'e', 'r', 'f', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) { keys.add(k); e.preventDefault(); }
+  });
+  window.addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
+  window.addEventListener('blur', () => keys.clear());
+
+  function set(v) {
+    if (v && !init()) return false;
+    on = v; S.v3 = v;
+    cv.hidden = !v; view.hidden = v;
+    if (v) { if (!S.v3fitted || S.v3map !== S.m) { fit(); S.v3fitted = true; S.v3map = S.m; } texW = 0; needOver = true; $('hudZoom').textContent = '3D'; }
+    else { redrawAll(); $('hudZoom').textContent = Math.round(S.zoom * 100 / 3) + '%'; }
+    return true;
+  }
+  return { set, draw, get on() { return on; }, fit };
+})();
 
 </script>
 
