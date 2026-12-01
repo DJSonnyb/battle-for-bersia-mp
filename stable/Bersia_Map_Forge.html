@@ -63,6 +63,9 @@ input[type="text"] { flex: 1 1 140px; }
 .tiles button { aspect-ratio: 1; max-width: 100%; border: 1px solid rgba(0,0,0,.4); border-radius: 2px; cursor: pointer; padding: 0; }
 .tiles button.unused { opacity: .3; }
 .tiles button[aria-pressed="true"] { outline: 2px solid var(--bronze); outline-offset: 0; opacity: 1; }
+.tiles.pics { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.tiles.pics button.unused { opacity: .55; }
+.tiles.pics button[aria-pressed="true"] { outline-width: 3px; }
 .list { display: grid; gap: 2px; max-height: 220px; overflow-y: auto; }
 .item { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 5px; cursor: pointer; font-size: 12px; border: 1px solid transparent; background: none; text-align: left; width: 100%; }
 .item:hover { background: var(--raised); }
@@ -745,7 +748,7 @@ const S = {
   m: null, stg: null, mini: null, tplBytes: null, tplCrc: 0, tplName: '', example: false,
   tileCol: null, tileUsed: null,
   zoom: 3, ox: 0, oy: 0,
-  tool: 'select', brush: 8, strength: 40, density: 35, level: 300,
+  tool: 'select', brush: 8, strength: 40, pstrength: 100, density: 35, level: 300,
   tileSel: new Set([0, 1, 2, 3]), randFlip: true,
   propSel: null, treeSel: new Set(), facing: 0, eraseTreesOnly: true, propGroup: 'build', propFind: '',
   moveSide: false, sel: null, psel: new Set(), clip: null,
@@ -1009,33 +1012,70 @@ function slider(label, key, min, max, step, fmt) {
   inp.oninput = () => { S[key] = +inp.value; show(); needDraw = true; }; show();
   return row;
 }
+/* real ground pictures for the paint squares, cut from the game's ground atlas (needs Game look) */
+let thumbs = { name: '', urls: null, busy: '' };
+function tileThumbs() {
+  if (!S.m || !GA.ready) return null;
+  const nm = S.m.tileset.toLowerCase().replace(/\.tga$/, '.dds');
+  if (thumbs.name === nm) return thumbs.urls;
+  if (thumbs.busy !== nm) {
+    thumbs.busy = nm;
+    GA.read(nm).then(b => {
+      const img = b && GA.dds(b); let urls = null;
+      if (img) {
+        const src = document.createElement('canvas'); src.width = img.w; src.height = img.h;
+        src.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(img.rgba.buffer, img.rgba.byteOffset, img.w * img.h * 4), img.w, img.h), 0, 0);
+        const c = document.createElement('canvas'); c.width = c.height = 40; const x = c.getContext('2d'); urls = [];
+        for (let i = 0; i < 84; i++) {
+          const u0 = (i % 14) * 0.0703125 + 0.0078125, v0 = Math.floor(i / 14) * 0.15625 + 0.03125;
+          x.clearRect(0, 0, 40, 40); x.drawImage(src, u0 * img.w, v0 * img.h, 0.0625 * img.w, 0.125 * img.h, 0, 0, 40, 40); urls.push(c.toDataURL('image/jpeg', 0.85));
+        }
+      }
+      thumbs = { name: nm, urls, busy: '' };
+      if (S.tool === 'paint' || S.tool === 'pick') buildToolOpts();
+    }).catch(() => { thumbs = { name: nm, urls: null, busy: '' }; });
+  }
+  return null;
+}
 function buildToolOpts() {
   const box = $('toolOpts'); box.innerHTML = '';
   const id = S.tool;
   if (brushTools.has(id)) box.append(slider('Brush', 'brush', 1, 40, 1, v => v + ' cells'));
-  if (['raise', 'lower', 'flatten', 'smooth', 'level', 'paint', 'forest'].includes(id)) box.append(slider('Strength', 'strength', 1, 100, 1, v => v + '%'));
+  if (['raise', 'lower', 'flatten', 'smooth', 'level', 'forest'].includes(id)) box.append(slider('Strength', 'strength', 1, 100, 1, v => v + '%'));
+  if (id === 'paint') box.append(slider('Cover', 'pstrength', 1, 100, 1, v => v + '%'));
   if (id === 'level') {
     const r = document.createElement('div'); r.className = 'row';
     r.innerHTML = '<label for="o_lv">Height</label><input type="number" id="o_lv" min="0" max="6375" step="25" style="width:110px"><span class="note">cm</span>';
     const i = r.querySelector('input'); i.value = S.level; i.oninput = () => S.level = Math.max(0, Math.min(6375, +i.value || 0)); box.append(r);
   }
   if (id === 'paint' || id === 'pick') {
-    const p = document.createElement('div'); p.className = 'tiles'; p.id = 'tilePal';
+    const th = tileThumbs();
+    const how = document.createElement('p'); how.className = 'note';
+    how.innerHTML = id === 'paint'
+      ? '<b>1.</b> Click a square below to choose that ground (Shift-click to mix in more). <b>2.</b> Drag on the map to paint it. Easiest of all: use <b>Pick</b> on ground you like first, then come back here.'
+      : 'Click or drag over ground you like on the map. Those tiles become your paint, then switch to <b>Paint</b>.';
+    box.append(how);
+    if (!th) { const g = document.createElement('p'); g.className = 'note'; g.innerHTML = GA.ready ? 'Loading the ground pictures…' : 'Tip: press <b>Game look…</b> (top bar) and pick your game\'s Data folder to see the real ground pictures on these squares.'; box.append(g); }
+    const p = document.createElement('div'); p.className = 'tiles' + (th ? ' pics' : ''); p.id = 'tilePal';
     for (let t = 0; t < 84; t++) {
       const b = document.createElement('button'); b.type = 'button';
       const c = S.tileCol ? S.tileCol[t] : [90, 90, 90];
-      b.style.background = `rgb(${c.map(v => v | 0).join(',')})`;
+      b.style.background = th ? `url(${th[t]}) center / cover` : `rgb(${c.map(v => v | 0).join(',')})`;
       const n = S.tileUsed ? S.tileUsed[t] : 0;
       b.title = 'Tile ' + t + (n ? ' (' + n + ' cells in this map)' : ' (not used in this map)');
       b.setAttribute('aria-label', b.title);
       if (!n) b.classList.add('unused');
       b.setAttribute('aria-pressed', S.tileSel.has(t) ? 'true' : 'false');
-      b.onclick = () => { if (S.tileSel.has(t)) { if (S.tileSel.size > 1) S.tileSel.delete(t); } else S.tileSel.add(t); buildToolOpts(); };
+      b.onclick = e => {
+        if (e.shiftKey || e.ctrlKey || e.metaKey) { if (S.tileSel.has(t)) { if (S.tileSel.size > 1) S.tileSel.delete(t); } else S.tileSel.add(t); }
+        else S.tileSel = new Set([t]);
+        if (S.tool === 'pick') setTool('paint'); else buildToolOpts();
+      };
       p.append(b);
     }
     box.append(p);
     const n = document.createElement('p'); n.className = 'note';
-    n.innerHTML = `Selected: <b>${[...S.tileSel].sort((a, b) => a - b).join(', ')}</b>. Tiles 0–3 are the plain ground of every ground type; the others are its paths, patches and edges. The colours come from the minimap, so open the .dds as well for a truer picture.`;
+    n.innerHTML = `Painting with: <b>${[...S.tileSel].sort((a, b) => a - b).join(', ')}</b>${S.tileSel.size > 1 ? ' (mixed at random)' : ''}. The top-left squares (0–3) are the plain ground; the others are paths, patches and edges.` + (th ? '' : ' Without Game look the colours are only rough, taken from the minimap.');
     box.append(n);
     const r = document.createElement('div'); r.className = 'layers';
     r.innerHTML = '<label><input type="checkbox" id="o_flip"> Random turns</label>';
@@ -1269,7 +1309,7 @@ function cellsInBrush(cx, cy, rad, fn) {
 const attrIndex = (r, c) => { const m = S.m; return Math.min(m.ah - 1, Math.floor((m.H - 1 - r) * m.ah / m.H)) * m.aw + Math.min(m.aw - 1, Math.floor(c * m.aw / m.W)); };
 const fall = d => { const t = 1 - d; return t * t * (3 - 2 * t); };
 function dab(cx, cy) {
-  const m = S.m, tool = S.tool, rad = S.brush, st = S.strength / 100;
+  const m = S.m, tool = S.tool, rad = S.brush, st = (tool === 'paint' ? S.pstrength : S.strength) / 100;
   if (['raise', 'lower', 'flatten', 'smooth', 'level'].includes(tool)) {
     const s = m.W + 1, src = tool === 'smooth' ? m.heights.slice() : null;
     for (let r = Math.max(0, Math.floor(cy - rad)); r <= Math.min(m.H, Math.ceil(cy + rad)); r++)
@@ -2006,7 +2046,7 @@ async function useGameFiles(files, quiet) {
   if (!d2) { if (!quiet) toast('Pick your game\'s Data folder (the one with data2.dat in it).', 7000); return false; }
   try {
     const r = await GA.use(d2, pf);
-    V3.resetGame();
+    V3.resetGame(); thumbs = { name: '', urls: null, busy: '' }; buildToolOpts();
     toast(r.props ? `Using your game's ground textures and ${r.props} prop models in the 3D view.` : 'Using your game\'s ground textures in the 3D view. (Map\\K2PropData.txt was not in the picked folder, so props stay as simple shapes.)', 8000);
     if (!S.v3) $('b3d').click();
     return true;
@@ -2014,7 +2054,7 @@ async function useGameFiles(files, quiet) {
 }
 $('bLook').onclick = () => $('gameIn').click();
 $('gameIn').onchange = async e => { const f = [...e.target.files]; e.target.value = ''; await useGameFiles(f); };
-GA.recall().then(async v => { if (!v) return; try { await GA.use(v.data2, v.propFile, true); V3.resetGame(); } catch (_) { GA.forget(); } });
+GA.recall().then(async v => { if (!v) return; try { await GA.use(v.data2, v.propFile, true); V3.resetGame(); thumbs = { name: '', urls: null, busy: '' }; buildToolOpts(); } catch (_) { GA.forget(); } });
 $('b3d').onclick = () => { const v = !S.v3; if (V3.set(v)) { $('b3d').setAttribute('aria-pressed', v ? 'true' : 'false'); $('b3d').textContent = v ? '2D map' : '3D view'; $('hud3d').hidden = !v; } };
 S.m = exampleMap(); S.example = true; S.tplName = 'example (made up)';
 computeTileColours();
