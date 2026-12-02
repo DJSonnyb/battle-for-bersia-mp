@@ -1,8 +1,16 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 11** (everyone in a game must be on v1.5.1 Test 11)
+**REQUIRED TESTS FOR v1.5.1 TEST 12** (everyone in a game must be on v1.5.1 Test 12)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 11:
+New in v1.5.1 Test 12:
+- Co-op: when player 2's hero is knocked down (the "wiggle the stick to get up" state), player 2's camera no longer gets stuck following the host for the rest of the battle. It stays on player 2's own hero.
+- Co-op: if all of player 2's troops are really beaten and player 2 is watching the host, the camera comes back to player 2's own troops as soon as player 2 has a fighting troop again.
+- Invasion: fixed how Test 11 checks whether a knocked-out enemy hero has already been taken off the field, so it is not removed over and over.
+
+C1. Play a co-op mission and let player 2's hero get knocked down. Does player 2's camera stay on their own hero, and does everything carry on normally after getting back up? Best tested where the hero is player 2's only troop.
+C2. Does it stay in sync? If not, send KUF_netlog.txt from BOTH players.
+
+From Test 11:
 - Invasion Randomiser: about 1 in 12 of the enemy foot troops it makes now has a hero as leader, picked at random from all 11 (Ellen, Leinhart, Rupert, Morene, Cirith, Urukubarr, Walter, Gerald, Regnier, Kendal, Lucretia). They fight the way enemy heroes do in the campaign, with their own attacks and specials.
 - An enemy hero that stays knocked down for 10 seconds is taken off the field. If its troop is in a later wave, it comes back then. Your own heroes are not affected.
 
