@@ -1,8 +1,21 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 9** (everyone in a game must be on v1.5.1 Test 9)
+**REQUIRED TESTS FOR v1.5.1 TEST 10** (everyone in a game must be on v1.5.1 Test 10)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 9:
+New in v1.5.1 Test 10:
+- Invasion maps: each wave group can now always arrive in the same spawn area (for example archers on a cliff top, cavalry on a flank). Set it in Bersia Map Forge, Waves page, "Arrives:" under each group. Without this setting troops arrive in a random area as before. Older versions ignore the setting.
+
+Bersia Map Forge (updated, works with any version):
+- Block now really stops troops. When you export, the editor makes a navigation file (.nav) from the red Block marks and puts it in the zip with the map. Copy it into Data\Mission\Live with the other map files. Players who join get it from the host automatically.
+- Castle walls and gates placed in the editor stop troops on their own until they are broken or opened.
+- Waves page: "Arrives:" setting for each group (needs Test 10 in the game).
+- If the Waves page can't be shown for a map, it now says why instead of staying blank.
+
+N1. Make a map with Block painted along a cliff (or round a hill top), export it and play it. Do troops stop at the Block marks and walk round them? KUF_netlog.txt should say "navigation mesh found" for the map.
+N2. Does the map take noticeably longer to load than before? Does it stay in sync with two players?
+N3. Invasion map: give one wave group a fixed area ("Arrives: Area ...") and play to that wave. Do all its troops arrive in that area?
+
+From Test 9:
 - Co-op: Curatio and other healing spells heal properly again. When a spell healed several troops at once, most of the heals were dropped (and any orders given at that same moment could be lost too).
 
 H1. Play a co-op mission with a hero who has Curatio (or another healing spell) and heal hurt troops. Do they visibly heal? Does it stay in sync? If not, send KUF_netlog.txt from BOTH players.

@@ -183,7 +183,7 @@ dialog form { display: grid; gap: 10px; }
         <ol>
           <li>Each <b>group</b> is a row: its troops attack in every wave from its first to its last.</li>
           <li>Add troops with <b>+ troop</b>. Click a troop to find it in <b>Wave troops</b>, where you can change what it is.</li>
-          <li>Each wave picks one of the <b>spawn areas</b> at random. Drag the blue boxes on the map to move them.</li>
+          <li>Troops arrive in one of the <b>spawn areas</b> at random, or always in the area you pick for their group (<b>Arrives:</b>). Drag the blue boxes on the map to move them.</li>
           <li>Fix anything in the orange <b>Check these</b> box before you export.</li>
         </ol>
       </section>
@@ -239,7 +239,7 @@ dialog form { display: grid; gap: 10px; }
     <ul>
       <li><b>Map name:</b> up to 27 letters, numbers, - or _. It can't be the name of one of the game's own maps (such as 9_IceStorm), and the lobby shows up to 8 custom maps.</li>
       <li><b>Always export with the .stg open</b>, or the map has no troops and won't show in the lobby.</li>
-      <li><b>Block</b> paints red marks, but troops can still walk through them for now: the game needs a navigation (.nav) file for that, which the editor can't make yet.</li>
+      <li><b>Block</b> paints red marks that troops can't walk onto (cliffs, water, walls). When you export, the editor turns them into a navigation (.nav) file, which goes into the zip with the map.</li>
       <li><b>Layers</b> (right panel) only change what you see in the editor, never the map.</li>
       <li>A <b>cell</b> is 1.25 m. Heights are in centimetres.</li>
     </ul>
@@ -249,6 +249,10 @@ dialog form { display: grid; gap: 10px; }
 </dialog>
 <div class="toast" id="toast" hidden></div>
 
+<script>
+/* Delaunator 5.1.0 (c) Mapbox, ISC License, https://github.com/mapbox/delaunator */
+!function(t,s){"object"==typeof exports&&"undefined"!=typeof module?module.exports=s():"function"==typeof define&&define.amd?define(s):(t="undefined"!=typeof globalThis?globalThis:t||self).Delaunator=s()}(this,function(){"use strict";const t=11102230246251565e-32,s=134217729,i=(3+8*t)*t;function e(t,s,i,e,n){let h,r,l,o,a=s[0],f=e[0],c=0,u=0;f>a==f>-a?(h=a,a=s[++c]):(h=f,f=e[++u]);let _=0;if(c<t&&u<i)for(f>a==f>-a?(r=a+h,l=h-(r-a),a=s[++c]):(r=f+h,l=h-(r-f),f=e[++u]),h=r,0!==l&&(n[_++]=l);c<t&&u<i;)f>a==f>-a?(r=h+a,o=r-h,l=h-(r-o)+(a-o),a=s[++c]):(r=h+f,o=r-h,l=h-(r-o)+(f-o),f=e[++u]),h=r,0!==l&&(n[_++]=l);for(;c<t;)r=h+a,o=r-h,l=h-(r-o)+(a-o),a=s[++c],h=r,0!==l&&(n[_++]=l);for(;u<i;)r=h+f,o=r-h,l=h-(r-o)+(f-o),f=e[++u],h=r,0!==l&&(n[_++]=l);return 0===h&&0!==_||(n[_++]=h),_}function n(t){return new Float64Array(t)}const h=n(4),r=n(8),l=n(12),o=n(16),a=n(4);function f(t,n,f,c,u,_){const d=(n-_)*(f-u),g=(t-u)*(c-_),y=d-g,w=Math.abs(d+g);return Math.abs(y)>=33306690738754716e-32*w?y:-function(t,n,f,c,u,_,d){let g,y,w,b,A,k,x,M,S,p,T,z,U,m,K,L,v,F;const I=t-u,P=f-u,E=n-_,H=c-_;m=I*H,k=s*I,x=k-(k-I),M=I-x,k=s*H,S=k-(k-H),p=H-S,K=M*p-(m-x*S-M*S-x*p),L=E*P,k=s*E,x=k-(k-E),M=E-x,k=s*P,S=k-(k-P),p=P-S,v=M*p-(L-x*S-M*S-x*p),T=K-v,A=K-T,h[0]=K-(T+A)+(A-v),z=m+T,A=z-m,U=m-(z-A)+(T-A),T=U-L,A=U-T,h[1]=U-(T+A)+(A-L),F=z+T,A=F-z,h[2]=z-(F-A)+(T-A),h[3]=F;let N=function(t,s){let i=s[0];for(let e=1;e<t;e++)i+=s[e];return i}(4,h),j=22204460492503146e-32*d;if(N>=j||-N>=j)return N;if(A=t-I,g=t-(I+A)+(A-u),A=f-P,w=f-(P+A)+(A-u),A=n-E,y=n-(E+A)+(A-_),A=c-H,b=c-(H+A)+(A-_),0===g&&0===y&&0===w&&0===b)return N;if(j=11093356479670487e-47*d+i*Math.abs(N),N+=I*b+H*g-(E*w+P*y),N>=j||-N>=j)return N;m=g*H,k=s*g,x=k-(k-g),M=g-x,k=s*H,S=k-(k-H),p=H-S,K=M*p-(m-x*S-M*S-x*p),L=y*P,k=s*y,x=k-(k-y),M=y-x,k=s*P,S=k-(k-P),p=P-S,v=M*p-(L-x*S-M*S-x*p),T=K-v,A=K-T,a[0]=K-(T+A)+(A-v),z=m+T,A=z-m,U=m-(z-A)+(T-A),T=U-L,A=U-T,a[1]=U-(T+A)+(A-L),F=z+T,A=F-z,a[2]=z-(F-A)+(T-A),a[3]=F;const q=e(4,h,4,a,r);m=I*b,k=s*I,x=k-(k-I),M=I-x,k=s*b,S=k-(k-b),p=b-S,K=M*p-(m-x*S-M*S-x*p),L=E*w,k=s*E,x=k-(k-E),M=E-x,k=s*w,S=k-(k-w),p=w-S,v=M*p-(L-x*S-M*S-x*p),T=K-v,A=K-T,a[0]=K-(T+A)+(A-v),z=m+T,A=z-m,U=m-(z-A)+(T-A),T=U-L,A=U-T,a[1]=U-(T+A)+(A-L),F=z+T,A=F-z,a[2]=z-(F-A)+(T-A),a[3]=F;const D=e(q,r,4,a,l);m=g*b,k=s*g,x=k-(k-g),M=g-x,k=s*b,S=k-(k-b),p=b-S,K=M*p-(m-x*S-M*S-x*p),L=y*w,k=s*y,x=k-(k-y),M=y-x,k=s*w,S=k-(k-w),p=w-S,v=M*p-(L-x*S-M*S-x*p),T=K-v,A=K-T,a[0]=K-(T+A)+(A-v),z=m+T,A=z-m,U=m-(z-A)+(T-A),T=U-L,A=U-T,a[1]=U-(T+A)+(A-L),F=z+T,A=F-z,a[2]=z-(F-A)+(T-A),a[3]=F;const B=e(D,l,4,a,o);return o[B-1]}(t,n,f,c,u,_,w)}const c=Math.pow(2,-52),u=new Uint32Array(512);class _{static from(t,s=A,i=k){const e=t.length,n=new Float64Array(2*e);for(let h=0;h<e;h++){const e=t[h];n[2*h]=s(e),n[2*h+1]=i(e)}return new _(n)}constructor(t){const s=t.length>>1;if(s>0&&"number"!=typeof t[0])throw new Error("Expected coords to contain numbers.");this.coords=t;const i=Math.max(2*s-5,0);this._triangles=new Uint32Array(3*i),this._halfedges=new Int32Array(3*i),this._hashSize=Math.ceil(Math.sqrt(s)),this._hullPrev=new Uint32Array(s),this._hullNext=new Uint32Array(s),this._hullTri=new Uint32Array(s),this._hullHash=new Int32Array(this._hashSize),this._ids=new Uint32Array(s),this._dists=new Float64Array(s),this.trianglesLen=0,this._cx=0,this._cy=0,this._hullStart=0,this.hull=this._triangles,this.triangles=this._triangles,this.halfedges=this._halfedges,this.update()}update(){const{coords:t,_hullPrev:s,_hullNext:i,_hullTri:e,_hullHash:n}=this,h=t.length>>1;let r=1/0,l=1/0,o=-1/0,a=-1/0;for(let s=0;s<h;s++){const i=t[2*s],e=t[2*s+1];i<r&&(r=i),e<l&&(l=e),i>o&&(o=i),e>a&&(a=e),this._ids[s]=s}const u=(r+o)/2,_=(l+a)/2;let g=0,b=0,A=0;for(let s=0,i=1/0;s<h;s++){const e=d(u,_,t[2*s],t[2*s+1]);e<i&&(g=s,i=e)}const k=t[2*g],x=t[2*g+1];for(let s=0,i=1/0;s<h;s++){if(s===g)continue;const e=d(k,x,t[2*s],t[2*s+1]);e<i&&e>0&&(b=s,i=e)}let M=t[2*b],S=t[2*b+1],p=1/0;for(let s=0;s<h;s++){if(s===g||s===b)continue;const i=y(k,x,M,S,t[2*s],t[2*s+1]);i<p&&(A=s,p=i)}let T=t[2*A],z=t[2*A+1];if(p===1/0){for(let s=0;s<h;s++)this._dists[s]=t[2*s]-t[0]||t[2*s+1]-t[1];w(this._ids,this._dists,0,h-1);const s=new Uint32Array(h);let i=0;for(let t=0,e=-1/0;t<h;t++){const n=this._ids[t],h=this._dists[n];h>e&&(s[i++]=n,e=h)}return this.hull=s.subarray(0,i),this.triangles=new Uint32Array(0),void(this.halfedges=new Int32Array(0))}if(f(k,x,M,S,T,z)<0){const t=b,s=M,i=S;b=A,M=T,S=z,A=t,T=s,z=i}const U=function(t,s,i,e,n,h){const r=i-t,l=e-s,o=n-t,a=h-s,f=r*r+l*l,c=o*o+a*a,u=.5/(r*a-l*o);return{x:t+(a*f-l*c)*u,y:s+(r*c-o*f)*u}}(k,x,M,S,T,z);this._cx=U.x,this._cy=U.y;for(let s=0;s<h;s++)this._dists[s]=d(t[2*s],t[2*s+1],U.x,U.y);w(this._ids,this._dists,0,h-1),this._hullStart=g;let m=3;i[g]=s[A]=b,i[b]=s[g]=A,i[A]=s[b]=g,e[g]=0,e[b]=1,e[A]=2,n.fill(-1),n[this._hashKey(k,x)]=g,n[this._hashKey(M,S)]=b,n[this._hashKey(T,z)]=A,this.trianglesLen=0,this._addTriangle(g,b,A,-1,-1,-1);for(let h=0,r=0,l=0;h<this._ids.length;h++){const o=this._ids[h],a=t[2*o],u=t[2*o+1];if(h>0&&Math.abs(a-r)<=c&&Math.abs(u-l)<=c)continue;if(r=a,l=u,o===g||o===b||o===A)continue;let _=0;for(let t=0,s=this._hashKey(a,u);t<this._hashSize&&(_=n[(s+t)%this._hashSize],-1===_||_===i[_]);t++);_=s[_];let d,y=_;for(;d=i[y],f(a,u,t[2*y],t[2*y+1],t[2*d],t[2*d+1])>=0;)if(y=d,y===_){y=-1;break}if(-1===y)continue;let w=this._addTriangle(y,o,i[y],-1,-1,e[y]);e[o]=this._legalize(w+2),e[y]=w,m++;let k=i[y];for(;d=i[k],f(a,u,t[2*k],t[2*k+1],t[2*d],t[2*d+1])<0;)w=this._addTriangle(k,o,d,e[o],-1,e[k]),e[o]=this._legalize(w+2),i[k]=k,m--,k=d;if(y===_)for(;d=s[y],f(a,u,t[2*d],t[2*d+1],t[2*y],t[2*y+1])<0;)w=this._addTriangle(d,o,y,-1,e[y],e[d]),this._legalize(w+2),e[d]=w,i[y]=y,m--,y=d;this._hullStart=s[o]=y,i[y]=s[k]=o,i[o]=k,n[this._hashKey(a,u)]=o,n[this._hashKey(t[2*y],t[2*y+1])]=y}this.hull=new Uint32Array(m);for(let t=0,s=this._hullStart;t<m;t++)this.hull[t]=s,s=i[s];this.triangles=this._triangles.subarray(0,this.trianglesLen),this.halfedges=this._halfedges.subarray(0,this.trianglesLen)}_hashKey(t,s){return Math.floor(function(t,s){const i=t/(Math.abs(t)+Math.abs(s));return(s>0?3-i:1+i)/4}(t-this._cx,s-this._cy)*this._hashSize)%this._hashSize}_legalize(t){const{_triangles:s,_halfedges:i,coords:e}=this;let n=0,h=0;for(;;){const r=i[t],l=t-t%3;if(h=l+(t+2)%3,-1===r){if(0===n)break;t=u[--n];continue}const o=r-r%3,a=l+(t+1)%3,f=o+(r+2)%3,c=s[h],_=s[t],d=s[a],y=s[f];if(g(e[2*c],e[2*c+1],e[2*_],e[2*_+1],e[2*d],e[2*d+1],e[2*y],e[2*y+1])){s[t]=y,s[r]=c;const e=i[f];if(-1===e){let s=this._hullStart;do{if(this._hullTri[s]===f){this._hullTri[s]=t;break}s=this._hullPrev[s]}while(s!==this._hullStart)}this._link(t,e),this._link(r,i[h]),this._link(h,f);const l=o+(r+1)%3;n<u.length&&(u[n++]=l)}else{if(0===n)break;t=u[--n]}}return h}_link(t,s){this._halfedges[t]=s,-1!==s&&(this._halfedges[s]=t)}_addTriangle(t,s,i,e,n,h){const r=this.trianglesLen;return this._triangles[r]=t,this._triangles[r+1]=s,this._triangles[r+2]=i,this._link(r,e),this._link(r+1,n),this._link(r+2,h),this.trianglesLen+=3,r}}function d(t,s,i,e){const n=t-i,h=s-e;return n*n+h*h}function g(t,s,i,e,n,h,r,l){const o=t-r,a=s-l,f=i-r,c=e-l,u=n-r,_=h-l,d=f*f+c*c,g=u*u+_*_;return o*(c*g-d*_)-a*(f*g-d*u)+(o*o+a*a)*(f*_-c*u)<0}function y(t,s,i,e,n,h){const r=i-t,l=e-s,o=n-t,a=h-s,f=r*r+l*l,c=o*o+a*a,u=.5/(r*a-l*o),_=(a*f-l*c)*u,d=(r*c-o*f)*u;return _*_+d*d}function w(t,s,i,e){if(e-i<=20)for(let n=i+1;n<=e;n++){const e=t[n],h=s[e];let r=n-1;for(;r>=i&&s[t[r]]>h;)t[r+1]=t[r--];t[r+1]=e}else{let n=i+1,h=e;b(t,i+e>>1,n),s[t[i]]>s[t[e]]&&b(t,i,e),s[t[n]]>s[t[e]]&&b(t,n,e),s[t[i]]>s[t[n]]&&b(t,i,n);const r=t[n],l=s[r];for(;;){do{n++}while(s[t[n]]<l);do{h--}while(s[t[h]]>l);if(h<n)break;b(t,n,h)}t[i+1]=t[h],t[h]=r,e-n+1>=h-i?(w(t,s,n,e),w(t,s,i,h-1)):(w(t,s,i,h-1),w(t,s,n,e))}}function b(t,s,i){const e=t[s];t[s]=t[i],t[i]=e}function A(t){return t[0]}function k(t){return t[1]}return _});
+</script>
 <script>
 /* ===== Battle for Bersia map format core (no DOM) ===== */
 const TILESETS = ['area01_maptile.tga','area02_maptile.tga','area03_maptile.tga','area04_maptile.tga','area05_maptile.tga','area06_maptile.tga','world_maptile.tga','area07_maptile.tga','area08_maptile.tga'];
@@ -341,6 +345,122 @@ function newMap(W, tilesetIdx, height, seed) {
     open: { w: 64, h: 64, data: new Uint8Array(4096).fill(255) }, fuel: { w: 64, h: 64, data: new Uint8Array(4096) } };
 }
 function rng(s) { let x = s >>> 0; return () => { x = (Math.imul(x, 1103515245) + 12345) >>> 0; return x >>> 16; }; }
+
+/* --- .nav: the navigation mesh, the only thing that really stops troops (the 0x40 Block bit alone doesn't).
+   Walkable ground = every cell without 0x40. The edges of the walkable ground are traced, smoothed a little and cut into
+   short pieces; points are added on open ground; the points are triangulated in one piece (Delaunay), so neighbouring
+   triangles always share whole edges (the game only links cells whose edges match corner to corner); triangles whose middle
+   is on blocked ground are left out. Triangles counter-clockwise with X right and Y up (north).
+   Castle walls and gates cut their own holes in the mesh at battle start (and give them back when they break or open), so the
+   ground within 1 300 units of them stays in the mesh, with extra points. Returns null when nothing is blocked and there are
+   no walls or gates (no file: troops go anywhere, as before). --- */
+const NAV_WALLS = new Set([401, 402, 403, 424, 425, 426, 429, 430, 431, 433, 434]);
+const DelaunayLib = typeof Delaunator !== 'undefined' ? Delaunator : (typeof require !== 'undefined' ? require('./delaunator.js') : null);
+function buildNav(m, opt) {
+  opt = opt || {};
+  const aw = m.aw, ah = m.ah, attr = m.attr, N = aw * ah;
+  let any = m.props.some(p => NAV_WALLS.has(p.id)); for (let i = 0; i < N && !any; i++) if (attr[i] & 0x40) any = true;
+  if (!any) return null;
+  const cw = m.W * CELL / aw, chh = m.H * CELL / ah;
+  const walk = new Uint8Array(N), prot = new Uint8Array(N);
+  for (const p of m.props) if (NAV_WALLS.has(p.id)) {
+    const R = 1300, c0 = Math.max(0, Math.floor((p.x - R) / cw)), c1 = Math.min(aw - 1, Math.floor((p.x + R) / cw)), r0 = Math.max(0, Math.floor((p.y - R) / chh)), r1 = Math.min(ah - 1, Math.floor((p.y + R) / chh));
+    for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) { const dx = (c + 0.5) * cw - p.x, dy = (r + 0.5) * chh - p.y; if (dx * dx + dy * dy <= R * R) prot[r * aw + c] = 1; }
+  }
+  for (let i = 0; i < N; i++) walk[i] = (!(attr[i] & 0x40) || prot[i]) ? 1 : 0;
+  /* where open ground touches only at a corner across a blocked line ([open, blocked / blocked, open]), close one of the
+     two open cells, so a line painted diagonally stays a wall */
+  for (let again = 1; again;) { again = 0;
+    for (let r = 0; r + 1 < ah; r++) for (let c = 0; c + 1 < aw; c++) {
+      const i = r * aw + c, a = walk[i], b = walk[i + 1], d = walk[i + aw], e = walk[i + aw + 1];
+      if (a && e && !b && !d) { walk[prot[i] ? i + aw + 1 : i] = 0; again = 1; } else if (b && d && !a && !e) { walk[prot[i + 1] ? i + aw : i + 1] = 0; again = 1; }
+    } }
+  const W = (c, r) => c >= 0 && r >= 0 && c < aw && r < ah && walk[r * aw + c] === 1;
+  /* distance (in cells) from each walkable cell to the nearest blocked cell or the map edge */
+  const dist = new Int32Array(N).fill(-1), q = new Int32Array(N); let qh = 0, qt = 0;
+  for (let r = 0; r < ah; r++) for (let c = 0; c < aw; c++) { const i = r * aw + c; if (!walk[i]) { dist[i] = 0; q[qt++] = i; } else if (c === 0 || r === 0 || c === aw - 1 || r === ah - 1) { dist[i] = 1; q[qt++] = i; } }
+  while (qh < qt) { const i = q[qh++], c = i % aw, r = (i - c) / aw; for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const C = c + dc, Rr = r + dr; if (C < 0 || Rr < 0 || C >= aw || Rr >= ah) continue; const j = Rr * aw + C; if (dist[j] < 0) { dist[j] = dist[i] + 1; q[qt++] = j; } } }
+  /* boundary edges between walkable and blocked cells (and the map edge), walkable ground on the left */
+  const VW = aw + 1, out = new Map(), add = (a, b) => { let l = out.get(a); if (!l) out.set(a, l = []); l.push(b); };
+  for (let r = 0; r <= ah; r++) for (let c = 0; c < aw; c++) { const below = W(c, r - 1), above = W(c, r); if (below === above) continue; if (above) add(r * VW + c, r * VW + c + 1); else add(r * VW + c + 1, r * VW + c); }
+  for (let r = 0; r < ah; r++) for (let c = 0; c <= aw; c++) { const left = W(c - 1, r), right = W(c, r); if (left === right) continue; if (right) add((r + 1) * VW + c, r * VW + c); else add(r * VW + c, (r + 1) * VW + c); }
+  const loops = [];
+  for (const [s0, l0] of out) while (l0.length) {
+    const loop = [s0]; let v = l0.pop();
+    while (v !== s0) { loop.push(v); const l = out.get(v); if (!l || !l.length) break; v = l.pop(); }
+    loops.push(loop.map(k => [k % VW, (k - k % VW) / VW]));
+  }
+  const eps = opt.eps || 0.9, seg = opt.seg || 8, step = opt.step || 24;
+  const dp = (pts, a, b, keep) => {   /* Douglas-Peucker on pts[a..b] */
+    let best = -1, bi = -1; const [ax, ay] = pts[a], [bx, by] = pts[b], L = Math.hypot(bx - ax, by - ay);
+    for (let i = a + 1; i < b; i++) { const [px, py] = pts[i]; const d = L ? Math.abs((bx - ax) * (ay - py) - (ax - px) * (by - ay)) / L : Math.hypot(px - ax, py - ay); if (d > best) { best = d; bi = i; } }
+    if (best > eps) { keep[bi] = 1; dp(pts, a, bi, keep); dp(pts, bi, b, keep); }
+  };
+  const P = [], seen = new Set(), put = (x, y) => { const k = Math.round(x * 8) * 1e6 + Math.round(y * 8); if (seen.has(k)) return; seen.add(k); P.push(x, y); };
+  for (const lp of loops) {
+    const n = lp.length; if (n < 3) continue;
+    let far = 0, fd = -1; for (let i = 1; i < n; i++) { const d = Math.hypot(lp[i][0] - lp[0][0], lp[i][1] - lp[0][1]); if (d > fd) { fd = d; far = i; } }
+    const pts = lp.concat([lp[0]]), keep = new Uint8Array(n + 1); keep[0] = keep[far] = keep[n] = 1; dp(pts, 0, far, keep); dp(pts, far, n, keep);
+    const kp = []; for (let i = 0; i < n; i++) if (keep[i]) kp.push(pts[i]);
+    for (let i = 0; i < kp.length; i++) { const [ax, ay] = kp[i], [bx, by] = kp[(i + 1) % kp.length], k = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / seg)); for (let j = 0; j < k; j++) put(ax + (bx - ax) * j / k, ay + (by - ay) * j / k); }
+  }
+  /* points on open ground, and closer together near walls and gates */
+  for (let r = step >> 1; r < ah; r += step) for (let c = step >> 1; c < aw; c += step) if (dist[r * aw + c] >= step >> 1) put(c + 0.5, r + 0.5);
+  for (let r = 1; r < ah; r += 3) for (let c = 1; c < aw; c += 3) if (prot[r * aw + c] && dist[r * aw + c] >= 2) put(c + 0.5, r + 0.5);
+  /* every boundary corner at full detail, by cell, to put back where a triangle crosses blocked ground */
+  const raw = new Map(); for (const lp of loops) for (const [x, y] of lp) { const k = Math.min(ah - 1, y) * aw + Math.min(aw - 1, x); let l = raw.get(k); if (!l) raw.set(k, l = []); l.push(x, y); }
+  const crosses = (ax, ay, bx, by, cx, cy) => {   /* does the triangle cut through blocked ground, or cover much of it? */
+    const mx = (ax + bx + cx) / 3, my = (ay + by + cy) / 3, s = 0.97, pts = [[ax, ay], [bx, by], [cx, cy]].map(([x, y]) => [mx + (x - mx) * s, my + (y - my) * s]);
+    for (let e = 0; e < 3; e++) {   /* an edge that goes from open ground over blocked ground and back onto open ground */
+      const [x0, y0] = pts[e], [x1, y1] = pts[(e + 1) % 3], k = Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 4) + 1; let st = 0;
+      for (let j = 0; j <= k; j++) { const w = W(Math.floor(x0 + (x1 - x0) * j / k), Math.floor(y0 + (y1 - y0) * j / k)); if (st === 0 && w) st = 1; else if (st === 1 && !w) st = 2; else if (st === 2 && w) return true; }
+    }
+    const c0 = Math.floor(Math.min(ax, bx, cx)), c1 = Math.floor(Math.max(ax, bx, cx)), r0 = Math.floor(Math.min(ay, by, cy)), r1 = Math.floor(Math.max(ay, by, cy));
+    let nb = 0; const area = Math.abs((bx - ax) * (cy - ay) - (by - ay) * (cx - ax)) / 2;
+    for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) { if (W(c, r)) continue; const px = c + 0.5, py = r + 0.5; const s1 = (bx - ax) * (py - ay) - (by - ay) * (px - ax), s2 = (cx - bx) * (py - by) - (cy - by) * (px - bx), s3 = (ax - cx) * (py - cy) - (ay - cy) * (px - cx); if ((s1 > 0 && s2 > 0 && s3 > 0) || (s1 < 0 && s2 < 0 && s3 < 0)) nb++; }
+    return nb > 2 && nb > area * 0.08;
+  };
+  let tri, keepT;
+  for (let pass = 0; ; pass++) {
+    tri = new DelaunayLib(Float64Array.from(P)).triangles; keepT = []; let added = 0;
+    for (let t = 0; t < tri.length; t += 3) {
+      const a = tri[t], b = tri[t + 1], c = tri[t + 2], ax = P[2 * a], ay = P[2 * a + 1], bx = P[2 * b], by = P[2 * b + 1], cx = P[2 * c], cy = P[2 * c + 1];
+      if (!W(Math.floor((ax + bx + cx) / 3), Math.floor((ay + by + cy) / 3))) continue;
+      if (pass < 16 && crosses(ax, ay, bx, by, cx, cy)) {
+        let bd = 0, bpx = 0, bpy = 0;
+        const c0 = Math.max(0, Math.floor(Math.min(ax, bx, cx)) - 1), c1 = Math.min(aw - 1, Math.floor(Math.max(ax, bx, cx)) + 1), r0 = Math.max(0, Math.floor(Math.min(ay, by, cy)) - 1), r1 = Math.min(ah - 1, Math.floor(Math.max(ay, by, cy)) + 1);
+        for (let r = r0; r <= r1; r++) for (let cc = c0; cc <= c1; cc++) { const l = raw.get(r * aw + cc); if (l) for (let i = 0; i < l.length; i += 2) { const px = l[i], py = l[i + 1];
+          const s1 = (bx - ax) * (py - ay) - (by - ay) * (px - ax), s2 = (cx - bx) * (py - by) - (cy - by) * (px - bx), s3 = (ax - cx) * (py - cy) - (ay - cy) * (px - cx);
+          if ((s1 >= 0 && s2 >= 0 && s3 >= 0) || (s1 <= 0 && s2 <= 0 && s3 <= 0)) { const d = Math.min(Math.hypot(px - ax, py - ay), Math.hypot(px - bx, py - by), Math.hypot(px - cx, py - cy)); if (d > bd) { bd = d; bpx = px; bpy = py; } } } }
+        if (bd > 0.5) { const n0 = P.length; put(bpx, bpy); if (P.length > n0) added++; }
+      }
+      keepT.push(a, b, c);
+    }
+    if (!added) break;
+  }
+  const vid = new Int32Array(P.length / 2).fill(-1), V = [], T = [];
+  for (let t = 0; t < keepT.length; t += 3) {
+    const a = keepT[t], b = keepT[t + 1], c = keepT[t + 2];
+    const ar = (P[2 * b] - P[2 * a]) * (P[2 * c + 1] - P[2 * a + 1]) - (P[2 * b + 1] - P[2 * a + 1]) * (P[2 * c] - P[2 * a]);
+    if (Math.abs(ar) < 1e-6) continue;
+    const ids = (ar > 0 ? [a, b, c] : [a, c, b]).map(i => { if (vid[i] < 0) { vid[i] = V.length; V.push([P[2 * i] * cw, P[2 * i + 1] * chh]); } return vid[i]; });
+    T.push(ids);
+  }
+  /* leave out stray bits of 1 – 3 triangles cut off from everything else (slivers in corners); real plateaus have many */
+  { const par = T.map((_, i) => i), f = x => { while (par[x] !== x) x = par[x] = par[par[x]]; return x; }, E = new Map();
+    T.forEach((t, i) => { for (let k = 0; k < 3; k++) { const a = t[k], b = t[(k + 1) % 3], key = a < b ? a * 1e6 + b : b * 1e6 + a; if (E.has(key)) par[f(i)] = f(E.get(key)); else E.set(key, i); } });
+    const n = new Map(); T.forEach((_, i) => { const r = f(i); n.set(r, (n.get(r) || 0) + 1); });
+    const keep = T.filter((_, i) => n.get(f(i)) >= 4);
+    if (keep.length < T.length && keep.length) { const map = new Int32Array(V.length).fill(-1), V2 = []; T.length = 0;
+      for (const t of keep) T.push(t.map(i => { if (map[i] < 0) { map[i] = V2.length; V2.push(V[i]); } return map[i]; }));
+      V.length = 0; V.push(...V2); } }
+  const o = 8 + 12 * V.length, bytes = new Uint8Array(o + 12 * T.length), dv = new DataView(bytes.buffer);
+  dv.setUint32(0, V.length, true); dv.setUint32(4, T.length, true);
+  V.forEach(([x, y], i) => { dv.setFloat32(8 + i * 12, x, true); dv.setFloat32(12 + i * 12, 0, true); dv.setFloat32(16 + i * 12, y, true); });
+  T.forEach((t, i) => { for (let k = 0; k < 3; k++) dv.setUint32(o + i * 12 + k * 4, t[k], true); });
+  bytes.counts = { V: V.length, T: T.length };
+  return bytes;
+}
 
 /* ground height at a world point (two triangles per cell, rows north-first) */
 function groundHeight(m, x, y) {
@@ -562,7 +682,7 @@ function makeZip(files) {
   for (const x of parts.concat(cent, [end])) { all.set(x, p); p += x.length; }
   return all;
 }
-if (typeof module !== 'undefined') module.exports = { parseMap, buildMap, newMap, parseStg, buildStg, waveModel, lineGet, lineSet, addWaveLine, removeWaveLine, addTroop, copyTroopKind, decodeDDS, encodeDDS, makeZip, groundHeight, rebuildForestGrids, tilesetIndex, crc32 };
+if (typeof module !== 'undefined') module.exports = { parseMap, buildMap, buildNav, newMap, parseStg, buildStg, waveModel, lineGet, lineSet, addWaveLine, removeWaveLine, addTroop, copyTroopKind, decodeDDS, encodeDDS, makeZip, groundHeight, rebuildForestGrids, tilesetIndex, crc32 };
 
 </script>
 <script>
@@ -974,7 +1094,7 @@ const TOOLS = [
   ['paint', 'Paint ground', 'Paints the chosen ground tiles. Tiles are the game\'s own pieces of the ground picture for this ground type.'],
   ['pick', 'Pick ground', 'Click or drag over ground you like: the tiles under the brush become the paint selection.'],
   '-',
-  ['block', 'Block', 'Marks cliffs, water edges and walls (red hatching), the same way the game\'s own maps do. The game itself only uses this mark for computer troops and some abilities: troops still walk through it until the editor can make navigation files (planned).'],
+  ['block', 'Block', 'Marks cliffs, water edges and walls (red hatching), the same way the game\'s own maps do. Troops can\'t walk onto it: when you export, the editor makes a navigation file (.nav) from these marks. A part of the map closed in all round by Block can only be reached by troops that start there.'],
   ['unblock', 'Open ground', 'Removes blocking and obstacle marks.'],
   ['forest', 'Plant forest', 'Plants trees and marks forest cover (troops hide, arrows hit less, fire spreads).'],
   ['clearforest', 'Clear forest', 'Removes trees and forest cover.'],
@@ -1158,7 +1278,7 @@ function propPicker(trees) {
   if (trees && S.treeSel.size === 0) for (const id of ids) if (propTileset(id) === ts && propKind(id) === 'Tree') { S.treeSel.add(id); if (S.treeSel.size >= 3) break; }
   if (!trees && S.propSel == null) S.propSel = 420;
   const note = document.createElement('p'); note.className = 'note';
-  note.innerHTML = trees ? 'Trees to plant (pick several to mix them). Ones already in this map come first, then ones made for this ground type.' : 'Props already in this map come first. The editor shows them as dots (walls and buildings in orange); you see the real model in the game. Walls and buildings do not stop troops: they walk through them until the editor can make navigation files (planned).';
+  note.innerHTML = trees ? 'Trees to plant (pick several to mix them). Ones already in this map come first, then ones made for this ground type.' : 'Props already in this map come first. The editor shows them as dots (walls and buildings in orange); you see the real model in the game. Walls and buildings don\'t stop troops by themselves: paint Block over them. Castle walls and gates are the exception: they stop troops on their own until they are broken or opened.';
   if (!trees) {
     const bar = document.createElement('div'); bar.className = 'row';
     const sel = document.createElement('select'); sel.id = 'o_pgroup'; sel.setAttribute('aria-label', 'Prop type');
@@ -1672,7 +1792,10 @@ $('bExport').onclick = async () => {
   const mapBytes = buildMap(m), dds = encodeDDS(minimapRGBA(), 512, 512);
   const files = [{ name: 'Data/Mission/Live/' + name + '.map', data: mapBytes }, { name: 'Data/Mission/Live/' + name + '.dds', data: dds }];
   if (S.stg) files.push({ name: 'Data/Mission/Live/' + name + '.stg', data: buildStg(S.stg, name + '.map', name + '.bmp') });
-  const readme = `${name} - made with Bersia Map Forge\r\n\r\nHow to install: copy the Data folder from this zip into your Kingdom Under Fire: Heroes game folder (the folder with Heroes.exe).\r\nThe files go into Data\\Mission\\Live. In the multiplayer lobby the map is listed as "Custom: ${name}".\r\nOnly the host needs it: players who join without it get it from the host automatically (Battle for Bersia MP 1.5 and later).\r\n` + (S.stg ? '' : '\r\nThis export has no .stg stage file: open one in the editor to include player starts and spawn areas.\r\n');
+  let nav = null; try { nav = buildNav(m); } catch (e) { console.error(e); toast('Could not make the navigation file (.nav), so troops will be able to walk over Block marks on this map. Please report this.', 9000); }
+  if (nav) files.push({ name: 'Data/Mission/Live/' + name + '.nav', data: nav });
+  if (nav && S.stg) { const cw = m.W * CELL / m.aw, ch = m.H * CELL / m.ah, onB = S.stg.troops.filter(t => { const c = Math.floor(t.x / cw), r = Math.floor(t.y / ch); return c >= 0 && r >= 0 && c < m.aw && r < m.ah && (m.attr[r * m.aw + c] & 0x40); }).length; if (onB) toast(`Note: ${onB} troop${onB > 1 ? 's start' : ' starts'} on Block marks. Move them onto open ground, or they may get stuck.`, 9000); }
+  const readme = `${name} - made with Bersia Map Forge\r\n\r\nHow to install: copy the Data folder from this zip into your Kingdom Under Fire: Heroes game folder (the folder with Heroes.exe).\r\nThe files go into Data\\Mission\\Live (the .nav file, if there is one, is what makes Block marks stop troops). In the multiplayer lobby the map is listed as "Custom: ${name}".\r\nOnly the host needs it: players who join without it get it from the host automatically (Battle for Bersia MP 1.5 and later).\r\n` + (S.stg ? '' : '\r\nThis export has no .stg stage file: open one in the editor to include player starts and spawn areas.\r\n');
   files.push({ name: 'README.txt', data: new TextEncoder().encode(readme) });
   await saveFile(name + '.zip', makeZip(files));
 };
@@ -1890,7 +2013,7 @@ function buildWaves() {
   [['Groups. ', 'Each row under Wave groups is one group of enemy troops. A group attacks in every wave from its first wave to its last (1 – 1 means wave 1 only; 3 – 10 means waves 3 to 10), at the level you give it, with the AI orders you pick.'],
    ['Adding troops. ', 'Use + troop at the end of a row: pick an enemy troop that is not used yet, or "Make a new troop like…" to add a fresh copy of any kind. × removes a troop from that group (the troop stays in the map).'],
    ['Finding a troop. ', 'Every troop has a colour for its kind (see the key), its id after # and its number of soldiers. Click it to jump to it in Wave troops, where you can turn it into another kind of troop.'],
-   ['Where they arrive. ', 'Each wave comes out of one of the spawn areas in Settings, picked at random. Drag the blue boxes on the map (Back to the map) to move them.'],
+   ['Where they arrive. ', 'Normally each troop comes out of one of the six spawn areas in Settings, picked at random. To make a group always arrive in the same place (archers on a cliff top, cavalry on a flank), pick an area under its AI orders: "Arrives: Area 3". Any area works, also ones not in the six. Drag the blue boxes on the map (Back to the map) to move them. Fixed areas need Battle for Bersia MP v1.5.1 test 10 or later; older versions pick at random.'],
    ['Before you export, ', 'fix anything listed in the orange Check these box. The bar chart shows how many troops each wave has - red bars have more than can be out at once.']]
     .forEach(([b, t]) => ol.append(el('li', {}, el('b', { text: b }), t)));
   guide.append(el('summary', { text: 'How waves work (click to show or hide)' }), ol);
@@ -1903,7 +2026,7 @@ function buildWaves() {
   if (w.param) r1.append(el('label', { for: 'wvMax', text: 'Most enemy troops out at once', title: 'If a wave has more troops than this, the rest wait until some are beaten' }), numIn('wvMax', maxN, 1, 230, v => setPInt(w.param.params[6], v)));
   set.append(r1);
   if (w.param) {
-    const r2 = el('div', { class: 'row' }, el('span', { class: 'note', text: 'Spawn areas (each wave picks one of these at random; "none" = slot not used):' }));
+    const r2 = el('div', { class: 'row' }, el('span', { class: 'note', text: 'Spawn areas (each troop picks one of these at random, unless its group has a fixed area; "none" = slot not used):' }));
     for (let k = 0; k < 6; k++) {
       const sel = el('select', { id: 'wvArea' + k, 'aria-label': 'Spawn area ' + (k + 1) });
       sel.append(el('option', { value: '-1', text: 'none' }));
@@ -1956,7 +2079,7 @@ function buildWaves() {
   const lc = el('div', { class: 'wv-card' }, el('h3', { text: S.waveFilter ? `Groups in wave ${S.waveFilter}` : 'Wave groups' }),
     el('p', { class: 'note', text: 'One row = one group of troops that attacks in every wave from its first to its last, at its level and with its AI orders.' + (Object.keys(S.ai).length ? '' : ' AI orders: if unsure, keep the number the group already has. "Explain the AI numbers…" (top) shows what each number does.') }), legend());
   const tbl = el('div', { class: 'wv-table', role: 'table' });
-  tbl.append(el('div', { class: 'wv-row wv-th', role: 'row' }, ...['Waves (first – last)', 'Level', 'AI orders', 'Troops', ''].map(h => el('span', { role: 'columnheader', text: h }))));
+  tbl.append(el('div', { class: 'wv-row wv-th', role: 'row' }, ...['Waves (first – last)', 'Level', 'AI orders · arrives at', 'Troops', ''].map(h => el('span', { role: 'columnheader', text: h }))));
   lines.forEach((x, li) => {
     if (S.waveFilter && !(x.from <= S.waveFilter && S.waveFilter <= x.to)) return;
     const row = el('div', { class: 'wv-row', role: 'row' });
@@ -1967,6 +2090,20 @@ function buildWaves() {
     const ai = el('select', { id: 'wa' + li, 'aria-label': 'AI orders for group ' + (li + 1) });
     for (const id of aiIds) ai.append(el('option', { value: String(id), text: aiLabel(id) }));
     ai.value = String(x.ai); ai.onchange = () => { pushUndo(); lineSet(x.l, { ai: +ai.value }); buildWaves(); };
+    /* where this group's troops arrive: a fixed area, or a random one of the six (troop record +0xA0, 0xFF = random) */
+    const gTroops = x.troops.map(id => byId.get(id)).filter(Boolean), gAreas = new Set(gTroops.map(t => t.raw[0xA0]));
+    const gArea = gAreas.size === 1 ? [...gAreas][0] : (gAreas.size ? -2 : 0xFF);
+    const ar = el('select', { id: 'wr' + li, 'aria-label': 'Where group ' + (li + 1) + ' arrives', title: 'Where this group\'s troops come in. Random = one of the six spawn areas in Settings, picked for each troop.' });
+    ar.append(el('option', { value: '255', text: 'Arrives: random area' }));
+    for (const a of S.stg.rects) if (a.id >= 0 && a.id < 255) ar.append(el('option', { value: String(a.id), text: 'Arrives: Area ' + a.id }));
+    if (gArea === -2) ar.append(el('option', { value: '-2', text: 'Arrives: mixed', disabled: true }));
+    else if (gArea !== 0xFF && !S.stg.rects.some(a => a.id === gArea)) ar.append(el('option', { value: String(gArea), text: 'Arrives: Area ' + gArea + ' (missing)' }));
+    ar.value = String(gArea);
+    ar.onchange = () => {
+      pushUndo(); for (const t of gTroops) t.raw[0xA0] = +ar.value; buildWaves(); needDraw = true;
+      const also = lines.map((y, j) => j !== li && y.troops.some(id => x.troops.includes(id)) ? j + 1 : 0).filter(Boolean);   /* the area belongs to the troop, so it goes with it into its other groups */
+      if (also.length) toast(`Some of these troops are also in group${also.length > 1 ? 's' : ''} ${also.join(', ')}: they arrive there the same way. To keep the groups apart, give one of them new troops (+ troop → Make a new troop like…).`, 10000);
+    };
     const chips = el('span', { class: 'wv-chips' });
     x.troops.forEach((id, k) => {
       const t = byId.get(id), c = chipFor(t, id);
@@ -1987,13 +2124,14 @@ function buildWaves() {
         let id;
         if (v.startsWith('id:')) id = +v.slice(3);
         else { const key = v.slice(4), src = key[0] === 'i' ? S.importPool[+key.slice(1)] : S.stg.troops[+key]; id = newWaveTroop(src, w).id; }
+        { const nt = S.stg.troops.find(t => t.id === id); if (nt && gArea !== -2) nt.raw[0xA0] = gArea; }   /* joins the group's arrival area */
         lineSet(x.l, { troops: x.troops.concat([id]) }); buildWaves(); buildTroopList(); needDraw = true;
         toast('Added ' + tLabel(byId.get(id) || S.stg.troops.find(t => t.id === id)) + ' to group ' + (li + 1) + '.');
       };
       chips.append(add);
     } else chips.append(el('span', { class: 'note', text: 'full (10 troops)' }));
     const del = el('button', { type: 'button', class: 'btn wv-del', text: 'Delete', title: 'Delete this group (its troops stay in the map)', 'aria-label': 'Delete group ' + (li + 1), onclick: () => { pushUndo(); removeWaveLine(w, x.l); buildWaves(); toast(`Group ${li + 1} deleted. Ctrl+Z brings it back.`); } });
-    row.append(wv, lvl, el('span', { class: 'wv-cell' }, ai), chips, el('span', { class: 'wv-cell' }, del));
+    row.append(wv, lvl, el('span', { class: 'wv-cell', style: 'flex-direction:column;align-items:stretch;gap:4px' }, ai, ar), chips, el('span', { class: 'wv-cell' }, del));
     tbl.append(row);
   });
   lc.append(tbl);
@@ -2023,6 +2161,9 @@ function buildWaves() {
   box.append(tk);
 }
 function initWaves() {
+  { const real = buildWaves; buildWaves = function () {   /* never leave the page blank: show what went wrong */
+      try { real(); } catch (e) { console.error(e); const box = $('wavesBody'); box.innerHTML = ''; box.append(el('p', { class: 'note', text: 'The waves page could not be shown for this map (' + (e && e.message || e) + '). Please send a screenshot of this to the map editor thread, with the name of the map you opened.' })); }
+    }; }
   $('bWaves').onclick = () => { const p = $('waves'); p.hidden = !p.hidden; document.querySelector('.app').classList.toggle('wv-open', !p.hidden); $('bWaves').setAttribute('aria-pressed', p.hidden ? 'false' : 'true'); $('bWaves').textContent = p.hidden ? 'Waves' : 'Back to the map'; if (!p.hidden) buildWaves(); needDraw = true; };
   $('bAI').onclick = () => $('aiIn').click();
   $('aiIn').onchange = async e => {
