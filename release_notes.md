@@ -1,8 +1,17 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 10** (everyone in a game must be on v1.5.1 Test 10)
+**REQUIRED TESTS FOR v1.5.1 TEST 11** (everyone in a game must be on v1.5.1 Test 11)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 10:
+New in v1.5.1 Test 11:
+- Invasion Randomiser: about 1 in 12 of the enemy foot troops it makes now has a hero as leader, picked at random from all 11 (Ellen, Leinhart, Rupert, Morene, Cirith, Urukubarr, Walter, Gerald, Regnier, Kendal, Lucretia). They fight the way enemy heroes do in the campaign, with their own attacks and specials.
+- An enemy hero that stays knocked down for 10 seconds is taken off the field. If its troop is in a later wave, it comes back then. Your own heroes are not affected.
+
+R1. Play Invasion with the Randomiser on. Do enemy heroes show up, and does the battle load without crashing? KUF_netlog.txt lists every hero placed ("led by hero character").
+R2. Knock an enemy hero down. Is it removed after about 10 seconds? Does the wave still end normally?
+R3. Does it stay in sync with two or more players? If not, send KUF_netlog.txt from ALL players.
+R4. How do the heroes feel - too strong, too weak, too many, too few?
+
+From Test 10:
 - Invasion maps: each wave group can now always arrive in the same spawn area (for example archers on a cliff top, cavalry on a flank). Set it in Bersia Map Forge, Waves page, "Arrives:" under each group. Without this setting troops arrive in a random area as before. Older versions ignore the setting.
 
 Bersia Map Forge (updated, works with any version):
