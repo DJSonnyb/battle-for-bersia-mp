@@ -1,8 +1,13 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 8** (everyone in a game must be on v1.5.1 Test 8)
+**REQUIRED TESTS FOR v1.5.1 TEST 9** (everyone in a game must be on v1.5.1 Test 9)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 8:
+New in v1.5.1 Test 9:
+- Co-op: Curatio and other healing spells heal properly again. When a spell healed several troops at once, most of the heals were dropped (and any orders given at that same moment could be lost too).
+
+H1. Play a co-op mission with a hero who has Curatio (or another healing spell) and heal hurt troops. Do they visibly heal? Does it stay in sync? If not, send KUF_netlog.txt from BOTH players.
+
+From Test 8:
 - Custom maps show up in Create Game: map files you put in the Live folder (for example from Bersia Map Forge) can now be picked for Versus and Invasion under their own names. Before, a custom map only worked if it was named after one of the game's own maps.
 - Maps that use bridge props (with a modded prop table) should no longer crash the game. Not tested yet.
 
