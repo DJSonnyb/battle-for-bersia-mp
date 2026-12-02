@@ -232,7 +232,7 @@ dialog form { display: grid; gap: 10px; }
       <li><b>3D view</b> (top bar) shows the map in 3D, and every tool works there too: paint, raise hills, plant trees, place props and drag troops right on the ground. Right-drag turns the camera, middle-drag moves it, the wheel zooms, and W A S D fly around (Q / E turn, R / F tilt). With <b>Prop</b>, you see the prop under the pointer before you place it, and Q / E turn it. Press <b>Game look…</b> and pick your game's <b>Data</b> folder to see the real ground textures, trees, rocks and walls (read from your own game files, nothing is uploaded; the editor remembers the folder for next time).</li>
       <li><b>Place the troops.</b> With <b>Select</b> (the top tool), drag a player's troops or a blue spawn area. Q and E turn the selected troop. Versus maps: choose the number of players under <b>Sides and spawn areas</b>.</li>
       <li><b>Invasion maps: set the waves.</b> Press <b>Waves</b> to choose which enemy troops come in each wave. The waves page has its own guide.</li>
-      <li><b>Save project</b> keeps your work so you can carry on another day. It only holds your changes, so to reopen it, open the same three original map files and the project file together.</li>
+      <li><b>Save project</b> keeps your work so you can carry on another day. It only holds your changes, so to reopen it, open the original .map, .stg and .dds from your game folder together with the project file (the troops, spawn areas and waves need the original .stg). You can also carry on from an exported map: open the .map, .stg and .dds from its zip.</li>
       <li><b>Export for the game</b> makes the playable map, a .zip. Unzip its <b>Data</b> folder into your Kingdom Under Fire: Heroes folder (next to Heroes.exe). It shows in the lobby as <b>Custom: name</b>. Players who join without it get it from the host automatically.</li>
     </ol>
     <h4>Good to know</h4>
@@ -1696,12 +1696,14 @@ async function openFiles(files) {
   const by = ext => arr.find(f => f.name.toLowerCase().endsWith(ext));
   if (arr.some(f => /^(data2\.dat|k2propdata\.txt)$/i.test(f.name))) { await useGameFiles(arr); if (!arr.some(f => /\.(map|stg|json)$/i.test(f.name))) return; }
   const fm = by('.map'), fs = by('.stg'), fd = by('.dds'), fj = by('.json');
+  let stageNote = '';
   try {
     if (fm) {
       const buf = new Uint8Array(await fm.arrayBuffer());
       const m = parseMap(buf);
       S.m = m; S.origTiles = m.tiles.slice(); S.tplBytes = buf; S.tplCrc = crc32(buf); S.tplName = fm.name; S.example = false; S.mini = null; S.undo = []; S.redo = []; S.sel = null; S.treeSel.clear(); S.dirtyForest = false;
       if (!fs) { S.stg = null; S.stgOrig = null; }
+      if (!fj) S.pendStage = null;
       const base = fm.name.replace(/\.map$/i, '');
       $('expName').value = BUILTIN_MAPS.some(b => b.toLowerCase() === base.toLowerCase()) ? base + '_Custom' : base; showNameHint();
       $('banner').hidden = true;
@@ -1713,13 +1715,20 @@ async function openFiles(files) {
       const maxX = Math.max(...s.troops.map(t => t.x), ...s.rects.map(r => Math.max(r.l, r.r)), 0);
       if (maxX > S.m.W * CELL + 1) toast('This stage file was made for a bigger map than the open one: some troops lie outside it.', 7000);
       S.stg = s; S.stgOrig = new Uint8Array(await fs.arrayBuffer()); S.stgCrc = crc32(S.stgOrig); S.stgName = fs.name;
+      if (!fj && S.pendStage) {   /* a project opened earlier is still waiting for this stage file */
+        if (S.pendStage.crc === S.stgCrc) { S.stg = parseStg(patchBytes(S.stgOrig, S.pendStage.ops)); S.pendStage = null; stageNote = 'The project\'s troop, area and wave changes are back.'; }
+        else stageNote = 'This is not the stage file the project was made from (' + (S.pendStage.file || 'the original .stg') + '), so the project\'s troop, area and wave changes are still missing.';
+      }
       if (!$('waves').hidden) buildWaves();
     }
     if (fd) { try { S.mini = decodeDDS(await fd.arrayBuffer()); } catch (e) { toast('Minimap not used: ' + e.message); } }
     if (S.m) { computeTileColours(); fitView(); redrawAll(); refreshInfo(); buildTroopList(); buildToolOpts(); updUndo(); if (fm) S.v3fitted = false; if (S.v3 && fm) V3.fit(); }
     if (fj) await loadProject(fj);
+    if (fj && S.pendStage) stageNote = 'The troops, spawn areas and waves are NOT loaded yet: open the original ' + (S.pendStage.file || '.stg') + ' (from your game\'s Data\\Mission\\Live folder, not the exported one) and they come back. The project file keeps only your changes, so it needs the original.';
+    if (!$('waves').hidden) buildWaves();
     const got = [fm && 'map', fs && 'stage', fd && 'minimap', fj && 'project'].filter(Boolean);
-    if (got.length) toast('Opened ' + got.join(', ') + '.' + (fm && !fs ? ' Add the .stg to edit troops and spawn areas.' : '') + (fm && !fd ? ' Add the .dds for true ground colours.' : ''), 6000);
+    if (stageNote) toast('Opened ' + got.join(', ') + '. ' + stageNote, 14000);
+    else if (got.length) toast('Opened ' + got.join(', ') + '.' + (fm && !fs ? ' Add the .stg to edit troops and spawn areas.' : '') + (fm && !fd ? ' Add the .dds for true ground colours.' : ''), 6000);
   } catch (e) { toast(e.message, 8000); }
 }
 $('bOpen').onclick = () => $('fileIn').click();
@@ -1844,8 +1853,9 @@ async function loadProject(file) {
   m.props = props;
   let fz = false; for (let i = 0; i < m.attr.length; i++) if (blob[nT * 2 + nH * 2 + i] & 0x90) { fz = true; break; }
   S.m = m; S.dirtyForest = fz || (p.addProps && p.addProps.length > 0);
+  S.pendStage = null;
   if (p.stage && p.stage.ops && S.stgOrig && S.stgCrc === p.stage.crc) { S.stg = parseStg(patchBytes(S.stgOrig, p.stage.ops)); }
-  else if (p.stage) toast('Open the original ' + (p.stage.file || '.stg') + ' with the project to get the troop, area and wave changes back.', 7000);
+  else if (p.stage) { S.pendStage = p.stage; S.stg = null; }   /* applied as soon as the original .stg is opened (applyPendStage) */
   if (p.name) { $('expName').value = p.name; showNameHint(); }
   S.undo = []; S.redo = []; updUndo();
   computeTileColours(); fitView(); redrawAll(); refreshInfo(); buildTroopList(); buildToolOpts();
