@@ -1,8 +1,16 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 15** (everyone in a game must be on v1.5.1 Test 15)
+**REQUIRED TESTS FOR v1.5.1 TEST 16** (everyone in a game must be on v1.5.1 Test 16)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 15:
+New in v1.5.1 Test 16:
+- Troops find their way round walls and cliffs on maps with Block marks. Before, a troop only planned its route when it got a new order, then chased its enemy in a straight line and got stuck on walls (or spun on the spot). Now a moving troop plans its route again once a second.
+- Only Versus and Invasion battles on maps with a navigation file (.nav) change. Co-op plays as before.
+
+W1. Play Nokinsu's 67_Camp_Ambush_Custom (or any Map Forge map with walls) in Invasion. Do the enemy waves find their way round the walls to you instead of getting stuck or spinning?
+W2. Does the battle run as smoothly as before with lots of troops on the field?
+W3. Does it stay in sync with two or more players? If not, send KUF_netlog.txt from ALL players.
+
+From Test 15:
 - Invasion: enemy heroes now really show up. The game wipes the leader of every computer troop when a network battle loads, and that also wiped the heroes the Randomiser added in Test 11. Troops led by one of the 11 heroes now keep their hero. All other enemy troops still have no leader, as before.
 - Invasion maps can have their own enemy heroes. In Bersia Map Forge, Waves page, "Led by" puts a hero at the head of an enemy foot troop.
 - Enemy heroes from the map are taken off the field 10 seconds after being knocked out, the same as the Randomiser's.
