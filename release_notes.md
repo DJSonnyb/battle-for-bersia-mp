@@ -1,8 +1,25 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 14** (everyone in a game must be on v1.5.1 Test 14)
+**REQUIRED TESTS FOR v1.5.1 TEST 15** (everyone in a game must be on v1.5.1 Test 15)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 14:
+New in v1.5.1 Test 15:
+- Invasion: enemy heroes now really show up. The game wipes the leader of every computer troop when a network battle loads, and that also wiped the heroes the Randomiser added in Test 11. Troops led by one of the 11 heroes now keep their hero. All other enemy troops still have no leader, as before.
+- Invasion maps can have their own enemy heroes. In Bersia Map Forge, Waves page, "Led by" puts a hero at the head of an enemy foot troop.
+- Enemy heroes from the map are taken off the field 10 seconds after being knocked out, the same as the Randomiser's.
+
+Bersia Map Forge (updated):
+- Waves page: "Led by" column for enemy foot troops (needs Test 15 in the game).
+- Block marks now stop every troop, including the ones you lead. Maps painted with the older Block tool show a "Make them solid for everyone" button under Block.
+- "Block round them" (Select props): makes tents, walls, ruins and rocks solid in one click.
+- Water is saved so the game draws it, and there is a warning when the river banks are drawn in a way the game can't use.
+- Navigation: troops now keep a margin from Block marks, the way the game's own maps do it, so they don't get stuck or spin on the spot along walls.
+
+E1. Play Invasion with the Randomiser on. Do enemy heroes show up now? KUF_netlog.txt lists each one ("led by hero character").
+E2. Make an Invasion map in Map Forge with a hero under "Led by" and play it. Does the hero lead that troop and fight with its own attacks and specials?
+E3. Knock an enemy hero down. Is it taken off the field after about 10 seconds, and does the wave still end normally?
+E4. Do the other enemy troops look and behave as before? Does it stay in sync? If not, send KUF_netlog.txt from ALL players.
+
+From Test 14:
 - Achievements: 31 to unlock in bronze, silver and gold, all about the multiplayer modes - from "First Steps" (finish an online battle) to "Master of Heroes" (win with all 11 heroes) and "King of the Hill" (win a 6-player free-for-all).
 - Each player's own PC counts their battles, wins, modes, hosting, heroes and more at the end of every online battle (win or loss; quits and spectating don't count).
 - When you unlock one, a banner with its badge slides down at the top of the screen. Knocking out enemy heroes and surviving long Invasions unlock theirs during the battle.
