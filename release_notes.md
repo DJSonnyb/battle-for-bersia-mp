@@ -1,8 +1,22 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 13** (everyone in a game must be on v1.5.1 Test 13)
+**REQUIRED TESTS FOR v1.5.1 TEST 14** (everyone in a game must be on v1.5.1 Test 14)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 13:
+New in v1.5.1 Test 14:
+- Achievements: 31 to unlock in bronze, silver and gold, all about the multiplayer modes - from "First Steps" (finish an online battle) to "Master of Heroes" (win with all 11 heroes) and "King of the Hill" (win a 6-player free-for-all).
+- Each player's own PC counts their battles, wins, modes, hosting, heroes and more at the end of every online battle (win or loss; quits and spectating don't count).
+- When you unlock one, a banner with its badge slides down at the top of the screen. Knocking out enemy heroes and surviving long Invasions unlock theirs during the battle.
+- Your progress is saved in Documents\KUF2 Heroes\BFB_Achievements.dat.
+
+Launcher 1.0.5 (updates itself):
+- New ACHIEVEMENTS tab: every badge (locked ones greyed out), progress bars, the date each was unlocked and your totals.
+
+A1. Finish an online battle (win or lose). Does the "First Steps" banner appear at the top? Does it look right and go away after a few seconds?
+A2. Host a battle and finish it - "Open House". Win a Versus battle - "First Blood".
+A3. Close the game and open the launcher's ACHIEVEMENTS tab. Are your unlocked badges there with today's date?
+A4. Does everything stay in sync? If not, send KUF_netlog.txt from ALL players.
+
+From Test 13:
 - Two extra maps now come with the mod, found by Keaton in an old build of Heroes:
   - 9_Spiral: an Invasion map with its own ground.
   - 6_ToukenCliff: Touken Cliff for 6 players.
