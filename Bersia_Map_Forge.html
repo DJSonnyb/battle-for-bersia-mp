@@ -1120,14 +1120,21 @@ function draw() {
   }
   if (S.stg && L.areas) {
     vctx.font = '11px "IBM Plex Mono", monospace';
-    for (const a of S.stg.rects) {
+    /* the selected area is drawn last (on top of overlapping ones) with a handle on each corner (USER/Nokinsu: the corner square
+       was hard to see - 10 px, the outline's colour, and often under a neighbouring area's border) */
+    const selA = S.sel && S.sel.type === 'rect' ? S.sel.obj : null;
+    for (const a of [...S.stg.rects.filter(r => r !== selA), ...S.stg.rects.filter(r => r === selA)]) {
       const [x1, y1] = toScreen(...worldToCell(Math.min(a.l, a.r), Math.max(a.t, a.b))), [x2, y2] = toScreen(...worldToCell(Math.max(a.l, a.r), Math.min(a.t, a.b)));
-      const sel = S.sel && S.sel.type === 'rect' && S.sel.obj === a;
+      const sel = a === selA;
       vctx.strokeStyle = sel ? '#d7a35e' : 'rgba(106,166,200,.9)'; vctx.lineWidth = sel ? 2 : 1.2;
       vctx.fillStyle = sel ? 'rgba(215,163,94,.12)' : 'rgba(106,166,200,.08)';
       vctx.fillRect(x1, y1, x2 - x1, y2 - y1); vctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
       vctx.fillStyle = sel ? '#d7a35e' : '#9cc8e0'; vctx.fillText('A' + a.id, x1 + 3, y1 + 12);
-      if (sel) { vctx.fillStyle = '#d7a35e'; vctx.fillRect(x2 - 5, y2 - 5, 10, 10); }
+      if (sel) for (const [hx, hy] of [[x1, y1], [x2, y1], [x1, y2], [x2, y2]]) {
+        vctx.fillStyle = '#ffd36b'; vctx.fillRect(hx - 6, hy - 6, 12, 12);
+        vctx.lineWidth = 2; vctx.strokeStyle = '#1b1410'; vctx.strokeRect(hx - 6, hy - 6, 12, 12);
+        vctx.lineWidth = 1; vctx.strokeStyle = '#fff'; vctx.strokeRect(hx - 4, hy - 4, 8, 8);
+      }
     }
   }
   if (S.stg && L.troops) {
@@ -1174,7 +1181,7 @@ const ICON = {
 const SHORT = { select: 'Select', pan: 'Move view', raise: 'Raise', lower: 'Lower', flatten: 'Flatten', smooth: 'Smooth', level: 'Set height', paint: 'Paint', pick: 'Pick', block: 'Block', unblock: 'Unblock', forest: 'Trees', clearforest: 'Clear trees', prop: 'Prop', selprop: 'Select props', eraseprop: 'Erase prop', water: 'Water' };
 const GROUPS = ['Troops', 'Height', 'Ground', 'Marks, trees & water'];
 const TOOLS = [
-  ['select', 'Select: troops and areas', 'Drag a troop or a spawn area to move it. Drag an area\'s corner square to resize it. With a troop selected, press Q or E to turn it.'],
+  ['select', 'Select: troops and areas', 'Drag a troop or a spawn area to move it. Click an area, then drag one of its corner squares to resize it. With a troop selected, press Q or E to turn it.'],
   ['pan', 'Move the view', 'Drag to move around. The mouse wheel zooms anywhere; right-drag also moves the view with any tool.'],
   '-',
   ['raise', 'Raise ground', 'Paint to build hills. Heights are in centimetres; the shipped maps stay between 0 and 6375.'],
@@ -1597,10 +1604,16 @@ function hitTest(sx, sy) {
     if (best) return { type: 'troop', obj: best };
   }
   if (S.layers.areas) {
-    for (const a of S.stg.rects) {
+    const corners = (a, all) => {
       const [x1, y1] = toScreen(...worldToCell(Math.min(a.l, a.r), Math.max(a.t, a.b))), [x2, y2] = toScreen(...worldToCell(Math.max(a.l, a.r), Math.min(a.t, a.b)));
-      if (Math.abs(sx - x2) < 8 && Math.abs(sy - y2) < 8) return { type: 'rect', obj: a, corner: true };
-    }
+      const xmax = a.r >= a.l ? 'r' : 'l', xmin = xmax === 'r' ? 'l' : 'r', ymax = a.b >= a.t ? 'b' : 't', ymin = ymax === 'b' ? 't' : 'b';
+      const cs = [[x2, y2, xmax, ymin, 'nwse']];
+      if (all) cs.push([x1, y1, xmin, ymax, 'nwse'], [x2, y1, xmax, ymax, 'nesw'], [x1, y2, xmin, ymin, 'nesw']);
+      for (const [hx, hy, xk, yk, cur] of cs) if (Math.abs(sx - hx) <= 9 && Math.abs(sy - hy) <= 9) return { type: 'rect', obj: a, corner: { xk, yk, cur } };
+      return null;
+    };
+    if (S.sel && S.sel.type === 'rect' && S.stg.rects.includes(S.sel.obj)) { const c = corners(S.sel.obj, true); if (c) return c; }
+    for (const a of S.stg.rects) { const c = corners(a, false); if (c) return c; }
     for (const a of S.stg.rects.slice().reverse()) {
       const [x1, y1] = toScreen(...worldToCell(Math.min(a.l, a.r), Math.max(a.t, a.b))), [x2, y2] = toScreen(...worldToCell(Math.max(a.l, a.r), Math.min(a.t, a.b)));
       if (sx >= x1 && sx <= x2 && sy >= y1 && sy <= y2) return { type: 'rect', obj: a };
@@ -1868,7 +1881,7 @@ function toolMove(p) {
     if (s.type === 'troop') {
       const list = S.moveSide ? S.stg.troops.filter(t => t.player === s.obj.player) : [s.obj];
       for (const t of list) { t.x = clampW(t.x + dx); t.y = clampH(t.y + dy); }
-    } else if (s.corner) { const a = s.obj; if (a.r >= a.l) a.r = clampW(a.r + dx); else a.l = clampW(a.l + dx); if (a.t <= a.b) a.t = clampH(a.t + dy); else a.b = clampH(a.b + dy); }
+    } else if (s.corner) { const a = s.obj; a[s.corner.xk] = clampW(a[s.corner.xk] + dx); a[s.corner.yk] = clampH(a[s.corner.yk] + dy); }
     else { const a = s.obj; a.l = clampW(a.l + dx); a.r = clampW(a.r + dx); a.t = clampH(a.t + dy); a.b = clampH(a.b + dy); }
     needDraw = true; return;
   }
@@ -1886,6 +1899,7 @@ view.addEventListener('pointermove', e => {
   const p = cellAt(e); mouse = { sx: p.sx, sy: p.sy, inside: true };
   showPos(p);
   if (drag && drag.pan) { S.ox = drag.ox + p.sx - drag.sx; S.oy = drag.oy + p.sy - drag.sy; needDraw = true; return; }
+  if (!drag && S.tool === 'select' && !S.v3) { const h = hitTest(p.sx, p.sy); view.style.cursor = h && h.corner ? h.corner.cur + '-resize' : h ? 'move' : 'default'; }
   toolMove(p);
 });
 const endPointer = () => { endPropDrag(); if (drag && (drag.sel || drag.wpt)) { buildToolOpts(); buildTroopList(); } drag = null; endStroke(); view.style.cursor = S.tool === 'pan' ? 'grab' : S.tool === 'select' ? 'default' : 'crosshair'; };
