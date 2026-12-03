@@ -1,8 +1,23 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 12** (everyone in a game must be on v1.5.1 Test 12)
+**REQUIRED TESTS FOR v1.5.1 TEST 13** (everyone in a game must be on v1.5.1 Test 13)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 12:
+New in v1.5.1 Test 13:
+- Two extra maps now come with the mod, found by Keaton in an old build of Heroes:
+  - 9_Spiral: an Invasion map with its own ground.
+  - 6_ToukenCliff: Touken Cliff for 6 players.
+- They show in Create Game as "Custom: 9_Spiral" and "Custom: 6_ToukenCliff". Everyone on Test 13 already has them.
+- The lobby now lists up to 32 custom maps (it was 8).
+
+K1. Play 9_Spiral in Invasion. Does it load, do the waves arrive, and does it stay in sync?
+K2. Play 6_ToukenCliff in Versus with as many players as you can. Does every start position work?
+
+Bersia Map Forge (updated, works with any version):
+- Sky and light: pick the sky for your map, with its light and fog, from the ones the game's own maps use. For a cave map, pick "Dark, no sky (cave)" (as in the cave missions). It needs the map's .stg open.
+
+S1. Export a map with a different sky (for example the cave one) and play it. Does the sky change, and do the light and fog look right?
+
+From Test 12:
 - Co-op: when player 2's hero is knocked down (the "wiggle the stick to get up" state), player 2's camera no longer gets stuck following the host for the rest of the battle. It stays on player 2's own hero.
 - Co-op: if all of player 2's troops are really beaten and player 2 is watching the host, the camera comes back to player 2's own troops as soon as player 2 has a fighting troop again.
 - Invasion: fixed how Test 11 checks whether a knocked-out enemy hero has already been taken off the field, so it is not removed over and over.

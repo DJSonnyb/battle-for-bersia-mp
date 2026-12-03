@@ -205,6 +205,8 @@ dialog form { display: grid; gap: 10px; }
         <h2>Map</h2>
         <dl class="kv" id="info"></dl>
         <div class="row"><label for="tileset">Ground type</label><select id="tileset"></select></div>
+        <div class="row"><label for="sky">Sky and light</label><select id="sky" disabled aria-describedby="skyHint"></select></div>
+        <p class="note" id="skyHint">Open the map's .stg to choose the sky. It also sets the light and fog. For a cave, pick "Dark, no sky (cave)".</p>
         <div class="row"><label for="expName">Map name</label><input type="text" id="expName" value="9_Custom" spellcheck="false" maxlength="27" aria-describedby="nameHint"></div>
         <p class="namehint note" id="nameHint"></p>
         <p class="note"><b>Export for the game</b> makes a .zip: unzip its <b>Data</b> folder into your Kingdom Under Fire: Heroes folder. The map shows in the lobby as <b>Custom: name</b>, and players who join without it get it from the host automatically.</p>
@@ -240,6 +242,7 @@ dialog form { display: grid; gap: 10px; }
       <li><b>Map name:</b> up to 27 letters, numbers, - or _. It can't be the name of one of the game's own maps (such as 9_IceStorm), and the lobby shows up to 8 custom maps.</li>
       <li><b>Always export with the .stg open</b>, or the map has no troops and won't show in the lobby.</li>
       <li><b>Water</b> adds a river or lake: click along one shore (bank 1), then the other (bank 2), from the same end. Set the water height, then <b>Dig the bed</b> so the water shows. One water per map; deep water makes troops drift and slowly drown.</li>
+      <li><b>Sky and light</b> (right side, under Ground type) chooses the sky and its light and fog from the ones the game's own maps use. It needs the map's .stg open. For a cave map, pick <b>Dark, no sky (cave)</b>, as in the cave missions, and build the walls with cliffs and rock props.</li>
       <li><b>Block</b> paints red marks that troops can't walk onto (cliffs, water, walls). When you export, the editor turns them into a navigation (.nav) file, which goes into the zip with the map.</li>
       <li><b>Layers</b> (right panel) only change what you see in the editor, never the map.</li>
       <li>A <b>cell</b> is 1.25 m. Heights are in centimetres.</li>
@@ -618,7 +621,10 @@ function parseStg(buf) {
   }
   const tail = u8.slice(p);
   const str = o => { let s = ''; for (let i = 0; i < 64 && u8[o + i]; i++) s += String.fromCharCode(u8[o + i]); return s; };
-  return { head, troops, rects, vars, groups, tail, mapName: str(0x20), miniName: str(0x60), playerType: Array.from(u8.subarray(8, 16)) };
+  /* sky and lighting (stage header = the game's StageConfig after the 4-byte version: LIGHTSETNAME at +0x11C, SKYBOXNAME at +0x15C,
+     64 bytes each; StageConfig_InitDefaults 0x516460). The sky model sits round the battlefield; the .set file holds the light, fog
+     and colour of the scene. Both files are in every game install (Data), so a map only names them. */
+  return { head, troops, rects, vars, groups, tail, mapName: str(0x20), miniName: str(0x60), playerType: Array.from(u8.subarray(8, 16)), light: str(0x120), sky: str(0x160) };
 }
 const pInt = v => new DataView(v.b.buffer, v.b.byteOffset, 4).getInt32(0, true);
 const mkInt = n => { const b = new Uint8Array(4); new DataView(b.buffer).setInt32(0, n, true); return { t: 0, b }; };
@@ -629,6 +635,9 @@ function buildStg(s, mapName, miniName) {
   const put = (o, str) => { for (let i = 0; i < 64; i++) head[o + i] = i < str.length ? str.charCodeAt(i) : 0; };
   if (mapName && mapName !== s.mapName) put(0x20, mapName);
   if (miniName && miniName !== s.miniName) put(0x60, miniName);
+  const hstr = o => { let r = ''; for (let i = 0; i < 64 && s.head[o + i]; i++) r += String.fromCharCode(s.head[o + i]); return r; };
+  if (s.light && s.light !== hstr(0x120)) put(0x120, s.light);
+  if (s.sky && s.sky !== hstr(0x160)) put(0x160, s.sky);
   parts.push(head, u32(s.troops.length));
   for (const t of s.troops) {
     const r = t.raw.slice(), v = new DataView(r.buffer);
@@ -1415,6 +1424,7 @@ function buildLayers() {
 /* ---------- info, troops ---------- */
 function refreshInfo() {
   const m = S.m, info = $('info');
+  syncSky();
   if (!m) { info.innerHTML = ''; return; }
   let hmin = 1e9, hmax = -1e9; for (const v of m.heights) { hmin = Math.min(hmin, v); hmax = Math.max(hmax, v); }
   let blocked = 0, forest = 0; for (const a of m.attr) { if (a & 0x40) blocked++; if (a & 0x80) forest++; }
@@ -2099,6 +2109,30 @@ $('tileset').onchange = () => {
   const i = +$('tileset').value; S.m.tileset = TILESETS[i]; S.m.tilesetChanged = true; S.mini = null;
   computeTileColours(); redrawAll(); buildToolOpts();
   toast('Ground type set to ' + TILESET_NAMES[i] + '. Tiles keep their numbers, so check paths and edges in the game.');
+};
+/* sky and lighting pairs used by the game's own stages (Data\Mission, Live, Custom): [group, label, light set, sky model] */
+const SKIES = [["Sunny", "Sunny 1 - Forest Dubine, Blackedmark, Burial Ground; mission 0070, 1050, 3060", "(01)000152.set", "sun01.smf"], ["Sunny", "Sunny 2 - mission 0090, 2020", "(02)000223.set", "sun02.smf"], ["Sunny", "Sunny 3 - custom 7005", "(03)000116.set", "sun03.smf"], ["Sunny", "Sunny 4 - custom 7015", "(04)000169.set", "sun04.smf"], ["Sunny", "Sunny 5 - Posterus; mission 1070, 6060", "(05)000273.set", "sun05.smf"], ["Sunny", "Sunny 7 - mission 0000, 0080", "(07)000291.set", "sun07.smf"], ["Sunny", "Sunny 8 - custom 7009", "(08)000292.set", "sun08.smf"], ["Sunny", "Sunny 9 - custom 7004", "(09)000277.set", "sun09.smf"], ["Sunny", "Sunny 10 - custom 7023", "(10)000299.set", "sun10.smf"], ["Cloudy", "Cloudy 1 - custom 7018", "(01)000137.set", "cloud01.smf"], ["Cloudy", "Cloudy 2 - mission 1000, 1010, 4050", "(02)000138.set", "cloud02.smfx"], ["Cloudy", "Cloudy 3 - Norwart; mission 5060", "(03)000171.set", "cloud03.smf"], ["Cloudy", "Cloudy 5 - custom 7010", "(05)000256.set", "cloud05.smf"], ["Cloudy", "Cloudy 6 - Colonock; mission 0050, 0060, 2050", "(06)000167.set", "cloud06.smf"], ["Cloudy", "Cloudy 7 - custom 7016", "(07)000239.set", "cloud07.smf"], ["Cloudy", "Cloudy 8 - mission 1060, 3020", "(08)000114.set", "cloud08.smf"], ["Cloudy", "Cloudy 10 - mission 1030", "(10)000227.set", "cloud10.smf"], ["Cloudy", "Cloudy 12 - mission 3030", "(12)000232.set", "cloud12.smfx"], ["Cloudy", "Cloudy 13 - mission 3000", "(13)000225.set", "cloud13.smfx"], ["Cloudy", "Cloudy 15 - mission 5000, 5020", "(15)000145.set", "cloud15.smf"], ["Cloudy", "Cloudy 16 - Touken Cliff; mission 1020, 4000", "(16)000144.set", "cloud16.smf"], ["Cloudy", "Cloudy 17 - Dry Glade; mission 2010", "(17)000231.set", "cloud17.smf"], ["Cloudy", "Cloudy 19 - Ager Sanguini; mission 0020, 4020, 5080", "(19)000012.set", "cloud19.smf"], ["Cloudy", "Cloudy 21 - custom 7003", "(21)000274.set", "cloud21.smf"], ["Cloudy", "Cloudy 22 - Whitewolf", "(22)000275.set", "cloud22.smf"], ["Cloudy", "Cloudy 23 - mission 4070", "(23)000309.set", "cloud23.smf"], ["Sunset", "Sunset 1 - mission 4060", "(01)000131.set", "sunset01.smf"], ["Sunset", "Sunset 3 - mission 3080, 5090", "(03)000161.set", "sunset03.smf"], ["Sunset", "Sunset 5 - Nymphbarren; mission 3050", "(05)000118.set", "sunset05.smf"], ["Sunset", "Sunset 7 - custom 7013", "(07)000288.set", "sunset07.smf"], ["Sunset", "Sunset 9 - mission 0010", "(09)000205.set", "sunset09.smf"], ["Sunset", "Sunset 10 - custom 7014", "(10)000204.set", "sunset10.smf"], ["Sunset", "Sunset 15 - Greywood; mission 2040", "(15)000293.set", "sunset15.smf"], ["Sunset", "Sunset 17 - Bronze Wood", "(17)000297.set", "sunset17.smf"], ["Night", "Night 1 - custom 7021", "(01)000180.set", "night01.smf"], ["Night", "Night 2 - custom 7012", "(02)000179.set", "night02.smf"], ["Night", "Night 3 - mission 2000, 3010, 6000", "(03)000306.set", "night03.smfx"], ["Other", "Snow - mission 0030", "(30)000000.set", "snow30.smf"], ["Other", "Dark, no sky (cave) - the cave missions 0040 and 3040", "(29)000000.set", "black29.smf"], ["Other", "Yellow haze - mission 2030", "(27)000000.set", "yellow27.smfx"], ["Other", "Encablossa sky - mission 4080", "(enka02)000313.set", "skyenka01.smf"]];
+function syncSky() {
+  const sel = $('sky'), st = S.stg;
+  sel.disabled = !st;
+  if (!sel.options.length || sel.dataset.custom) {
+    sel.innerHTML = ''; delete sel.dataset.custom;
+    const og = {};
+    SKIES.forEach((k, i) => { if (!og[k[0]]) { og[k[0]] = document.createElement('optgroup'); og[k[0]].label = k[0]; sel.appendChild(og[k[0]]); } const o = document.createElement('option'); o.value = i; o.textContent = k[1]; og[k[0]].appendChild(o); });
+  }
+  if (!st) { sel.value = ''; $('skyHint').textContent = 'Open the map\'s .stg to choose the sky. It also sets the light and fog. For a cave, pick "Dark, no sky (cave)".'; return; }
+  const i = SKIES.findIndex(k => k[3].toLowerCase() === (st.sky || '').toLowerCase() && k[2].toLowerCase() === (st.light || '').toLowerCase());
+  if (i < 0) {
+    const o = document.createElement('option'); o.value = 'own'; o.textContent = 'This map\'s own: ' + (st.sky || '?') + ' with ' + (st.light || '?');
+    sel.insertBefore(o, sel.firstChild); sel.dataset.custom = '1'; sel.value = 'own';
+  } else sel.value = i;
+  $('skyHint').textContent = 'Sets the sky round the battlefield and the light and fog with it. For a cave, pick "Dark, no sky (cave)" and build the walls with cliffs and rock props.';
+}
+$('sky').onchange = () => {
+  if (!S.stg || $('sky').value === 'own') return;
+  const k = SKIES[+$('sky').value]; pushUndo();
+  S.stg.light = k[2]; S.stg.sky = k[3]; refreshInfoSoon();
+  toast('Sky set to ' + k[1].split(' - ')[0] + '. You see it in the game; the editor does not draw the sky.');
 };
 function fillSelects() {
   for (const id of ['tileset', 'nTile']) {
