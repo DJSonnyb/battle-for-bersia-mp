@@ -243,7 +243,7 @@ dialog form { display: grid; gap: 10px; }
       <li><b>Always export with the .stg open</b>, or the map has no troops and won't show in the lobby.</li>
       <li><b>Water</b> adds a river or lake: click along one shore (bank 1), then the other (bank 2), from the same end. Set the water height, then <b>Dig the bed</b> so the water shows. One water per map; deep water makes troops drift and slowly drown.</li>
       <li><b>Sky and light</b> (right side, under Ground type) chooses the sky and its light and fog from the ones the game's own maps use. It needs the map's .stg open. For a cave map, pick <b>Dark, no sky (cave)</b>, as in the cave missions, and build the walls with cliffs and rock props.</li>
-      <li><b>Block</b> paints red marks that troops can't walk onto (cliffs, water, walls). When you export, the editor turns them into a navigation (.nav) file, which goes into the zip with the map.</li>
+      <li><b>Block</b> paints red marks that no troop can walk onto (cliffs, water, walls), yours included. When you export, the editor also turns them into a navigation (.nav) file, which goes into the zip with the map, so troops led by the computer plan their way round. Big rocks and ruins only block the spot they stand on: paint Block round them if troops should not walk through them.</li>
       <li><b>Layers</b> (right panel) only change what you see in the editor, never the map.</li>
       <li>A <b>cell</b> is 1.25 m. Heights are in centimetres.</li>
     </ul>
@@ -359,8 +359,45 @@ function riverMask(m, r) {
       if (insidePoly(o.poly, (c + 0.5) * cw, (row + 0.5) * ch) && groundHeight(m, (c + 0.5) * cw, (row + 0.5) * ch) < r.water + 100) out[8 + row * N + c] = 0x80 | d;   /* only where the water can reach (the shipped masks hug the wet channel too) */
   return out;
 }
+/* Which way up the game builds the water surface (USER 2026-12-03, Nokinsu's map: water gone). The game's strip builder
+   (SplineRibbon_BuildBoundaries 0x88E100 / 0x88DE90) turns bank B round if its last point is nearer A's first point, then
+   decides which bank is the left one from the side of A's first segment that B's first point is on. Every shipped river
+   comes out +1; -1 (B's first point behind or on the wrong side of A's start, e.g. both banks starting at one spot) gives a
+   surface facing down, which the game doesn't draw. */
+function riverFacing(A, B) {
+  if (A.length < 2 || B.length < 2) return 1;
+  const d = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
+  if (d(A[0], B[B.length - 1]) < d(A[0], B[0])) B = B.slice().reverse();
+  const dx = A[1].x - A[0].x, dy = A[1].y - A[0].y, ox = B[0].x - A[0].x, oy = B[0].y - A[0].y, swap = oy * dx - dy * ox < 0;
+  const ra = resample(A, 100), rb = resample(B, 100); let s = 0;
+  for (let i = 0; i < 100; i++) { const P = [ra[i], ra[i + 1], rb[i + 1], rb[i]]; for (let k = 0; k < 4; k++) { const p = P[k], q = P[(k + 1) % 4]; s += p.x * q.y - q.x * p.y; } }
+  return (s > 0) !== swap ? 1 : -1;
+}
+/* Shape check (Keaton 2026-12-03): like the game's own rivers, bank A runs along one side and bank B along the other, both
+   from one map edge to the other, their first points across the river from each other and their last points too. Banks that
+   start together or turn back at an end make the game's water strip fold over itself (little or no water). Returns a reason,
+   or '' when the shape is fine. */
+function riverShapeProblem(r) {
+  if (!riverReady(r)) return '';
+  const { A, B } = riverBanks(r), o = riverOutline(r, 100), w = o.a.map((p, i) => Math.hypot(p.x - o.b[i].x, p.y - o.b[i].y)).sort((x, y) => x - y)[50];
+  const d = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
+  if (d(A[0], B[0]) < w * 0.25) return 'the two banks start almost at the same spot';
+  for (const [P, n] of [[A, 'A'], [B, 'B']]) {
+    const gx = P[P.length - 1].x - P[0].x, gy = P[P.length - 1].y - P[0].y, k = P.length - 1;
+    if ((P[1].x - P[0].x) * gx + (P[1].y - P[0].y) * gy < 0) return 'bank ' + n + ' turns back at its start';
+    if ((P[k].x - P[k - 1].x) * gx + (P[k].y - P[k - 1].y) * gy < 0) return 'bank ' + n + ' turns back at its end';
+  }
+  return '';
+}
+/* the banks in an order the game draws face up (swap A and B if needed; null if neither way works) */
+function riverDrawOrder(r) {
+  const { A, B } = riverBanks(r);
+  if (riverFacing(A, B) > 0) return { A, B };
+  if (riverFacing(B, A) > 0) return { A: B, B: A };
+  return null;
+}
 function buildRiver(m, r) {
-  const { A, B } = riverBanks(r), out = new Uint8Array(28 + 8 + 12 * (A.length + B.length)), v = new DataView(out.buffer);
+  const { A, B } = riverDrawOrder(r) || riverBanks(r), out = new Uint8Array(28 + 8 + 12 * (A.length + B.length)), v = new DataView(out.buffer);
   v.setUint32(0, 1, true); v.setFloat32(4, Math.max(r.flood, r.water), true); v.setFloat32(8, r.water, true);
   v.setFloat32(12, r.cur || 0, true); v.setFloat32(16, r.curF || 0, true); v.setInt32(20, r.i20 == null ? 5 : r.i20, true); v.setInt32(24, r.i24 == null ? 1 : r.i24, true);
   let o = 28;
@@ -380,7 +417,7 @@ function buildMap(m) {
   if (rv) for (const id of [4, 14]) if (!order.includes(id)) order.push(id);
   order.sort((a, b) => a - b);
   for (const id of order) chunks[id] = m.raw[id];
-  if (rv && (m.riverEdited || !m.raw[14] || !m.raw[4])) { chunks[14] = buildRiver(m, rv); chunks[4] = riverMask(m, rv); }
+  if (rv && (m.riverEdited || !m.raw[14] || !m.raw[4] || riverFacing(rv.A, rv.B) < 0)) { chunks[14] = buildRiver(m, rv); chunks[4] = riverMask(m, rv); }
   /* chunk 0 */
   const c0 = new Uint8Array(264 + 2 * W * H + 2 * (W + 1) * (H + 1)), c0v = new DataView(c0.buffer);
   for (let i = 0; i < m.tileset.length && i < 255; i++) c0[i] = m.tileset.charCodeAt(i);
@@ -429,7 +466,10 @@ function newMap(W, tilesetIdx, height, seed) {
 }
 function rng(s) { let x = s >>> 0; return () => { x = (Math.imul(x, 1103515245) + 12345) >>> 0; return x >>> 16; }; }
 
-/* --- .nav: the navigation mesh, the only thing that really stops troops (the 0x40 Block bit alone doesn't).
+/* --- .nav: the navigation mesh. Troops on orders (the computer's, or a player's officers) move their centre along it.
+   Troops following a leader the player steers ignore it (K2Troop::StepFollowMovement snaps to the leader): what stops those
+   is the 0x20 bit, solid ground for every soldier (K2Unit::ResolveTerrainCollision 0x58DED0; 0x08/0x10 = soft obstacles).
+   So Block paints 0x60 (0x20 + 0x40), the way the shipped maps mark their cliffs; the nav is built from the 0x40 bit.
    Walkable ground = every cell without 0x40. The edges of the walkable ground are traced, smoothed a little and cut into
    short pieces; points are added on open ground; the points are triangulated in one piece (Delaunay), so neighbouring
    triangles always share whole edges (the game only links cells whose edges match corner to corner); triangles whose middle
@@ -771,7 +811,7 @@ function makeZip(files) {
   for (const x of parts.concat(cent, [end])) { all.set(x, p); p += x.length; }
   return all;
 }
-if (typeof module !== 'undefined') module.exports = { parseMap, buildMap, buildNav, parseRiver, riverOutline, riverMask, insidePoly, riverBanks, newMap, parseStg, buildStg, waveModel, lineGet, lineSet, addWaveLine, removeWaveLine, addTroop, copyTroopKind, decodeDDS, encodeDDS, makeZip, groundHeight, rebuildForestGrids, tilesetIndex, crc32 };
+if (typeof module !== 'undefined') module.exports = { parseMap, buildMap, buildNav, parseRiver, riverFacing, riverDrawOrder, riverShapeProblem, resample, riverOutline, riverMask, insidePoly, riverBanks, newMap, parseStg, buildStg, waveModel, lineGet, lineSet, addWaveLine, removeWaveLine, addTroop, copyTroopKind, decodeDDS, encodeDDS, makeZip, groundHeight, rebuildForestGrids, tilesetIndex, crc32 };
 
 </script>
 <script>
@@ -1193,7 +1233,7 @@ const TOOLS = [
   ['paint', 'Paint ground', 'Paints the chosen ground tiles. Tiles are the game\'s own pieces of the ground picture for this ground type.'],
   ['pick', 'Pick ground', 'Click or drag over ground you like: the tiles under the brush become the paint selection.'],
   '-',
-  ['block', 'Block', 'Marks cliffs, water edges and walls (red hatching), the same way the game\'s own maps do. Troops can\'t walk onto it: when you export, the editor makes a navigation file (.nav) from these marks. A part of the map closed in all round by Block can only be reached by troops that start there.'],
+  ['block', 'Block', 'Marks cliffs, water edges and walls (red hatching), the same way the game\'s own maps do. No troop can walk onto it, whether you lead it or the computer does: the marks are solid ground for every soldier, and when you export, the editor also makes a navigation file (.nav) from them so troops led by the computer plan their way round. A part of the map closed in all round by Block can only be reached by troops that start there.'],
   ['unblock', 'Open ground', 'Removes blocking and obstacle marks.'],
   ['forest', 'Plant forest', 'Plants trees and marks forest cover (troops hide, arrows hit less, fire spreads).'],
   ['clearforest', 'Clear forest', 'Removes trees and forest cover.'],
@@ -1300,6 +1340,16 @@ function buildToolOpts() {
     const r = document.createElement('div'); r.className = 'layers';
     r.innerHTML = '<label><input type="checkbox" id="o_flip"> Random turns</label>';
     const cb = r.querySelector('input'); cb.checked = S.randFlip; cb.onchange = () => S.randFlip = cb.checked; box.append(r);
+  }
+  if (id === 'block') {   /* USER 2026-12-03 (Nokinsu): marks painted before this version stopped only AI-led troops */
+    const m = S.m; let old = 0; if (m) for (const a of m.attr) if ((a & 0x60) === 0x40) old++;
+    if (old) {
+      const n = document.createElement('p'); n.className = 'note';
+      n.textContent = `${old} cells have Block marks from an older Map Forge: only troops led by the computer go round those, troops you lead walk through. On a map of the game's own, leave them (the game uses them as soft edges round its cliffs).`;
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Make them solid for everyone';
+      b.onclick = () => { pushUndo(); for (let i = 0; i < m.attr.length; i++) if ((m.attr[i] & 0x60) === 0x40) m.attr[i] |= 0x20; needOver = true; needDraw = true; refreshInfoSoon(); buildToolOpts(); toast(`${old} Block cells are now solid for every troop.`); };
+      box.append(n, b);
+    }
   }
   if (id === 'forest') {
     box.append(slider('Trees', 'density', 5, 100, 5, v => v + '%'));
@@ -1561,7 +1611,7 @@ function dab(cx, cy) {
     cellsInBrush(cx, cy, rad, (r, c) => stroke.picked.add(m.tiles[r * m.W + c] & 0x3fff));
     S.tileSel = new Set(stroke.picked);
   } else if (tool === 'block' || tool === 'unblock') {
-    cellsInBrush(cx, cy, rad, (r, c) => { const k = attrIndex(r, c); if (tool === 'block') m.attr[k] |= 0x40; else m.attr[k] &= ~0x78; });
+    cellsInBrush(cx, cy, rad, (r, c) => { const k = attrIndex(r, c); if (tool === 'block') m.attr[k] |= 0x60; else m.attr[k] &= ~0x78; });
     needOver = true;
   } else if (tool === 'forest') {
     const ids = [...S.treeSel]; if (!ids.length) return;
@@ -1807,7 +1857,7 @@ function blockWater(on) {
     const x = (ac + 0.5) * m.W * CELL / m.aw, y = (ar + 0.5) * m.H * CELL / m.ah;
     if (!insidePoly(o.poly, x, y) || groundHeight(m, x, y) >= r.water) continue;
     const k = ar * m.aw + ac, was = m.attr[k];
-    m.attr[k] = on ? was | 0x40 : was & ~0x40; if (m.attr[k] !== was) n++;
+    m.attr[k] = on ? was | 0x60 : was & ~0x60; if (m.attr[k] !== was) n++;
   }
   needOver = true; needDraw = true; refreshInfoSoon();
   toast(on ? `Blocked ${n} cells of water. Troops will go round it.` : `Opened ${n} cells of water.`);
@@ -2041,6 +2091,8 @@ $('bExport').onclick = async () => {
   const mapBytes = buildMap(m), dds = encodeDDS(minimapRGBA(), 512, 512);
   const files = [{ name: 'Data/Mission/Live/' + name + '.map', data: mapBytes }, { name: 'Data/Mission/Live/' + name + '.dds', data: dds }];
   if (S.stg) files.push({ name: 'Data/Mission/Live/' + name + '.stg', data: buildStg(S.stg, name + '.map', name + '.bmp') });
+  { const why = m.river && riverReady(m.river) ? riverShapeProblem(m.river) || (riverDrawOrder(m.river) ? '' : 'the banks cross') : '';
+    if (why) toast(`The water may not show in the game: ${why}. Draw bank A along one side and bank B along the other, each from one map edge to the other, with their first points across the river from each other (and their last points too).`, 12000); }
   if (m.river && !riverReady(m.river)) toast('The water is not finished (each bank needs at least 2 points), so it was left out of the export.', 9000);
   let nav = null; try { nav = buildNav(m); } catch (e) { console.error(e); toast('Could not make the navigation file (.nav), so troops will be able to walk over Block marks on this map. Please report this.', 9000); }
   if (nav) files.push({ name: 'Data/Mission/Live/' + name + '.nav', data: nav });
