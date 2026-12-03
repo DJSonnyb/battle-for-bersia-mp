@@ -1,12 +1,16 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 16** (everyone in a game must be on v1.5.1 Test 16)
+**REQUIRED TESTS FOR v1.5.1 TEST 17** (everyone in a game must be on v1.5.1 Test 17)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 16:
+New in v1.5.1 Test 17:
+- Test 16's route fix and Test 15's enemy-hero removal now also work in a battle you play on your own from the multiplayer menu (Test 16 only did it with two or more players).
+- KUF_netlog.txt now says when a battle is played alone and whether the map has a navigation file.
+
+From Test 16:
 - Troops find their way round walls and cliffs on maps with Block marks. Before, a troop only planned its route when it got a new order, then chased its enemy in a straight line and got stuck on walls (or spun on the spot). Now a moving troop plans its route again once a second.
 - Only Versus and Invasion battles on maps with a navigation file (.nav) change. Co-op plays as before.
 
-W1. Play Nokinsu's 67_Camp_Ambush_Custom (or any Map Forge map with walls) in Invasion. Do the enemy waves find their way round the walls to you instead of getting stuck or spinning?
+W1. Play Nokinsu's 67_Camp_Ambush_Custom (or any Map Forge map with walls) in Invasion, alone or with others. Do the enemy waves find their way round the walls to you instead of getting stuck or spinning?
 W2. Does the battle run as smoothly as before with lots of troops on the field?
 W3. Does it stay in sync with two or more players? If not, send KUF_netlog.txt from ALL players.
 
