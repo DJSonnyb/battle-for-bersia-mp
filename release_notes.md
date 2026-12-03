@@ -1,8 +1,13 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 17** (everyone in a game must be on v1.5.1 Test 17)
+**REQUIRED TESTS FOR v1.5.1 TEST 18** (everyone in a game must be on v1.5.1 Test 18)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 17:
+New in v1.5.1 Test 18:
+- Enemies no longer stand at a wall turning on the spot. When a troop was given an order close to its last one, the game skipped planning a route and sent it straight at its target; at the first wall it counted itself as arrived, got the same order again, and so on. Now a troop always plans a route round the walls when it gets an order and has none in progress.
+- KUF_netlog.txt: the "map files" line showed a cut-off file name on long install paths, so it said "navigation mesh none" even when the file was there (thanks Keaton). Fixed.
+- KUF_netlog.txt now also says whether the game itself loaded the map's navigation mesh ("navigation mesh in this battle: loaded" or "none"), about a second into the battle.
+
+From Test 17:
 - Test 16's route fix and Test 15's enemy-hero removal now also work in a battle you play on your own from the multiplayer menu (Test 16 only did it with two or more players).
 - KUF_netlog.txt now says when a battle is played alone and whether the map has a navigation file.
 
