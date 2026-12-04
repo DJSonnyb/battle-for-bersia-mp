@@ -1,8 +1,25 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 19** (everyone in a game must be on v1.5.1 Test 19)
+**REQUIRED TESTS FOR v1.5.1 TEST 21** (everyone in a game must be on v1.5.1 Test 21)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 19:
+New in v1.5.1 Test 21:
+- Fixed a crash in Invasion with the Randomiser on (both players crashed at wave 5 on IceStorm). The Randomiser could turn an enemy troop into Orc Sappers, which crashed on a map that never had them. Orc Sappers are no longer picked (Sappers and PyroTechs were already left out). Sappers that a map places itself, like Ruin's, are not affected.
+- Randomiser: the enemy's base guards (troops that are not part of any wave, e.g. the Ballistas and Encablossa guards on IceStorm) never leave their spot. As Golems, Wraiths or Liches they just stood there and looked broken. Guards now become troops that are meant to hold a spot: Archers, Longbows, Mortars, Ballistas, Catapults, Dark Elf Archers, Scorpions or Encablossa Spitters. Wave troops can still be any kind.
+- Randomiser: troops that change kind now also take the new kind's race, so elementals, orcs, undead and so on walk, heal and get targeted like they should.
+- Fixed a crash when closing the game after an online battle.
+- Custom maps: when a player downloads the host's custom map, the minimap picture now comes with it (it was white before).
+- KUF_netlog.txt now also lists elementals and sapper troops that are standing around, with where they are.
+
+From Test 20 (not released on its own):
+- Multiplayer and custom army files are saved more safely: the game writes a new copy first and only then swaps it in, keeping the previous one as a .bak. If an army file is broken, the .bak is loaded instead, and a file that could not be read is never saved over with empty armies.
+
+R1. Play Invasion with the Randomiser on (IceStorm and Ruin). Does it get past wave 5 without crashing?
+R2. Do the enemy waves all come at you? Do the guards at the enemy base stand and shoot instead of standing still as Golems or Wraiths?
+R3. Join a game on a custom map you don't have. Does the minimap show after the download?
+R4. Close the game after an online battle. Does it close without a crash?
+R5. Do your armies save and load as before? Does it stay in sync with two or more players? If not, send KUF_netlog.txt from ALL players.
+
+From Test 19:
 - Enemy troops no longer spin on the spot near walls. The enemy AI never sends a troop straight to its target: every fraction of a second it orders a short move along the straight line towards it. With a wall in between, that point lands behind or inside the wall, and the troop was sent to this side, then the far side, then this side again. Now, when a wall is in the way, the troop is sent to its real target and finds its way round. On open ground nothing changes.
 - Covers every kind of move the Invasion waves use (engage, follow, cavalry charge, cavalry archers).
 - Only Versus and Invasion battles on maps with a navigation file change. Co-op plays as before.
