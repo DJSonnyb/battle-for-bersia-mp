@@ -1703,7 +1703,11 @@ function propHit2(p) {
   return best;
 }
 const blocksCell = id => propGroup(id) === 'rocks' || propGroup(id) === 'build';
-function markProp(q) { const m = S.m, c = Math.floor(q.x / CELL), r = Math.floor(m.H - q.y / CELL); if (blocksCell(q.id) && c >= 0 && r >= 0 && c < m.W && r < m.H) m.attr[attrIndex(r, c)] |= 0x20; }
+/* A rock or building marks the cell it stands on as a soft obstacle (0x10, as the game's maps mark trees and small props):
+   soldiers step round it. USER 2026-12-04 (deep dive, Nokinsu's spinning troops): it used to be 0x20 alone, which the game's own
+   maps never have - 0x20 is only ever used together with 0x40 (0x60, solid ground with no route over it), and a lone 0x20 cell
+   in the middle of walkable ground makes every soldier that touches it get thrown back out (K2Unit::ResolveTerrainCollision). */
+function markProp(q) { const m = S.m, c = Math.floor(q.x / CELL), r = Math.floor(m.H - q.y / CELL); if (blocksCell(q.id) && c >= 0 && r >= 0 && c < m.W && r < m.H) m.attr[attrIndex(r, c)] |= 0x10; }
 /* ---- Block round props (USER 2026-12-03, Keaton: tents and walls need solid ground under them; the game's own maps
    leave camp pieces walk-through). The prop's ground outline comes from its model (Game look) or, without it, from the
    rough shape the 3D view draws. Every Block cell whose middle is inside the outline, or within 60 of it, gets 0x60. ---- */
@@ -1967,7 +1971,7 @@ function toolDown(p, e, hit) {
     const [x, y] = e.shiftKey ? cellToWorld(p.cx, p.cy) : [(c + 0.5) * CELL, (m.H - r - 0.5) * CELL];
     const inst = m.props.reduce((a, q) => Math.max(a, q.inst), 0) + 1, yaw = Math.round(S.facing / 360 * 1024) & 0x3ff;
     m.props.push({ id: S.propSel, inst, x, y, h: groundHeight(m, x, y), rot: S.propSel === 420 ? (0x00640000 | yaw) >>> 0 : yaw });
-    if (propGroup(S.propSel) === 'rocks' || propGroup(S.propSel) === 'build') m.attr[attrIndex(r, c)] |= 0x20;
+    if (propGroup(S.propSel) === 'rocks' || propGroup(S.propSel) === 'build') m.attr[attrIndex(r, c)] |= 0x10;
     needOver = true; needDraw = true; refreshInfoSoon(); return;
   }
   if (brushTools.has(S.tool)) {
@@ -2161,6 +2165,7 @@ $('bExport').onclick = async () => {
   if (S.example) toast('Note: this is the made-up example map. To make a real map, open one from your game folder first (Help explains how).', 8000);
   else if (!S.stg) toast('Exported without a .stg file: the map has no troops and won\'t show in the lobby. Open the map\'s .stg as well and export again.', 9000);
   if (S.dirtyForest) rebuildForestGrids(m);
+  { let n = 0; for (let i = 0; i < m.attr.length; i++) if ((m.attr[i] & 0x60) === 0x20) { m.attr[i] = (m.attr[i] & ~0x20) | 0x10; n++; } if (n) needOver = true; }   /* lone 0x20 (older Map Forge prop marks) -> soft obstacle, see markProp */
   const mapBytes = buildMap(m), dds = encodeDDS(minimapRGBA(), 512, 512);
   const files = [{ name: 'Data/Mission/Live/' + name + '.map', data: mapBytes }, { name: 'Data/Mission/Live/' + name + '.dds', data: dds }];
   if (S.stg) files.push({ name: 'Data/Mission/Live/' + name + '.stg', data: buildStg(S.stg, name + '.map', name + '.bmp') });

@@ -1,8 +1,20 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 18** (everyone in a game must be on v1.5.1 Test 18)
+**REQUIRED TESTS FOR v1.5.1 TEST 19** (everyone in a game must be on v1.5.1 Test 19)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 18:
+New in v1.5.1 Test 19:
+- Enemy troops no longer spin on the spot near walls. The enemy AI never sends a troop straight to its target: every fraction of a second it orders a short move along the straight line towards it. With a wall in between, that point lands behind or inside the wall, and the troop was sent to this side, then the far side, then this side again. Now, when a wall is in the way, the troop is sent to its real target and finds its way round. On open ground nothing changes.
+- Covers every kind of move the Invasion waves use (engage, follow, cavalry charge, cavalry archers).
+- Only Versus and Invasion battles on maps with a navigation file change. Co-op plays as before.
+
+Bersia Map Forge (updated):
+- Rocks and buildings now mark the spot they stand on as a soft obstacle that soldiers step round, as the game's own maps do. Before, it was a hard spot that threw soldiers back when they touched it. Older maps are fixed when you export them again.
+
+S1. Play Nokinsu's 67_Camp_Ambush_Custom in Invasion. Do the enemy troops come round the walls and the water to you, without spinning on the spot?
+S2. Does Invasion on a game map without walls (e.g. Ruin) play the same as before?
+S3. Does it stay in sync with two or more players? If not, send KUF_netlog.txt from ALL players.
+
+From Test 18:
 - Enemies no longer stand at a wall turning on the spot. When a troop was given an order close to its last one, the game skipped planning a route and sent it straight at its target; at the first wall it counted itself as arrived, got the same order again, and so on. Now a troop always plans a route round the walls when it gets an order and has none in progress.
 - KUF_netlog.txt: the "map files" line showed a cut-off file name on long install paths, so it said "navigation mesh none" even when the file was there (thanks Keaton). Fixed.
 - KUF_netlog.txt now also says whether the game itself loaded the map's navigation mesh ("navigation mesh in this battle: loaded" or "none"), about a second into the battle.
