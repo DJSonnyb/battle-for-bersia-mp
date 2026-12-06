@@ -1,8 +1,11 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 23** (everyone in a game must be on v1.5.1 Test 23)
+**REQUIRED TESTS FOR v1.5.1 TEST 24** (everyone in a game must be on v1.5.1 Test 24)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 23:
+New in v1.5.1 Test 24:
+- Fixed a crash for every player when an achievement was unlocked during a battle (e.g. "Hold the Line" in Invasion). The achievement pop-up now shows without crashing.
+
+From Test 23:
 - Co-op Kendal 14: the Encablossa now keep coming back until the count runs out. Before, each one came back only once, so with two players they ran out with 200+ seconds left.
 - Co-op Kendal 17 and Regnier 14 (the final missions inside Encablossa): your army was set far too low, about level 12-16 against level 33 Encablossa, because the stalks were counted as enemy troops when working out the levels. The army is now about level 35 (hero 37) against Encablossa at 40, and the stalks keep their original level.
 - Kendal 15 (the run to the city) is unchanged: those Encablossa hit very hard in the original game too, so keep running.
@@ -34,6 +37,7 @@ Bersia Map Forge (from Test 21):
 From Test 20 (not released on its own):
 - Multiplayer and custom army files are saved more safely: the game writes a new copy first and only then swaps it in, keeping the previous one as a .bak. If an army file is broken, the .bak is loaded instead, and a file that could not be read is never saved over with empty armies.
 
+R10. Unlock an achievement in a battle. Does the pop-up show without a crash?
 R8. Co-op Kendal 14: do the Encablossa keep coming until the count ends, and does the mission still finish?
 R9. Co-op Kendal 17 / Regnier 14: are your troops around level 35 now, and can the stalks be destroyed as normal?
 R1. Play Invasion with the Randomiser on (IceStorm and Ruin). Does it get past wave 5 without crashing?
