@@ -1,8 +1,14 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 27** (everyone in a game must be on v1.5.1 Test 27)
+**REQUIRED TESTS FOR v1.5.1 TEST 28** (everyone in a game must be on v1.5.1 Test 28)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 27:
+New in v1.5.1 Test 28 (Roguelike Hero):
+- The hero's Scout is no longer given as a Reinforcement. It was being switched on as if it were a held-back troop, which is why it appeared off the map.
+- Reinforcements now arrive at the same level as your hero (including "+3 levels" cards and your upgrades), not at level 1.
+- Your hero's SP maximum now goes up as the hero levels during the waves (it stayed where it started before).
+- This should also stop Orc Axemen standing still: they brace when enemy cavalry is close, and the Scout parked off the map near their entry point kept them braced.
+
+From Test 27:
 - Co-op: Curatio and other healing spells now heal every troop fully. A big cast (lots of troops in reach) used to overflow the turn's orders, so some heals - and sometimes other orders that turn - were lost on both PCs, leaving troops stuck at 70-80% health.
 
 From Test 26:
@@ -49,6 +55,7 @@ Bersia Map Forge (from Test 21):
 From Test 20 (not released on its own):
 - Multiplayer and custom army files are saved more safely: the game writes a new copy first and only then swaps it in, keeping the previous one as a .bak. If an army file is broken, the .bak is loaded instead, and a file that could not be read is never saved over with empty armies.
 
+R13. Roguelike Hero: pick Reinforcement cards a few waves in. Do the new troops arrive at your hero's level, with no Scout? Does your SP bar get bigger as you level? Do the Orc Axemen keep coming at you? If any troops stand still, send KUF_netlog.txt.
 R12. Co-op: cast Curatio with many troops in reach (e.g. Ellen 2). Do all troops heal back to full?
 R11. Co-op as player 2: fight an enemy officer together with player 1. Does player 2 keep seeing its red HP bar?
 R10. Unlock an achievement in a battle. Does the pop-up show without a crash?
