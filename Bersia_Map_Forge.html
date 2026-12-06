@@ -478,6 +478,13 @@ function rng(s) { let x = s >>> 0; return () => { x = (Math.imul(x, 1103515245) 
    ground within 1 300 units of them stays in the mesh, with extra points. Returns null when nothing is blocked and there are
    no walls or gates (no file: troops go anywhere, as before). --- */
 const NAV_WALLS = new Set([401, 402, 403, 424, 425, 426, 429, 430, 431, 433, 434]);
+/* USER 2026-12-05 deep dive (Nokinsu: troops stuck at the castle's broken walls, going left and right). Only the intact walls
+   (prop class 7, K2CastleWall: 401 425 430 434) and gates (class 8, K2CastleGate: 403 424 429 433) take the navigation mesh
+   away round themselves when the battle starts (TerrainSpatial_RemoveItemsInRadius 0x595BF0: every nav triangle whose centre
+   is within 1200 of the prop) and give it back when they collapse / open (K2World::RebuildNavMeshInArea 0x595A70). The broken
+   walls 402 426 431 are plain props (class 28) and never do. So only round intact walls and gates may the mesh cross Block
+   (to let troops through the breach later), and only where the game takes it away again at the start. */
+const NAV_CUT = new Set([401, 403, 424, 425, 429, 430, 433, 434]), NAV_CUT_R = 1200, NAV_PROT_R = 1000;
 const DelaunayLib = typeof Delaunator !== 'undefined' ? Delaunator : (typeof require !== 'undefined' ? require('./delaunator.js') : null);
 function buildNav(m, opt) {
   opt = opt || {};
@@ -486,8 +493,11 @@ function buildNav(m, opt) {
   if (!any) return null;
   const cw = m.W * CELL / aw, chh = m.H * CELL / ah;
   const walk = new Uint8Array(N), prot = new Uint8Array(N), protR = new Uint8Array(N), ring = opt.ring == null ? 3 : opt.ring;
+  const cuts = m.props.filter(p => NAV_CUT.has(p.id));
+  /* round every castle wall, gate or broken wall the 3-cell margin below shrinks to 1 cell, so the gaps in a castle's walls stay
+     open passages (Nokinsu's broken-wall gap is about 4 cells wide); only intact walls and gates also open their Block (prot) */
   for (const p of m.props) if (NAV_WALLS.has(p.id)) {
-    const R = 1300 + ring * cw, R0 = 1300, c0 = Math.max(0, Math.floor((p.x - R) / cw)), c1 = Math.min(aw - 1, Math.floor((p.x + R) / cw)), r0 = Math.max(0, Math.floor((p.y - R) / chh)), r1 = Math.min(ah - 1, Math.floor((p.y + R) / chh));
+    const cut = NAV_CUT.has(p.id), R = (cut ? NAV_PROT_R : 1300) + ring * cw, R0 = cut ? NAV_PROT_R : -1, c0 = Math.max(0, Math.floor((p.x - R) / cw)), c1 = Math.min(aw - 1, Math.floor((p.x + R) / cw)), r0 = Math.max(0, Math.floor((p.y - R) / chh)), r1 = Math.min(ah - 1, Math.floor((p.y + R) / chh));
     for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) { const dx = (c + 0.5) * cw - p.x, dy = (r + 0.5) * chh - p.y; const d2 = dx * dx + dy * dy; if (d2 <= R * R) protR[r * aw + c] = 1; if (d2 <= R0 * R0) prot[r * aw + c] = 1; }
   }
   for (let i = 0; i < N; i++) walk[i] = (!(attr[i] & 0x40) || prot[i]) ? 1 : 0;
@@ -501,7 +511,7 @@ function buildNav(m, opt) {
     for (let i = 0; i < N; i++) if ((attr[i] & 0x60) === 0x60) { d[i] = 0; q[t++] = i; }
     while (h < t) { const i = q[h++], c = i % aw, r = (i - c) / aw; if (d[i] >= ring) continue;
       for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) { const C = c + dc, R = r + dr; if (C < 0 || R < 0 || C >= aw || R >= ah) continue; const j = R * aw + C; if (d[j] < 0) { d[j] = d[i] + 1; q[t++] = j; } } }
-    for (let i = 0; i < N; i++) if (d[i] > 0 && !protR[i]) walk[i] = 0;
+    for (let i = 0; i < N; i++) if (d[i] > 0 && (!protR[i] || d[i] <= 1)) walk[i] = 0;
   }
   /* where open ground touches only at a corner across a blocked line ([open, blocked / blocked, open]), close one of the
      two open cells, so a line painted diagonally stays a wall */
@@ -577,10 +587,26 @@ function buildNav(m, opt) {
     if (!added) break;
   }
   const vid = new Int32Array(P.length / 2).fill(-1), V = [], T = [];
+  /* a triangle over Block that only the wall / gate exception made walkable must be one the game removes at the start
+     (centre within 1200 of that wall or gate), else troops would be routed over solid ground for the whole battle */
+  const overProt = (a, b, c) => {
+    const ax = P[2 * a], ay = P[2 * a + 1], bx = P[2 * b], by = P[2 * b + 1], cx = P[2 * c], cy = P[2 * c + 1];
+    const c0 = Math.max(0, Math.floor(Math.min(ax, bx, cx))), c1 = Math.min(aw - 1, Math.floor(Math.max(ax, bx, cx))), r0 = Math.max(0, Math.floor(Math.min(ay, by, cy))), r1 = Math.min(ah - 1, Math.floor(Math.max(ay, by, cy)));
+    let hit = false;
+    for (let r = r0; r <= r1 && !hit; r++) for (let cc = c0; cc <= c1 && !hit; cc++) {
+      const i = r * aw + cc; if (!prot[i] || !(attr[i] & 0x40)) continue;
+      const px = cc + 0.5, py = r + 0.5, s1 = (bx - ax) * (py - ay) - (by - ay) * (px - ax), s2 = (cx - bx) * (py - by) - (cy - by) * (px - bx), s3 = (ax - cx) * (py - cy) - (ay - cy) * (px - cx);
+      if ((s1 >= 0 && s2 >= 0 && s3 >= 0) || (s1 <= 0 && s2 <= 0 && s3 <= 0)) hit = true;
+    }
+    if (!hit) return false;
+    const mx = (ax + bx + cx) / 3 * cw, my = (ay + by + cy) / 3 * chh;
+    return !cuts.some(p => Math.hypot(p.x - mx, p.y - my) < NAV_CUT_R - 50);
+  };
   for (let t = 0; t < keepT.length; t += 3) {
     const a = keepT[t], b = keepT[t + 1], c = keepT[t + 2];
     const ar = (P[2 * b] - P[2 * a]) * (P[2 * c + 1] - P[2 * a + 1]) - (P[2 * b + 1] - P[2 * a + 1]) * (P[2 * c] - P[2 * a]);
     if (Math.abs(ar) < 1e-6) continue;
+    if (cuts.length && overProt(a, b, c)) continue;
     const ids = (ar > 0 ? [a, b, c] : [a, c, b]).map(i => { if (vid[i] < 0) { vid[i] = V.length; V.push([P[2 * i] * cw, P[2 * i + 1] * chh]); } return vid[i]; });
     T.push(ids);
   }
@@ -2426,7 +2452,8 @@ const kindText = t => jobName(t.job) + ' · ' + t.w * t.d + ' soldiers' + (WORKJ
 function kindGroups() {   /* one option group per colour of the key: "New troop: Bows", ... values k:<job> */
   return JOBCAT.map(([cat]) => {
     const g = el('optgroup', { label: 'New troop: ' + cat });
-    for (const [j, t] of [...KINDS].filter(([j]) => jobCat(j)[0] === cat).sort((a, b) => jobName(a[0]).localeCompare(jobName(b[0])))) g.append(el('option', { value: 'k:' + j, text: kindText(t) }));
+    /* Orc Sapper (28) left out: one crashed both PCs in an Invasion map that never had them (2026-12-04 dump, Randomiser) */
+    for (const [j, t] of [...KINDS].filter(([j]) => j !== 28 && jobCat(j)[0] === cat).sort((a, b) => jobName(a[0]).localeCompare(jobName(b[0])))) g.append(el('option', { value: 'k:' + j, text: kindText(t) }));
     return g;
   }).filter(g => g.children.length);
 }

@@ -1,8 +1,15 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 21** (everyone in a game must be on v1.5.1 Test 21)
+**REQUIRED TESTS FOR v1.5.1 TEST 22** (everyone in a game must be on v1.5.1 Test 22)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 21:
+New in v1.5.1 Test 22:
+- Fixed two crashes when a player has no troop on the field (the game now carries on instead of closing).
+
+Bersia Map Forge (updated):
+- Fixed troops getting stuck at broken castle walls, walking left and right. Map Forge laid the troops' route map over Block next to broken walls, so troops were sent into ground they can't cross. The route map now stays off Block there, and gaps in castle walls stay open as passages. Re-export your map to get the fix.
+- Orc Sappers are no longer offered as a new troop.
+
+From Test 21:
 - Fixed a crash in Invasion with the Randomiser on (both players crashed at wave 5 on IceStorm). The Randomiser could turn an enemy troop into Orc Sappers, which crashed on a map that never had them. Orc Sappers are no longer picked (Sappers and PyroTechs were already left out). Sappers that a map places itself, like Ruin's, are not affected.
 - Randomiser: enemy troops a map has on the field from the start without a wave now become troops that hold a spot (archers, mortars, ballistas, catapults, scorpions, Encablossa Spitters). IceStorm and Ruin have none, so nothing changes there. The golems and wraiths that stood still are still being looked into: if it happens again, please send KUF_netlog.txt (it now lists elementals with their position).
 - Randomiser: troops that change kind now also take the new kind's race, so elementals, orcs, undead and so on walk, heal and get targeted like they should.
@@ -10,7 +17,7 @@ New in v1.5.1 Test 21:
 - Custom maps: when a player downloads the host's custom map, the minimap picture now comes with it (it was white before).
 - KUF_netlog.txt now also lists elementals and sapper troops that are standing around, with where they are.
 
-Bersia Map Forge (updated):
+Bersia Map Forge (from Test 21):
 - Waves can be made from scratch without borrowing from other maps. "+ troop" → "New troop" lists every troop kind of the game, sorted into Bows, Foot, Horse, Air, Siege & support and Monsters & elementals - including Battaloons, PyroTechs, the dark elementals and the Dwarf, Elf Warrior, Dark Elf Guard, Lich and Ogre.
 - "Start the waves from scratch" clears every wave group and its troops and leaves one empty group for wave 1.
 - "Turn it into…" also lists every kind, and a troop keeps the place it arrives at when you change its kind.
@@ -25,6 +32,7 @@ R3. Join a game on a custom map you don't have. Does the minimap show after the 
 R4. Close the game after an online battle. Does it close without a crash?
 R5. Do your armies save and load as before? Does it stay in sync with two or more players? If not, send KUF_netlog.txt from ALL players.
 R6. Map Forge: start an Invasion map's waves from scratch with New troop kinds and play it. Do all the kinds show up and fight?
+R7. Custom maps with castle walls (re-exported with the new Map Forge): do troops get through the gaps in broken walls without getting stuck?
 
 From Test 19:
 - Enemy troops no longer spin on the spot near walls. The enemy AI never sends a troop straight to its target: every fraction of a second it orders a short move along the straight line towards it. With a wall in between, that point lands behind or inside the wall, and the troop was sent to this side, then the far side, then this side again. Now, when a wall is in the way, the troop is sent to its real target and finds its way round. On open ground nothing changes.
