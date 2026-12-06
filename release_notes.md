@@ -1,8 +1,11 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 25** (everyone in a game must be on v1.5.1 Test 25)
+**REQUIRED TESTS FOR v1.5.1 TEST 26** (everyone in a game must be on v1.5.1 Test 26)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 25:
+New in v1.5.1 Test 26:
+- Fixed the second crash when an achievement is unlocked during a battle (e.g. "Unbreakable Wall" at wave 17 on Ruin). Test 24 fixed the pop-up's picture; this fixes its text. The same pop-up is used for every achievement.
+
+From Test 25:
 - Co-op: player 2 now sees an enemy officer's red HP bar while fighting it, also after player 1's hero joins the fight (it used to disappear for player 2).
 
 Launcher 1.0.6:
