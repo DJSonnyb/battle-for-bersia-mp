@@ -1,8 +1,14 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 24** (everyone in a game must be on v1.5.1 Test 24)
+**REQUIRED TESTS FOR v1.5.1 TEST 25** (everyone in a game must be on v1.5.1 Test 25)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 24:
+New in v1.5.1 Test 25:
+- Co-op: player 2 now sees an enemy officer's red HP bar while fighting it, also after player 1's hero joins the fight (it used to disappear for player 2).
+
+Launcher 1.0.6:
+- Fixed "Launcher 1.0.5 available - click to update" showing again and again. Update once more to 1.0.6 and it goes away.
+
+From Test 24:
 - Fixed a crash for every player when an achievement was unlocked during a battle (e.g. "Hold the Line" in Invasion). The achievement pop-up now shows without crashing.
 
 From Test 23:
@@ -37,6 +43,7 @@ Bersia Map Forge (from Test 21):
 From Test 20 (not released on its own):
 - Multiplayer and custom army files are saved more safely: the game writes a new copy first and only then swaps it in, keeping the previous one as a .bak. If an army file is broken, the .bak is loaded instead, and a file that could not be read is never saved over with empty armies.
 
+R11. Co-op as player 2: fight an enemy officer together with player 1. Does player 2 keep seeing its red HP bar?
 R10. Unlock an achievement in a battle. Does the pop-up show without a crash?
 R8. Co-op Kendal 14: do the Encablossa keep coming until the count ends, and does the mission still finish?
 R9. Co-op Kendal 17 / Regnier 14: are your troops around level 35 now, and can the stalks be destroyed as normal?
