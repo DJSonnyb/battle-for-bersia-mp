@@ -1,8 +1,11 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 26** (everyone in a game must be on v1.5.1 Test 26)
+**REQUIRED TESTS FOR v1.5.1 TEST 27** (everyone in a game must be on v1.5.1 Test 27)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 26:
+New in v1.5.1 Test 27:
+- Co-op: Curatio and other healing spells now heal every troop fully. A big cast (lots of troops in reach) used to overflow the turn's orders, so some heals - and sometimes other orders that turn - were lost on both PCs, leaving troops stuck at 70-80% health.
+
+From Test 26:
 - Fixed the second crash when an achievement is unlocked during a battle (e.g. "Unbreakable Wall" at wave 17 on Ruin). Test 24 fixed the pop-up's picture; this fixes its text. The same pop-up is used for every achievement.
 
 From Test 25:
@@ -46,6 +49,7 @@ Bersia Map Forge (from Test 21):
 From Test 20 (not released on its own):
 - Multiplayer and custom army files are saved more safely: the game writes a new copy first and only then swaps it in, keeping the previous one as a .bak. If an army file is broken, the .bak is loaded instead, and a file that could not be read is never saved over with empty armies.
 
+R12. Co-op: cast Curatio with many troops in reach (e.g. Ellen 2). Do all troops heal back to full?
 R11. Co-op as player 2: fight an enemy officer together with player 1. Does player 2 keep seeing its red HP bar?
 R10. Unlock an achievement in a battle. Does the pop-up show without a crash?
 R8. Co-op Kendal 14: do the Encablossa keep coming until the count ends, and does the mission still finish?
