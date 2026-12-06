@@ -1088,11 +1088,18 @@ const TROOPKINDS = {
   60: 'T2dyZQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////8AAIC/AACAvwAAAD//////AAAAAAAAgL8AAIC/AAAAAAAAAAAAAQAA/////wD//wH/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAAAP8A/wH//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wD/Af////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8aAAAABQAAAAIAAAD///////////////////////////////////////////////88AAAAAAAAAAAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8=',
 };
 
+/* Bersia Map Forge: the AI order lists of the game's Invasion AI file (Data\AI\AI2_Ruin.txt), as parseAI reads them, so the Waves page can offer
+   every AI number of an Invasion map without the file being opened. Made from the game's own file - do not edit. */
+const BUILTIN_AI = { 'ai2_ruin.txt': {"1":{"name":"일반보병","sum":"engage mercifully3, engage, engage scouter"},"2":{"name":"일반궁병","sum":"engage mercifully3, engage, engage scouter"},"3":{"name":"스톰라이더/와이번","sum":"engage smart, engage"},"4":{"name":"버머윙/디리저블","sum":"engage smart, engage"},"5":{"name":"전갈_� 웨이브","sum":"use ability, engage; uses shockwave"},"6":{"name":"창병/도끼","sum":"stop and defense, engage, engage mercifully3"},"7":{"name":"발리스타","sum":"engage"},"8":{"name":"발석차","sum":"engage"},"9":{"name":"포병","sum":"engage mercifully3, engage, engage scouter"},"10":{"name":"궁병_파이어","sum":"use ability, engage mercifully3, engage; uses f meteor"},"11":{"name":"스웜프맘모스","sum":"follow, engage"},"12":{"name":"궁병_엘부,환영","sum":"use ability, use ability on me, engage mercifully3; uses e tree heal, elemental boost"},"13":{"name":"포병_힐","sum":"use ability, engage mercifully3, engage; uses h curatio"},"14":{"name":"궁병_엘부,환영,메테오","sum":"use ability, use ability on me, engage mercifully3; uses e tree heal, elemental boost"},"51":{"name":"보스1_궁기병, 미티어","sum":"use ability, engage, cavalry archer engage; uses f meteor"},"52":{"name":"보스2_궁기병, 블리자드","sum":"use ability, engage, cavalry archer engage; uses l changing weather"},"53":{"name":"보스3_궁기병, 라이트닝","sum":"use ability, engage, cavalry archer engage; uses i blizzard"},"54":{"name":"보스1_기병","sum":"engage, cavalry charge, engage scouter"},"55":{"name":"보스2_기병_화내기","sum":"use ability on me, engage, cavalry charge; uses enrage heal"},"56":{"name":"보스3_궁기병, 블리자드","sum":"use ability, engage, cavalry archer engage; uses l changing weather"}} };
+
 /* ===== Bersia Map Forge app ===== */
 const $ = id => document.getElementById(id);
 const BASE_COL = [[196,170,120],[96,132,62],[66,92,52],[112,92,64],[222,230,236],[120,56,60],[110,140,90],[70,104,58],[90,52,40]];
 const PLAYER_COL = ['#e8c35a','#5aa9e8','#7bd389','#d98ae0','#e8735a','#9ad0d0','#c9b38a','#b0b0b0'];
 const PTYPE = ['unused','human','human','enemy AI','allied AI','neutral AI'];
+/* the side's label by its team, not only its kind: a computer player on player 1's team is on the players' side (IceStorm's
+   player 4 is "enemy AI" by kind but fights with the players) */
+const sideLabel = (p, pt) => { const H = S.stg && S.stg.head; if (H && pt >= 3 && pt <= 5 && p !== 0 && H[16 + p] === H[16]) return 'computer, your side'; return PTYPE[pt] || 'unknown'; };
 
 /* ---------- state ---------- */
 const S = {
@@ -1564,7 +1571,7 @@ function selInfo() {
   const s = S.sel, d = document.createElement('dl'); d.className = 'kv';
   if (s.type === 'troop') {
     const t = s.obj, pt = S.stg.playerType[t.player] || 0;
-    d.innerHTML = `<dt>Troop</dt><dd>${esc(t.name) || '#' + t.idx}</dd><dt>Side</dt><dd>Player ${t.player + 1} (${PTYPE[pt] || '?'})</dd><dt>At start</dt><dd>${t.start ? 'yes' : 'no, arrives later'}</dd><dt>Position</dt><dd>${(t.x / 100).toFixed(1)} m, ${(t.y / 100).toFixed(1)} m</dd><dt>Facing</dt><dd>${['east','north-east','north','north-west','west','south-west','south','south-east'][t.dir & 7]}</dd>`;
+    d.innerHTML = `<dt>Troop</dt><dd>${esc(t.name) || '#' + t.idx}</dd><dt>Side</dt><dd>Player ${t.player + 1} (${sideLabel(t.player, pt)})</dd><dt>At start</dt><dd>${t.start ? 'yes' : 'no, arrives later'}</dd><dt>Position</dt><dd>${(t.x / 100).toFixed(1)} m, ${(t.y / 100).toFixed(1)} m</dd><dt>Facing</dt><dd>${['east','north-east','north','north-west','west','south-west','south','south-east'][t.dir & 7]}</dd>`;
   } else {
     const a = s.obj;
     d.innerHTML = `<dt>Area</dt><dd>A${a.id} ${esc(a.name)}</dd><dt>West–east</dt><dd>${(Math.min(a.l, a.r) / 100).toFixed(1)}–${(Math.max(a.l, a.r) / 100).toFixed(1)} m</dd><dt>South–north</dt><dd>${(Math.min(a.t, a.b) / 100).toFixed(1)}–${(Math.max(a.t, a.b) / 100).toFixed(1)} m</dd>`;
@@ -1618,7 +1625,7 @@ function buildTroopList() {
   for (const [p, ts] of [...byP.entries()].sort((a, b) => a[0] - b[0])) {
     const now = ts.filter(t => t.start).length, pt = s.playerType[p] || 0;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'item';
-    b.title = 'Click to find this side on the map. "later" = troops that are not on the field at the start (waves or reinforcements).'; b.innerHTML = `<span class="dot" style="background:${PLAYER_COL[p] || '#fff'}"></span><span class="t">Player ${p + 1} · ${PTYPE[pt] || 'unknown'}</span><span class="n">${ts.length - now ? now + ' + ' + (ts.length - now) + ' later' : now + ' troops'}</span>`;
+    b.title = 'Click to find this side on the map. "later" = troops that are not on the field at the start (waves or reinforcements).'; b.innerHTML = `<span class="dot" style="background:${PLAYER_COL[p] || '#fff'}"></span><span class="t">Player ${p + 1} · ${sideLabel(p, pt)}</span><span class="n">${ts.length - now ? now + ' + ' + (ts.length - now) + ' later' : now + ' troops'}</span>`;
     b.onclick = () => { const t = ts.find(x => x.start) || ts[0]; selectObj({ type: 'troop', obj: t }); centerOn(t.x, t.y); };
     list.append(b);
   }
@@ -2168,7 +2175,7 @@ async function openFiles(files) {
       const s = parseStg(await fs.arrayBuffer());
       const maxX = Math.max(...s.troops.map(t => t.x), ...s.rects.map(r => Math.max(r.l, r.r)), 0);
       if (maxX > S.m.W * CELL + 1) toast('This stage file was made for a bigger map than the open one: some troops lie outside it.', 7000);
-      S.stg = s; S.stgOrig = new Uint8Array(await fs.arrayBuffer()); S.stgCrc = crc32(S.stgOrig); S.stgName = fs.name;
+      S.stg = s; S.stgOrig = new Uint8Array(await fs.arrayBuffer()); S.stgCrc = crc32(S.stgOrig); S.stgName = fs.name; S.waveSide = null; S.aiSeen = [];
       if (!fj && S.pendStage) {   /* a project opened earlier is still waiting for this stage file */
         if (S.pendStage.crc === S.stgCrc) { S.stg = parseStg(patchBytes(S.stgOrig, S.pendStage.ops)); S.pendStage = null; stageNote = 'The project\'s troop, area and wave changes are back.'; }
         else stageNote = 'This is not the stage file the project was made from (' + (S.pendStage.file || 'the original .stg') + '), so the project\'s troop, area and wave changes are still missing.';
@@ -2474,6 +2481,13 @@ function wavePlayer(w) {
   const c = new Map();
   for (const l of w.lines) for (const id of lineGet(l).troops) { const t = S.stg.troops.find(x => x.id === id); if (t) c.set(t.player, (c.get(t.player) || 0) + 1); }
   if (c.size) return [...c.entries()].sort((a, b) => b[1] - a[1])[0][0];
+  if (S.waveSide != null) return S.waveSide;                          /* the side the groups had before "from scratch" */
+  /* no troops in any group: the computer player NOT on player 1's team (an allied computer player, like IceStorm's player 4,
+     would make the waves friendly - Maskullking 2026-12-06), the one with most troops if there are several */
+  const H = S.stg.head, team = o => H[16 + o], comp = o => H[8 + o] >= 3 && H[8 + o] <= 5;
+  const n = o => S.stg.troops.filter(t => t.player === o).length;
+  const foes = [0, 1, 2, 3, 4, 5, 6, 7].filter(o => comp(o) && team(o) !== team(0)).sort((a, b) => n(b) - n(a));
+  if (foes.length) return foes[0];
   const p = S.stg.playerType.findIndex(x => x === 3); return p < 0 ? 1 : p;
 }
 function newWaveTroop(src, w) {
@@ -2588,11 +2602,23 @@ function buildWaves() {
   if (warn.length) { const wc = el('div', { class: 'wv-card wv-warn' }, el('h3', { text: 'Check these' })); const ul = el('ul'); for (const x of warn.slice(0, 12)) ul.append(el('li', { text: x })); if (warn.length > 12) ul.append(el('li', { text: `…and ${warn.length - 12} more.` })); wc.append(ul); box.append(wc); }
 
   /* groups */
-  const aiIds = [...new Set([...lines.map(x => x.ai), ...Object.keys(S.ai).map(Number)])].sort((a, b) => a - b);
-  const aiLabel = id => S.ai[id] ? `${id} · ${S.ai[id].sum}` : `AI ${id}`;
+  /* AI numbers on offer: the ones the groups use (and used before "from scratch"), the AI file opened with "Explain the AI
+     numbers…", else the game's own Invasion AI file when the map uses it (AI2_Ruin.txt, built in) */
+  const aiFile = (() => { let e = 0x1A0; while (e < 0x1C8 && S.stg.head[e]) e++; return String.fromCharCode(...S.stg.head.slice(0x1A0, e)).toLowerCase(); })();
+  const aiDefs = Object.keys(S.ai).length ? S.ai : (typeof BUILTIN_AI === 'object' && BUILTIN_AI[aiFile]) || {};
+  const aiIds = [...new Set([...lines.map(x => x.ai), ...(S.aiSeen || []), ...Object.keys(aiDefs).map(Number)])].sort((a, b) => a - b);
+  const aiLabel = id => aiDefs[id] ? `${id} · ${aiDefs[id].sum}` : `AI ${id}`;
   const enemy = S.stg.troops.filter(t => (S.stg.playerType[t.player] || 0) === 3);
   const lc = el('div', { class: 'wv-card' }, el('h3', { text: S.waveFilter ? `Groups in wave ${S.waveFilter}` : 'Wave groups' }),
     el('p', { class: 'note', text: 'One row = one group of troops that attacks in every wave from its first to its last, at its level and with its AI orders.' + (Object.keys(S.ai).length ? '' : ' AI orders: if unsure, keep the number the group already has. "Explain the AI numbers…" (top) shows what each number does.') }), legend());
+  { /* troops in the groups that belong to a player on player 1's team would fight for the players (made with the first
+       "from scratch" Map Forge, Maskullking 2026-12-06): offer to hand them to the enemy */
+    const H = S.stg.head, friend = o => H[16 + o] === H[16];
+    const bad = S.stg.troops.filter(t => friend(t.player) && lines.some(x => x.troops.includes(t.id)));
+    const foe = (() => { const n = o => S.stg.troops.filter(t => t.player === o).length; return [0, 1, 2, 3, 4, 5, 6, 7].filter(o => H[8 + o] >= 3 && H[8 + o] <= 5 && !friend(o)).sort((a, b) => n(b) - n(a))[0]; })();
+    if (bad.length && foe != null) lc.append(el('div', { class: 'row wv-warn' }, el('span', { class: 'note', text: `${bad.length} troop${bad.length > 1 ? 's' : ''} in the groups belong${bad.length > 1 ? '' : 's'} to player ${bad[0].player + 1}, on your side, so ${bad.length > 1 ? 'they' : 'it'} would fight for you.` }),
+      el('button', { type: 'button', class: 'btn', id: 'wvSide', text: `Make them enemies (player ${foe + 1})`, onclick: () => { pushUndo(); for (const t of bad) { t.raw[0x24] = foe; refreshTroop(t); } S.waveSide = foe; buildWaves(); buildTroopList(); needDraw = true; toast(`${bad.length} troops moved to player ${foe + 1}.`); } })));
+  }
   const tbl = el('div', { class: 'wv-table', role: 'table' });
   tbl.append(el('div', { class: 'wv-row wv-th', role: 'row' }, ...['Waves (first – last)', 'Level', 'AI orders · arrives at', 'Troops', ''].map(h => el('span', { role: 'columnheader', text: h }))));
   lines.forEach((x, li) => {
@@ -2657,6 +2683,7 @@ function buildWaves() {
     toast(`Added an empty group for wave ${n}. Add troops to it with + troop.`);
   } }), lines.length ? el('button', { type: 'button', class: 'btn', id: 'wvFresh', text: 'Start the waves from scratch', title: 'Remove every group and the enemy troops in them, then fill the empty group for wave 1 with + troop', onclick: () => {
     pushUndo();
+    S.waveSide = wavePlayer(w); S.aiSeen = [...new Set([...(S.aiSeen || []), ...lines.map(x => x.ai)])];
     const enemyIds = new Set(enemy.map(t => t.id)), inGroups = new Set(lines.flatMap(x => x.troops)), keep = lines[0];
     for (const x of lines.slice(1)) removeWaveLine(w, x.l);
     lineSet(keep.l, { troops: [], from: 1, to: 1, level: keep.level || 1 });

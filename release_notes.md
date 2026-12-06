@@ -8,6 +8,9 @@ New in v1.5.1 Test 22:
 Bersia Map Forge (updated):
 - Fixed troops getting stuck at broken castle walls, walking left and right. Map Forge laid the troops' route map over Block next to broken walls, so troops were sent into ground they can't cross. The route map now stays off Block there, and gaps in castle walls stay open as passages. Re-export your map to get the fix.
 - Orc Sappers are no longer offered as a new troop.
+- Fixed "Start the waves from scratch" making the new troops fight for the players on maps with an allied computer player (like IceStorm). New troops now always go to the enemy. Maps already made this way show a "Make them enemies" button on the Waves page.
+- Every AI number of an Invasion map (1-14 and 51-56) can now be picked for a group, with a short description, without opening the AI file.
+- The sides list now shows a computer player on your team as "computer, your side" instead of "enemy AI".
 
 From Test 21:
 - Fixed a crash in Invasion with the Randomiser on (both players crashed at wave 5 on IceStorm). The Randomiser could turn an enemy troop into Orc Sappers, which crashed on a map that never had them. Orc Sappers are no longer picked (Sappers and PyroTechs were already left out). Sappers that a map places itself, like Ruin's, are not affected.
