@@ -1,8 +1,21 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 35** (everyone in a game must be on v1.5.1 Test 35)
+**REQUIRED TESTS FOR v1.5.1 TEST 36** (everyone in a game must be on v1.5.1 Test 36)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 35:
+New in v1.5.1 Test 36 - story maps:
+- Custom maps can now have their own story lines. Map makers write them in Bersia Map Forge (below), and they are saved inside the map, so everyone who downloads the map gets them. They show in the game's normal message box with a character portrait, for long enough to read. They have no voice.
+- Dialogue stays in step on every PC in all online battles, not only in co-op. The host's PC decides when each line is over, so a story map's next events happen at the same moment for everyone.
+- Play story maps in **Invasion** mode (all players together against the computer). A map's own "Mission complete" or "Mission failed" ends the battle with a win or a loss for everyone; otherwise it ends when one side is wiped out, as usual.
+- Please test: a story line showing and staying long enough to read, and dialogue with 2 or 3 players without desyncs. If it desyncs, send the netlogs from EVERY PC.
+
+Bersia Map Forge (updated, thanks Nokinsu for the wish list):
+- New **Triggers** page (button next to Waves) for dialogue, reinforcements, ambushes and your own win or lose rules, on any map. A trigger waits until all its conditions are true, then runs its actions in order. There are 51 conditions and 121 actions. Ones that would play differently on each PC online (camera scenes, "selected troop", cut-scene skipping) are not offered. Start from a template: opening words, reinforcements arrive, ambush, win when the boss falls, win when every enemy is beaten, hold out for 10 minutes, reach the goal, lose if a protected troop falls, story step counter. Type story lines right under "Character says a line". Story lines need Test 36 or later on every PC.
+- Spawn areas: every corner of every area can be dragged to resize it, without selecting the area first, and corners now win over a troop standing close by.
+- New **Grass** tool: paints grass, reeds and small bushes, like the tree tool. They don't hide troops, but fire spreads through them. Tick "Remove grass instead" to paint it away.
+- "+ troop" in Waves now opens a search panel with categories, instead of one long list.
+- Props can float or stand on other props: "Above ground" when placing a prop, "Stack on the prop already there" (needs Game look), and an "Above ground" box (or Page Up / Page Down) for selected props. Heights are kept when you reshape the ground.
+
+From Test 35:
 - Invasion: the battle now ends once every player has been beaten. Before, a beaten hero could still count as "fighting", so everyone was left watching until someone quit.
 - Roguelike Hero: reinforcements now level up with every wave. They arrived at the right level but then stayed there (e.g. a Dark Elf Archer still level 1 at wave 8).
 - Randomiser: a fresh roll every wave. Ruin and IceStorm bring the same troop back over several waves (e.g. waves 2-7), so whatever it became stayed for all of them - like a Swamp Mammoth turning up every wave. Each wave now gets its own copy of that troop with its own random kind. The battle has more troops to load, so tell us if loading or the frame rate gets worse.

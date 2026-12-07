@@ -108,11 +108,56 @@ dialog form { display: grid; gap: 10px; }
 .wv-chip button { border: 0; background: none; cursor: pointer; color: var(--dim); padding: 0 4px; font-size: 14px; line-height: 1; }
 .wv-chip button:hover { color: var(--crimson); }
 .wv-add { font-size: 12px; max-width: 150px; }
+.wv-addbtn { padding: 2px 10px; font-size: 12px; border-style: dashed; color: var(--bronze); }
+.tp-pop { position: fixed; z-index: 60; display: flex; flex-direction: column; gap: 8px; padding: 10px; background: var(--panel); border: 1px solid var(--bronze); border-radius: 8px; box-shadow: 0 12px 40px rgba(0,0,0,.55); }
+.tp-find { width: 100%; padding: 6px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: inherit; }
+.tp-body { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 8px; min-height: 0; flex: 1; overflow: hidden; }
+.tp-cats { display: flex; flex-direction: column; gap: 2px; overflow-y: auto; }
+.tp-cat { display: grid; grid-template-columns: 10px 1fr auto; gap: 7px; align-items: center; text-align: left; padding: 6px 8px; border-radius: 5px; border: 1px solid transparent; background: none; color: var(--dim); cursor: pointer; font: 13px/1.2 var(--ui); }
+.tp-cat:hover { background: var(--raised); color: var(--fg); }
+.tp-cat[aria-selected="true"] { background: var(--raised); color: var(--fg); border-color: var(--line); }
+.tp-dot { width: 10px; height: 10px; border-radius: 50%; }
+.tp-n { font: 11px var(--mono); color: var(--dim); }
+.tp-list { overflow-y: auto; min-height: 0; padding-right: 2px; }
+.tp-h { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--bronze); margin: 8px 0 4px; }
+.tp-h:first-child { margin-top: 0; }
+.tp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; }
+.tp-item { display: grid; gap: 1px; text-align: left; padding: 6px 8px 6px 10px; border-radius: 5px; border: 1px solid var(--line); border-left: 3px solid var(--c); background: var(--bg); color: var(--fg); cursor: pointer; font: 13px/1.25 var(--ui); }
+.tp-item:hover, .tp-item:focus-visible { border-color: var(--bronze); border-left-color: var(--c); background: var(--raised); }
+.tp-sub { font-size: 11px; color: var(--dim); }
+@media (max-width: 560px) { .tp-body { grid-template-columns: 1fr; } .tp-cats { flex-direction: row; flex-wrap: wrap; } }
 .wv-del { padding: 3px 8px; font-size: 12px; }
 #bWaves[aria-pressed="true"] { border-color: var(--bronze); color: var(--bronze); }
 .app.wv-open .rail { visibility: hidden; }
 .app.wv-open #secTool { display: none; }
-.app:not(.wv-open) #secWvHelp { display: none; }
+.app:not(.wv-open) #secWvHelp, .app.tr-open #secWvHelp, .app:not(.tr-open) #secTrHelp { display: none; }
+#bTrig[aria-pressed="true"] { border-color: var(--bronze); color: var(--bronze); }
+.tr-card { border: 1px solid var(--line); border-radius: 7px; background: var(--bg); padding: 8px 10px; display: grid; gap: 6px; min-width: 0; }
+.tr-card > summary { cursor: pointer; list-style-position: inside; }
+.tr-card[open] > summary { margin-bottom: 4px; }
+.tr-locked { opacity: .85; border-style: dashed; }
+.tr-sum { color: var(--dim); font-size: 12px; }
+.tr-head { flex-wrap: wrap; gap: 6px; }
+.tr-chk { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--dim); white-space: nowrap; }
+.tr-h { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--bronze); margin-top: 4px; }
+.tr-row { display: grid; grid-template-columns: 22px minmax(160px, 230px) minmax(0, 1fr) auto; gap: 6px 8px; align-items: start; padding: 5px 6px; border-radius: 5px; background: var(--panel); }
+.tr-row .tr-warn { grid-column: 2; color: #f0b36a; font-size: 11px; }
+.tr-n { color: var(--dim); font: 12px var(--mono); padding-top: 6px; }
+.tr-kind { text-align: left; white-space: normal; font-size: 13px; padding: 5px 8px; }
+.tr-ps { display: flex; flex-wrap: wrap; gap: 6px 10px; min-width: 0; }
+.tr-p { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; min-width: 0; }
+.tr-p select { max-width: 260px; font-size: 12px; }
+.tr-pl { color: var(--dim); }
+.tr-unit { color: var(--dim); font-size: 12px; }
+.tr-tools { display: flex; gap: 3px; }
+.tr-sm { padding: 2px 8px; font-size: 12px; }
+.tr-add { justify-self: start; border-style: dashed; color: var(--bronze); padding: 4px 10px; font-size: 12px; }
+.tr-line { grid-column: 2 / 4; width: 100%; min-width: 0; resize: vertical; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 5px; padding: 5px 7px; font: 13px/1.35 var(--ui); }
+.tr-lrow { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.tr-lrow .tr-line { flex: 1 1 320px; }
+.tr-tpl { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; }
+.tr-built > summary { cursor: pointer; color: var(--dim); margin: 6px 0; }
+@media (max-width: 760px) { .tr-row { grid-template-columns: 22px minmax(0, 1fr); } .tr-row .tr-ps, .tr-row .tr-tools, .tr-line { grid-column: 2; } }
 .wv-guide ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 13px; }
 .wv-guide summary { cursor: pointer; font-weight: 600; }
 .wv-chip { cursor: pointer; }
@@ -154,6 +199,7 @@ dialog form { display: grid; gap: 10px; }
     <button class="btn" id="b3d" type="button" aria-pressed="false" title="Fly over the map in 3D and edit it there with the same tools">3D view</button>
     <button class="btn" id="bLook" type="button" title="3D view: use the ground textures and prop models from your own game (pick your game's Data folder)">Game look…</button>
     <button class="btn" id="bWaves" type="button" aria-pressed="false" title="Invasion maps only: which enemy troops come in each wave">Waves</button>
+    <button class="btn" id="bTrig" type="button" aria-pressed="false" title="Story and triggers: what happens during the battle (dialogue, reinforcements, win and lose)">Triggers</button>
     <button class="btn" id="bUndo" type="button" title="Undo (Ctrl+Z)">Undo</button>
     <button class="btn" id="bRedo" type="button" title="Redo (Ctrl+Y)">Redo</button>
     <button class="btn" id="bProject" type="button" title="Save your work so you can carry on later (not playable - use Export for that)">Save project</button>
@@ -173,6 +219,10 @@ dialog form { display: grid; gap: 10px; }
         <div class="wv-top"><h2>Invasion waves</h2><div class="grow"></div><button class="btn" id="bAI" type="button" title="Optional: Data\AI\AI2_Ruin.txt from your game folder names what each AI number does">Explain the AI numbers…</button><button class="btn" id="bImp" type="button" title="Pick any other .stg file (e.g. a campaign mission in Data\Mission) to use its kinds of troops in your waves">Borrow troop types from another map…</button></div>
         <div id="wavesBody" class="wv-body"></div>
       </div>
+      <div class="waves" id="trigs" hidden>
+        <div class="wv-top"><h2>Story and triggers</h2></div>
+        <div id="trigBody" class="wv-body"></div>
+      </div>
       <div class="drop" id="drop" hidden>Drop the .map, .stg and .dds files here</div>
       <div class="hud"><span class="chip" id="hudPos">–</span><span class="chip" id="hudZoom">–</span><span class="chip" id="hud3d" hidden>Right-drag turn · Middle-drag move · Wheel zoom · WASD fly · Q/E turn · R/F tilt</span></div>
     </div>
@@ -184,6 +234,16 @@ dialog form { display: grid; gap: 10px; }
           <li>Each <b>group</b> is a row: its troops attack in every wave from its first to its last.</li>
           <li>Add troops with <b>+ troop</b>. Click a troop to find it in <b>Wave troops</b>, where you can change what it is.</li>
           <li>Troops arrive in one of the <b>spawn areas</b> at random, or always in the area you pick for their group (<b>Arrives:</b>). Drag the blue boxes on the map to move them.</li>
+          <li>Fix anything in the orange <b>Check these</b> box before you export.</li>
+        </ol>
+      </section>
+      <section id="secTrHelp" class="wv-guide">
+        <h2>Triggers - quick guide</h2>
+        <p class="note">The map tools are hidden while you edit triggers. Press <b>Back to the map</b> to use them again.</p>
+        <ol>
+          <li>A trigger waits until <b>all</b> its conditions are true, then runs its actions in order.</li>
+          <li>Start from a <b>template</b> (opening words, reinforcements, win when the boss falls...).</li>
+          <li>Type story lines right under "Character says a line".</li>
           <li>Fix anything in the orange <b>Check these</b> box before you export.</li>
         </ol>
       </section>
@@ -234,6 +294,7 @@ dialog form { display: grid; gap: 10px; }
       <li><b>3D view</b> (top bar) shows the map in 3D, and every tool works there too: paint, raise hills, plant trees, place props and drag troops right on the ground. Right-drag turns the camera, middle-drag moves it, the wheel zooms, and W A S D fly around (Q / E turn, R / F tilt). With <b>Prop</b>, you see the prop under the pointer before you place it, and Q / E turn it. Press <b>Game look…</b> and pick your game's <b>Data</b> folder to see the real ground textures, trees, rocks and walls (read from your own game files, nothing is uploaded; the editor remembers the folder for next time).</li>
       <li><b>Place the troops.</b> With <b>Select</b> (the top tool), drag a player's troops or a blue spawn area. Q and E turn the selected troop. Versus maps: choose the number of players under <b>Sides and spawn areas</b>.</li>
       <li><b>Invasion maps: set the waves.</b> Press <b>Waves</b> to choose which enemy troops come in each wave. The waves page has its own guide.</li>
+      <li><b>Story and events (any map).</b> Press <b>Triggers</b> for dialogue, reinforcements, ambushes and your own win or lose rules. Start from a template; the page has its own guide.</li>
       <li><b>Save project</b> keeps your work so you can carry on another day. It only holds your changes, so to reopen it, open the original .map, .stg and .dds from your game folder together with the project file (the troops, spawn areas and waves need the original .stg). You can also carry on from an exported map: open the .map, .stg and .dds from its zip.</li>
       <li><b>Export for the game</b> makes the playable map, a .zip. Unzip its <b>Data</b> folder into your Kingdom Under Fire: Heroes folder (next to Heroes.exe). It shows in the lobby as <b>Custom: name</b>. Players who join without it get it from the host automatically.</li>
     </ol>
@@ -294,6 +355,9 @@ function parseMap(buf) {
   const c2v = new DataView(raw[2].buffer), aw = c2v.getUint32(0, true), ah = c2v.getUint32(4, true);
   const attr = raw[2].slice(8, 8 + aw * ah);
   const grid = id => { if (!raw[id]) return null; const v = new DataView(raw[id].buffer); const w = v.getUint32(0, true), h = v.getUint32(4, true); return { w, h, data: raw[id].slice(8, 8 + w * h) }; };
+  /* 2026-12-07: a prop's height above (or below) the ground, kept when the editor re-grounds props; the game draws a prop at its
+     stored height (about 1 in 10 shipped props is off the ground), so props can float or stand on other props */
+  for (const p of props) { const d = Math.round(p.h - groundHeight({ W, H, heights }, p.x, p.y)); p.lift = Math.abs(d) > 10 ? d : 0; }
   return { order: dir.map(d => d.id), raw, tileset: name, W, H, tiles, heights, props, attr, aw, ah, open: grid(3), fuel: grid(5), river: parseRiver(raw[14]) };
 }
 
@@ -627,6 +691,7 @@ function buildNav(m, opt) {
 }
 
 /* ground height at a world point (two triangles per cell, rows north-first) */
+const propHeight = (m, p) => groundHeight(m, p.x, p.y) + (p.lift || 0);
 function groundHeight(m, x, y) {
   const W = m.W, H = m.H;
   let fx = x / CELL, fr = H - y / CELL;
@@ -684,7 +749,8 @@ function parseStg(buf) {
     return { t };
   };
   const vStart = p; need(4); const V = dv.getUint32(p, true); p += 4;
-  for (let i = 0; i < V; i++) { need(68); p += 68; value(); }
+  const varList = [];
+  for (let i = 0; i < V; i++) { need(68); const h = u8.slice(p, p + 68); p += 68; varList.push({ h, name: decName(h.subarray(0, 64)), id: new DataView(h.buffer).getInt32(64, true), v: value() }); }
   const vars = u8.slice(vStart, p);
   need(4); const G = dv.getUint32(p, true); p += 4;
   const groups = [];
@@ -700,12 +766,23 @@ function parseStg(buf) {
     }
     groups.push({ id: gid, triggers });
   }
-  const tail = u8.slice(p);
+  let tail = u8.slice(p), texts = [];
+  /* 2026-12-07: the map's own story lines, kept after the end of the stage data (the game's loader reads the sections in order
+     and never looks further). Footer: lines (NUL-terminated, Latin-1), u32 count, u32 bytes of the lines, "BFBT". Our patched
+     game shows line k as text id 60000 + k. */
+  if (tail.length >= 12 && String.fromCharCode(...tail.subarray(tail.length - 4)) === 'BFBT') {
+    const tv = new DataView(tail.buffer, tail.byteOffset, tail.length), cnt = tv.getUint32(tail.length - 12, true), len = tv.getUint32(tail.length - 8, true);
+    if (len + 12 <= tail.length && cnt <= 1000) {
+      const blk = tail.subarray(tail.length - 12 - len, tail.length - 12); let q = 0;
+      for (let k = 0; k < cnt && q < blk.length; k++) { let e = blk.indexOf(0, q); if (e < 0) e = blk.length; texts.push(String.fromCharCode(...blk.subarray(q, e))); q = e + 1; }
+      tail = tail.slice(0, tail.length - 12 - len);
+    }
+  }
   const str = o => { let s = ''; for (let i = 0; i < 64 && u8[o + i]; i++) s += String.fromCharCode(u8[o + i]); return s; };
   /* sky and lighting (stage header = the game's StageConfig after the 4-byte version: LIGHTSETNAME at +0x11C, SKYBOXNAME at +0x15C,
      64 bytes each; StageConfig_InitDefaults 0x516460). The sky model sits round the battlefield; the .set file holds the light, fog
      and colour of the scene. Both files are in every game install (Data), so a map only names them. */
-  return { head, troops, rects, vars, groups, tail, mapName: str(0x20), miniName: str(0x60), playerType: Array.from(u8.subarray(8, 16)), light: str(0x120), sky: str(0x160) };
+  return { head, troops, rects, vars, varList, texts, groups, tail, mapName: str(0x20), miniName: str(0x60), playerType: Array.from(u8.subarray(8, 16)), light: str(0x120), sky: str(0x160) };
 }
 const pInt = v => new DataView(v.b.buffer, v.b.byteOffset, 4).getInt32(0, true);
 const mkInt = n => { const b = new Uint8Array(4); new DataView(b.buffer).setInt32(0, n, true); return { t: 0, b }; };
@@ -732,18 +809,47 @@ function buildStg(s, mapName, miniName) {
     v.setFloat32(0x44, l, true); v.setFloat32(0x48, t, true); v.setFloat32(0x4c, rr, true); v.setFloat32(0x50, b, true);
     parts.push(r);
   }
-  parts.push(s.vars, u32(s.groups.length));
   const val = x => { parts.push(i32(x.t)); if (x.t === 2) { parts.push(u32(x.s.length), x.s); } else if (x.b) parts.push(x.b); };
+  if (s.varList) { parts.push(u32(s.varList.length)); for (const v of s.varList) { parts.push(v.h); val(v.v); } } else parts.push(s.vars);
+  parts.push(u32(s.groups.length));
   const callOut = c => { parts.push(i32(c.code), u32(c.params.length)); c.params.forEach(val); };
   for (const g of s.groups) {
     parts.push(i32(g.id), u32(g.triggers.length));
     for (const t of g.triggers) { parts.push(t.name, i32(t.id), u32(t.conds.length)); t.conds.forEach(callOut); parts.push(u32(t.acts.length)); t.acts.forEach(callOut); }
   }
   parts.push(s.tail);
+  if (s.texts && s.texts.length) {
+    const bytes = []; for (const t of s.texts) { for (let i = 0; i < t.length && i < 300; i++) { const c = t.charCodeAt(i); bytes.push(c < 256 ? c : 63); } bytes.push(0); }
+    parts.push(new Uint8Array(bytes), u32(s.texts.length), u32(bytes.length), new Uint8Array([66, 70, 66, 84]));
+  }
   const out = new Uint8Array(parts.reduce((n, x) => n + x.length, 0)); let o = 0;
   for (const x of parts) { out.set(x, o); o += x.length; }
   return out;
 }
+/* --- triggers (2026-12-07, Map Forge Triggers panel) --- */
+const TEXT_BASE = 60000;
+const mkFloat = x => { const b = new Uint8Array(4); new DataView(b.buffer).setFloat32(0, x, true); return { t: 1, b }; };
+const mkStr = str => { const s = new Uint8Array(str.length + 1); for (let i = 0; i < str.length; i++) s[i] = str.charCodeAt(i) & 255; return { t: 2, s }; };
+const pFloat = v => v.b ? new DataView(v.b.buffer, v.b.byteOffset, 4).getFloat32(0, true) : 0;
+const pStr = v => v.s ? String.fromCharCode(...v.s.subarray(0, Math.max(0, v.s.indexOf(0) < 0 ? v.s.length : v.s.indexOf(0)))) : '';
+const pVal = v => v.t === 2 ? pStr(v) : v.t === 1 ? pFloat(v) : v.b ? pInt(v) : 0;
+const name64 = str => { const b = new Uint8Array(64); for (let i = 0; i < Math.min(63, str.length); i++) b[i] = str.charCodeAt(i) & 255; return b; };
+function trigList(s) { if (!s.groups.length) s.groups.push({ id: 0, triggers: [] }); return s.groups[0].triggers; }
+function newTrigger(s, name) {
+  const list = trigList(s), id = s.groups.reduce((a, g) => Math.max(a, ...g.triggers.map(t => t.id)), 0) + 1;
+  const t = { name: name64(name), id, conds: [], acts: [] }; list.push(t); return t;
+}
+function addVar(s, name, init) {
+  if (!s.varList) throw new Error('This stage file has no variable list.');
+  const id = s.varList.reduce((a, v) => Math.max(a, v.id), 0) + 1, h = new Uint8Array(68);
+  h.set(name64(name)); new DataView(h.buffer).setInt32(64, id, true);
+  s.varList.push({ h, name, id, v: mkInt(init | 0) }); return id;
+}
+function renameVar(v, name) { v.h.fill(0, 0, 64); v.h.set(name64(name)); v.name = name; }
+/* a call with parameters of the right stored types (defs from triggerdefs.js: p = [{t: 'i'|'f'|'s'}]) */
+function newCall(def, vals) { return { code: def.code, params: def.p.map((p, i) => { const x = vals && vals[i] !== undefined ? vals[i] : (p.t === 's' ? '' : 0); return p.t === 'f' ? mkFloat(+x) : p.t === 's' ? mkStr(String(x)) : mkInt(x | 0); }) }; }
+function setParam(call, i, t, x) { call.params[i] = t === 'f' ? mkFloat(+x) : t === 's' ? mkStr(String(x)) : mkInt(Math.round(+x) | 0); }
+
 /* Invasion waves: actions 183 (wave count), 184 (spawn areas + max troops), 185 (wave lines) */
 function waveModel(s) {
   const lines = [], w = { begin: null, param: null, lines };
@@ -813,6 +919,7 @@ function renumberWaveTroops(s) {
    the triggers compare the variable WaveNum with E-2 (start the countdown), E-1 (start a wave; "last wave": WaveNum = E) and E
    ("mission over" when every enemy is beaten). Waves 1 .. E-1 bring troops; E = 30 in both shipped maps. */
 function varIdByName(s, name) {
+  if (s.varList) { const v = s.varList.find(x => x.name.toLowerCase() === name.toLowerCase()); return v ? v.id : -1; }
   const b = s.vars; if (!b || b.length < 4) return -1;
   const dv = new DataView(b.buffer, b.byteOffset, b.length), n = dv.getUint32(0, true); let p = 4;
   for (let i = 0; i < n && p + 72 <= b.length; i++) {
@@ -920,7 +1027,7 @@ function makeZip(files) {
   for (const x of parts.concat(cent, [end])) { all.set(x, p); p += x.length; }
   return all;
 }
-if (typeof module !== 'undefined') module.exports = { parseMap, buildMap, buildNav, parseRiver, riverFacing, riverDrawOrder, riverShapeProblem, resample, riverOutline, riverMask, insidePoly, riverBanks, newMap, parseStg, buildStg, waveModel, lineGet, lineSet, addWaveLine, removeWaveLine, addTroop, copyTroopKind, freeTroopId, renumberWaveTroops, waveEnd, setWaveCount, varIdByName, decodeDDS, encodeDDS, makeZip, groundHeight, rebuildForestGrids, tilesetIndex, crc32 };
+if (typeof module !== 'undefined') module.exports = { parseMap, buildMap, buildNav, parseRiver, riverFacing, riverDrawOrder, riverShapeProblem, resample, riverOutline, riverMask, insidePoly, riverBanks, newMap, parseStg, buildStg, waveModel, lineGet, lineSet, addWaveLine, removeWaveLine, addTroop, copyTroopKind, freeTroopId, renumberWaveTroops, waveEnd, setWaveCount, varIdByName, TEXT_BASE, mkFloat, mkStr, pFloat, pStr, pVal, name64, trigList, newTrigger, addVar, renameVar, newCall, setParam, decodeDDS, encodeDDS, makeZip, groundHeight, propHeight, rebuildForestGrids, tilesetIndex, crc32 };
 
 </script>
 <script>
@@ -1176,7 +1283,7 @@ const S = {
   zoom: 3, ox: 0, oy: 0,
   tool: 'select', brush: 8, strength: 40, pstrength: 100, density: 35, level: 300,
   tileSel: new Set([0, 1, 2, 3]), randFlip: true,
-  propSel: null, treeSel: new Set(), facing: 0, eraseTreesOnly: true, propGroup: 'build', propFind: '',
+  propSel: null, treeSel: new Set(), grassSel: new Set(), grassDensity: 40, grassErase: false, propLift: 0, propStack: false, facing: 0, eraseTreesOnly: true, propGroup: 'build', propFind: '',
   moveSide: false, sel: null, psel: new Set(), clip: null,
   layers: { shade: true, blocked: true, obstacle: false, forest: true, slow: false, props: true, edge: true, troops: true, later: true, areas: true, water: true },
   bank: 'A', digDepth: 250,
@@ -1215,6 +1322,12 @@ function propKind(id) {
   if (id >= 391 && id <= 399) return 'Fire or smoke';
   return 'Small plant or prop';
 }
+/* grass, reeds and small bushes: every ID_PROP_THICK row of the game's prop table (Data/Map/K2PropData.txt). The game puts
+   these in its thicket manager (position only, they burn); 282/284-286 and 475 are in the table but in no shipped map */
+const GRASS_IDS = [23, 24, 25, 26, 27, 77, 78, 84, 85, 86, 87, 88, 112, 113, 114, 115, 116, 117, 281, 282, 283, 284, 285, 286, 61, 108, 161, 211, 475];
+const GRASS_SET = new Set(GRASS_IDS);
+const GRASS_NAME = id => id === 77 || id === 78 ? 'Small grass' : [61, 108, 161, 211, 475].includes(id) ? 'Bush' : 'Reeds';
+const GRASS_TS = { 23: 0, 24: 0, 25: 0, 26: 0, 27: 0, 77: 1, 78: 1, 84: 1, 85: 1, 86: 1, 87: 1, 88: 1, 61: 1, 112: 2, 113: 2, 114: 2, 115: 2, 116: 2, 117: 2, 108: 2, 161: 3, 211: 4, 281: 7, 282: 7, 283: 7, 284: 7, 285: 7, 286: 7, 475: 7 };
 const isTreeLike = id => { const k = propKind(id); return k === 'Tree' || k === 'Undergrowth'; };
 const propTileset = id => PROPCAT[id] ? PROPCAT[id][3] : -1;
 
@@ -1347,6 +1460,7 @@ function draw() {
       vctx.fillStyle = sel ? 'rgba(215,163,94,.12)' : 'rgba(106,166,200,.08)';
       vctx.fillRect(x1, y1, x2 - x1, y2 - y1); vctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
       vctx.fillStyle = sel ? '#d7a35e' : '#9cc8e0'; vctx.fillText('A' + a.id, x1 + 3, y1 + 12);
+      if (!sel) for (const [hx, hy] of [[x1, y1], [x2, y1], [x1, y2], [x2, y2]]) { vctx.fillStyle = '#9cc8e0'; vctx.fillRect(hx - 3.5, hy - 3.5, 7, 7); vctx.lineWidth = 1; vctx.strokeStyle = '#10202a'; vctx.strokeRect(hx - 3.5, hy - 3.5, 7, 7); }
       if (sel) for (const [hx, hy] of [[x1, y1], [x2, y1], [x1, y2], [x2, y2]]) {
         vctx.fillStyle = '#ffd36b'; vctx.fillRect(hx - 6, hy - 6, 12, 12);
         vctx.lineWidth = 2; vctx.strokeStyle = '#1b1410'; vctx.strokeRect(hx - 6, hy - 6, 12, 12);
@@ -1391,14 +1505,15 @@ const ICON = {
   pick: '<path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/>',
   block: '<rect x="4" y="4" width="16" height="16"/><path d="M4 4l16 16M20 4L4 20"/>', unblock: '<rect x="4" y="4" width="16" height="16" stroke-dasharray="3 3"/>',
   forest: '<path d="M12 3l5 8h-3l4 6H6l4-6H7z"/><path d="M12 17v4"/>', clearforest: '<path d="M12 3l5 8h-3l4 6H6l4-6H7z" stroke-dasharray="2 2"/><path d="M4 20L20 4"/>',
+  grass: '<path d="M4 20c1-5 2-8 4-11M9 20c0-5 1-9 3-14M14 20c0-4 1-7 4-10M19 20c-1-3-1-6 1-9"/>',
   prop: '<circle cx="12" cy="10" r="5"/><path d="M12 15v6M8 21h8"/>', eraseprop: '<path d="M7 17l-3-3 9-9 7 7-6 6H8z"/><path d="M11 21h9"/>',
   water: '<path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>',
   selprop: '<rect x="3.5" y="3.5" width="17" height="17" rx="1" stroke-dasharray="3 2.5"/><circle cx="12" cy="12" r="3.5"/>',
 };
-const SHORT = { select: 'Select', pan: 'Move view', raise: 'Raise', lower: 'Lower', flatten: 'Flatten', smooth: 'Smooth', level: 'Set height', paint: 'Paint', pick: 'Pick', block: 'Block', unblock: 'Unblock', forest: 'Trees', clearforest: 'Clear trees', prop: 'Prop', selprop: 'Select props', eraseprop: 'Erase prop', water: 'Water' };
+const SHORT = { select: 'Select', pan: 'Move view', raise: 'Raise', lower: 'Lower', flatten: 'Flatten', smooth: 'Smooth', level: 'Set height', paint: 'Paint', pick: 'Pick', block: 'Block', unblock: 'Unblock', forest: 'Trees', clearforest: 'Clear trees', grass: 'Grass', prop: 'Prop', selprop: 'Select props', eraseprop: 'Erase prop', water: 'Water' };
 const GROUPS = ['Troops', 'Height', 'Ground', 'Marks, trees & water'];
 const TOOLS = [
-  ['select', 'Select: troops and areas', 'Drag a troop or a spawn area to move it. Click an area, then drag one of its corner squares to resize it. With a troop selected, press Q or E to turn it.'],
+  ['select', 'Select: troops and areas', 'Drag a troop or a spawn area to move it. Drag any corner square of an area to resize it. With a troop selected, press Q or E to turn it.'],
   ['pan', 'Move the view', 'Drag to move around. The mouse wheel zooms anywhere; right-drag also moves the view with any tool.'],
   '-',
   ['raise', 'Raise ground', 'Paint to build hills. Heights are in centimetres; the shipped maps stay between 0 and 6375.'],
@@ -1414,12 +1529,13 @@ const TOOLS = [
   ['unblock', 'Open ground', 'Removes blocking and obstacle marks.'],
   ['forest', 'Plant forest', 'Plants trees and marks forest cover (troops hide, arrows hit less, fire spreads).'],
   ['clearforest', 'Clear forest', 'Removes trees and forest cover.'],
-  ['prop', 'Place a prop', 'Click to place the chosen prop: rocks, ruins, the healing tombstone and more.'],
-  ['selprop', 'Select props', 'Click a prop to select it; Shift-click adds or removes one. Drag on empty ground to select every prop in a box. Drag a selected prop to move the selection. Ctrl+C copies, Ctrl+V pastes at the pointer, Delete removes, Q / E turn the selection, Esc clears it.'],
+  ['grass', 'Plant grass', 'Scatters grass, reeds and small bushes. They don\'t hide troops or block them, but fire spreads through them. Tick "Remove grass instead" to paint it away.'],
+  ['prop', 'Place a prop', 'Click to place the chosen prop: rocks, ruins, the healing tombstone and more. "Above ground" places it in the air; "Stack" puts it on top of the prop already on that spot.'],
+  ['selprop', 'Select props', 'Click a prop to select it; Shift-click adds or removes one. Drag on empty ground to select every prop in a box. Drag a selected prop to move the selection. Ctrl+C copies, Ctrl+V pastes at the pointer, Delete removes, Q / E turn the selection, Esc clears it. Page Up / Page Down raise or lower the selection.'],
   ['eraseprop', 'Remove props', 'Paint over props to remove them.'],
   ['water', 'Water', 'A river or lake: click along one shore for bank 1, then along the other shore for bank 2, both from the same end. The water fills the space between them at one height. Drag a point to move it, Alt-click a point to remove it. The game has one water per map.'],
 ];
-const brushTools = new Set(['raise', 'lower', 'flatten', 'smooth', 'level', 'paint', 'pick', 'block', 'unblock', 'forest', 'clearforest', 'eraseprop']);
+const brushTools = new Set(['raise', 'lower', 'flatten', 'smooth', 'level', 'paint', 'pick', 'block', 'unblock', 'forest', 'clearforest', 'grass', 'eraseprop']);
 function buildRail() {
   const rail = $('rail'); rail.innerHTML = ''; let g = 0;
   const head = () => { const h = document.createElement('div'); h.className = 'grp'; h.textContent = GROUPS[g++] || ''; rail.append(h); };
@@ -1532,11 +1648,23 @@ function buildToolOpts() {
     box.append(slider('Trees', 'density', 5, 100, 5, v => v + '%'));
     box.append(propPicker(true));
   }
+  if (id === 'grass') {
+    box.append(slider('Amount', 'grassDensity', 5, 100, 5, v => v + '%'));
+    const r = document.createElement('div'); r.className = 'layers';
+    r.innerHTML = '<label><input type="checkbox" id="o_gerase"> Remove grass instead</label>';
+    const cb = r.querySelector('input'); cb.checked = S.grassErase; cb.onchange = () => { S.grassErase = cb.checked; };
+    box.append(r, grassPicker());
+  }
   if (id === 'prop') {
     const r = document.createElement('div'); r.className = 'row';
     r.innerHTML = '<label for="o_face">Facing</label><input type="range" id="o_face" min="0" max="345" step="15"><span class="val"></span>';
     const i = r.querySelector('input'), v = r.querySelector('.val'); i.value = S.facing; v.textContent = S.facing + '°';
     i.oninput = () => { S.facing = +i.value; v.textContent = S.facing + '°'; }; box.append(r);
+    box.append(slider('Above ground', 'propLift', 0, 40, 0.5, v => v.toFixed(1) + ' m'));
+    const st = document.createElement('div'); st.className = 'layers';
+    st.innerHTML = '<label><input type="checkbox" id="o_stack"> Stack on the prop already there</label>';
+    const sc = st.querySelector('input'); sc.checked = S.propStack; sc.onchange = () => { S.propStack = sc.checked; }; box.append(st);
+    if (S.propStack && !(GA.ready && GA.hasProps)) box.append(el('p', { class: 'note', text: 'Stacking reads each model\'s height from your game files: turn on Game look first.' }));
     box.append(propPicker(false));
   }
   if (id === 'eraseprop' || id === 'clearforest') {
@@ -1560,6 +1688,18 @@ function buildToolOpts() {
     bb.onclick = () => blockRoundProps([...S.psel]); r4.append(bb);
     const nt = document.createElement('span'); nt.className = 'note'; nt.textContent = GA.ready && GA.hasProps ? ' uses each model\'s real shape' : ' (turn on Game look for exact shapes)'; r4.append(nt);
     box.append(r4);
+    if (n) {
+      const a = [...S.psel], same = a.every(q => (q.lift || 0) === (a[0].lift || 0));
+      const r5 = el('div', { class: 'row' }, el('label', { for: 'o_lift', text: 'Above ground' }));
+      const inp = el('input', { type: 'number', id: 'o_lift', step: '0.5', min: '-20', max: '100', style: 'width:72px', title: 'Metres above the ground. The game draws the prop at this height; troops still walk under or through it.' });
+      inp.value = same ? ((a[0].lift || 0) / 100).toFixed(1) : ''; if (!same) inp.placeholder = 'mixed';
+      inp.onchange = () => { if (inp.value !== '' && isFinite(+inp.value)) liftSel(+inp.value * 100, false); };
+      r5.append(inp, el('span', { class: 'note', text: ' m' }),
+        el('button', { type: 'button', class: 'btn', text: '▲', title: 'Raise 0.5 m (Page Up)', 'aria-label': 'Raise the selected props 0.5 m', onclick: () => liftSel(50, true) }),
+        el('button', { type: 'button', class: 'btn', text: '▼', title: 'Lower 0.5 m (Page Down)', 'aria-label': 'Lower the selected props 0.5 m', onclick: () => liftSel(-50, true) }),
+        el('button', { type: 'button', class: 'btn', text: 'On the ground', onclick: () => liftSel(0, false) }));
+      box.append(r5);
+    }
     if (S.clip) { const r3 = document.createElement('div'); r3.className = 'row'; r3.textContent = 'Copied: ' + S.clip.length + ' prop' + (S.clip.length === 1 ? '' : 's') + '. Paste lands where the pointer is.'; box.append(r3); }
   }
   if (id === 'water') box.append(...waterOpts());
@@ -1630,6 +1770,28 @@ function propPicker(trees) {
     const pts = propTileset(id), tsName = pts >= 0 ? TILESET_NAMES[pts] : '';
     b.innerHTML = `<span class="n">${id}</span><span class="t">${propKind(id)}${tsName ? ' · ' + tsName : ''}</span><span class="n">${inMap.has(id) ? inMap.get(id) + ' here' : ''}</span>`;
     b.onclick = () => { if (trees) { if (S.treeSel.has(id)) S.treeSel.delete(id); else S.treeSel.add(id); } else S.propSel = id; buildToolOpts(); };
+    list.append(b);
+  }
+  wrap.append(note, list);
+  return wrap;
+}
+function grassPicker() {
+  const wrap = document.createElement('div'); wrap.style.display = 'grid'; wrap.style.gap = '6px';
+  const m = S.m, ts = m ? tilesetIndex(m.tileset) : -1, inMap = new Map();
+  if (m) for (const p of m.props) if (GRASS_SET.has(p.id)) inMap.set(p.id, (inMap.get(p.id) || 0) + 1);
+  const ids = GRASS_IDS.slice().sort((a, b) => ((inMap.has(b) ? 2 : 0) + (GRASS_TS[b] === ts ? 1 : 0)) - ((inMap.has(a) ? 2 : 0) + (GRASS_TS[a] === ts ? 1 : 0)) || a - b);
+  if (S.grassSel.size === 0) for (const id of ids) if (inMap.has(id) && GRASS_NAME(id) !== 'Bush') S.grassSel.add(id);
+  if (S.grassSel.size === 0) for (const id of ids) if (GRASS_TS[id] === ts && GRASS_NAME(id) !== 'Bush') S.grassSel.add(id);
+  if (S.grassSel.size === 0) for (const id of [84, 85, 86]) S.grassSel.add(id);
+  const note = document.createElement('p'); note.className = 'note';
+  note.textContent = 'Grass to plant (pick several to mix them). Ones already in this map come first, then ones made for this ground type.';
+  const list = document.createElement('div'); list.className = 'list';
+  for (const id of ids) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'item';
+    b.setAttribute('aria-pressed', S.grassSel.has(id) ? 'true' : 'false');
+    const tsName = GRASS_TS[id] >= 0 ? TILESET_NAMES[GRASS_TS[id]] : '';
+    b.innerHTML = `<span class="n">${id}</span><span class="t">${GRASS_NAME(id)}${tsName ? ' · ' + tsName : ''}</span><span class="n">${inMap.has(id) ? inMap.get(id) + ' here' : ''}</span>`;
+    b.onclick = () => { if (S.grassSel.has(id)) S.grassSel.delete(id); else S.grassSel.add(id); buildToolOpts(); };
     list.append(b);
   }
   wrap.append(note, list);
@@ -1744,7 +1906,7 @@ function restore(s) {
   m.tiles = s.tiles; m.heights = s.heights; m.attr = s.attr; m.props = s.props; m.tileset = s.tileset; m.tilesetChanged = s.tsc;
   if (s.open) m.open.data = s.open; if (s.fuel) m.fuel.data = s.fuel;
   m.river = s.river ? JSON.parse(s.river) : null; m.riverEdited = s.rEd;
-  if (s.stg) { S.stg = parseStg(s.stg); S.sel = null; buildTroopList(); if (!$('waves').hidden) buildWaves(); }
+  if (s.stg) { S.stg = parseStg(s.stg); S.sel = null; buildTroopList(); if (!$('waves').hidden) buildWaves(); if (!$('trigs').hidden) buildTriggers(); }
   computeTileColours(); redrawAll(); refreshInfo(); buildToolOpts();
 }
 function pushUndo() { if (!S.m) return; S.undo.push(snapshot()); if (S.undo.length > 30) S.undo.shift(); S.redo = []; updUndo(); }
@@ -1812,6 +1974,33 @@ function dab(cx, cy) {
       }
     });
     S.dirtyForest = true; needOver = true;
+  } else if (tool === 'grass') {
+    /* 2026-12-07 (Nokinsu): grass painter. Up to 2 tufts per cell at free positions inside it (the game's own maps place thickets
+       off the cell centres too); no forest-cover or obstacle bits; the 64x64 fire grid (chunk 5) gets the map's own grass value */
+    if (S.grassErase) {
+      const r2 = (rad * CELL) ** 2, [wx, wy] = cellToWorld(cx, cy);
+      m.props = m.props.filter(p => !(GRASS_SET.has(p.id) && ((p.x - wx) ** 2 + (p.y - wy) ** 2) <= r2));
+    } else {
+      const ids = [...S.grassSel]; if (!ids.length) return;
+      if (!stroke.gocc) {
+        stroke.gocc = new Map(); for (const p of m.props) if (GRASS_SET.has(p.id) || isTreeLike(p.id)) { const key = Math.floor(m.H - p.y / CELL) * m.W + Math.floor(p.x / CELL); stroke.gocc.set(key, (stroke.gocc.get(key) || 0) + 1); }
+        stroke.nextInst = m.props.reduce((a, p) => Math.max(a, p.inst), 0) + 1;
+        const cnt = new Map(); if (m.fuel) for (const v of m.fuel.data) if (v > 0 && v < 255) cnt.set(v, (cnt.get(v) || 0) + 1);
+        stroke.gfuel = [...cnt].sort((a, b) => b[1] - a[1])[0]?.[0] || 102;
+      }
+      const n = 64;
+      cellsInBrush(cx, cy, rad, (r, c, d) => {
+        const key = r * m.W + c; if (stroke.done.has(key)) return; stroke.done.add(key);
+        if (rand() > st * fall(d * 0.85)) return;
+        for (let k = 0; k < 2; k++) {
+          if ((stroke.gocc.get(key) || 0) >= 2 || rand() >= S.grassDensity / 100) continue;
+          const id = ids[(rand() * ids.length) | 0], x = (c + 0.15 + rand() * 0.7) * CELL, y = (m.H - r - 0.85 + rand() * 0.7) * CELL;
+          m.props.push({ id, inst: stroke.nextInst++, x, y, h: groundHeight(m, x, y), rot: (rand() * 1024) | 0 });
+          stroke.gocc.set(key, (stroke.gocc.get(key) || 0) + 1);
+        }
+        if (m.fuel && m.fuel.w === n && m.fuel.h === n) { const fk = Math.min(n - 1, Math.floor(r * n / m.H)) * n + Math.min(n - 1, Math.floor(c * n / m.W)); if (m.fuel.data[fk] === 0) m.fuel.data[fk] = stroke.gfuel; }
+      });
+    }
   } else if (tool === 'clearforest' || tool === 'eraseprop') {
     const r2 = (rad * CELL) ** 2, [wx, wy] = cellToWorld(cx, cy);
     const only = tool === 'clearforest' || S.eraseTreesOnly;
@@ -1823,7 +2012,7 @@ function dab(cx, cy) {
 function endStroke() {
   if (!stroke) return;
   const m = S.m;
-  if (stroke.heights) for (const p of m.props) p.h = groundHeight(m, p.x, p.y);
+  if (stroke.heights) for (const p of m.props) p.h = propHeight(m, p);
   if (S.tool === 'pick') { buildToolOpts(); toast('Picked ' + S.tileSel.size + ' tile' + (S.tileSel.size === 1 ? '' : 's') + '. Switch to Paint ground to use them.'); }
   stroke = null; refreshInfoSoon();
 }
@@ -1831,6 +2020,18 @@ function endStroke() {
 /* ---------- select / drag troops and areas ---------- */
 function hitTest(sx, sy) {
   if (!S.stg) return null;
+  /* 2026-12-07 (Nokinsu: "can't resize the spawn area anymore"): a corner of ANY area (all four, no need to select it first) wins
+     over troops standing near it - before, only the selected area had four corners and a troop within 12 px took the click */
+  if (S.layers.areas) {
+    const order = S.sel && S.sel.type === 'rect' ? [S.sel.obj, ...S.stg.rects.filter(r => r !== S.sel.obj)] : S.stg.rects;
+    for (const a of order) {
+      if (!S.stg.rects.includes(a)) continue;
+      const [x1, y1] = toScreen(...worldToCell(Math.min(a.l, a.r), Math.max(a.t, a.b))), [x2, y2] = toScreen(...worldToCell(Math.max(a.l, a.r), Math.min(a.t, a.b)));
+      const xmax = a.r >= a.l ? 'r' : 'l', xmin = xmax === 'r' ? 'l' : 'r', ymax = a.b >= a.t ? 'b' : 't', ymin = ymax === 'b' ? 't' : 'b';
+      for (const [hx, hy, xk, yk, cur] of [[x2, y2, xmax, ymin, 'nwse'], [x1, y1, xmin, ymax, 'nwse'], [x2, y1, xmax, ymax, 'nesw'], [x1, y2, xmin, ymin, 'nesw']])
+        if (Math.abs(sx - hx) <= 9 && Math.abs(sy - hy) <= 9) return { type: 'rect', obj: a, corner: { xk, yk, cur } };
+    }
+  }
   if (S.layers.troops) {
     let best = null, bd = 12;
     for (const t of S.stg.troops) { if (!t.start && !S.layers.later) continue; const [x, y] = toScreen(...worldToCell(t.x, t.y)); const d = Math.hypot(x - sx, y - sy); if (d < bd) { bd = d; best = t; } }
@@ -1932,10 +2133,34 @@ function endPropDrag() {
   }
   if (drag.props || drag.box) { drag = null; needDraw = true; }
 }
+/* 2026-12-07 (Nokinsu: "stack props on each other, flying props"): the top of a prop's model, from the game's own model (Game look) */
+const propTopCache = new Map();
+async function propTop(id) {
+  if (propTopCache.has(id)) return propTopCache.get(id);
+  let top = null;
+  const nm = GA.ready && GA.hasProps ? GA.modelFor(id) : null;
+  if (nm) try { const b = await GA.read(nm), objs = b ? GA.smfx(b) : []; for (const o of objs) for (let i = 1; i < o.pos.length; i += 3) top = Math.max(top ?? -1e9, o.pos[i]); } catch (_) {}
+  if (top != null) propTopCache.set(id, top);
+  return top;
+}
+/* puts q on top of the highest other prop whose spot it is on (within 1.5 cells); needs Game look for the model heights */
+async function stackOnto(q) {
+  const m = S.m, near = m.props.filter(o => o !== q && Math.hypot(o.x - q.x, o.y - q.y) < 1.5 * CELL);
+  let best = null;
+  for (const o of near) { const t = await propTop(o.id); if (t == null) continue; const top = o.h + t; if (best == null || top > best) best = top; }
+  if (best == null) { toast(GA.ready && GA.hasProps ? 'No prop under that spot to stack on: placed on the ground.' : 'Stacking needs Game look on (it reads each model\'s height). Placed on the ground.'); return; }
+  q.lift = Math.round(best - groundHeight(m, q.x, q.y)); q.h = propHeight(m, q); delete q.orig;
+  toast('Stacked: ' + (q.lift / 100).toFixed(1) + ' m above the ground.'); needDraw = true;
+}
+function liftSel(v, rel) {
+  const m = S.m; if (!S.psel.size) return; pushUndo();
+  for (const q of S.psel) { q.lift = Math.round(rel ? (q.lift || 0) + v : v); q.h = propHeight(m, q); delete q.orig; }
+  buildToolOpts(); needDraw = true;
+}
 function copyProps() {
   if (!S.psel.size) return;
   const a = [...S.psel], cx = a.reduce((s, q) => s + q.x, 0) / a.length, cy = a.reduce((s, q) => s + q.y, 0) / a.length;
-  S.clip = a.map(q => ({ id: q.id, dx: q.x - cx, dy: q.y - cy, rot: q.rot >>> 0 }));
+  S.clip = a.map(q => ({ id: q.id, dx: q.x - cx, dy: q.y - cy, rot: q.rot >>> 0, lift: q.lift || 0 }));
   toast('Copied ' + a.length + ' prop' + (a.length === 1 ? '' : 's') + '. Ctrl+V pastes them where the pointer is.');
   buildToolOpts();
 }
@@ -1948,7 +2173,7 @@ function pasteProps(at) {
   S.psel.clear();
   for (const c of S.clip) {
     const x = Math.max(0, Math.min(m.W * CELL, wx + c.dx)), y = Math.max(0, Math.min(m.H * CELL, wy + c.dy));
-    const q = { id: c.id, inst: ++inst, x, y, h: groundHeight(m, x, y), rot: c.rot };
+    const q = { id: c.id, inst: ++inst, x, y, lift: c.lift || 0, rot: c.rot }; q.h = propHeight(m, q);
     m.props.push(q); markProp(q); S.psel.add(q);
   }
   if (S.tool !== 'selprop') setTool('selprop'); else buildToolOpts();
@@ -1970,7 +2195,7 @@ function turnProps(dir) {
   const d = dir * 1024 / 24, ang = d / 1024 * 2 * Math.PI, c = Math.cos(ang), s = Math.sin(ang);
   for (const q of a) {
     const dx = q.x - cx, dy = q.y - cy;
-    if (a.length > 1) { q.x = Math.max(0, Math.min(m.W * CELL, cx + c * dx - s * dy)); q.y = Math.max(0, Math.min(m.H * CELL, cy + s * dx + c * dy)); q.h = groundHeight(m, q.x, q.y); }
+    if (a.length > 1) { q.x = Math.max(0, Math.min(m.W * CELL, cx + c * dx - s * dy)); q.y = Math.max(0, Math.min(m.H * CELL, cy + s * dx + c * dy)); q.h = propHeight(m, q); }
     q.rot = ((q.rot & ~0x3ff) | ((Math.round((q.rot & 0x3ff) + d) % 1024 + 1024) & 0x3ff)) >>> 0;
     delete q.orig;
   }
@@ -2085,7 +2310,7 @@ function digRiverBed() {
   const trees = before - m.props.length;
   for (let ar = 0; ar < m.ah; ar++) for (let ac = 0; ac < m.aw; ac++) { const x = (ac + 0.5) * m.W * CELL / m.aw, y = (ar + 0.5) * m.H * CELL / m.ah; if (insidePoly(o.poly, x, y) && groundHeight(m, x, y) < r.water) m.attr[ar * m.aw + ac] &= ~0x90; }
   S.psel.clear(); S.dirtyForest = true;
-  for (const q of m.props) q.h = groundHeight(m, q.x, q.y);
+  for (const q of m.props) q.h = propHeight(m, q);
   m.riverEdited = true; needBase = true; needOver = true; needDraw = true; buildToolOpts(); refreshInfoSoon();
   toast((n ? 'Dug the bed: ' + n + ' height points lowered' : 'The ground there was already below the bed depth') + (trees ? ', ' + trees + ' trees and bushes under the water removed.' : '.'));
 }
@@ -2132,8 +2357,10 @@ function toolDown(p, e, hit) {
     pushUndo();
     const [x, y] = e.shiftKey ? cellToWorld(p.cx, p.cy) : [(c + 0.5) * CELL, (m.H - r - 0.5) * CELL];
     const inst = m.props.reduce((a, q) => Math.max(a, q.inst), 0) + 1, yaw = Math.round(S.facing / 360 * 1024) & 0x3ff;
-    m.props.push({ id: S.propSel, inst, x, y, h: groundHeight(m, x, y), rot: S.propSel === 420 ? (0x00640000 | yaw) >>> 0 : yaw });
-    if (propGroup(S.propSel) === 'rocks' || propGroup(S.propSel) === 'build') m.attr[attrIndex(r, c)] |= 0x10;
+    const q = { id: S.propSel, inst, x, y, lift: Math.round(S.propLift * 100), rot: S.propSel === 420 ? (0x00640000 | yaw) >>> 0 : yaw };
+    q.h = propHeight(m, q); m.props.push(q);
+    if (q.lift <= 50 && (propGroup(S.propSel) === 'rocks' || propGroup(S.propSel) === 'build')) m.attr[attrIndex(r, c)] |= 0x10;
+    if (S.propStack) stackOnto(q);
     needOver = true; needDraw = true; refreshInfoSoon(); return;
   }
   if (brushTools.has(S.tool)) {
@@ -2160,7 +2387,7 @@ function toolMove(p) {
     if (!drag.moved) { if (Math.hypot(wx - drag.wx, wy - drag.wy) < 20) return; pushUndo(); drag.moved = true; }
     let dx = wx - drag.wx, dy = wy - drag.wy;
     for (const q of S.psel) { dx = Math.max(-q.x, Math.min(m.W * CELL - q.x, dx)); dy = Math.max(-q.y, Math.min(m.H * CELL - q.y, dy)); }
-    for (const q of S.psel) { q.x += dx; q.y += dy; q.h = groundHeight(m, q.x, q.y); delete q.orig; }
+    for (const q of S.psel) { q.x += dx; q.y += dy; q.h = propHeight(m, q); delete q.orig; }
     drag.wx += dx; drag.wy += dy; needDraw = true; return;
   }
   if (drag && drag.box) { drag.c1 = [p.cx, p.cy]; needDraw = true; return; }
@@ -2210,6 +2437,7 @@ window.addEventListener('keydown', e => {
   else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'v' && S.clip && S.m) { e.preventDefault(); pasteProps(); }
   else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a' && S.tool === 'selprop' && S.m) { e.preventDefault(); for (const q of S.m.props) S.psel.add(q); buildToolOpts(); needDraw = true; }
   else if ((e.key === 'Delete' || e.key === 'Backspace') && S.tool === 'selprop' && S.psel.size) { e.preventDefault(); deleteProps(); }
+  else if ((e.key === 'PageUp' || e.key === 'PageDown') && S.tool === 'selprop' && S.psel.size) { e.preventDefault(); liftSel(e.key === 'PageUp' ? 50 : -50, true); }
   else if (e.key === 'Escape' && S.psel.size) { S.psel.clear(); buildToolOpts(); needDraw = true; }
   else if ((e.key === 'q' || e.key === 'e') && S.tool === 'selprop' && S.psel.size && !e.ctrlKey && !e.metaKey) { e.preventDefault(); turnProps(e.key === 'q' ? 1 : -1); }
   else if ((e.key === 'Delete' || e.key === 'Backspace') && S.sel && S.sel.type === 'rect') { e.preventDefault(); deleteArea(); }
@@ -2249,6 +2477,7 @@ async function openFiles(files) {
         else stageNote = 'This is not the stage file the project was made from (' + (S.pendStage.file || 'the original .stg') + '), so the project\'s troop, area and wave changes are still missing.';
       }
       if (!$('waves').hidden) buildWaves();
+      if (!$('trigs').hidden) buildTriggers();
     }
     if (fd) { try { S.mini = decodeDDS(await fd.arrayBuffer()); } catch (e) { toast('Minimap not used: ' + e.message); } }
     if (S.m) { computeTileColours(); fitView(); redrawAll(); refreshInfo(); buildTroopList(); buildToolOpts(); updUndo(); if (fm) S.v3fitted = false; if (S.v3 && fm) V3.fit(); }
@@ -2358,7 +2587,7 @@ $('bProject').onclick = async () => {
   for (let i = 0; i < m.attr.length; i++) blob[nT * 2 + nH * 2 + i] = m.attr[i] ^ (orig ? orig.attr[i] : 0);
   const z = await gz(blob);
   const keep = [], added = [];
-  for (const p of m.props) { if (orig && p.orig != null) keep.push(p.orig); else added.push([p.id, p.inst, +p.x.toFixed(2), +p.y.toFixed(2), p.rot >>> 0]); }
+  for (const p of m.props) { if (orig && p.orig != null) keep.push(p.orig); else added.push(p.lift ? [p.id, p.inst, +p.x.toFixed(2), +p.y.toFixed(2), p.rot >>> 0, Math.round(p.lift)] : [p.id, p.inst, +p.x.toFixed(2), +p.y.toFixed(2), p.rot >>> 0]); }
   const proj = { format: 'bersia-map-forge', version: 1, base: fromTpl ? { file: S.tplName, crc: S.tplCrc, W, H } : { file: null, W, H }, tileset: m.tileset,
     grids: { z: z.z, data: b64(z.b) }, keepProps: orig ? keep : null, addProps: added,
     stage: S.stg && S.stgOrig ? { file: S.stgName, crc: S.stgCrc, ops: diffBytes(S.stgOrig, buildStg(S.stg)) } : null, name: exportName(),
@@ -2381,9 +2610,9 @@ async function loadProject(file) {
   if (p.tileset !== m.tileset) { m.tileset = p.tileset; m.tilesetChanged = true; }
   const props = p.keepProps ? p.keepProps.map(i => m.props[i]) : [];
   let hz = false; for (let i = 0; i < nH; i++) if (dv.getInt16(nT * 2 + i * 2, true)) { hz = true; break; }
-  if (hz) for (const q of props) q.h = groundHeight(m, q.x, q.y);   /* the editor re-grounds every prop after a height stroke */
-  for (const a of p.addProps) props.push({ id: a[0], inst: a[1], x: a[2], y: a[3], rot: a[4], h: 0 });
-  for (const q of props) if (q.h === 0 && q.orig == null) q.h = groundHeight(m, q.x, q.y);
+  if (hz) for (const q of props) q.h = propHeight(m, q);   /* the editor re-grounds every prop after a height stroke (keeping its lift) */
+  for (const a of p.addProps) props.push({ id: a[0], inst: a[1], x: a[2], y: a[3], rot: a[4], h: 0, lift: a[5] || 0 });
+  for (const q of props) if (q.h === 0 && q.orig == null) q.h = propHeight(m, q);
   m.props = props;
   if (p.water === 'none') { m.river = null; m.riverEdited = true; }   /* water drawn or removed in the editor (the original's water needs nothing) */
   else if (p.water) { m.river = { flood: p.water.flood, water: p.water.water, cur: 0, curF: 0, i20: 5, i24: 1, A: p.water.A.map(([x, y]) => ({ x, y, h: 0 })), B: p.water.B.map(([x, y]) => ({ x, y, h: 0 })) }; m.riverEdited = true; }
@@ -2531,6 +2760,74 @@ function kindGroups() {   /* one option group per colour of the key: "New troop:
     for (const [j, t] of [...KINDS].filter(([j]) => j !== 28 && jobCat(j)[0] === cat).sort((a, b) => jobName(a[0]).localeCompare(jobName(b[0])))) g.append(el('option', { value: 'k:' + j, text: kindText(t) }));
     return g;
   }).filter(g => g.children.length);
+}
+/* 2026-12-07 (Nokinsu: "the troop list is one big dropdown"): a searchable picker built from a <select>'s groups and options.
+   The <select> stays the model: picking sets its value and runs its onchange, so the code behind it is unchanged. */
+function pickerFor(sel, label, aria) {
+  const btn = el('button', { type: 'button', class: 'btn wv-addbtn', text: label, 'aria-label': aria, 'aria-haspopup': 'dialog' });
+  btn.onclick = () => openPicker(sel, btn);
+  return btn;
+}
+function openPicker(sel, btn) {
+  const groups = [...sel.querySelectorAll('optgroup')].map(g => {
+    const cat = JOBCAT.find(c => g.label === 'New troop: ' + c[0]);
+    return { label: g.label, short: cat ? cat[0] : g.label.replace(/^New troop copied from one in this map.*/, 'Copy of a troop here').replace(/^Enemy troops not in any group yet$/, 'Unused enemy troops').replace(/^Enemy troops already in another group$/, 'In another group'), colour: cat ? cat[1] : 'var(--dim)', opts: [...g.children].map(o => ({ value: o.value, text: o.textContent })) };
+  }).filter(g => g.opts.length);
+  openPickerGroups(groups, btn, v => { sel.value = v; sel.onchange && sel.onchange(); });
+}
+/* groups: [{ short, colour, opts: [{ value, text ("name · detail"), title? }] }] */
+function openPickerGroups(groups, btn, onPick, placeholder, start) {
+  document.querySelectorAll('.tp-pop').forEach(p => p.remove());
+  if (!groups.length) return;
+  let cur = Math.max(0, start || 0), q = '';
+  const pop = el('div', { class: 'tp-pop', role: 'dialog', 'aria-label': btn.getAttribute('aria-label') || 'Pick a troop' });
+  const find = el('input', { type: 'search', class: 'tp-find', placeholder: placeholder || 'Search troop kinds, e.g. archer, golem, 64', 'aria-label': 'Search' });
+  const cats = el('div', { class: 'tp-cats', role: 'tablist' }), list = el('div', { class: 'tp-list' });
+  const close = () => { pop.remove(); document.removeEventListener('pointerdown', outside, true); btn.focus(); };
+  const outside = e => { if (!pop.contains(e.target) && e.target !== btn) { pop.remove(); document.removeEventListener('pointerdown', outside, true); } };
+  const pick = v => { close(); onPick(v); };
+  const render = () => {
+    cats.innerHTML = ''; list.innerHTML = '';
+    groups.forEach((g, i) => {
+      const b = el('button', { type: 'button', class: 'tp-cat', role: 'tab', 'aria-selected': !q && i === cur ? 'true' : 'false' }, el('span', { class: 'tp-dot', style: 'background:' + g.colour }), el('span', { text: g.short }), el('span', { class: 'tp-n', text: String(g.opts.length) }));
+      b.onclick = () => { cur = i; q = ''; find.value = ''; render(); };
+      cats.append(b);
+    });
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const show = q ? groups.map(g => ({ ...g, opts: g.opts.filter(o => words.every(w => (o.text + ' ' + g.short).toLowerCase().includes(w))) })).filter(g => g.opts.length) : [groups[cur]];
+    if (!show.length) list.append(el('p', { class: 'note', text: 'No troop kind matches "' + q + '".' }));
+    for (const g of show) {
+      if (q) list.append(el('div', { class: 'tp-h', text: g.short }));
+      const grid = el('div', { class: 'tp-grid' });
+      for (const o of g.opts) {
+        const [name, ...rest] = o.text.split(' · ');
+        grid.append(el('button', { type: 'button', class: 'tp-item', style: '--c:' + g.colour, title: o.title || '', onclick: () => pick(o.value) }, el('span', { class: 'tp-name', text: name }), el('span', { class: 'tp-sub', text: rest.join(' · ').replace(/^1 soldiers/, '1 soldier') })));
+      }
+      list.append(grid);
+    }
+  };
+  find.oninput = () => { q = find.value.trim(); render(); };
+  pop.onkeydown = e => {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+    else if (e.key === 'Enter' && e.target === find) { const f = list.querySelector('.tp-item'); if (f) { e.preventDefault(); f.click(); } }
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      const items = [...list.querySelectorAll('.tp-item')], i = items.indexOf(document.activeElement);
+      if (!items.length) return; e.preventDefault();
+      const cols = Math.max(1, Math.round(list.querySelector('.tp-grid').clientWidth / (items[0].offsetWidth || 1)));
+      const n = e.key === 'ArrowDown' ? (i < 0 ? 0 : Math.min(items.length - 1, i + cols)) : i - cols;
+      if (n < 0) find.focus(); else items[n].focus();
+    }
+  };
+  pop.append(find, el('div', { class: 'tp-body' }, cats, list));
+  (btn.closest('dialog') || document.body).append(pop);
+  render();
+  const r = btn.getBoundingClientRect(), w = Math.min(620, innerWidth - 24), h = Math.min(460, innerHeight - 24);
+  pop.style.width = w + 'px'; pop.style.maxHeight = h + 'px';
+  pop.style.left = Math.max(12, Math.min(r.left, innerWidth - w - 12)) + 'px';
+  const ph = pop.offsetHeight || h;
+  pop.style.top = (r.bottom + 6 + ph < innerHeight ? r.bottom + 6 : Math.max(12, r.top - 6 - ph)) + 'px';
+  setTimeout(() => document.addEventListener('pointerdown', outside, true), 0);
+  find.focus();
 }
 function parseAI(text) {
   const out = {}, re = /TROOP_AI_DEF([\s\S]*?)(?=TROOP_AI_DEF|$)/g; let m;
@@ -2752,7 +3049,7 @@ function buildWaves() {
         lineSet(x.l, { troops: x.troops.concat([id]) }); buildWaves(); buildTroopList(); needDraw = true;
         toast('Added ' + tLabel(byId.get(id) || S.stg.troops.find(t => t.id === id)) + ' to group ' + (li + 1) + '.');
       };
-      chips.append(add);
+      add.hidden = true; chips.append(add, pickerFor(add, '+ troop', 'Add a troop to group ' + (li + 1)));
     } else chips.append(el('span', { class: 'note', text: 'full (10 troops)' }));
     const del = el('button', { type: 'button', class: 'btn wv-del', text: 'Delete', title: 'Delete this group (its troops stay in the map)', 'aria-label': 'Delete group ' + (li + 1), onclick: () => { pushUndo(); removeWaveLine(w, x.l); buildWaves(); toast(`Group ${li + 1} deleted. Ctrl+Z brings it back.`); } });
     row.append(wv, lvl, el('span', { class: 'wv-cell', style: 'flex-direction:column;align-items:stretch;gap:4px' }, ai, ar), chips, el('span', { class: 'wv-cell' }, del));
@@ -2816,7 +3113,7 @@ function initWaves() {
   { const real = buildWaves; buildWaves = function () {   /* never leave the page blank: show what went wrong */
       try { real(); } catch (e) { console.error(e); const box = $('wavesBody'); box.innerHTML = ''; box.append(el('p', { class: 'note', text: 'The waves page could not be shown for this map (' + (e && e.message || e) + '). Please send a screenshot of this to the map editor thread, with the name of the map you opened.' })); }
     }; }
-  $('bWaves').onclick = () => { const p = $('waves'); p.hidden = !p.hidden; document.querySelector('.app').classList.toggle('wv-open', !p.hidden); $('bWaves').setAttribute('aria-pressed', p.hidden ? 'false' : 'true'); $('bWaves').textContent = p.hidden ? 'Waves' : 'Back to the map'; if (!p.hidden) buildWaves(); needDraw = true; };
+  $('bWaves').onclick = () => { if (!$('trigs').hidden && $('waves').hidden) $('bTrig').click(); const p = $('waves'); p.hidden = !p.hidden; document.querySelector('.app').classList.toggle('wv-open', !p.hidden); $('bWaves').setAttribute('aria-pressed', p.hidden ? 'false' : 'true'); $('bWaves').textContent = p.hidden ? 'Waves' : 'Back to the map'; if (!p.hidden) buildWaves(); needDraw = true; };
   $('bAI').onclick = () => $('aiIn').click();
   $('aiIn').onchange = async e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
@@ -2859,6 +3156,353 @@ $('bHelp').onclick = () => { try { $('helpNoShow').checked = localStorage.getIte
 $('dlgHelp').addEventListener('close', () => { try { localStorage.setItem('bmf.helpSeen', $('helpNoShow').checked ? '1' : '0'); } catch (_) {} });
 try { if (localStorage.getItem('bmf.helpSeen') !== '1') setTimeout(() => $('bHelp').click(), 400); } catch (_) { }
 requestAnimationFrame(() => { fitView(); redrawAll(); $('hudZoom').textContent = Math.round(S.zoom * 100 / 3) + '%'; frame(); });
+
+/* generated by make_triggerdefs.py from the codex mission-script reference - do not edit by hand */
+const TRIG_C = [{"code": 0, "id": "CON_TIME_ELAPSED", "title": "Time since the battle started", "p": [{"k": "seconds", "n": "seconds", "t": "i"}, {"k": "Compare", "n": "op", "t": "i"}], "d": "True when the time since the mission started, compared with N seconds, holds: (now OP N s).", "cat": "Time and variables", "hide": null, "used": "14 / 12"}, {"code": 1, "id": "CON_TIME_ELAPSED_FROM_MARKED", "title": "Time since a time mark", "p": [{"k": "TimeMarkID", "n": "time_mark", "t": "i"}, {"k": "seconds", "n": "seconds", "t": "i"}, {"k": "Compare", "n": "op", "t": "i"}], "d": "Time-mark test: true when (time stored in TimeMarkID OP now + N s) - the stored mark is on the LEFT. False if the mark was never set. Marks are set with ACT_MARK_ON_TIME. The only shipped use (0010.stg: N = -60, >=) means 'at most 60 s have passed since the mark'.", "cat": "Time and variables", "hide": null, "used": "1 / 1"}, {"code": 2, "id": "CON_TROOP_IN_AREA", "title": "Troop is in an area", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "AreaID", "n": "area", "t": "i"}], "d": "Troop is inside the area (troop centre strictly inside the rectangle, troop alive and on the map). Also true if the troop id does not exist.", "cat": "Troops", "hide": null, "used": "179 / 28"}, {"code": 3, "id": "CON_TROOP_SCOUTER_STOPPED_IN_AREA", "title": "Troop's scout stopped in an area", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "AreaID", "n": "area", "t": "i"}], "d": "The troop's scout has stopped inside the area. Also true if the troop id does not exist.", "cat": "Troops", "hide": null, "used": "unused"}, {"code": 4, "id": "CON_TROOP_SCOUTER_IN_AREA", "title": "Troop's scout is in an area", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "AreaID", "n": "area", "t": "i"}], "d": "The troop's scout is inside the area.", "cat": "Troops", "hide": null, "used": "2 / 1"}, {"code": 5, "id": "CON_TROOP_SCOUTER_CLOSE_TO_TROOP", "title": "Troop's scout is near a troop", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "TroopID", "n": "target", "t": "i"}, {"k": "float", "n": "distance", "t": "f"}], "d": "True if either troop id does not exist; false if the troop has no scout out. Otherwise: the troop's scout is within the given distance of the target troop (distance compared with fixed operator 4 = less-than).", "cat": "Troops", "hide": null, "used": "1 / 1"}, {"code": 6, "id": "CON_TROOP_CLOSE_TO_TROOP", "title": "Two troops are within a distance", "p": [{"k": "TroopID", "n": "troop_a", "t": "i"}, {"k": "TroopID", "n": "troop_b", "t": "i"}, {"k": "float", "n": "distance", "t": "f"}, {"k": "Compare", "n": "op", "t": "i"}], "d": "Distance between two troops compared with a value: (dist OP d). True if troop A does not exist; false unless both troops are enabled.", "cat": "Troops", "hide": null, "used": "45 / 18"}, {"code": 7, "id": "CON_TROOP_TARGETED", "title": "Troop is attacking a player", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "PlayerID", "n": "player", "t": "i"}], "d": "The troop is targeting (attacking) a troop that belongs to the given player.", "cat": "Troops", "hide": null, "used": "9 / 4"}, {"code": 8, "id": "CON_TROOP_ATTACKED", "title": "Troop is being attacked", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "The troop is being attacked (melee or ranged).", "cat": "Troops", "hide": null, "used": "22 / 2"}, {"code": 9, "id": "CON_TROOP_MELEE_ATTACKED", "title": "Troop is in melee", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "The troop is being attacked in melee.", "cat": "Troops", "hide": null, "used": "56 / 21"}, {"code": 10, "id": "CON_TROOP_ABILITY", "title": "Troop is using an ability", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "AbilityID", "n": "ability", "t": "i"}], "d": "The troop is using the given ability.", "cat": "Troops", "hide": null, "used": "3 / 2"}, {"code": 11, "id": "CON_TROOP_WITH_THE_SUN_IN_BACK", "title": "Troop and the sun", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "int", "n": "sun_state", "t": "i"}], "d": "Sun direction test for the troop. Mission.h: -1 = facing the sun, 1 = sun in its back, 0 = neither. The code maps -1 -> 1 (facing the sun), 0 -> 2 (sun in the back, the value CON_PLAYER_WITH_THE_SUN_IN_BACK tests) and 1 -> 0 (no sun effect) before comparing with, so 0 and 1 are swapped against Mission.h (Confirmed from the code; unused in the data). returns 0 (no sun effect) when the weather mode K2World+0xc is < 2 (", "cat": "Troops", "hide": null, "used": "unused"}, {"code": 12, "id": "CON_LEADER_HAS_BEEN_KILLED", "title": "Troop's leader is dead", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "The troop's leader has 0 HP (leader killed).", "cat": "Troops", "hide": null, "used": "unused"}, {"code": 13, "id": "CON_STATE_HP_PERCENT", "title": "Troop HP %", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "percent", "n": "percent", "t": "i"}, {"k": "Compare", "n": "op", "t": "i"}], "d": "The troop's HP percentage compared with a value: (hp% OP N), HP/max HP x 100 truncated. False if the troop does not exist or is not enabled.", "cat": "Troops", "hide": null, "used": "1028 / 69"}, {"code": 14, "id": "CON_LEADER_HP", "title": "Troop leader HP %", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "percent", "n": "percent", "t": "i"}, {"k": "Compare", "n": "op", "t": "i"}], "d": "The troop leader's HP percentage compared with a value.", "cat": "Troops", "hide": null, "used": "7 / 3"}, {"code": 15, "id": "CON_OBJECT_LOCATED", "title": "A prop kind is in an area", "p": [{"k": "AreaID", "n": "area", "t": "i"}, {"k": "int", "n": "object_type", "t": "i"}], "d": "A prop of the given kind (the K2PropDef.h number of its K2PropData.txt row, e.g. 7 castle wall, 8 gate, 10 trap, 11 mine, 17 ruin, 19 misc, 33 healing tombstone; Mission.h: 'bridge or other object', but bridges are never created) stands inside the area: -> -> counts the props of the map's prop index whose kind matches and whose x/y lies in the rectangle; true for a count > 0. The index also holds props created during", "cat": "World", "hide": null, "used": "unused"}, {"code": 17, "id": "CON_OBJECT_HP_PERCENT", "title": "Prop (wall, gate) HP %", "p": [{"k": "PropID", "n": "object", "t": "i"}, {"k": "percent", "n": "percent", "t": "i"}, {"k": "Compare", "n": "op", "t": "i"}], "d": "The HP percentage of object (prop index) compared with a value.", "cat": "World", "hide": null, "used": "40 / 4"}, {"code": 19, "id": "CON_VAR", "title": "Variable value", "p": [{"k": "VarID", "n": "var", "t": "i"}, {"k": "int", "n": "value", "t": "i"}, {"k": "Compare", "n": "op", "t": "i"}], "d": "Mission variable compared with a value: (var OP N). Variable ids >= 1000 are global (campaign) variables.", "cat": "Time and variables", "hide": null, "used": "3332 / 46"}, {"code": 20, "id": "CON_PLAYER_TROOP_ALL_DISABLED", "title": "All of a player's troops are beaten", "p": [{"k": "PlayerID", "n": "player", "t": "i"}, {"k": "percent", "n": "percent", "t": "i"}], "d": "Every troop of the player is disabled or has HP at or below N %. Troops with id >= 200 and dummy troop types (T_TYPE 16-31) are not counted.", "cat": "Players", "hide": null, "used": "99 / 55"}, {"code": 22, "id": "CON_PLAYER_ALL_IN_AREA", "title": "All of a player's troops are in an area", "p": [{"k": "PlayerID", "n": "player", "t": "i"}, {"k": "AreaID", "n": "area", "t": "i"}], "d": "All troops of the player that count are inside the area: enabled, HP > 0, id < 200, not dummy troops and not of the job types excludes.", "cat": "Players", "hide": null, "used": "11 / 9"}, {"code": 23, "id": "CON_TROOP_NOT_IN_AREA", "title": "Troop is NOT in an area", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "AreaID", "n": "area", "t": "i"}], "d": "The troop is NOT inside the area; also true if the troop id does not exist. (Mission.h's comment wrongly repeats 'is in the area'.)", "cat": "Troops", "hide": null, "used": "36 / 6"}, {"code": 24, "id": "CON_TROOP_ATTACKED_TROOP", "title": "Troop attacked another troop", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "TroopID", "n": "target", "t": "i"}], "d": "Troop A attacked troop B.", "cat": "Troops", "hide": null, "used": "11 / 6"}, {"code": 25, "id": "CON_PLAYER_TROOP_NOT_IN_AREA", "title": "No troop of a player is in an area", "p": [{"k": "AreaID", "n": "area", "t": "i"}, {"k": "PlayerID", "n": "player", "t": "i"}], "d": "No troop of the player is inside the area.", "cat": "Players", "hide": null, "used": "44 / 9"}, {"code": 26, "id": "CON_PLAYER_TROOP_IN_AREA", "title": "A troop of a player is in an area", "p": [{"k": "AreaID", "n": "area", "t": "i"}, {"k": "PlayerID", "n": "player", "t": "i"}], "d": "At least one troop of the player is inside the area.", "cat": "Players", "hide": null, "used": "140 / 29"}, {"code": 28, "id": "CON_PLAYER_KO", "title": "Player's hero is knocked down", "p": [{"k": "PlayerID", "n": "player", "t": "i"}], "d": "Mission.h: the hero is knocked down and gasping. The code is true only while the hero plays the knock-down fall, action 0x1F (about 1.2-3.9 s); it is false again while he lies on the ground (hero-control.md §5.2).", "cat": "Players", "hide": null, "used": "unused"}, {"code": 29, "id": "CON_SCOUTER_BACK", "title": "Troop's scout came back", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "The troop has no scout out any more, i.e. its scout has come back; also true if the troop id does not exist.", "cat": "Troops", "hide": null, "used": "1 / 1"}, {"code": 30, "id": "CON_TROOP_IN_SIGHT", "title": "Troop in sight", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "The troop is visible on the minimap.", "cat": null, "hide": "uses each PC's own view (online desync)", "used": "61 / 14"}, {"code": 31, "id": "CON_TROOP_TYPE", "title": "Troop is of a type", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "T_TYPE", "n": "type", "t": "i"}], "d": "The troop is of the given troop type (T_TYPE_*).", "cat": "Troops", "hide": null, "used": "2 / 2"}, {"code": 32, "id": "CON_TROOP_TYPE_IN_AREA", "title": "A troop of a type is in an area", "p": [{"k": "PlayerID", "n": "player", "t": "i"}, {"k": "T_TYPE", "n": "type", "t": "i"}, {"k": "AreaID", "n": "area", "t": "i"}], "d": "A troop of the given type belonging to the player is inside the area.", "cat": "Players", "hide": null, "used": "6 / 3"}, {"code": 33, "id": "CON_TROOP_NOT_ENGAGED", "title": "Troop is not fighting", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "The troop is not in combat.", "cat": "Troops", "hide": null, "used": "101 / 23"}, {"code": 34, "id": "CON_PLAYER_HP_SUM", "title": "Player's total HP %", "p": [{"k": "PlayerID", "n": "player", "t": "i"}, {"k": "percent", "n": "percent", "t": "i"}, {"k": "Compare", "n": "op", "t": "i"}], "d": "Total HP of all the player's troops as a percentage of their total maximum HP, compared with N: (pct OP N). : sum of HP / sum of max HP x 100.0 over the troops of player p0, skipping dummy troops and troops with max HP 0; truncated to an integer, then (pct, N, op); 0 % when no troop counts. (Mission.h, literally: 'if [PlayerID] [compare]s with the HP total of [int] troops' - the [int] is the percentage.)", "cat": "Players", "hide": null, "used": "36 / 14"}, {"code": 35, "id": "CON_GOT_FIRE", "title": "Fire is burning in an area", "p": [{"k": "AreaID", "n": "area", "t": "i"}], "d": "Fire is burning inside the area: tests the circle centred on the area with a radius of half its smaller side against the burning cells of the fire grid (fire-and-wind.md).", "cat": "World", "hide": null, "used": "11 / 1"}, {"code": 36, "id": "CON_CAM_DIR", "title": "Cam dir", "p": [{"k": "AreaID", "n": "area", "t": "i"}], "d": "The camera is currently looking from its position towards the area: the cosine between the camera direction and the direction to the area centre is > 0.9 (within about 26 degrees).", "cat": null, "hide": "camera is per PC", "used": "unused"}, {"code": 37, "id": "CON_IS_DEMO_SKIPPED", "title": "Is demo skipped", "p": [], "d": "The player pressed Start during a letterbox cut-scene. When true the Check also stops sound channels 3, 4 and 5, un-pauses 4 and 5, closes menu 0x12, clears the screen texts ('@(cls)') and calls (0, 0) (Likely: ends the letterbox state), so the script can jump to the end of the scene.", "cat": null, "hide": "cut-scene skip button is per PC", "used": "25 / 20"}, {"code": 38, "id": "CON_IS_MINE_AT", "title": "A mine is in an area", "p": [{"k": "PlayerID", "n": "player_group", "t": "i"}, {"k": "AreaID", "n": "area", "t": "i"}], "d": "A mine is inside the area. The player-group parameter is not used by the code although Mission.h says 'a mine of [PlayerGroupID]'.", "cat": "World", "hide": null, "used": "unused"}, {"code": 39, "id": "CON_IS_TRAP_AT", "title": "A trap is in an area", "p": [{"k": "PlayerID", "n": "player_group", "t": "i"}, {"k": "AreaID", "n": "area", "t": "i"}], "d": "A trap is inside the area. As 38, the player-group parameter is not used.", "cat": "World", "hide": null, "used": "unused"}, {"code": 40, "id": "CON_TROOP_LEADER_TARGET_PLAYER", "title": "Troop leader target player", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "Mission.h: in action mode, the leader of the troop is targeting the player and fighting. The code returns false for an unknown troop and otherwise true when the leader's target (vtable +0xac(4, 0)) is NOT the local player's hero unit: the opposite of the text, and also true when the leader has no target at all (Confirmed from the code; unused, so the reversed test never matters). Mission.h detail: (the player's troop", "cat": null, "hide": "reads the local player", "used": "unused"}, {"code": 41, "id": "CON_PLAYER_ATTACKED", "title": "Player is fighting", "p": [{"k": "PlayerID", "n": "player", "t": "i"}], "d": "The player is in combat.", "cat": "Players", "hide": null, "used": "11 / 7"}, {"code": 42, "id": "CON_DAM_OPENED", "title": "The dam is open", "p": [], "d": "The dam has been opened.", "cat": "World", "hide": null, "used": "1 / 1"}, {"code": 43, "id": "CON_PLAYER_IN_SIGHT", "title": "Player in sight", "p": [{"k": "PlayerID", "n": "player", "t": "i"}], "d": "A troop of the player is visible on the minimap.", "cat": null, "hide": "uses each PC's own view (online desync)", "used": "23 / 9"}, {"code": 44, "id": "CON_RANGE_TROOP_IN_AREA", "title": "A ranged troop of a player is in an area", "p": [{"k": "AreaID", "n": "area", "t": "i"}, {"k": "PlayerID", "n": "player", "t": "i"}], "d": "A ranged troop of the player is inside the area.", "cat": "Players", "hide": null, "used": "unused"}, {"code": 45, "id": "CON_PLAYER_CLOSE_TO_TROOP", "title": "A player's troops are within a distance of a troop", "p": [{"k": "PlayerID", "n": "player", "t": "i"}, {"k": "TroopID", "n": "troop", "t": "i"}, {"k": "float", "n": "distance", "t": "f"}, {"k": "Compare", "n": "op", "t": "i"}], "d": "Distance between the troop and the player's troops compared with a value. Every enabled, living, non-dummy troop of the player (except the troop itself) is measured: with > or >= ALL of them must pass (true when none counts); with the other operators ONE passing is enough (false when none counts). False while the player's own troop is disabled.", "cat": "Players", "hide": null, "used": "73 / 13"}, {"code": 46, "id": "CON_PLAYER_CLOSE_TO_PLAYER", "title": "Two players' troops are within a distance", "p": [{"k": "PlayerID", "n": "player_a", "t": "i"}, {"k": "PlayerID", "n": "player_b", "t": "i"}, {"k": "float", "n": "distance", "t": "f"}, {"k": "Compare", "n": "op", "t": "i"}], "d": "Distance between the troops of two players compared with a value, over every pair of counted troops (enabled, living, not dummy): with > or >= all pairs must pass, with the other operators one pair is enough.", "cat": "Players", "hide": null, "used": "8 / 5"}, {"code": 47, "id": "CON_PLAYER_MELEE_ATTACKED", "title": "Player is in melee", "p": [{"k": "PlayerID", "n": "player", "t": "i"}], "d": "The player is being attacked in melee.", "cat": "Players", "hide": null, "used": "7 / 4"}, {"code": 48, "id": "CON_PLAYER_WITH_THE_SUN_IN_BACK", "title": "Player has the sun at their back", "p": [{"k": "PlayerID", "n": "player", "t": "i"}], "d": "At least one troop of the player has the sun in its back.", "cat": "Players", "hide": null, "used": "unused"}, {"code": 49, "id": "CON_PLAYER_ATTACKED_TROOP", "title": "Player is attacking a troop", "p": [{"k": "PlayerID", "n": "player", "t": "i"}, {"k": "TroopID", "n": "troop", "t": "i"}], "d": "The player is attacking the troop.", "cat": "Players", "hide": null, "used": "8 / 5"}, {"code": 50, "id": "CON_PLAYER_NOT_ENGAGED", "title": "Player is not fighting", "p": [{"k": "PlayerID", "n": "player", "t": "i"}], "d": "The player is not in combat.", "cat": "Players", "hide": null, "used": "31 / 7"}, {"code": 51, "id": "CON_TROOP_UNBLOCKABLE_ATTACKED", "title": "Troop took an unblockable hit", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "The troop has received an unblockable attack.", "cat": "Troops", "hide": null, "used": "3 / 1"}, {"code": 52, "id": "CON_TROOP_ABILITY_ATTACKED", "title": "Troop ability attacked", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "AbilityID", "n": "ability", "t": "i"}], "d": "Mission.h: the troop has been hit by the given ability. The Check always returns false in this build. Unused.", "cat": null, "hide": "always false in this game", "used": "unused"}, {"code": 53, "id": "CON_IS_WATER_FLOODED_IN_AREA", "title": "Flood water is in an area", "p": [{"k": "AreaID", "n": "area", "t": "i"}], "d": "Flood water is passing through the area.", "cat": "World", "hide": null, "used": "1 / 1"}, {"code": 54, "id": "CON_SP", "title": "Player's SP", "p": [{"k": "PlayerID", "n": "player", "t": "i"}, {"k": "int", "n": "sp", "t": "i"}, {"k": "Compare", "n": "op", "t": "i"}], "d": "The player's SP compared with a value.", "cat": "Players", "hide": null, "used": "1 / 1"}, {"code": 55, "id": "CON_TROOP_SCALE", "title": "Troop formation spacing", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "int", "n": "density", "t": "i"}], "d": "The troop's formation density is the given kind (0 = tight, 1 = normal, 2 = spread).", "cat": "Troops", "hide": null, "used": "unused"}, {"code": 56, "id": "CON_TROOP_ATTACKED_PLAYER", "title": "Troop attacked a player", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "PlayerID", "n": "player", "t": "i"}], "d": "The troop has attacked the player.", "cat": "Troops", "hide": null, "used": "24 / 6"}, {"code": 57, "id": "CON_TROOP_ATTACKED_BY_FLOOD", "title": "Troop was hit by the flood", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "The troop has been hit by the flood (water attack).", "cat": "Troops", "hide": null, "used": "unused"}, {"code": 58, "id": "CON_TROOP_ATTACK_WITH_FACING_THE_SUN", "title": "Troop attacks facing the sun", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "The troop is attacking its target while facing into the sun.", "cat": "Troops", "hide": null, "used": "1 / 1"}, {"code": 59, "id": "CON_PLAYER_SCOUTER_IS_NOT_IN_AREA", "title": "Player's scout is NOT in an area", "p": [{"k": "PlayerID", "n": "player", "t": "i"}, {"k": "AreaID", "n": "area", "t": "i"}], "d": "The player's scout is NOT inside the area.", "cat": "Players", "hide": null, "used": "5 / 1"}, {"code": 60, "id": "CON_SELECTED_TROOP", "title": "Selected troop", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "The troop is currently selected.", "cat": null, "hide": "selection is per PC", "used": "2 / 1"}, {"code": 61, "id": "CON_PLAYERID_BOSS_KILL_PLAYERID_TROOP", "title": "Playerid boss kill playerid troop", "p": [{"k": "PlayerID", "n": "player1", "t": "i"}, {"k": "PlayerID", "n": "player2", "t": "i"}], "d": "Mission.h: player 1 (a boss) has wiped out one of player 2's troops. The Check always returns false in this build, so the 15 triggers of 8_Ruin / 9_IceStorm that use it never fire.", "cat": null, "hide": "always false in this game", "used": "15 / 2"}, {"code": 62, "id": "CON_LIVE_INVASION_WAVE_END", "title": "Live invasion wave end", "p": [], "d": "Mission.h: Live/Invasion mode, one wave has ended. The Check always returns false. Unused.", "cat": null, "hide": "always false in this game", "used": "unused"}, {"code": 300, "id": "CON_WORLD_FIELD_PLAYER_IN_AREA", "title": "World field player in area", "p": [{"k": "AreaID", "n": "area", "t": "i"}], "d": "World map field: the player is inside the area.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 303, "id": "CON_WORLD_FIELD_CHANGE_TROOP", "title": "World field change troop", "p": [], "d": "World map field: the player wants to change troops.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 402, "id": "CON_WORLD_IS_POINT_CLEARED", "title": "World is point cleared", "p": [{"k": "PointID", "n": "point", "t": "i"}], "d": "World map: mission (point) N has been cleared.", "cat": null, "hide": "world map / briefing", "used": "104 / 8"}, {"code": 403, "id": "CON_WORLD_HOLD_CAMERA_ANGLE", "title": "World hold camera angle", "p": [{"k": "int", "n": "angle_a", "t": "i"}, {"k": "int", "n": "angle_b", "t": "i"}], "d": "Mission.h: castle screen, the camera's spherical angles are A and B. The Check always returns true. Unused.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 404, "id": "CON_WORLD_HOLD_IS_VISITED_N_TIMES", "title": "World hold is visited n times", "p": [{"k": "int", "n": "visits", "t": "i"}], "d": "Castle screen: visited at least N times. Evaluated ONCE, by the constructor 0x0055b420 when the script loads; the Check returns that stored result. Unused.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 405, "id": "CON_WORLD_HOLD_WON_IN_TRAINNING_FIELD", "title": "World hold won in trainning field", "p": [], "d": "Mission.h: castle screen, the battle in the training field was won. The Check always returns true. Unused.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 406, "id": "CON_WORLD_HOLD_DONATION_ACCEPTED", "title": "World hold donation accepted", "p": [{"k": "int", "n": "rand", "t": "i"}, {"k": "int", "n": "value", "t": "i"}], "d": "Mission.h: castle screen, donation accepted. The Check always returns true. Unused. (Mission.h: random roll: nRand minus accumulated donation / nValue; a result of 1 means accepted.)", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 407, "id": "CON_WORLD_HOLD_DEFAULT", "title": "World hold default", "p": [], "d": "Castle screen: at the castle's main menu. Mission.h: 'default - true when no other event condition is met (used to initialise)'. Unused.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 408, "id": "CON_WORLD_LAST_MISSION_ID", "title": "World last mission id", "p": [{"k": "MissionID", "n": "mission", "t": "i"}], "d": "Mission.h: world map, the last mission played had this id. The Check always returns true. Unused.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 409, "id": "CON_WORLD_VAR", "title": "World var", "p": [{"k": "VarID", "n": "var", "t": "i"}, {"k": "int", "n": "value", "t": "i"}, {"k": "Compare", "n": "op", "t": "i"}], "d": "World map variable compared with a value.", "cat": null, "hide": "world map / briefing", "used": "804 / 33"}, {"code": 410, "id": "CON_WORLD_POINT", "title": "World point", "p": [{"k": "PointID", "n": "point", "t": "i"}], "d": "World map: the player has arrived at point id N (Mission.h says 'index'; the code compares the point id, wmblockinfo.md).", "cat": null, "hide": "world map / briefing", "used": "188 / 7"}, {"code": 411, "id": "CON_WORLD_POINT_VISITED", "title": "World point visited", "p": [{"k": "PointID", "n": "point", "t": "i"}], "d": "World map: point N has been reached before.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 412, "id": "CON_WORLD_HOLD_CASTLE", "title": "World hold castle", "p": [], "d": "Castle screen: the CASTLE entry was chosen (current place == 1; the same test as 419).", "cat": null, "hide": "world map / briefing", "used": "40 / 20"}, {"code": 413, "id": "CON_WORLD_HOLD_PUB", "title": "World hold pub", "p": [], "d": "Castle screen: the PUB entry was chosen (current place == 3; the same test as 420).", "cat": null, "hide": "world map / briefing", "used": "23 / 16"}, {"code": 414, "id": "CON_WORLD_AFTER_ARRANGE", "title": "World after arrange", "p": [], "d": "Castle screen: came back out of the Barracks (troops arranged).", "cat": null, "hide": "world map / briefing", "used": "1 / 1"}, {"code": 415, "id": "CON_WORLD_HOLD_POINT_VISITED", "title": "World hold point visited", "p": [{"k": "int", "n": "visits", "t": "i"}, {"k": "Compare", "n": "op", "t": "i"}], "d": "Castle screen: total number of visits to places in the castle compared with a value.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 416, "id": "CON_WORLD_HOLD_DRINK", "title": "World hold drink", "p": [{"k": "int", "n": "count", "t": "i"}, {"k": "Compare", "n": "op", "t": "i"}], "d": "Mission.h: castle screen, number of times 'Have a drink' was chosen in the pub compared with a value. The Check always returns true. Unused.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 417, "id": "CON_WORLD_IS_NOT_POINT_CLEARED", "title": "World is not point cleared", "p": [{"k": "PointID", "n": "point", "t": "i"}], "d": "World map: mission (point) N has NOT been cleared.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 418, "id": "CON_WORLD_HOLD_GATE", "title": "World hold gate", "p": [], "d": "Castle screen: the GATE entry was chosen.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 419, "id": "CON_WORLD_HOLD_IS_IN_CASTLE", "title": "World hold is in castle", "p": [], "d": "Castle screen: currently inside the CASTLE (current place == 1, identical to 412). Unused.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 420, "id": "CON_WORLD_HOLD_IS_IN_PUB", "title": "World hold is in pub", "p": [], "d": "Castle screen: currently inside the PUB (current place == 3, identical to 413). Unused.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 421, "id": "CON_WORLD_PLAY_GAME", "title": "World play game", "p": [{"k": "PointID", "n": "point", "t": "i"}], "d": "World map: the game at point N can be entered.", "cat": null, "hide": "world map / briefing", "used": "163 / 9"}, {"code": 422, "id": "CON_WORLDMAP_ELLEN_CLEARED", "title": "Worldmap ellen cleared", "p": [], "d": "World map: all of Ellen's missions are cleared.", "cat": null, "hide": "world map / briefing", "used": "2 / 2"}, {"code": 423, "id": "CON_WORLDMAP_RUPERT_CLEARED", "title": "Worldmap rupert cleared", "p": [], "d": "World map: all of Rupert's missions are cleared.", "cat": null, "hide": "world map / briefing", "used": "2 / 2"}, {"code": 424, "id": "CON_WORLDMAP_WALTER_CLEARED", "title": "Worldmap walter cleared", "p": [], "d": "World map: all of Walter's missions are cleared.", "cat": null, "hide": "world map / briefing", "used": "2 / 2"}, {"code": 425, "id": "CON_WORLDMAP_LEINHART_CLEARED", "title": "Worldmap leinhart cleared", "p": [], "d": "World map: all of Leinhart's missions are cleared.", "cat": null, "hide": "world map / briefing", "used": "2 / 2"}, {"code": 426, "id": "CON_WORLDMAP_MORENE_CLEARED", "title": "Worldmap morene cleared", "p": [], "d": "World map: all of Morene's missions are cleared.", "cat": null, "hide": "world map / briefing", "used": "2 / 2"}, {"code": 427, "id": "CON_WORLDMAP_CIRITH_CLEARED", "title": "Worldmap cirith cleared", "p": [], "d": "World map: all of Cirith's missions are cleared.", "cat": null, "hide": "world map / briefing", "used": "2 / 2"}, {"code": 428, "id": "CON_WORLDMAP_URKBARR_CLEARED", "title": "Worldmap urkbarr cleared", "p": [], "d": "World map: all of Urukubarr's missions are cleared.", "cat": null, "hide": "world map / briefing", "used": "2 / 2"}, {"code": 27, "id": "CON_ALWAYS_TRUE", "title": "Always (at the start)", "p": [], "d": "Always true: the trigger fires straight away when the battle starts.", "cat": "Time and variables", "hide": null, "used": ""}];
+const TRIG_A = [{"code": 0, "id": "ACT_TRIGGER_ACTIVATE", "title": "Switch a trigger on", "p": [{"k": "TriggerID", "n": "trigger", "t": "i"}], "d": "Activate the trigger.", "cat": "Script: wait, variables, triggers", "hide": null, "used": "22 / 6"}, {"code": 1, "id": "ACT_TRIGGER_DEACTIVATE", "title": "Switch a trigger off", "p": [{"k": "TriggerID", "n": "trigger", "t": "i"}], "d": "Deactivate the trigger.", "cat": "Script: wait, variables, triggers", "hide": null, "used": "366 / 35"}, {"code": 2, "id": "ACT_MARK_ON_TIME", "title": "Set a time mark", "p": [{"k": "TimeMarkID", "n": "time_mark", "t": "i"}], "d": "Store the current time in the time mark.", "cat": "Script: wait, variables, triggers", "hide": null, "used": "3 / 2"}, {"code": 3, "id": "ACT_POINT_SHOW_IN_MINIMAP", "title": "Show a point on the minimap", "p": [{"k": "AreaID", "n": "area", "t": "i"}], "d": "Show a point marker on the minimap at the area.", "cat": "Minimap and screen", "hide": null, "used": "115 / 27"}, {"code": 4, "id": "ACT_POINT_HIDE_IN_MINIMAP", "title": "Hide the minimap point", "p": [{"k": "AreaID", "n": "area", "t": "i"}], "d": "Hide the minimap point marker of the area.", "cat": "Minimap and screen", "hide": null, "used": "110 / 24"}, {"code": 5, "id": "ACT_TROOP_INDICATE_IN_MINIMAP", "title": "Flash a troop on the minimap", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "Briefly highlight the troop on the minimap.", "cat": "Minimap and screen", "hide": null, "used": "204 / 22"}, {"code": 6, "id": "ACT_CHAR_SAY", "title": "Character says a line", "p": [{"k": "PortraitID", "n": "character", "t": "i"}, {"k": "TextID", "n": "text", "t": "i"}], "d": "Character says a line (message window). Waits until the line/voice has finished. A voice cue missing from the stage's voice bank shows the line for only 30 ticks (1 s).", "cat": "Story and text", "hide": null, "used": "1381 / 41"}, {"code": 7, "id": "ACT_TROOP_SET_PARAM", "title": "Troop setting", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "int", "n": "param", "t": "i"}, {"k": "int", "n": "value", "t": "i"}], "d": "Set a troop parameter. param 0 = passive follow (value 0 off, 1 on).", "cat": "Troops", "hide": null, "used": "2 / 1"}, {"code": 8, "id": "ACT_TROOP_ENABLE", "title": "Troop appears (enable)", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "Enable the troop (make it appear / active).", "cat": "Troops", "hide": null, "used": "851 / 42"}, {"code": 9, "id": "ACT_TROOP_DISABLE", "title": "Troop leaves (disable)", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "Disable the troop (remove it from play).", "cat": "Troops", "hide": null, "used": "393 / 27"}, {"code": 10, "id": "ACT_TROOP_WALK_TO", "title": "Troop walks to an area", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "AreaID", "n": "area", "t": "i"}], "d": "Make the troop walk to the area.", "cat": "Troops", "hide": null, "used": "61 / 14"}, {"code": 11, "id": "ACT_TROOP_RUN_TO", "title": "Troop runs to an area", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "AreaID", "n": "area", "t": "i"}], "d": "Make the troop run to the area.", "cat": "Troops", "hide": null, "used": "94 / 13"}, {"code": 12, "id": "ACT_TROOP_ADD_WAYPOINT", "title": "Troop add waypoint", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "AreaID", "n": "area", "t": "i"}, {"k": "0/1", "n": "walk", "t": "i"}], "d": "Add the centre of the area as a waypoint to the troop's route (troop vtable +0x3c, K2Troop::vfunction16(x, y, walk, append = 1); at most 8 waypoints). In the code p2 is the WALK flag: non-zero = walk (state 2), 0 = run (state 3) - the reverse of Mission.h ('0 walks, non-zero runs'); ACT_TROOP_WALK_TO passes 1 and ACT_TROOP_RUN_TO 0 to the same call. Unused.", "cat": null, "hide": "route points", "used": "unused"}, {"code": 13, "id": "ACT_TROOP_FOLLOW", "title": "Troop follows a troop", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "TroopID", "n": "target", "t": "i"}, {"k": "float", "n": "distance", "t": "f"}], "d": "Make the troop run after the target troop: gives the 'move to troop' order (troop vtable +0x40, K2Troop::vfunction17(target, run, replace)), the call ACT_TROOP_ATTACK uses for melee troops. The distance parameter is read but not used.", "cat": "Troops", "hide": null, "used": "1 / 1"}, {"code": 14, "id": "ACT_TROOP_STOP", "title": "Troop stops", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "Stop the troop.", "cat": "Troops", "hide": null, "used": "80 / 15"}, {"code": 15, "id": "ACT_CAM_SET", "title": "Cam set", "p": [{"k": "CameraID", "n": "camera", "t": "i"}, {"k": "seconds", "n": "seconds", "t": "i"}], "d": "Switch to camera CameraID for N seconds; returns to the normal camera when time runs out or the player gives any input.", "cat": null, "hide": "needs a camera file", "used": "unused"}, {"code": 16, "id": "ACT_CAM_FORCE", "title": "Cam force", "p": [{"k": "CameraID", "n": "camera", "t": "i"}], "d": "Force camera CameraID (only returns to the normal camera when time runs out). The game reads only 1 parameter although Mission.h describes a duration as well: always passes 9999 ticks (about 5.5 min) to and does not wait.", "cat": null, "hide": "needs a camera file", "used": "277 / 35"}, {"code": 17, "id": "ACT_TROOP_RETREAT_TO", "title": "Troop retreats to an area", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "AreaID", "n": "area", "t": "i"}], "d": "Make the troop retreat to the area without taking the usual retreat damage.", "cat": "Troops", "hide": null, "used": "unused"}, {"code": 18, "id": "ACT_TROOP_ATTACK", "title": "Troop attacks a troop", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "TroopID", "n": "target", "t": "i"}], "d": "Make the troop attack the target troop.", "cat": "Troops", "hide": null, "used": "99 / 13"}, {"code": 19, "id": "ACT_TROOP_SET_TRAP", "title": "Troop set trap", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "int", "n": "trap_type", "t": "i"}], "d": "Mission.h: make the troop lay a trap of the given type at its current position. is empty: does nothing in this build. Unused.", "cat": null, "hide": "does nothing in this game", "used": "unused"}, {"code": 20, "id": "ACT_TROOP_MORALE_UP", "title": "Troop cheers", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "Play the troop's victory (morale-up) animation.", "cat": "Troops", "hide": null, "used": "7 / 2"}, {"code": 21, "id": "ACT_SET_CURSOR_POS", "title": "Set cursor pos", "p": [{"k": "AreaID", "n": "area", "t": "i"}], "d": "Move the cursor to the area.", "cat": null, "hide": "cursor is per PC", "used": "26 / 11"}, {"code": 22, "id": "ACT_RESET_ALL_TRIGGERS", "title": "Reset all triggers", "p": [], "d": "Reset all triggers.", "cat": "Script: wait, variables, triggers", "hide": null, "used": "unused"}, {"code": 23, "id": "ACT_ADD_SP", "title": "Give SP to a player", "p": [{"k": "PlayerID", "n": "player", "t": "i"}, {"k": "int", "n": "sp", "t": "i"}], "d": "Add SP to the player.", "cat": "World: weather, fire, props, music", "hide": null, "used": "17 / 4"}, {"code": 24, "id": "ACT_RIVER_FLOODED", "title": "The river floods", "p": [], "d": "The river floods.", "cat": "World: weather, fire, props, music", "hide": null, "used": "unused"}, {"code": 25, "id": "ACT_TROOP_CHANGE_PLAYER", "title": "Troop changes side", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "PlayerID", "n": "player", "t": "i"}], "d": "The troop changes sides to the player.", "cat": "Troops", "hide": null, "used": "101 / 16"}, {"code": 26, "id": "ACT_TROOP_ABILITY", "title": "Troop uses an ability on an area", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "AbilityID", "n": "ability", "t": "i"}, {"k": "AreaID", "n": "area", "t": "i"}], "d": "The troop uses the ability on the area.", "cat": "Troops", "hide": null, "used": "5 / 3"}, {"code": 27, "id": "ACT_TROOP_ABILITY_TO_TROOP", "title": "Troop uses an ability on a troop", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "AbilityID", "n": "ability", "t": "i"}, {"k": "TroopID", "n": "target", "t": "i"}], "d": "The troop uses the ability on another troop.", "cat": "Troops", "hide": null, "used": "2 / 1"}, {"code": 28, "id": "ACT_TROOP_ATTACK_LEADER", "title": "Troop attacks a troop's leader", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "TroopID", "n": "target", "t": "i"}], "d": "The troop attacks the target troop, aiming at its leader.", "cat": "Troops", "hide": null, "used": "11 / 6"}, {"code": 29, "id": "ACT_HIDE_VAR", "title": "Hide shown variables", "p": [], "d": "Remove every variable shown with ACT_VAR_DISPLAY.", "cat": "Minimap and screen", "hide": null, "used": "20 / 6"}, {"code": 32, "id": "ACT_VAR_INCREASE", "title": "Add to a variable", "p": [{"k": "VarID", "n": "var", "t": "i"}, {"k": "int", "n": "value", "t": "i"}], "d": "Add a value to a variable.", "cat": "Script: wait, variables, triggers", "hide": null, "used": "788 / 31"}, {"code": 33, "id": "ACT_VAR_DISPLAY", "title": "Show a variable on screen", "p": [{"k": "VarID", "n": "var", "t": "i"}, {"k": "int", "n": "x", "t": "i"}, {"k": "int", "n": "y", "t": "i"}, {"k": "TextID-as-string", "n": "text", "t": "s"}], "d": "Show the variable on screen at x, y together with a text. The 4th parameter is a STRING holding a text id (the constructor converts it with atoi, e.g. \"2020\"); Mission.h calls it [char* Str].", "cat": "Minimap and screen", "hide": null, "used": "13 / 8"}, {"code": 34, "id": "ACT_SHOW_SKIPPING_MESSAGE", "title": "Show skipping message", "p": [{"k": "0/1", "n": "show", "t": "i"}], "d": "During cut-scene skipping, show (1) or hide (0) the 'skipping' message. 1 also clears the subtitles and stops voices; 0 also ends the cut-scene state like ACT_LETTER_BOX_DISABLE and resets the camera. The message is the blinking system text 1629 'Skipping...' drawn by K2LayerMISC at (420, 400) (see 'Cut-scenes and skipping').", "cat": null, "hide": "cut-scene skipping", "used": "46 / 18"}, {"code": 35, "id": "ACT_TROOP_ANNIHILATED", "title": "Wipe out a troop", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "Wipe out the troop.", "cat": "Troops", "hide": null, "used": "69 / 12"}, {"code": 36, "id": "ACT_PROP_SET_PARAM", "title": "Prop set param", "p": [{"k": "PropID", "n": "prop", "t": "i"}, {"k": "int", "n": "setting", "t": "i"}, {"k": "int", "n": "value", "t": "i"}], "d": "Mission.h: change two settings of a prop. is empty: does nothing. Unused.", "cat": null, "hide": "does nothing in this game", "used": "unused"}, {"code": 37, "id": "ACT_HIDE_PROP", "title": "Remove a prop", "p": [{"k": "PropID", "n": "prop", "t": "i"}], "d": "Delete the prop.", "cat": "World: weather, fire, props, music", "hide": null, "used": "17 / 4"}, {"code": 38, "id": "ACT_OPEN_SESAME", "title": "Open a gate", "p": [{"k": "PropID", "n": "gate", "t": "i"}], "d": "Open the prop (a door/gate).", "cat": "World: weather, fire, props, music", "hide": null, "used": "4 / 1"}, {"code": 39, "id": "ACT_CLOSE_SESAME", "title": "Close a gate", "p": [{"k": "PropID", "n": "gate", "t": "i"}], "d": "Close the prop (a door/gate).", "cat": "World: weather, fire, props, music", "hide": null, "used": "1 / 1"}, {"code": 47, "id": "ACT_EVENT_ANCIENT_HEART_CALLED_ME", "title": "Event ancient heart called me", "p": [], "d": "Mission.h: event, the Ancient Heart calls Regnier. is empty: does nothing. Unused.", "cat": null, "hide": "does nothing in this game", "used": "unused"}, {"code": 49, "id": "ACT_MISSION_COMPLETE", "title": "Mission complete (players win)", "p": [], "d": "Mission accomplished: shows system text 20 'Mission Accomplished' for 90 ticks, keeps the trigger running, and on its 5th call ends the battle and disables every troop of the other players.", "cat": "Mission end", "hide": null, "used": "66 / 57"}, {"code": 50, "id": "ACT_MISSION_FAIL", "title": "Mission failed (players lose)", "p": [], "d": "Mission failed: shows system text 21 'Mission Failed' - or, when the player's hero troop has no HP left, a text chosen by the hero's unit type (e.g. 22 'Gerald's troop wiped out') - and on its 5th call opens the mission-failed menu. In the mode tested by it ends the battle at once.", "cat": "Mission end", "hide": null, "used": "96 / 65"}, {"code": 51, "id": "ACT_DELAY_TICK", "title": "Wait (seconds)", "p": [{"k": "seconds", "n": "seconds", "t": "i"}], "d": "Wait N seconds before the next action of this trigger.", "cat": "Script: wait, variables, triggers", "hide": null, "used": "1563 / 106"}, {"code": 52, "id": "ACT_LOOP", "title": "Repeat these actions from the start", "p": [], "d": "Re-run all actions of this trigger from the first one (put it last).", "cat": "Script: wait, variables, triggers", "hide": null, "used": "2 / 2"}, {"code": 53, "id": "ACT_RESET_TRIGGER", "title": "Let this trigger fire again", "p": [], "d": "Reset this trigger completely so it can fire again when its conditions hold (put it last).", "cat": "Script: wait, variables, triggers", "hide": null, "used": "664 / 45"}, {"code": 54, "id": "ACT_SHOW_TEXT", "title": "Show a subtitle (waits)", "p": [{"k": "TextID", "n": "text", "t": "i"}], "d": "Show a subtitle text and wait until it is finished. A voice cue missing from the stage's voice bank shows the line for only 30 ticks (1 s).", "cat": "Story and text", "hide": null, "used": "278 / 33"}, {"code": 55, "id": "ACT_VAR_INT_SET", "title": "Set a variable", "p": [{"k": "VarID", "n": "var", "t": "i"}, {"k": "int", "n": "value", "t": "i"}], "d": "Set a variable to an integer value.", "cat": "Script: wait, variables, triggers", "hide": null, "used": "1884 / 46"}, {"code": 56, "id": "ACT_VAR_RANDOM_SET", "title": "Var random set", "p": [{"k": "VarID", "n": "var", "t": "i"}, {"k": "float", "n": "value", "t": "f"}], "d": "Set a variable to a random value (Mission.h: 'puts a [float] value').", "cat": null, "hide": "random value", "used": "unused"}, {"code": 57, "id": "ACT_CAM_RESET", "title": "Cam reset", "p": [], "d": "Return from the scripted camera to the normal game camera.", "cat": null, "hide": "needs a camera file", "used": "73 / 27"}, {"code": 58, "id": "ACT_LETTER_BOX_ENABLE", "title": "Letter box enable", "p": [], "d": "Turn the letterbox (cut-scene bars) on: two black 640 x 35 bars at the top and bottom of the 640 x 480 screen, faded in (K2LayerMISC); Start now skips the scene instead of opening the pause menu (see 'Cut-scenes and skipping').", "cat": null, "hide": "letterbox: Start skips it on one PC only", "used": "78 / 33"}, {"code": 59, "id": "ACT_LETTER_BOX_DISABLE", "title": "Letter box disable", "p": [], "d": "Turn the letterbox off (see 'Cut-scenes and skipping').", "cat": null, "hide": "letterbox", "used": "60 / 24"}, {"code": 60, "id": "ACT_SHOW_TEXT_EX", "title": "Show a subtitle for N seconds", "p": [{"k": "TextID", "n": "text", "t": "i"}, {"k": "seconds", "n": "seconds", "t": "i"}], "d": "Show a subtitle text for N seconds.", "cat": "Story and text", "hide": null, "used": "2 / 2"}, {"code": 61, "id": "ACT_RESET_TRIGGER_EX", "title": "Let another trigger fire again", "p": [{"k": "TriggerID", "n": "trigger", "t": "i"}], "d": "Reset the given trigger completely so it can fire again (put it last).", "cat": "Script: wait, variables, triggers", "hide": null, "used": "3 / 2"}, {"code": 62, "id": "ACT_TROOP_SIGNAL", "title": "Troop leader signals", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "AnimationID", "n": "animation", "t": "i"}], "d": "The troop's leader plays the given animation (signal).", "cat": "Troops", "hide": null, "used": "13 / 6"}, {"code": 63, "id": "ACT_BLOCK_AREA", "title": "Block an area", "p": [{"k": "AreaID", "n": "area", "t": "i"}], "d": "Fill the area with the 'impassable' attribute so troops cannot enter: marks 125-unit cells blocked with (x, y, 1). Its first row is computed from (map height - area top), ACT_OPEN_AREA's from (map height - area bottom), so the two do not cover the same cells (Likely a bug; both unused).", "cat": "World: weather, fire, props, music", "hide": null, "used": "unused"}, {"code": 64, "id": "ACT_OPEN_AREA", "title": "Open an area", "p": [{"k": "AreaID", "n": "area", "t": "i"}], "d": "Fill the area with the 'passable' attribute ((x, y, 0); see 63). Unused.", "cat": "World: weather, fire, props, music", "hide": null, "used": "unused"}, {"code": 65, "id": "ACT_RECOVER_AREA", "title": "Recover area", "p": [{"k": "AreaID", "n": "area", "t": "i"}], "d": "Mission.h: restore the area's original attributes. is empty: does nothing. Unused.", "cat": null, "hide": "does nothing in this game", "used": "unused"}, {"code": 66, "id": "ACT_SET_AI", "title": "Give a troop AI orders", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "AI_ID", "n": "ai", "t": "i"}], "d": "Give the troop the AI script AI_ID.", "cat": "Troops", "hide": null, "used": "2100 / 43"}, {"code": 67, "id": "ACT_ENABLE_AI", "title": "Switch a troop's AI on", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "Enable the troop's AI.", "cat": "Troops", "hide": null, "used": "52 / 7"}, {"code": 68, "id": "ACT_DISABLE_AI", "title": "Switch a troop's AI off", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "Disable the troop's AI.", "cat": "Troops", "hide": null, "used": "105 / 11"}, {"code": 69, "id": "ACT_RENEW_TROOP_EX", "title": "Bring a troop back in one of 6 areas", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "AreaID", "n": "area1", "t": "i"}, {"k": "AreaID", "n": "area2", "t": "i"}, {"k": "AreaID", "n": "area3", "t": "i"}, {"k": "AreaID", "n": "area4", "t": "i"}, {"k": "AreaID", "n": "area5", "t": "i"}, {"k": "AreaID", "n": "area6", "t": "i"}, {"k": "PlayerID", "n": "player", "t": "i"}, {"k": "AI_ID", "n": "ai", "t": "i"}], "d": "Renew (respawn) the troop in a random one of the listed areas that contains none of the player's troops, then give it AI p8 (when >= 0). : the area list ends at the first negative id; each area is tested against every troop of player p7 (strictly inside the rectangle); one free area is picked with and respawns the troop there; nothing happens when no area is free.", "cat": "Troops", "hide": null, "used": "297 / 16"}, {"code": 70, "id": "ACT_SHOW_TEXT_XY_2", "title": "Show a text at a screen spot (stays in fades)", "p": [{"k": "int", "n": "x", "t": "i"}, {"k": "int", "n": "y", "t": "i"}, {"k": "seconds", "n": "seconds", "t": "i"}, {"k": "TextID", "n": "text", "t": "i"}], "d": "Show a text at screen x, y; stays visible even during a fade-out. The 'seconds' are replaced by the voice length + 12 ticks (cue found) or the unvoiced show time max(60, length x 12 / 5) ticks in every case except one: a normal cue while the stage has no voice bank keeps N seconds.", "cat": "Story and text", "hide": null, "used": "22 / 7"}, {"code": 71, "id": "ACT_SET_SNOW", "title": "Snow", "p": [{"k": "int", "n": "amount", "t": "i"}], "d": "Make it snow (0 = light, 1 = heavy). In battle the snow effect starts at once and the weather mode becomes 2 (snow) after 100 updates (3.3 s); on the world map (see 'Weather mode').", "cat": "World: weather, fire, props, music", "hide": null, "used": "7 / 7"}, {"code": 72, "id": "ACT_REMOVE_SNOW", "title": "Stop the snow", "p": [], "d": "Stop the snow; the weather mode returns to 4 (clear) after 100 updates.", "cat": "World: weather, fire, props, music", "hide": null, "used": "1 / 1"}, {"code": 73, "id": "ACT_SET_CAM_TARGET", "title": "Camera follows a troop", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "Make the troop the camera target.", "cat": "Minimap and screen", "hide": null, "used": "44 / 23"}, {"code": 74, "id": "ACT_UNSET_CAM_TARGET", "title": "Camera stops following", "p": [], "d": "Cancel the camera target (back to the normal camera).", "cat": "Minimap and screen", "hide": null, "used": "13 / 6"}, {"code": 75, "id": "ACT_RENEW_TROOP", "title": "Bring a troop back in an area", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "AreaID", "n": "area", "t": "i"}], "d": "Re-initialise the troop: a wiped-out troop comes back healthy, placed in the given area (Mission.h only mentions the troop; the game reads an AreaID as the 2nd parameter).", "cat": "Troops", "hide": null, "used": "81 / 6"}, {"code": 76, "id": "ACT_SHOW_TITLE", "title": "Show title", "p": [{"k": "int", "n": "x", "t": "i"}, {"k": "int", "n": "y", "t": "i"}, {"k": "seconds", "n": "seconds", "t": "i"}], "d": "Show the Crusaders logo at x, y for N seconds.", "cat": null, "hide": "Crusaders logo", "used": "1 / 1"}, {"code": 77, "id": "ACT_SHOW_TEXT_XY", "title": "Show a text at a screen spot", "p": [{"k": "int", "n": "x", "t": "i"}, {"k": "int", "n": "y", "t": "i"}, {"k": "seconds", "n": "seconds", "t": "i"}, {"k": "TextID", "n": "text", "t": "i"}], "d": "Show a text at screen x, y for N seconds. Never plays a voice cue; a 'sound=N' third text field always plays effect 10 of system sound bank 2 (S_Interface), whatever N is.", "cat": "Story and text", "hide": null, "used": "9 / 3"}, {"code": 78, "id": "ACT_SET_FPS", "title": "Set fps", "p": [{"k": "int", "n": "fps", "t": "i"}], "d": "Set the frame rate (frames per second).", "cat": null, "hide": "frame rate", "used": "3 / 3"}, {"code": 79, "id": "ACT_RESET_FPS", "title": "Reset fps", "p": [], "d": "Restore the normal frame rate.", "cat": null, "hide": "frame rate", "used": "6 / 4"}, {"code": 80, "id": "ACT_SET_MOTION_BLUR", "title": "Motion blur on", "p": [{"k": "float", "n": "amount", "t": "f"}], "d": "Turn on motion blur. The constructor stores value x 0.75 and the camera clamps its blur amount to 0..1, so any value of about 1.34 or more is full blur (Mission.h says 'range 0-1024'). Shipped values 0.4-0.9 give 0.3-0.675.", "cat": "Minimap and screen", "hide": null, "used": "11 / 10"}, {"code": 81, "id": "ACT_RESET_MOTION_BLUR", "title": "Motion blur off", "p": [], "d": "Turn off motion blur.", "cat": "Minimap and screen", "hide": null, "used": "13 / 8"}, {"code": 82, "id": "ACT_TROOP_SET_SPEED", "title": "Troop speed", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "float", "n": "speed", "t": "f"}], "d": "Change the troop's speed.", "cat": "Troops", "hide": null, "used": "10 / 2"}, {"code": 83, "id": "ACT_TROOP_RESET_SPEED", "title": "Troop normal speed", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "Restore the troop's normal speed.", "cat": "Troops", "hide": null, "used": "unused"}, {"code": 84, "id": "ACT_SET_RAIN", "title": "Rain", "p": [{"k": "int", "n": "amount", "t": "i"}], "d": "Make it rain (0 = light, 1 = heavy). In battle the rain effect starts at once and the weather mode becomes 0 (rain) after 100 updates (3.3 s): from then on the sun rules, the ambient sounds are off and lens drops appear (see 'Weather mode'); on the world map.", "cat": "World: weather, fire, props, music", "hide": null, "used": "10 / 10"}, {"code": 85, "id": "ACT_STOP_RAIN", "title": "Stop the rain", "p": [], "d": "Stop the rain; the weather mode returns to 4 (clear) after 100 updates.", "cat": "World: weather, fire, props, music", "hide": null, "used": "unused"}, {"code": 86, "id": "ACT_SET_WIND", "title": "Wind", "p": [{"k": "direction", "n": "direction", "t": "i"}, {"k": "float", "n": "strength", "t": "f"}], "d": "Make the wind blow in the given direction with the given strength: turns direction n into the angle n x 45 degrees and stores (trig(angle) x strength) as the world's wind vector, which steers how fire spreads (fire-and-wind.md). Shipped: 1030 (6, 10), 2010 (6, 99), 5080 (1, 10).", "cat": "World: weather, fire, props, music", "hide": null, "used": "3 / 3"}, {"code": 87, "id": "ACT_SET_GATE", "title": "Set gate", "p": [{"k": "AreaID", "n": "area", "t": "i"}, {"k": "int", "n": "player_group", "t": "i"}, {"k": "0/1", "n": "active", "t": "i"}], "d": "Mission.h: register player group G as owner of the castle gate in the area and set whether it is active. is empty: does nothing. Unused.", "cat": null, "hide": "does nothing in this game", "used": "unused"}, {"code": 88, "id": "ACT_START_WATER_ATTACK", "title": "Start the water attack", "p": [], "d": "Start the water attack (the river swells and attacks): the same call as ACT_RIVER_FLOODED. Unused.", "cat": "World: weather, fire, props, music", "hide": null, "used": "unused"}, {"code": 89, "id": "ACT_CHAR_SAY_EX", "title": "Character says a line for N seconds", "p": [{"k": "PortraitID", "n": "character", "t": "i"}, {"k": "TextID", "n": "text", "t": "i"}, {"k": "int", "n": "seconds", "t": "i"}], "d": "Character says a line for N seconds.", "cat": "Story and text", "hide": null, "used": "unused"}, {"code": 90, "id": "ACT_LEADER_INVULNERABLE", "title": "Troop leader can't be hurt", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "Make the troop's leader invulnerable.", "cat": "Troops", "hide": null, "used": "11 / 5"}, {"code": 91, "id": "ACT_LEADER_VULNERABLE", "title": "Troop leader can be hurt again", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "Make the troop's leader vulnerable again.", "cat": "Troops", "hide": null, "used": "2 / 1"}, {"code": 92, "id": "ACT_AIMING_MODE", "title": "Aiming mode", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "Put the troop into aiming mode.", "cat": null, "hide": "aiming is per PC", "used": "1 / 1"}, {"code": 93, "id": "ACT_TROOP_SET_BOUNDARY", "title": "Keep a troop inside an area", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "AreaID", "n": "area", "t": "i"}], "d": "Restrict the troop to the area (boundary).", "cat": "Troops", "hide": null, "used": "102 / 14"}, {"code": 94, "id": "ACT_TROOP_RESET_BOUNDARY", "title": "Let a troop leave its area", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "Remove the troop's boundary.", "cat": "Troops", "hide": null, "used": "30 / 7"}, {"code": 95, "id": "ACT_TROOP_WARP", "title": "Move a troop to an area at once", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "AreaID", "n": "area", "t": "i"}, {"k": "direction", "n": "direction", "t": "i"}], "d": "Warp the troop to the area, facing the given direction.", "cat": "Troops", "hide": null, "used": "379 / 25"}, {"code": 96, "id": "ACT_MY_PLAYER_GET_EXP", "title": "My player get exp", "p": [{"k": "float", "n": "exp", "t": "f"}], "d": "Mission.h: 'give experience to every troop on our side'. adds the value once to the shared EXP pool, plays S_Interface cue 9 (int_Goal), and - unless a letterbox cut-scene is running - shows the EXP message and fully heals every living unit of the local player's troops (progression.md §2).", "cat": null, "hide": "gives EXP to the local player only", "used": "45 / 13"}, {"code": 97, "id": "ACT_SHOW_AREA_ON_MINIMAP", "title": "Show an area on the minimap", "p": [{"k": "AreaID", "n": "area", "t": "i"}], "d": "Show the area on the minimap as a rectangle.", "cat": "Minimap and screen", "hide": null, "used": "41 / 21"}, {"code": 98, "id": "ACT_HIDE_AREA_ON_MINIMAP", "title": "Hide the area on the minimap", "p": [{"k": "AreaID", "n": "area", "t": "i"}], "d": "Remove the area from the minimap.", "cat": "Minimap and screen", "hide": null, "used": "37 / 14"}, {"code": 99, "id": "ACT_SHOW_TEXT_ON_MSG_WINDOW", "title": "Message window text (5 s)", "p": [{"k": "TextID", "n": "text", "t": "i"}, {"k": "seconds", "n": "seconds", "t": "i"}, {"k": "SoundID", "n": "sound", "t": "i"}], "d": "Show a text in the message window while playing a sound (Mission.h). reads only the text: it always passes 150 (Likely 5 s) to the message window and plays sound (2, 10); the 'seconds' and 'sound' parameters are read by the constructor but not used.", "cat": "Story and text", "hide": null, "used": "311 / 68"}, {"code": 100, "id": "ACT_TROOP_SIGNAL_ARROW", "title": "Troop fires a signal arrow", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "AreaID", "n": "area", "t": "i"}], "d": "Fire a signal arrow from the troop towards the area.", "cat": "Troops", "hide": null, "used": "1 / 1"}, {"code": 101, "id": "ACT_FADE_IN", "title": "Fade in", "p": [{"k": "seconds", "n": "seconds", "t": "i"}], "d": "Fade in over N seconds.", "cat": "Minimap and screen", "hide": null, "used": "22 / 16"}, {"code": 102, "id": "ACT_FADE_OUT", "title": "Fade out", "p": [{"k": "seconds", "n": "seconds", "t": "i"}], "d": "Fade out over N seconds.", "cat": "Minimap and screen", "hide": null, "used": "34 / 24"}, {"code": 103, "id": "ACT_OPEN_DAM", "title": "Open dam", "p": [], "d": "Open the dam.", "cat": null, "hide": "needs the dam map", "used": "unused"}, {"code": 104, "id": "ACT_CLOSE_DAM", "title": "Close dam", "p": [], "d": "Close the dam.", "cat": null, "hide": "needs the dam map", "used": "unused"}, {"code": 105, "id": "ACT_DISABLE_TROOPS_INSIDE_AREA", "title": "Remove a player's troops inside an area", "p": [{"k": "AreaID", "n": "area", "t": "i"}, {"k": "PlayerID", "n": "player", "t": "i"}], "d": "Disable all of the player's troops inside the area.", "cat": "Troops", "hide": null, "used": "22 / 5"}, {"code": 106, "id": "ACT_DISABLE_TROOPS_OUTSIDE_AREA", "title": "Remove a player's troops outside an area", "p": [{"k": "AreaID", "n": "area", "t": "i"}, {"k": "PlayerID", "n": "player", "t": "i"}], "d": "Disable all of the player's troops outside the area.", "cat": "Troops", "hide": null, "used": "8 / 3"}, {"code": 107, "id": "ACT_DISABLE_ALL_TROOPS", "title": "Disable all troops", "p": [], "d": "Disable every troop except the player's.", "cat": null, "hide": "keeps the local player's troops only", "used": "14 / 11"}, {"code": 108, "id": "ACT_SET_DUMMY_TROOP_OBSTACLE_RADIUS", "title": "Set dummy troop obstacle radius", "p": [{"k": "int", "n": "dummy_index", "t": "i"}, {"k": "int", "n": "radius", "t": "i"}], "d": "Set the obstacle radius of dummy troop N.", "cat": null, "hide": "dummy troops", "used": "unused"}, {"code": 109, "id": "ACT_COLLAPSE_WALL", "title": "Collapse a wall", "p": [{"k": "PropID", "n": "wall", "t": "i"}], "d": "Collapse the wall with this index.", "cat": "World: weather, fire, props, music", "hide": null, "used": "28 / 4"}, {"code": 110, "id": "ACT_PLAY_BGM", "title": "Play music", "p": [{"k": "string", "n": "file", "t": "s"}, {"k": "BGM_ID", "n": "bgm_id", "t": "i"}, {"k": "0/1", "n": "loop", "t": "i"}], "d": "Mission.h: play a music file with an id, looping or not. only plays the cue of that name (cut at the '.') on 2-D sound channel 0 (OnCreate(0, name)); the BGM id and the loop flag are stored but ignored - looping is set in the sound bank (sound-catalog.md §2.2).", "cat": "World: weather, fire, props, music", "hide": null, "used": "190 / 116"}, {"code": 111, "id": "ACT_STOP_BGM", "title": "Stop the music", "p": [{"k": "BGM_ID", "n": "bgm_id", "t": "i"}], "d": "Stop the music: plays the sound-bank cue 'Fade_1_sec' on channel 0 (music fades out in 1 s); the id parameter is not used.", "cat": "World: weather, fire, props, music", "hide": null, "used": "30 / 17"}, {"code": 112, "id": "ACT_START_TROOP_INDICATE_IN_MINIMAP", "title": "Start flashing a troop on the minimap", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "Start highlighting the troop on the minimap.", "cat": "Minimap and screen", "hide": null, "used": "183 / 38"}, {"code": 113, "id": "ACT_STOP_TROOP_INDICATE_IN_MINIMAP", "title": "Stop flashing the troop", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "Stop highlighting the troop on the minimap.", "cat": "Minimap and screen", "hide": null, "used": "161 / 31"}, {"code": 114, "id": "ACT_TROOP_REFILL_HP", "title": "Heal a troop fully", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "Refill the troop's HP completely.", "cat": "Troops", "hide": null, "used": "2 / 1"}, {"code": 115, "id": "ACT_TROOP_SET_HP", "title": "Lower a troop's HP to %", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "percent", "n": "percent", "t": "i"}], "d": "Set the HP of every unit of the troop to N % of its maximum, but only lower it: units already below keep their HP. Unused.", "cat": "Troops", "hide": null, "used": "unused"}, {"code": 116, "id": "ACT_LIP_SYNC_BEGIN", "title": "Lip sync begin", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "int", "n": "member", "t": "i"}], "d": "Start lip-sync for the troop's member (0 = leader, 1 = officer 1, 2 = officer 2).", "cat": null, "hide": "lip-sync file", "used": "59 / 14"}, {"code": 117, "id": "ACT_LIP_SYNC_END", "title": "Lip sync end", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "int", "n": "member", "t": "i"}], "d": "End lip-sync. Mission.h: for the troop's member (0 = leader, 1 = officer 1, 2 = officer 2); ignores both parameters and stops lip-sync globally.", "cat": null, "hide": "lip-sync file", "used": "40 / 14"}, {"code": 118, "id": "ACT_SET_FIRE_SPREAD_SPEED", "title": "Fire spread speed", "p": [{"k": "float", "n": "speed", "t": "f"}], "d": "Set how fast fire spreads: -> -> sets the fire grid's spread period to (int)speed x 30 / 256 updates (default 45; shipped 80 -> 9 in 2010, 10 -> 1 in 6030) (fire-and-wind.md).", "cat": "World: weather, fire, props, music", "hide": null, "used": "2 / 2"}, {"code": 119, "id": "ACT_ENABLE_INPUT", "title": "Enable input", "p": [], "d": "Enable player input again (Likely: the name matches the code; the Mission.h comment - 'make only LThumb/RThumb movement work (not presses)' - does not). : byte +0x7bb of the game-state object at 0x00a75198 = 1, then (1) and (1) on the player's controller.", "cat": null, "hide": "input is per PC", "used": "1 / 1"}, {"code": 120, "id": "ACT_DISABLE_INPUT", "title": "Disable input", "p": [], "d": "Disable player input (Likely; Mission.h's comment says 'all input enabled'). : 0x00a75198+0x7bb = 0, (0), (0). The flag is read by : the controller update handles input only while it is 1, switches the troop controls off while it is 0, and the in-battle menu (K2MissionUsualMenu) sets it back to 1. Shipped use (2010.stg): DISABLE_INPUT, stop the player's troops, wait 2 s, ENABLE_INPUT, mission complete.", "cat": null, "hide": "input is per PC", "used": "1 / 1"}, {"code": 121, "id": "ACT_ENABLE_FOG_OF_WAR", "title": "Enable fog of war", "p": [{"k": "0/1", "n": "enable", "t": "i"}], "d": "Mission.h: enable (1) or disable (0) the fog of war. is empty: does nothing (the one shipped use has no effect).", "cat": null, "hide": "does nothing in this game", "used": "1 / 1"}, {"code": 122, "id": "ACT_SET_FIRE_SPREAD_RANGE", "title": "Fire spread range", "p": [{"k": "float", "n": "range", "t": "f"}], "d": "Set how widely fire spreads: -> -> sets the spread decay to round(255 / (range x the grid's cell scale)) (default range 5000; shipped 2000, 1500, 10000) (fire-and-wind.md).", "cat": "World: weather, fire, props, music", "hide": null, "used": "5 / 2"}, {"code": 123, "id": "ACT_SET_FIRE", "title": "Set fire to an area", "p": [{"k": "AreaID", "n": "area", "t": "i"}], "d": "Set fire to the area: lights the fire-grid cell at the centre of the rectangle, then sends view message (7, 1) and calls (point, 1000) (fire-and-wind.md).", "cat": "World: weather, fire, props, music", "hide": null, "used": "12 / 3"}, {"code": 124, "id": "ACT_REGNIER_GO_CRAZY", "title": "Regnier goes berserk", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "The troop's leader (must be Regnier, in combat) goes berserk, ignoring damage.", "cat": "Troops", "hide": null, "used": "unused"}, {"code": 125, "id": "ACT_REGNIER_FREE_HIS_POWER", "title": "Regnier's berserk finisher", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "The troop's leader (must be Regnier, in combat) uses his berserk finisher (A+X) towards the troop centre, ignoring damage.", "cat": "Troops", "hide": null, "used": "1 / 1"}, {"code": 126, "id": "ACT_SET_MUTE", "title": "Set mute", "p": [{"k": "0/1", "n": "mute", "t": "i"}], "d": "Mission.h: mute all sound except streams (1) or restore the volume (0). is empty: does nothing. Unused.", "cat": null, "hide": "does nothing in this game", "used": "unused"}, {"code": 127, "id": "ACT_BURY_TROOP", "title": "Sink a troop into the ground", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "Sink the troop into the ground.", "cat": "Troops", "hide": null, "used": "42 / 6"}, {"code": 128, "id": "ACT_OFFICER_SAY", "title": "Officer say", "p": [{"k": "K2UnitType", "n": "leader_type_a", "t": "i"}, {"k": "K2UnitType", "n": "leader_type_b", "t": "i"}, {"k": "PortraitID", "n": "character", "t": "i"}, {"k": "TextID", "n": "text", "t": "i"}, {"k": "K2UnitType", "n": "leader_type_00", "t": "i"}, {"k": "TextID", "n": "text_00", "t": "i"}, {"k": "K2UnitType", "n": "leader_type_01", "t": "i"}, {"k": "TextID", "n": "text_01", "t": "i"}, {"k": "K2UnitType", "n": "leader_type_02", "t": "i"}, {"k": "TextID", "n": "text_02", "t": "i"}, {"k": "K2UnitType", "n": "leader_type_03", "t": "i"}, {"k": "TextID", "n": "text_03", "t": "i"}, {"k": "K2UnitType", "n": "leader_type_04", "t": "i"}, {"k": "TextID", "n": "text_04", "t": "i"}, {"k": "K2UnitType", "n": "leader_type_05", "t": "i"}, {"k": "TextID", "n": "text_05", "t": "i"}, {"k": "K2UnitType", "n": "leader_type_06", "t": "i"}, {"k": "TextID", "n": "text_06", "t": "i"}, {"k": "K2UnitType", "n": "leader_type_07", "t": "i"}, {"k": "TextID", "n": "text_07", "t": "i"}], "d": "An officer speaks. If the player has two officers whose leader types are A and B (either order), character C says text T; otherwise the first of the type/text pairs whose leader type one of the officers has is said by that officer. Constructor 0x00546790 reads only 7 pairs (params 4-17): the 8th pair (params 18-19) is never read. Unused in the shipped scripts.", "cat": null, "hide": "reads the local player's officers", "used": "unused"}, {"code": 129, "id": "ACT_TAG_THE_TROOP", "title": "Mark a troop on the minimap", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "int", "n": "icon", "t": "i"}], "d": "Put a mark on the troop on the minimap ((troop)); the icon number is read but not used.", "cat": "Minimap and screen", "hide": null, "used": "3 / 2"}, {"code": 130, "id": "ACT_UNTAG_THE_TROOP", "title": "Remove the minimap mark", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "Remove the minimap mark; the troop parameter is not used.", "cat": "Minimap and screen", "hide": null, "used": "2 / 1"}, {"code": 131, "id": "ACT_SHOW_VAR_GAUGE", "title": "Show a variable gauge with a portrait", "p": [{"k": "PortraitID", "n": "portrait", "t": "i"}, {"k": "VarID", "n": "var", "t": "i"}, {"k": "TextID", "n": "text", "t": "i"}], "d": "Top right of the screen: show a portrait, the variable's value as a gauge, and a text.", "cat": "Minimap and screen", "hide": null, "used": "28 / 2"}, {"code": 132, "id": "ACT_HIDE_VAR_GAUGE", "title": "Hide the variable gauge", "p": [], "d": "Hide the variable gauge.", "cat": "Minimap and screen", "hide": null, "used": "12 / 10"}, {"code": 133, "id": "ACT_TROOP_ANIMATION", "title": "Troop plays an animation", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "AnimationID", "n": "animation", "t": "i"}], "d": "Every unit of the troop plays the animation.", "cat": "Troops", "hide": null, "used": "62 / 14"}, {"code": 135, "id": "ACT_TROOP_RANGE_ATTACK_ON_POS", "title": "Troop shoots at an area", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "AreaID", "n": "area", "t": "i"}], "d": "The troop makes a ranged attack on the area.", "cat": "Troops", "hide": null, "used": "2 / 1"}, {"code": 136, "id": "ACT_TROOP_RANGE_ATTACK_ON_PROP", "title": "Troop shoots at a prop", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "PropID", "n": "prop", "t": "i"}], "d": "The troop makes a ranged attack on the prop.", "cat": "Troops", "hide": null, "used": "unused"}, {"code": 137, "id": "ACT_SET_AI_PATH", "title": "Set an AI path (up to 8 areas)", "p": [{"k": "PathID", "n": "path_id", "t": "i"}, {"k": "AreaID", "n": "area1", "t": "i"}, {"k": "AreaID", "n": "area2", "t": "i"}, {"k": "AreaID", "n": "area3", "t": "i"}, {"k": "AreaID", "n": "area4", "t": "i"}, {"k": "AreaID", "n": "area5", "t": "i"}, {"k": "AreaID", "n": "area6", "t": "i"}, {"k": "AreaID", "n": "area7", "t": "i"}, {"k": "AreaID", "n": "area8", "t": "i"}], "d": "Define AI path N: its waypoints are the centres of up to 8 areas, in order (-1 = skipped). : (N) clears the path, then adds the centre of each area found by.", "cat": "Troops", "hide": null, "used": "193 / 31"}, {"code": 138, "id": "ACT_ENABLE_ABILITY", "title": "Enable ability", "p": [{"k": "AbilityID", "n": "ability", "t": "i"}], "d": "Enable the ability.", "cat": null, "hide": "local player only", "used": "1 / 1"}, {"code": 139, "id": "ACT_DISABLE_ABILITY", "title": "Disable ability", "p": [{"k": "AbilityID", "n": "ability", "t": "i"}], "d": "Disable the ability.", "cat": null, "hide": "local player only", "used": "13 / 5"}, {"code": 140, "id": "ACT_SHOW_NOISE_METER_GAUGE", "title": "Show noise meter gauge", "p": [{"k": "TextID", "n": "text", "t": "i"}], "d": "Show the noise meter gauge with a text.", "cat": null, "hide": "noise meter", "used": "unused"}, {"code": 141, "id": "ACT_SET_BGM_VOLUME", "title": "Music volume", "p": [{"k": "BGM_ID", "n": "bgm_id", "t": "i"}, {"k": "percent", "n": "volume", "t": "i"}], "d": "Mission.h: set the music volume to a percentage. calls (1, %), which passes group 1 as XACT category index 1 = Default, which holds no sound, so the music volume does not change; it also sets, which stops the troop music ramp for the rest of the battle (sound-catalog.md §8.5). The id parameter is not used.", "cat": "World: weather, fire, props, music", "hide": null, "used": "68 / 68"}, {"code": 142, "id": "ACT_FADE_BGM", "title": "Fade the music", "p": [{"k": "BGM_ID", "n": "bgm_id", "t": "i"}, {"k": "ticks", "n": "ticks", "t": "i"}, {"k": "percent", "n": "volume", "t": "i"}], "d": "Mission.h: fade music id N to a volume percentage over a number of ticks. only plays the cue 'Fade_1_sec' (ticks < 31) or 'Fade_2_sec' on channel 0; id and volume are not used.", "cat": "World: weather, fire, props, music", "hide": null, "used": "25 / 10"}, {"code": 143, "id": "ACT_MARK_ON_TROOP_IN_AREA", "title": "Flash a player's troops in an area", "p": [{"k": "AreaID", "n": "area", "t": "i"}, {"k": "PlayerID", "n": "player", "t": "i"}, {"k": "ticks", "n": "ticks", "t": "i"}], "d": "Mark the player's enabled troops inside the area on the minimap (like ACT_START_TROOP_INDICATE_IN_MINIMAP); the tick count is not used. Unused.", "cat": "Minimap and screen", "hide": null, "used": "unused"}, {"code": 144, "id": "ACT_SET_WALL_HP", "title": "Set a wall's HP", "p": [{"k": "PropID", "n": "wall", "t": "i"}, {"k": "int", "n": "hp", "t": "i"}], "d": "Set the HP of the wall prop.", "cat": "World: weather, fire, props, music", "hide": null, "used": "30 / 4"}, {"code": 145, "id": "ACT_TROOP_SET_INVULNERABLE", "title": "Troop can't be hurt", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "Make the troop invulnerable.", "cat": "Troops", "hide": null, "used": "125 / 27"}, {"code": 146, "id": "ACT_TROOP_RESET_INVULNERABLE", "title": "Troop can be hurt again", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "Make the troop vulnerable again.", "cat": "Troops", "hide": null, "used": "61 / 17"}, {"code": 147, "id": "ACT_TROOP_SELECT", "title": "Troop select", "p": [{"k": "TroopID", "n": "troop", "t": "i"}], "d": "Force-select the troop.", "cat": null, "hide": "selection is per PC", "used": "unused"}, {"code": 148, "id": "ACT_FORCE_MINIMAP_ON", "title": "Minimap on", "p": [], "d": "Force the minimap on.", "cat": "Minimap and screen", "hide": null, "used": "7 / 3"}, {"code": 149, "id": "ACT_FORCE_MINIMAP_OFF", "title": "Minimap off", "p": [], "d": "Turn the forced minimap off.", "cat": "Minimap and screen", "hide": null, "used": "7 / 3"}, {"code": 150, "id": "ACT_SHOW_PROP_HP_GAUGE", "title": "Show prop HP bars", "p": [{"k": "TextID", "n": "text", "t": "i"}, {"k": "PropID", "n": "prop1", "t": "i"}, {"k": "PropID", "n": "prop2", "t": "i"}, {"k": "PropID", "n": "prop3", "t": "i"}, {"k": "PropID", "n": "prop4", "t": "i"}, {"k": "PropID", "n": "prop5", "t": "i"}, {"k": "PropID", "n": "prop6", "t": "i"}, {"k": "PropID", "n": "prop7", "t": "i"}, {"k": "PropID", "n": "prop8", "t": "i"}], "d": "Show the total HP of up to 8 props as a percentage gauge, with a text (-1 = unused slot; the constructor keeps only ids != -1). shows the text and hands the list to (0 = props, n, ids); sums HP / max HP of each prop.", "cat": "Minimap and screen", "hide": null, "used": "1 / 1"}, {"code": 151, "id": "ACT_SHOW_TROOP_HP_GAUGE", "title": "Show troop HP bars", "p": [{"k": "TextID", "n": "text", "t": "i"}, {"k": "TroopID", "n": "troop1", "t": "i"}, {"k": "TroopID", "n": "troop2", "t": "i"}, {"k": "TroopID", "n": "troop3", "t": "i"}, {"k": "TroopID", "n": "troop4", "t": "i"}, {"k": "TroopID", "n": "troop5", "t": "i"}, {"k": "TroopID", "n": "troop6", "t": "i"}, {"k": "TroopID", "n": "troop7", "t": "i"}, {"k": "TroopID", "n": "troop8", "t": "i"}], "d": "Show the total HP of up to 8 troops as a percentage gauge, with a text (-1 = unused slot). shows the text with the first troop's leader portrait and name and hands the list to (1 = troops, n, ids); sums HP / max HP of every troop with those ids. When exactly one troop is given, the constructor drops the text (text id set to -1).", "cat": "Minimap and screen", "hide": null, "used": "15 / 13"}, {"code": 152, "id": "ACT_RENEW_TROOP_OUTOFSIGHT", "title": "Bring a troop back away from a player", "p": [{"k": "TroopID", "n": "troop", "t": "i"}, {"k": "AreaID", "n": "area", "t": "i"}, {"k": "PlayerID", "n": "player", "t": "i"}, {"k": "int", "n": "distance", "t": "i"}], "d": "Respawn the troop at a random spot in the area that is at least N away from the player's troops.", "cat": "Troops", "hide": null, "used": "371 / 25"}, {"code": 153, "id": "ACT_SET_TRAP", "title": "Scatter traps in an area", "p": [{"k": "PlayerID", "n": "player", "t": "i"}, {"k": "AreaID", "n": "area", "t": "i"}, {"k": "int", "n": "count", "t": "i"}], "d": "Scatter N traps of the player at random in the area. The game reads the player FIRST and the area second (Mission.h's comment lists the area first).", "cat": "World: weather, fire, props, music", "hide": null, "used": "28 / 4"}, {"code": 154, "id": "ACT_SET_MINE", "title": "Scatter mines in an area", "p": [{"k": "PlayerID", "n": "player", "t": "i"}, {"k": "AreaID", "n": "area", "t": "i"}, {"k": "int", "n": "count", "t": "i"}], "d": "Scatter N mines of the player at random in the area. The game reads the player FIRST and the area second (Mission.h's comment lists the area first).", "cat": "World: weather, fire, props, music", "hide": null, "used": "7 / 1"}, {"code": 155, "id": "ACT_FLOOD_RESET", "title": "River back to normal", "p": [], "d": "Force the river back to its normal state.", "cat": "World: weather, fire, props, music", "hide": null, "used": "unused"}, {"code": 157, "id": "ACT_ENABLE_PAUSE", "title": "Enable pause", "p": [], "d": "Pause the game.", "cat": null, "hide": "pause", "used": "unused"}, {"code": 158, "id": "ACT_DISABLE_PAUSE", "title": "Disable pause", "p": [], "d": "Resume the game.", "cat": null, "hide": "pause", "used": "unused"}, {"code": 159, "id": "ACT_QUICK_SAVE", "title": "Quick save", "p": [], "d": "Mission.h: quick save. is empty: does nothing. Unused.", "cat": null, "hide": "does nothing in this game", "used": "unused"}, {"code": 160, "id": "ACT_CHAR_RANDOM_SAY", "title": "Character says one of up to 5 lines (random)", "p": [{"k": "PortraitID", "n": "portrait1", "t": "i"}, {"k": "TextID", "n": "text1", "t": "i"}, {"k": "PortraitID", "n": "portrait2", "t": "i"}, {"k": "TextID", "n": "text2", "t": "i"}, {"k": "PortraitID", "n": "portrait3", "t": "i"}, {"k": "TextID", "n": "text3", "t": "i"}, {"k": "PortraitID", "n": "portrait4", "t": "i"}, {"k": "TextID", "n": "text4", "t": "i"}, {"k": "PortraitID", "n": "portrait5", "t": "i"}, {"k": "TextID", "n": "text5", "t": "i"}], "d": "Pick one of up to 5 portrait/text pairs at random and say it. The list ends at the first pair whose portrait is negative (Mission.h: '-1 = excluded'); picks with and speaks with, then waits for the voice like ACT_CHAR_SAY.", "cat": "Story and text", "hide": null, "used": "44 / 5"}, {"code": 161, "id": "ACT_ENABLE_TROOP_IN_AREA", "title": "Bring back a player's troops in an area", "p": [{"k": "AreaID", "n": "area", "t": "i"}, {"k": "PlayerID", "n": "player", "t": "i"}], "d": "Enable the player's troops inside the area.", "cat": "Troops", "hide": null, "used": "2 / 1"}, {"code": 162, "id": "ACT_PLAYER_TROOP_STOP", "title": "Stop all of a player's troops", "p": [{"k": "PlayerID", "n": "player", "t": "i"}], "d": "Stop all of the player's troops.", "cat": "Troops", "hide": null, "used": "22 / 10"}, {"code": 163, "id": "ACT_EXCLUSIVE_BEGIN", "title": "Exclusive begin", "p": [], "d": "Mission.h: 'begin exclusive mode (other triggers wait when their conditions are met)'. The code (Confirmed): calls (1) on the trigger manager in, which sets the manager's enable flag +0x48 to 1. Actions only run while that flag is 1, so this does nothing. The queue that should hold waiting triggers is gated by manager byte +0x5c, which only the constructor writes, so triggers never wait (state 4 is unreachable). Unus", "cat": null, "hide": "switches the script off", "used": "unused"}, {"code": 164, "id": "ACT_EXCLUSIVE_END", "title": "Exclusive end", "p": [], "d": "Mission.h: 'end exclusive mode'. The code (Confirmed): calls (0), which releases the (always empty) wait queue with and then sets the enable flag +0x48 of the manager in to 0; its tick then returns at once. Likely effect: that script (battle, world-map field or briefing) stops running triggers until something sets the flag to 1 again - the in-game menus do so when they close (/ call (1)). Unused in the shipped script", "cat": null, "hide": "switches the script off", "used": "unused"}, {"code": 165, "id": "ACT_LOAD_MISSION", "title": "Load mission", "p": [{"k": "string", "n": "mission", "t": "s"}, {"k": "int", "n": "mode", "t": "i"}], "d": "Load the named mission; mode 0 = carry over the previous stage's state, 1 = only the script's data.", "cat": null, "hide": "campaign", "used": "6 / 5"}, {"code": 166, "id": "ACT_JOYPAD_RUMBLE", "title": "Joypad rumble", "p": [{"k": "0/1", "n": "enable", "t": "i"}], "d": "Mission.h: enable (1) or disable (0) controller rumble. is empty: does nothing. Unused.", "cat": null, "hide": "does nothing in this game", "used": "unused"}, {"code": 167, "id": "ACT_SHOW_TROOP_DIST_GAUGE", "title": "Show troop dist gauge", "p": [{"k": "PortraitID", "n": "portrait", "t": "i"}, {"k": "TextID", "n": "text", "t": "i"}, {"k": "TroopID", "n": "troop1", "t": "i"}, {"k": "TroopID", "n": "troop2", "t": "i"}, {"k": "TroopID", "n": "troop3", "t": "i"}, {"k": "TroopID", "n": "troop4", "t": "i"}, {"k": "TroopID", "n": "troop5", "t": "i"}, {"k": "TroopID", "n": "troop6", "t": "i"}, {"k": "TroopID", "n": "troop7", "t": "i"}, {"k": "TroopID", "n": "troop8", "t": "i"}], "d": "Show a gauge with the distance between the selected player troop and the nearest of up to 8 troops (Mission.h). shows portrait + text and registers each troop id != -1 that exists in gauge slot i; the distance drawing itself was not traced. Unused in the shipped scripts.", "cat": null, "hide": "local player", "used": "unused"}, {"code": 168, "id": "ACT_SET_FIRE_N_SMOKE", "title": "Fire and smoke in an area", "p": [{"k": "AreaID", "n": "area", "t": "i"}, {"k": "count", "n": "count", "t": "i"}], "d": "Place N fire/smoke effect props at random spots in the area.", "cat": "World: weather, fire, props, music", "hide": null, "used": "16 / 3"}, {"code": 169, "id": "ACT_SET_WATER_EFFECT_PROP", "title": "Water splash in an area", "p": [{"k": "AreaID", "n": "area", "t": "i"}], "d": "Place a water-splash effect prop in the area.", "cat": "World: weather, fire, props, music", "hide": null, "used": "unused"}, {"code": 170, "id": "ACT_SET_SCREEN_GLOW", "title": "Screen glow", "p": [{"k": "0/1", "n": "enable", "t": "i"}], "d": "Screen glow on (non-zero) or off (0).", "cat": "Minimap and screen", "hide": null, "used": "9 / 9"}, {"code": 171, "id": "ACT_UPDATE_UNIT_KILL_COUNT", "title": "Count a player's kills into a variable", "p": [{"k": "VarID", "n": "var", "t": "i"}, {"k": "PlayerID", "n": "player", "t": "i"}], "d": "Update the kill count: store the number of units killed into the variable for the player.", "cat": "Script: wait, variables, triggers", "hide": null, "used": "unused"}, {"code": 172, "id": "ACT_PLAY_FMV", "title": "Play fmv", "p": [{"k": "string", "n": "movie", "t": "s"}, {"k": "string", "n": "next_mission", "t": "s"}], "d": "Count the mission as won, play a movie, then play the named next mission (troops keep their state).", "cat": null, "hide": "campaign", "used": "1 / 1"}, {"code": 173, "id": "ACT_ENABLE_LENS_FLARE", "title": "Enable lens flare", "p": [{"k": "0/1", "n": "enable", "t": "i"}], "d": "Mission.h: lens flare off (0) or on (1). -> sends view message, which K2WorldView::vfunction3 does not handle, and KUF2FX_LensFlare is never created: Likely the action does nothing (fxb-effects.md §9.3).", "cat": null, "hide": "does nothing on PC", "used": "7 / 7"}, {"code": 174, "id": "ACT_CHANGE_SKYBOX_N_LIGHT_SET", "title": "Change the sky and light", "p": [{"k": "string", "n": "skybox", "t": "s"}, {"k": "string", "n": "light_set", "t": "s"}], "d": "Change the skybox and the light set.", "cat": "World: weather, fire, props, music", "hide": null, "used": "2 / 2"}, {"code": 175, "id": "ACT_REMOVE_TRAP", "title": "Remove traps in an area", "p": [{"k": "AreaID", "n": "area", "t": "i"}, {"k": "PlayerID", "n": "player", "t": "i"}], "d": "Remove the traps in the area; the player parameter is not used.", "cat": "World: weather, fire, props, music", "hide": null, "used": "4 / 1"}, {"code": 176, "id": "ACT_SET_FIRE_N_SMOKE_SMALL", "title": "Small fires in an area", "p": [{"k": "AreaID", "n": "area", "t": "i"}, {"k": "count", "n": "count", "t": "i"}], "d": "Place N small fire props in the area.", "cat": "World: weather, fire, props, music", "hide": null, "used": "9 / 3"}, {"code": 177, "id": "ACT_SET_TRAINING_MISSION", "title": "Set training mission", "p": [{"k": "int", "n": "training", "t": "i"}, {"k": "0/1", "n": "enable", "t": "i"}], "d": "Enable (1) / disable (0) training mission N. The training menu it feeds has no opener on PC (missions.md, 'How the game reaches each script'). Unused.", "cat": null, "hide": "campaign", "used": "unused"}, {"code": 178, "id": "ACT_SET_LIBRARY", "title": "Set library", "p": [{"k": "int", "n": "entry", "t": "i"}, {"k": "0/1", "n": "enable", "t": "i"}], "d": "Enable (1) / disable (0) library entry N.", "cat": null, "hide": "campaign", "used": "unused"}, {"code": 179, "id": "ACT_ALL_MISSION_COMPLETE", "title": "All mission complete", "p": [], "d": "Mark all missions as cleared.", "cat": null, "hide": "campaign", "used": "8 / 7"}, {"code": 180, "id": "ACT_PLAY_FMV_AND_GO_TO_WORLDMAP", "title": "Play fmv and go to worldmap", "p": [{"k": "string", "n": "movie", "t": "s"}], "d": "End the mission, play a movie, then go to the world map.", "cat": null, "hide": "campaign", "used": "1 / 1"}, {"code": 181, "id": "ACT_GO_TO_WORLDMAP", "title": "Go to worldmap", "p": [], "d": "Count the mission as cleared and go to the world map (no experience screen).", "cat": null, "hide": "campaign", "used": "2 / 2"}, {"code": 182, "id": "ACT_SKIP_TEXT", "title": "Skip text", "p": [], "d": "Stop subtitles and sound (used when a cut-scene is skipped).", "cat": null, "hide": "cut-scene skipping", "used": "unused"}, {"code": 183, "id": "ACT_INVASION_BEGIN", "title": "Invasion begin", "p": [{"k": "int", "n": "max_waves", "t": "i"}], "d": "Invasion: announce that up to N waves will start.", "cat": null, "hide": "Waves panel", "used": "2 / 2"}, {"code": 184, "id": "ACT_INVASION_SET_WAVE_PARAM", "title": "Invasion set wave param", "p": [{"k": "AreaID", "n": "area1", "t": "i"}, {"k": "AreaID", "n": "area2", "t": "i"}, {"k": "AreaID", "n": "area3", "t": "i"}, {"k": "AreaID", "n": "area4", "t": "i"}, {"k": "AreaID", "n": "area5", "t": "i"}, {"k": "AreaID", "n": "area6", "t": "i"}, {"k": "int", "n": "troop_count", "t": "i"}], "d": "Invasion: spawn areas 1-6 (-1 = none) and the maximum number of troops a wave brings back. stores them at 0x00a75198+0x804..+0x818 and +0x81c; ACT_INVASION_CNT_END picks a random non-negative area with and looks it up with.", "cat": null, "hide": "Waves panel", "used": "2 / 2"}, {"code": 185, "id": "ACT_INVASION_SET_WAVE_TROOP_INFO", "title": "Invasion set wave troop info", "p": [{"k": "TroopID", "n": "troop1", "t": "i"}, {"k": "TroopID", "n": "troop2", "t": "i"}, {"k": "TroopID", "n": "troop3", "t": "i"}, {"k": "TroopID", "n": "troop4", "t": "i"}, {"k": "TroopID", "n": "troop5", "t": "i"}, {"k": "TroopID", "n": "troop6", "t": "i"}, {"k": "TroopID", "n": "troop7", "t": "i"}, {"k": "TroopID", "n": "troop8", "t": "i"}, {"k": "TroopID", "n": "troop9", "t": "i"}, {"k": "TroopID", "n": "troop10", "t": "i"}, {"k": "AI_ID", "n": "ai", "t": "i"}, {"k": "int", "n": "first_wave", "t": "i"}, {"k": "int", "n": "last_wave", "t": "i"}, {"k": "int", "n": "level", "t": "i"}], "d": "Invasion: 10 troop ids (-1 = unused) with the AI, first wave, last wave and starting level that all listed troops share (the constructor copies p10-p13 for every id != -1). Has NO effect in this build: passes each entry to, an empty function. Used 115 times in Live/8_Ruin and 9_IceStorm.", "cat": null, "hide": "Waves panel", "used": "115 / 2"}, {"code": 186, "id": "ACT_INVASION_CNT_END", "title": "Invasion cnt end", "p": [], "d": "Invasion: the countdown has ended, a new wave starts. asks for each troop whether it belongs to the wave; that function is a stub that always returns false, so no troop is respawned in this build (Confirmed from the code). After that it reads, for each player n, the integer variable NAMED 'P<n+1>exp' and raises the level of that player's troops to P<n>exp / exp_divisor + base_level of the hero's InvasionHeroTable row", "cat": null, "hide": "Waves panel", "used": "6 / 2"}, {"code": 187, "id": "ACT_WORLD_PLAY_CUSTOM", "title": "World play custom", "p": [{"k": "string", "n": "mission", "t": "s"}], "d": "World map: start a random battle. p0 is a key of KUF2CustomRandomTable; one of its up to three map names is picked at random and started from Data\\Mission\\Custom\\. Mission.h: 'add a custom play'.", "cat": null, "hide": "world map", "used": "43 / 7"}, {"code": 188, "id": "ACT_SET_VOICE_VOLUME", "title": "Set voice volume", "p": [{"k": "percent", "n": "volume", "t": "i"}], "d": "Mission.h: set the voice volume percentage. calls (5, %), and category index 5 is CGameSound, not CVoice (sound-catalog.md §8.5). Unused.", "cat": null, "hide": "sound volume", "used": "unused"}, {"code": 189, "id": "ACT_RESTORE_VOICE_VOLUME", "title": "Restore voice volume", "p": [], "d": "Restore the voice volume: (5, 100), category 5 = CGameSound as in 188. Unused.", "cat": null, "hide": "sound volume", "used": "unused"}, {"code": 300, "id": "ACT_LIVE_SET_RENEW_AREA", "title": "Live set renew area", "p": [{"k": "AreaID", "n": "area", "t": "i"}], "d": "Live mode: register an area where new troops are created.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 500, "id": "ACT_BRIEFING_POINT", "title": "Briefing point", "p": [{"k": "AreaID", "n": "area", "t": "i"}, {"k": "0/1", "n": "wait_key", "t": "i"}], "d": "Briefing: small marker at the centre of the area; 1 = wait for a key press before the next action.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 501, "id": "ACT_BRIEFING_POINT_EX", "title": "Briefing point ex", "p": [{"k": "AreaID", "n": "area", "t": "i"}, {"k": "int", "n": "scale", "t": "i"}, {"k": "0/1", "n": "wait_key", "t": "i"}], "d": "Briefing: marker with a scale at the centre of the area; wait for a key if 1.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 502, "id": "ACT_BRIEFING_PATH", "title": "Briefing path", "p": [{"k": "AreaID", "n": "from", "t": "i"}, {"k": "AreaID", "n": "to", "t": "i"}, {"k": "0/1", "n": "wait_key", "t": "i"}], "d": "Briefing: draw an arrow from one area to another; wait for a key if 1.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 503, "id": "ACT_BRIEFING_MOVE_CURSOR", "title": "Briefing move cursor", "p": [{"k": "AreaID", "n": "area", "t": "i"}, {"k": "ticks", "n": "ticks", "t": "i"}, {"k": "0/1", "n": "wait_key", "t": "i"}], "d": "Briefing: move the cursor to the area; with wait_key 1 wait for a key, else wait a fixed 60 manager ticks - the 'ticks' parameter is not used. Unused.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 504, "id": "ACT_BRIEFING_SAY", "title": "Briefing say", "p": [{"k": "PortraitID", "n": "character", "t": "i"}, {"k": "TextID", "n": "text", "t": "i"}, {"k": "0/1", "n": "wait_key", "t": "i"}], "d": "Briefing: character says a text; wait for a key if 1. Skipped (finishes at once) in the 'all missions complete' mode.", "cat": null, "hide": "world map / briefing", "used": "120 / 37"}, {"code": 505, "id": "ACT_BRIEFING_SHUTUP", "title": "Briefing shutup", "p": [], "d": "Briefing: clear the dialogue window.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 506, "id": "ACT_BRIEFING_FINISH", "title": "Briefing finish", "p": [], "d": "Mission.h: briefing, end of the briefing. is empty: does nothing. Unused.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 507, "id": "ACT_BRIEFING_DELAY_TICK", "title": "Briefing delay tick", "p": [{"k": "ticks", "n": "ticks", "t": "i"}], "d": "Briefing: wait N ticks.", "cat": null, "hide": "world map / briefing", "used": "37 / 37"}, {"code": 508, "id": "ACT_BRIEFING_FADE_IN", "title": "Briefing fade in", "p": [{"k": "ticks", "n": "ticks", "t": "i"}], "d": "Briefing: fade in over N ticks (no input meanwhile).", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 509, "id": "ACT_BRIEFING_FADE_OUT", "title": "Briefing fade out", "p": [{"k": "ticks", "n": "ticks", "t": "i"}], "d": "Briefing: fade out over N ticks (no input meanwhile).", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 510, "id": "ACT_BRIEFING_START_SET_TROOP_POSITION", "title": "Briefing start set troop position", "p": [], "d": "Briefing: start troop placement.", "cat": null, "hide": "world map / briefing", "used": "68 / 68"}, {"code": 511, "id": "ACT_BRIEFING_SHOW_AREA", "title": "Briefing show area", "p": [{"k": "int", "n": "id", "t": "i"}, {"k": "AreaID", "n": "area1", "t": "i"}, {"k": "AreaID", "n": "area2", "t": "i"}, {"k": "int", "n": "thickness", "t": "i"}], "d": "Briefing: draw the region between two areas with a line width, under an id.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 512, "id": "ACT_BRIEFING_HIDE_AREA", "title": "Briefing hide area", "p": [{"k": "int", "n": "id", "t": "i"}], "d": "Briefing: remove the region drawn under this id.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 513, "id": "ACT_BRIEFING_CIRCLE", "title": "Briefing circle", "p": [{"k": "AreaID", "n": "area", "t": "i"}, {"k": "int", "n": "color", "t": "i"}, {"k": "0/1", "n": "show", "t": "i"}], "d": "Briefing: coloured circle at the area (Mission.h calls it ACT_BRIEFING_COLOR_CIRCLE).", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 514, "id": "ACT_BRIEFING_COLOR_PATH", "title": "Briefing color path", "p": [{"k": "AreaID", "n": "from", "t": "i"}, {"k": "AreaID", "n": "to", "t": "i"}, {"k": "int", "n": "color", "t": "i"}, {"k": "0/1", "n": "show", "t": "i"}], "d": "Briefing: coloured arrow between two areas (0 = off, 1 = on).", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 700, "id": "ACT_WORLD_CHAR_SAY", "title": "World char say", "p": [{"k": "PortraitID", "n": "character", "t": "i"}, {"k": "TextID", "n": "text", "t": "i"}], "d": "World map: a character says a text; a button press continues.", "cat": null, "hide": "world map / briefing", "used": "1161 / 32"}, {"code": 701, "id": "ACT_WORLD_TEXT", "title": "World text", "p": [{"k": "TextID", "n": "text", "t": "i"}], "d": "World map: show a text (menu message 7). Mission.h says a button press runs the next action, but does not wait. Unused.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 702, "id": "ACT_WORLD_HOLD_ENABLE_PLACE", "title": "World hold enable place", "p": [{"k": "CastlePlace", "n": "place", "t": "i"}], "d": "Castle: make place N visitable.", "cat": null, "hide": "world map / briefing", "used": "239 / 29"}, {"code": 703, "id": "ACT_WORLD_HOLD_MARK_ON_PLACE", "title": "World hold mark on place", "p": [{"k": "CastlePlace", "n": "place", "t": "i"}, {"k": "0/1", "n": "show", "t": "i"}], "d": "Castle: marker on place N off (0) / on (1) (shows where to go).", "cat": null, "hide": "world map / briefing", "used": "76 / 24"}, {"code": 704, "id": "ACT_WORLD_MARK_ON_POINT", "title": "World mark on point", "p": [{"k": "PointID", "n": "point", "t": "i"}, {"k": "0/1", "n": "show", "t": "i"}], "d": "World map: marker on point N off (0) / on (1).", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 706, "id": "ACT_WORLD_HOLD_GO_TO_MAIN", "title": "World hold go to main", "p": [], "d": "Castle: leave the current place to the main menu.", "cat": null, "hide": "world map / briefing", "used": "50 / 23"}, {"code": 707, "id": "ACT_WORLD_HOLD_EXIT", "title": "World hold exit", "p": [], "d": "Mission.h: castle, leave the castle. is empty: does nothing. Unused.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 708, "id": "ACT_WORLD_HOLD_GO_CASTLE", "title": "World hold go castle", "p": [], "d": "Castle: go straight into the castle menu (asserts if the current point is not a castle).", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 709, "id": "ACT_WORLD_CHANGE_LIGHT_N_SKY", "title": "World change light n sky", "p": [{"k": "string", "n": "light_set", "t": "s"}, {"k": "string", "n": "sky", "t": "s"}], "d": "World map: change the light set and the sky.", "cat": null, "hide": "world map / briefing", "used": "23 / 14"}, {"code": 710, "id": "ACT_WORLD_HOLD_SET_PUB_TEXT_RANGE", "title": "World hold set pub text range", "p": [{"k": "int", "n": "first", "t": "i"}, {"k": "int", "n": "last", "t": "i"}], "d": "Castle: set the text-table range used for soldiers' chatter in the pub.", "cat": null, "hide": "world map / briefing", "used": "72 / 9"}, {"code": 711, "id": "ACT_WORLD_SET_PROP_SHOW", "title": "World set prop show", "p": [{"k": "PropID", "n": "prop", "t": "i"}, {"k": "0/1", "n": "show", "t": "i"}], "d": "World map: hide (0) / show (1) the prop.", "cat": null, "hide": "world map / briefing", "used": "88 / 10"}, {"code": 712, "id": "ACT_WORLD_VAR_INCREASE", "title": "World var increase", "p": [{"k": "VarID", "n": "var", "t": "i"}, {"k": "int", "n": "value", "t": "i"}], "d": "World map: add a value to a variable.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 713, "id": "ACT_WORLD_CONTROL_OFF", "title": "World control off", "p": [], "d": "World map: input off.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 714, "id": "ACT_WORLD_CONTROL_ON", "title": "World control on", "p": [], "d": "World map: input on.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 715, "id": "ACT_WORLD_FADE_IN", "title": "World fade in", "p": [{"k": "ticks", "n": "ticks", "t": "i"}], "d": "World map: fade in over N ticks.", "cat": null, "hide": "world map / briefing", "used": "27 / 17"}, {"code": 716, "id": "ACT_WORLD_FADE_OUT", "title": "World fade out", "p": [{"k": "ticks", "n": "ticks", "t": "i"}], "d": "World map: fade out over N ticks.", "cat": null, "hide": "world map / briefing", "used": "28 / 18"}, {"code": 717, "id": "ACT_WORLD_STARTPOINT", "title": "World startpoint", "p": [{"k": "PointID", "n": "point", "t": "i"}], "d": "World map: start at point id N (Mission.h says 'index'; the code compares the point id, wmblockinfo.md).", "cat": null, "hide": "world map / briefing", "used": "43 / 9"}, {"code": 718, "id": "ACT_WORLD_EVENT_ON", "title": "World event on", "p": [], "d": "World map: event mode on (only the 'close message' input works).", "cat": null, "hide": "world map / briefing", "used": "189 / 32"}, {"code": 719, "id": "ACT_WORLD_EVENT_OFF", "title": "World event off", "p": [], "d": "World map: event mode off.", "cat": null, "hide": "world map / briefing", "used": "183 / 32"}, {"code": 720, "id": "ACT_WORLD_GO_POINT", "title": "World go point", "p": [{"k": "PointID", "n": "point", "t": "i"}], "d": "World map: move to point id N. The army marches only if the point is linked from the current one and enabled, otherwise only the cursor moves; an id that does not exist dereferences NULL.", "cat": null, "hide": "world map / briefing", "used": "1 / 1"}, {"code": 721, "id": "ACT_WORLD_ENABLE_POINT", "title": "World enable point", "p": [{"k": "PointID", "n": "point", "t": "i"}, {"k": "0/1", "n": "enable", "t": "i"}], "d": "World map: enable/disable point N.", "cat": null, "hide": "world map / briefing", "used": "604 / 32"}, {"code": 723, "id": "ACT_WORLD_PLAY_GAME", "title": "World play game", "p": [{"k": "string", "n": "mission", "t": "s"}], "d": "World map: start the game (mission file) named.", "cat": null, "hide": "world map / briefing", "used": "149 / 9"}, {"code": 724, "id": "ACT_WORLD_RESET_CONDITION", "title": "World reset condition", "p": [], "d": "World map: reset this trigger so it can fire again (put it last).", "cat": null, "hide": "world map / briefing", "used": "107 / 30"}, {"code": 725, "id": "ACT_WORLD_VAR_SET", "title": "World var set", "p": [{"k": "VarID", "n": "var", "t": "i"}, {"k": "int", "n": "value", "t": "i"}], "d": "World map: set a variable.", "cat": null, "hide": "world map / briefing", "used": "284 / 33"}, {"code": 726, "id": "ACT_WORLD_HOLD_DISABLE_PLACE", "title": "World hold disable place", "p": [{"k": "CastlePlace", "n": "place", "t": "i"}, {"k": "PortraitID", "n": "portrait", "t": "i"}, {"k": "TextID", "n": "text", "t": "i"}], "d": "Castle: when place N is reached, show a message box with portrait and text, then leave to the castle menu.", "cat": null, "hide": "world map / briefing", "used": "145 / 29"}, {"code": 727, "id": "ACT_WORLD_PLAY_TRAINING", "title": "World play training", "p": [{"k": "int", "n": "map", "t": "i"}], "d": "Mission.h: world map, load map N and start training mode. does nothing and returns 727, which the action runner treats as 'not finished', so a trigger using it would stay on this action forever. Unused.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 728, "id": "ACT_WORLD_TEXT_EX", "title": "World text ex", "p": [{"k": "TextID", "n": "text", "t": "i"}, {"k": "int", "n": "x", "t": "i"}, {"k": "int", "n": "y", "t": "i"}, {"k": "ticks", "n": "delay", "t": "i"}], "d": "World map: show a text at x, y for a delay (top layer, visible over fades). does not wait for a button (Mission.h says it does); the constructor keeps x and y as 16-bit values.", "cat": null, "hide": "world map / briefing", "used": "8 / 8"}, {"code": 729, "id": "ACT_WORLD_PLAY_BGM", "title": "World play bgm", "p": [{"k": "string", "n": "file", "t": "s"}, {"k": "BGM_ID", "n": "bgm_id", "t": "i"}, {"k": "0/1", "n": "loop", "t": "i"}], "d": "Mission.h: world map, play a music file with an id, looping or not. plays the cue of that name on sound channel 'id' (OnCreate(id, name); every shipped call uses 0) and remembers channel and name in the world map; the loop flag is ignored (looping is set in the sound bank, sound-catalog.md §2.2).", "cat": null, "hide": "world map / briefing", "used": "35 / 19"}, {"code": 730, "id": "ACT_WORLD_STOP_BGM", "title": "World stop bgm", "p": [{"k": "BGM_ID", "n": "bgm_id", "t": "i"}], "d": "World map: stop music id N: plays the cue 'Fade_1_sec' on sound channel N.", "cat": null, "hide": "world map / briefing", "used": "27 / 18"}, {"code": 731, "id": "ACT_WORLD_SET_BGM_VOLUME", "title": "World set bgm volume", "p": [{"k": "BGM_ID", "n": "bgm_id", "t": "i"}, {"k": "percent", "n": "volume", "t": "i"}], "d": "World map: set the music volume to a percentage (: (1, %), XACT category 1 = Default, so the music volume does not change; sound-catalog.md §8.5); the id is not used.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 732, "id": "ACT_WORLD_FADE_BGM", "title": "World fade bgm", "p": [{"k": "BGM_ID", "n": "bgm_id", "t": "i"}, {"k": "ticks", "n": "ticks", "t": "i"}, {"k": "percent", "n": "volume", "t": "i"}], "d": "World map: fade the music out: plays 'Fade_1_sec' (ticks < 31) or 'Fade_2_sec' on channel 0; id and volume are not used.", "cat": null, "hide": "world map / briefing", "used": "1 / 1"}, {"code": 733, "id": "ACT_WORLD_ENABLE_TROOP", "title": "World enable troop", "p": [{"k": "RosterTroopID", "n": "troop", "t": "i"}, {"k": "0/1", "n": "enable", "t": "i"}], "d": "World map: enable/disable roster troop N (disabled troops are not shown in the menu).", "cat": null, "hide": "world map / briefing", "used": "4 / 4"}, {"code": 734, "id": "ACT_WORLD_ALLOW_JOB_CHANGE", "title": "World allow job change", "p": [{"k": "RosterTroopID", "n": "troop", "t": "i"}, {"k": "0/1", "n": "allow", "t": "i"}], "d": "World map: allow/forbid job changes **to another troop type** for roster troop N (with 0 the troop can still change to jobs of its own type; progression §3.5).", "cat": null, "hide": "world map / briefing", "used": "12 / 7"}, {"code": 735, "id": "ACT_WORLD_ALLOW_OFFICER_CHANGE", "title": "World allow officer change", "p": [{"k": "RosterTroopID", "n": "troop", "t": "i"}, {"k": "0/1", "n": "allow", "t": "i"}], "d": "World map: allow/forbid changing whether roster troop N is an officer.", "cat": null, "hide": "world map / briefing", "used": "3 / 2"}, {"code": 736, "id": "ACT_WORLD_DELETE_TROOP", "title": "World delete troop", "p": [{"k": "RosterTroopID", "n": "troop", "t": "i"}], "d": "World map: delete roster troop N.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 737, "id": "ACT_WORLD_SET_PUB_MERCENARIES", "title": "World set pub mercenaries", "p": [{"k": "int", "n": "max_count", "t": "i"}, {"k": "int", "n": "min_level", "t": "i"}, {"k": "int", "n": "max_level", "t": "i"}], "d": "Pub: maximum number of mercenaries, minimum level, maximum level (-1 = match the hero's level).", "cat": null, "hide": "world map / briefing", "used": "2 / 2"}, {"code": 738, "id": "ACT_WORLD_MAKE_OFFICER_LEADER", "title": "World make officer leader", "p": [{"k": "RosterTroopID", "n": "troop", "t": "i"}, {"k": "int", "n": "officer_slot", "t": "i"}, {"k": "0/1", "n": "make_officer", "t": "i"}], "d": "World map: change roster troop N's role. p2 = 0: it becomes a normal troop; p2 != 0: it becomes officer 1 (p1 = 0) or officer 2 (p1 != 0) and the troop that had that role becomes a normal troop. Mission.h: 'leader <-> officer'.", "cat": null, "hide": "world map / briefing", "used": "2 / 2"}, {"code": 739, "id": "ACT_WORLD_SET_LEADER_NAME", "title": "World set leader name", "p": [{"k": "RosterTroopID", "n": "troop", "t": "i"}, {"k": "int", "n": "name_index", "t": "i"}], "d": "World map: set roster troop N's leader name: the value is stored as the troop's name index and the name is SpecialNames row value-10000. Mission.h says LeaderGenerationSox, but the code reads SpecialNames (tables.md); the shipped values 10046-10078 are rows 46-78.", "cat": null, "hide": "world map / briefing", "used": "33 / 7"}, {"code": 740, "id": "ACT_WORLD_CHANGE_LEADER_VARIATION", "title": "World change leader variation", "p": [{"k": "RosterTroopID", "n": "troop", "t": "i"}, {"k": "int", "n": "variation", "t": "i"}], "d": "World map: change roster troop N's leader variation.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 741, "id": "ACT_WORLD_FADE_BGM_VOLUME", "title": "World fade bgm volume", "p": [{"k": "BGM_ID", "n": "bgm_id", "t": "i"}, {"k": "ticks", "n": "ticks", "t": "i"}, {"k": "percent", "n": "volume", "t": "i"}], "d": "World map: fade music id N to a volume over a number of ticks (steps (1, %) towards the target: category 1 = Default, so nothing audible changes; sound-catalog.md §8.5).", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 742, "id": "ACT_WORLD_RESTORE_BGM_VOLUME", "title": "World restore bgm volume", "p": [{"k": "BGM_ID", "n": "bgm_id", "t": "i"}, {"k": "ticks", "n": "ticks", "t": "i"}], "d": "World map: return music id N to 100 % over a number of ticks.", "cat": null, "hide": "world map / briefing", "used": "unused"}, {"code": 743, "id": "ACT_WORLD_SET_EBBARD", "title": "World set ebbard", "p": [{"k": "RosterTroopID", "n": "troop", "t": "i"}], "d": "World map: name roster troop N 'Ebbard': name index 10011 = SpecialNames row 11.", "cat": null, "hide": "world map / briefing", "used": "1 / 1"}, {"code": 744, "id": "ACT_WORLD_SET_PALETOR", "title": "World set paletor", "p": [{"k": "RosterTroopID", "n": "troop", "t": "i"}], "d": "World map: name roster troop N 'Paltor': name index 10012 = SpecialNames row 12, and add one item 39 to the inventory.", "cat": null, "hide": "world map / briefing", "used": "1 / 1"}, {"code": 745, "id": "ACT_WORLD_SET_PAROTH", "title": "World set paroth", "p": [{"k": "RosterTroopID", "n": "troop", "t": "i"}], "d": "World map: name roster troop N 'Paroth': name index 10014 = SpecialNames row 14.", "cat": null, "hide": "world map / briefing", "used": "1 / 1"}, {"code": 746, "id": "ACT_WORLD_SET_DEVALD", "title": "World set devald", "p": [{"k": "RosterTroopID", "n": "troop", "t": "i"}], "d": "World map: name roster troop N 'Devald': name index 10025 = SpecialNames row 25.", "cat": null, "hide": "world map / briefing", "used": "1 / 1"}, {"code": 747, "id": "ACT_WORLD_ELLEN_WEAR_HELMET", "title": "World ellen wear helmet", "p": [{"k": "RosterTroopID", "n": "troop", "t": "i"}], "d": "World map: Ellen puts on her helmet.", "cat": null, "hide": "world map / briefing", "used": "1 / 1"}, {"code": 748, "id": "ACT_WORLD_ELLEN_TAKEOFF_HELMET", "title": "World ellen takeoff helmet", "p": [{"k": "RosterTroopID", "n": "troop", "t": "i"}], "d": "World map: Ellen takes off her helmet.", "cat": null, "hide": "world map / briefing", "used": "4 / 1"}, {"code": 749, "id": "ACT_WORLD_SET_PUB_MERCENARIES_TYPE", "title": "World set pub mercenaries type", "p": [{"k": "0/1", "n": "race1", "t": "i"}, {"k": "0/1", "n": "race2", "t": "i"}, {"k": "0/1", "n": "race3", "t": "i"}, {"k": "0/1", "n": "race4", "t": "i"}, {"k": "0/1", "n": "race5", "t": "i"}, {"k": "int", "n": "max_count", "t": "i"}, {"k": "int", "n": "min_level", "t": "i"}, {"k": "int", "n": "max_level", "t": "i"}], "d": "Pub: set the mercenaries on offer. p0-p4 switch five races on (non-zero) or off - the race mask, bit k = race k+1; p5-p7 are the maximum count, minimum level and maximum level as in ACT_WORLD_SET_PUB_MERCENARIES. Mission.h only says 'set the races of the mercenaries'.", "cat": null, "hide": "world map / briefing", "used": "58 / 7"}, {"code": 750, "id": "ACT_WORLD_PLAY_FMV", "title": "World play fmv", "p": [{"k": "string", "n": "movie", "t": "s"}], "d": "World map: play a movie and return to the world map.", "cat": null, "hide": "world map / briefing", "used": "1 / 1"}];
+const ABILITY_NAMES = ["Scout", "Trap", "Set Fire", "Mine", "Remove", "Open Water Gate", "Tree of Healing", "Enrage", "Fire Arrow", "Direct Arrow", "Pour Oil", "Bless & Heal", "Holy Explosion", "Firepot", "Firebag", "Shockwave", "Elemental Boost", "Self-Destruct", "Heal (Officer)", "Curatio", "Null", "Curse (Officer)", "Silence", "Dark Mist", "Fireball (Officer)", "KaleidoFlamma (Officer)", "Meteor", "Electric Shock (Officer)", "Lightning Bolt (Officer)", "Thunderstorm", "Chilling Touch (Officer)", "Ice Spear (Officer)", "Blizzard", "Poison Sting (Officer)", "Poison Gas (Officer)", "Vine", "Rapid Shot (Officer)", "Lawn Mower (Officer)", "Family Honor (Officer)", "Divine Power (Officer)", "Mutual Pain (Officer)", "It's just beautiful (Officer)", "Chiroptera (Officer)", "Reckless (Officer)", "Onslaught (Officer)", "To the Front (Officer)", "Cover Shot (Officer)", "Thrust (Officer)", "Rapid Shot (Officer)", "Great stomp (Officer)", "Dwarven Cannon (Officer)", "Thrust (Officer)", "Thrust (Officer)", "Cover Shot (Officer)", "Arrow Shower (Officer)", "The Wrath (Officer)", "Reckless (Officer)"];
+const PORTRAIT_NAMES = ["Gerald", "Kendal", "Regnier", "Lucretia", "Ellen", "Rupert", "Thomas", "Duane", "Leinhart", "Ogre", "Cirith", "Morene", "Lich", "Infantry 2", "Knight 3", "Orc infantry", "Orc infantry 2", "Dwarf", "Elf", "Ogre 1", "Ogre 2", "Dark elf leader 2", "Orc leader 3", "Leader 4", "Leader 5", "Cavalry 15", "Dark elf 2", "Dark elf leader 7", "Cavalry 13", "Infantry 14", "Walter", "Paladin", "Cavalry 14", "Leader 16", "Ogre 3", "Wizard", "Encablossa", "Wizard 3", "Knight leader 13", "Elf 3", "Elf 4", "Wizard 4", "Dwarf 3", "Lich 3", "Ogre 4", "Dark elf leader 8", "Dark elf leader 9", "Dark elf 3", "Dark elf 4", "Dark elf leader 10", "Lich 4", "Ogre 5", "Knight leader 14", "Ellen 1", "Elf (2)", "Elf 1", "Dark elf", "Dwarf 1", "Dwarf 2"];
+if (typeof module !== 'undefined') module.exports = { TRIG_C, TRIG_A, ABILITY_NAMES, PORTRAIT_NAMES };
+
+/* ---------- Story and triggers (2026-12-07, Nokinsu: "a mission editor" / "triggers for mission and invasion maps") ----------
+   Every map's stage file carries the game's own mission script: triggers, each with conditions (all must be true) and actions
+   (run in order). The game checks them about once a second; a trigger fires once unless its last action lets it fire again.
+   The catalogue (triggerdefs.js, made by make_triggerdefs.py) has every condition and action with its parameters; the ones that
+   would run differently on each PC online, or that only work in the campaign, are not offered.
+   Story lines: the map's own text, saved at the end of the stage file; the patched game shows line k as text id 60000 + k. */
+const TC_BY = new Map(TRIG_C.map(d => [d.code, d])), TA_BY = new Map(TRIG_A.map(d => [d.code, d]));
+const WAVE_ACTS = new Set([183, 184, 185, 186]);
+const CMP_TXT = ['is not', 'is exactly', 'is more than', 'is at least', 'is less than', 'is at most'];
+const DIR_TXT = ['0 (north)', '1 (north-east)', '2 (east)', '3 (south-east)', '4 (south)', '5 (south-west)', '6 (west)', '7 (north-west)'];
+const TR = { open: new Set(), showBuiltIn: false, base: null, orig: new Set() };
+
+function trName(t) { return decName(t.name) || 'Trigger ' + t.id; }
+function trIsInvasion(s) { return s.groups.some(g => g.triggers.some(t => t.acts.some(a => WAVE_ACTS.has(a.code)))); }
+function trOrigIds() {
+  if (TR.base !== S.stgOrig) { TR.base = S.stgOrig; TR.orig = new Set(); try { if (S.stgOrig) for (const g of parseStg(S.stgOrig).groups) for (const t of g.triggers) TR.orig.add(t.id); } catch (_) {} }
+  return TR.orig;
+}
+function trOrigVars() { if (TR.vbase !== S.stgOrig) { TR.vbase = S.stgOrig; TR.ovars = new Set(); try { if (S.stgOrig) for (const v of parseStg(S.stgOrig).varList) TR.ovars.add(v.id); } catch (_) {} } return TR.ovars; }
+const pHuman = s => { const i = s.playerType.findIndex(x => x === 1 || x === 2); return i < 0 ? 0 : i; };
+const pEnemy = s => { const i = s.playerType.findIndex(x => x === 3); return i < 0 ? 1 : i; };
+function trLabelParam(n) { return n.replace(/_/g, ' ').replace(/\b(a|b)$/, m => m.toUpperCase()).replace(/^op$/, 'test').replace(/^var$/, 'variable').replace(/^ai$/, 'AI orders'); }
+function trDefault(s, p, code) {
+  const k = p.k;
+  if (k === 'TroopID') { const e = s.troops.find(t => s.playerType[t.player] === 3) || s.troops[0]; return e ? e.id : 0; }
+  if (k === 'AreaID') return s.rects[0] ? s.rects[0].id : 0;
+  if (k === 'PlayerID') return p.n.includes('2') || p.n === 'target' ? pEnemy(s) : pHuman(s);
+  if (k === 'Compare') return code === 13 || code === 14 || code === 34 ? 5 : 3;
+  if (k === 'seconds') return code === 51 ? 3 : 10;
+  if (k === 'percent') return code === 13 || code === 14 || code === 34 ? 0 : 50;
+  if (k === 'float') return p.n === 'distance' ? 1500 : 1;
+  if (k === 'VarID') return s.varList && s.varList.length ? s.varList[s.varList.length - 1].id : 0;
+  if (k === 'TextID' || k === 'TextID-as-string') return s.texts && s.texts.length ? TEXT_BASE + s.texts.length - 1 : 0;
+  if (k === 'PortraitID') return 0;
+  if (k === '0/1') return 1;
+  if (k === 'count') return 3;
+  if (k === 'AI_ID') return 1;
+  return 0;
+}
+function trNewCall(s, def) {
+  if (def.p.some(p => p.k === 'TextID' || p.k === 'TextID-as-string') && !(s.texts && s.texts.length)) { s.texts = s.texts || []; s.texts.push('Type the line here.'); }
+  if (def.p.some(p => p.k === 'VarID') && s.varList && !s.varList.length) addVar(s, 'Stage', 0);
+  return newCall(def, def.p.map(p => { const v = trDefault(s, p, def.code); return p.t === 's' ? String(v) : v; }));
+}
+const trClean = v => v.replace(/[\r\n]+/g, ' ').replace(/[<>]/g, '').replace(/%/g, ' percent').slice(0, 300);
+function trRefresh() { const sc = $('trigs').scrollTop; buildTriggers(); $('trigs').scrollTop = sc; needDraw = true; }
+function trEdit(fn) { pushUndo(); fn(); trRefresh(); }
+
+/* one parameter: a control that writes straight into the call */
+function trParam(s, call, i, p, def) {
+  const v = call.params[i], cur = v ? pVal(v) : 0, lab = trLabelParam(p.n);
+  const wrap = el('label', { class: 'tr-p' }, el('span', { class: 'tr-pl', text: lab }));
+  const set = x => trEdit(() => setParam(call, i, p.t, x));
+  const sel = (opts, value) => {
+    const e = el('select', { 'aria-label': lab });
+    let found = false;
+    for (const [val, txt] of opts) { const o = el('option', { value: String(val), text: txt }); if (String(val) === String(value)) { o.selected = true; found = true; } e.append(o); }
+    if (!found) { const o = el('option', { value: String(value), text: '#' + value + ' (not in this map)' }); o.selected = true; e.prepend(o); }
+    return e;
+  };
+  const num = (value, step, unit, conv) => {
+    const e = el('input', { type: 'number', step: String(step || 1), value: String(conv ? conv.to(value) : value), 'aria-label': lab, style: 'width:84px' });
+    e.onchange = () => { if (e.value !== '' && isFinite(+e.value)) set(conv ? conv.from(+e.value) : +e.value); };
+    return unit ? [e, el('span', { class: 'tr-unit', text: unit })] : [e];
+  };
+  let ctl;
+  if ((def.code === 71 || def.code === 84) && p.n === 'amount') { ctl = sel([[0, 'light'], [1, 'heavy']], cur); ctl.onchange = () => set(+ctl.value); wrap.append(ctl); return wrap; }
+  switch (p.k) {
+    case 'TroopID': {
+      const opts = s.troops.slice().sort((a, b) => a.player - b.player || a.id - b.id).map(t => [t.id, `#${t.id} ${tLabel(t).replace(/ #\d+$/, '')} · player ${t.player + 1}${t.start ? '' : ' (arrives later)'}`]);
+      ctl = sel(opts, cur); ctl.onchange = () => set(+ctl.value); break;
+    }
+    case 'AreaID': { ctl = sel(s.rects.map(a => [a.id, `A${a.id} ${a.name || ''}`.trim()]), cur); ctl.onchange = () => set(+ctl.value); break; }
+    case 'PlayerID': { ctl = sel([0, 1, 2, 3, 4, 5, 6, 7].map(k => [k, `Player ${k + 1}` + (s.playerType[k] ? ' · ' + sideLabel(k, s.playerType[k]) : ' (empty slot)')]), cur); ctl.onchange = () => set(+ctl.value); break; }
+    case 'Compare': { ctl = sel(CMP_TXT.map((t, k) => [k, t]), cur); ctl.onchange = () => set(+ctl.value); break; }
+    case 'VarID': {
+      const opts = (s.varList || []).map(x => [x.id, x.name + ' (#' + x.id + ')']); opts.push(['new', '+ New variable']);
+      ctl = sel(opts, cur); ctl.onchange = () => { if (ctl.value === 'new') trEdit(() => { const id = addVar(s, 'Var' + ((s.varList || []).length + 1), 0); setParam(call, i, p.t, id); }); else set(+ctl.value); }; break;
+    }
+    case 'TriggerID': { ctl = sel(trigList(s).map(t => [t.id, trName(t) + ' (#' + t.id + ')']), cur); ctl.onchange = () => set(+ctl.value); break; }
+    case 'PortraitID': { ctl = sel(PORTRAIT_NAMES.map((n, k) => [k, n]), cur); ctl.onchange = () => set(+ctl.value); break; }
+    case 'AbilityID': { ctl = sel(ABILITY_NAMES.map((n, k) => [k, n]), cur); ctl.onchange = () => set(+ctl.value); break; }
+    case 'direction': { ctl = sel(DIR_TXT.map((n, k) => [k, n]), cur); ctl.onchange = () => set(+ctl.value); break; }
+    case '0/1': { ctl = sel([[0, 'off'], [1, 'on']], cur); ctl.onchange = () => set(+ctl.value); break; }
+    case 'TextID': case 'TextID-as-string': {
+      const n = +cur, lines = s.texts || [], isOwn = n >= TEXT_BASE && n < TEXT_BASE + lines.length;
+      const opts = lines.map((t, k) => [TEXT_BASE + k, `Line ${k + 1}: ${t.length > 40 ? t.slice(0, 40) + '…' : t}`]);
+      opts.push(['new', '+ New story line'], ['game', 'Game text number…']);
+      ctl = sel(opts, isOwn ? n : 'game');
+      ctl.onchange = () => {
+        if (ctl.value === 'new') trEdit(() => { s.texts = s.texts || []; s.texts.push('Type the line here.'); setParam(call, i, p.t, TEXT_BASE + s.texts.length - 1); TR.focusLine = s.texts.length - 1; });
+        else if (ctl.value === 'game') set(isOwn ? 2000 : n);
+        else set(+ctl.value);
+      };
+      wrap.append(ctl);
+      if (!isOwn) { const [e] = num(n, 1); e.title = 'A line of the game\'s own text tables (only lines every map can show are safe: system texts)'; wrap.append(e); }
+      return wrap;
+    }
+    case 'AI_ID': {
+      const defs = (typeof BUILTIN_AI === 'object' && BUILTIN_AI['ai2_ruin.txt']) || {};
+      const ids = [...new Set([+cur, ...Object.keys(S.ai && Object.keys(S.ai).length ? S.ai : defs).map(Number)])].sort((a, b) => a - b);
+      const src = S.ai && Object.keys(S.ai).length ? S.ai : defs;
+      ctl = sel(ids.map(id => [id, src[id] ? `${id} · ${src[id].sum}` : 'AI ' + id]), cur); ctl.onchange = () => set(+ctl.value); break;
+    }
+    case 'PropID': {
+      const props = (S.m ? S.m.props : []).filter(q => !isTreeLike(q.id) && !(typeof GRASS_SET !== 'undefined' && GRASS_SET.has(q.id)) && q.inst >= 0).slice(0, 400);
+      ctl = sel(props.map(q => [q.inst, `#${q.inst} ${propKind(q.id)}`]), cur); ctl.onchange = () => set(+ctl.value); break;
+    }
+    case 'seconds': wrap.append(...num(cur, 1, 's')); return wrap;
+    case 'ticks': wrap.append(...num(cur, 1, 'ticks (30 = 1 s)')); return wrap;
+    case 'percent': wrap.append(...num(cur, 1, '%')); return wrap;
+    case 'float': if (p.n === 'distance') { wrap.append(...num(cur, 0.5, 'm', { to: x => +(x / 100).toFixed(2), from: x => x * 100 })); return wrap; } wrap.append(...num(cur, 0.1)); return wrap;
+    case 'string': {
+      const e = el('input', { type: 'text', value: String(cur), 'aria-label': lab, style: 'width:160px' }); e.onchange = () => set(e.value); wrap.append(e); return wrap;
+    }
+    default: wrap.append(...num(cur, p.t === 'f' ? 0.1 : 1)); return wrap;
+  }
+  wrap.append(ctl);
+  return wrap;
+}
+function trPickKind(defs, btn, onPick, ph) {
+  const cats = [];
+  for (const d of defs) { if (d.hide) continue; let g = cats.find(c => c.short === d.cat); if (!g) { g = { short: d.cat, colour: 'var(--bronze)', opts: [] }; cats.push(g); } g.opts.push({ value: d.code, text: d.title + ' · ' + d.d.replace(/\s+/g, ' ').slice(0, 70) + (d.d.length > 70 ? '…' : ''), title: d.d }); }
+  openPickerGroups(cats, btn, v => onPick(+v), ph);
+}
+function trRow(s, list, k, isCond, t) {
+  const call = list[k], def = (isCond ? TC_BY : TA_BY).get(call.code) || { code: call.code, title: 'Code ' + call.code, p: call.params.map(() => ({ k: 'int', n: 'value', t: 'i' })), d: '', hide: 'unknown code' };
+  const row = el('div', { class: 'tr-row' });
+  const kind = el('button', { type: 'button', class: 'btn tr-kind', text: def.title, title: def.d + (def.hide ? '\n\nNot offered in new rows: ' + def.hide + '.' : '') + '\n\nClick to change it.' });
+  kind.onclick = () => trPickKind(isCond ? TRIG_C : TRIG_A, kind, code => trEdit(() => { list[k] = trNewCall(s, (isCond ? TC_BY : TA_BY).get(code)); }), isCond ? 'Search conditions, e.g. area, HP, time' : 'Search actions, e.g. says, appears, win');
+  row.append(el('span', { class: 'tr-n', text: String(k + 1) }), kind);
+  if (def.hide) row.append(el('span', { class: 'tr-warn', text: '(' + def.hide + ')' }));
+  const ps = el('span', { class: 'tr-ps' });
+  def.p.forEach((p, i) => { if (i < call.params.length) ps.append(trParam(s, call, i, p, def)); });
+  row.append(ps);
+  /* a story line used here: edit it right in the row */
+  def.p.forEach((p, i) => {
+    if ((p.k === 'TextID' || p.k === 'TextID-as-string') && call.params[i]) {
+      const n = +pVal(call.params[i]) - TEXT_BASE;
+      if (s.texts && n >= 0 && n < s.texts.length) {
+        const ta = el('textarea', { class: 'tr-line', rows: '2', maxlength: '300', 'aria-label': 'Story line ' + (n + 1) });
+        ta.value = s.texts[n]; ta.onchange = () => { pushUndo(); s.texts[n] = trClean(ta.value); ta.value = s.texts[n]; };
+        if (TR.focusLine === n) { setTimeout(() => { ta.focus(); ta.select(); }, 0); TR.focusLine = null; }
+        row.append(ta);
+      }
+    }
+  });
+  const tools = el('span', { class: 'tr-tools' });
+  const b = (txt, lab, fn, dis) => { const x = el('button', { type: 'button', class: 'btn tr-sm', text: txt, 'aria-label': lab, title: lab }); x.disabled = !!dis; x.onclick = fn; tools.append(x); };
+  const last = list.length - 1 - (!isCond && trRepeats(t) ? 1 : 0);
+  b('↑', 'Move up', () => trEdit(() => { [list[k - 1], list[k]] = [list[k], list[k - 1]]; }), k === 0);
+  b('↓', 'Move down', () => trEdit(() => { [list[k + 1], list[k]] = [list[k], list[k + 1]]; }), k >= last);
+  b('×', 'Remove', () => trEdit(() => { list.splice(k, 1); }));
+  row.append(tools);
+  return row;
+}
+const trRepeats = t => t.acts.length > 0 && t.acts[t.acts.length - 1].code === 53;
+function trCard(s, t, locked) {
+  const card = el('details', { class: 'tr-card' + (locked ? ' tr-locked' : '') });
+  card.open = TR.open.has(t.id);
+  card.ontoggle = () => { if (card.open) TR.open.add(t.id); else TR.open.delete(t.id); };
+  const nC = t.conds.length, nA = t.acts.length - (trRepeats(t) ? 1 : 0);
+  card.append(el('summary', {}, el('b', { text: trName(t) }), el('span', { class: 'tr-sum', text: ` · #${t.id} · ${nC ? nC + ' condition' + (nC > 1 ? 's' : '') : 'at the start'} → ${nA} action${nA === 1 ? '' : 's'}${trRepeats(t) ? ' · repeats' : ''}` })));
+  if (locked) { card.append(el('p', { class: 'note', text: 'Part of the Invasion wave script. Change waves in the Waves panel; edit this only if you know the wave script.' })); }
+  const head = el('div', { class: 'row tr-head' });
+  const nm = el('input', { type: 'text', value: trName(t), maxlength: '60', 'aria-label': 'Trigger name', style: 'flex:1;min-width:160px' });
+  nm.onchange = () => trEdit(() => { t.name = name64(nm.value || 'Trigger'); });
+  const rep = el('label', { class: 'tr-chk' }, el('input', { type: 'checkbox' }), document.createTextNode(' Can fire again'));
+  rep.title = 'After its actions, the trigger waits for its conditions again (adds "Let this trigger fire again" as the last action).';
+  rep.firstChild.checked = trRepeats(t);
+  rep.firstChild.onchange = () => trEdit(() => { if (trRepeats(t)) t.acts.pop(); else t.acts.push(newCall(TA_BY.get(53))); });
+  const list = trigList(s), at = list.indexOf(t);
+  const tb = (txt, lab, fn, dis) => { const x = el('button', { type: 'button', class: 'btn tr-sm', text: txt, title: lab, 'aria-label': lab }); x.disabled = !!dis; x.onclick = fn; head.append(x); };
+  head.append(nm, rep);
+  tb('↑', 'Run earlier (triggers are checked from the top)', () => trEdit(() => { [list[at - 1], list[at]] = [list[at], list[at - 1]]; }), at <= 0);
+  tb('↓', 'Run later', () => trEdit(() => { [list[at + 1], list[at]] = [list[at], list[at + 1]]; }), at >= list.length - 1);
+  tb('Copy', 'Duplicate this trigger', () => trEdit(() => { const c = newTrigger(s, trName(t) + ' copy'); c.conds = t.conds.map(x => ({ code: x.code, params: x.params.map(v => ({ ...v, b: v.b && v.b.slice(), s: v.s && v.s.slice() })) })); c.acts = t.acts.map(x => ({ code: x.code, params: x.params.map(v => ({ ...v, b: v.b && v.b.slice(), s: v.s && v.s.slice() })) })); TR.open.add(c.id); }));
+  tb('Delete', 'Delete this trigger', () => trEdit(() => { list.splice(list.indexOf(t), 1); toast('Trigger deleted. Ctrl+Z brings it back.'); }));
+  card.append(head);
+  card.append(el('div', { class: 'tr-h', text: 'When all of these are true' }));
+  if (!t.conds.length) card.append(el('p', { class: 'note', text: 'No conditions: it fires as soon as the battle starts.' }));
+  t.conds.forEach((c, k) => card.append(trRow(s, t.conds, k, true, t)));
+  const ac = el('button', { type: 'button', class: 'btn tr-add', text: '+ Add a condition' });
+  ac.onclick = () => trPickKind(TRIG_C, ac, code => trEdit(() => t.conds.push(trNewCall(s, TC_BY.get(code)))), 'Search conditions, e.g. area, HP, time');
+  card.append(ac);
+  card.append(el('div', { class: 'tr-h', text: 'Then do these, in order' }));
+  const nAct = t.acts.length - (trRepeats(t) ? 1 : 0);
+  for (let k = 0; k < nAct; k++) card.append(trRow(s, t.acts, k, false, t));
+  const aa = el('button', { type: 'button', class: 'btn tr-add', text: '+ Add an action' });
+  aa.onclick = () => trPickKind(TRIG_A, aa, code => trEdit(() => { const c = trNewCall(s, TA_BY.get(code)); if (trRepeats(t)) t.acts.splice(t.acts.length - 1, 0, c); else t.acts.push(c); }), 'Search actions, e.g. says, appears, win');
+  card.append(aa);
+  return card;
+}
+
+/* ready-made triggers */
+function trTemplates(s) {
+  const H = pHuman(s), E = pEnemy(s), A0 = s.rects[0] ? s.rects[0].id : 0;
+  const enemy = s.troops.find(t => s.playerType[t.player] === 3), later = s.troops.find(t => !t.start) || enemy;
+  const tid = t => t ? t.id : 0;
+  const mk = (name, conds, acts, rep) => { const t = newTrigger(s, name); for (const [c, v] of conds) t.conds.push(newCall(TC_BY.get(c), v)); for (const [c, v] of acts) t.acts.push(newCall(TA_BY.get(c), v)); if (rep) t.acts.push(newCall(TA_BY.get(53))); TR.open.add(t.id); return t; };
+  const line = txt => { s.texts = s.texts || []; s.texts.push(txt); return TEXT_BASE + s.texts.length - 1; };
+  return [
+    ['Opening words', 'A character speaks when the battle starts.', () => { const a = line('Hold this ground until the reinforcements arrive!'); mk('Opening words', [[27, []]], [[51, [2]], [6, [0, a]]]); }],
+    ['Reinforcements arrive', 'When any troop of player ' + (H + 1) + ' reaches an area, a troop that starts hidden joins in.', () => { mk('Reinforcements', [[26, [A0, H]]], [[8, [tid(later)]], [11, [tid(later), A0]], [99, [line('Reinforcements have arrived!'), 5, 0]]]); }],
+    ['Ambush', 'When a player troop enters an area, an enemy troop that starts hidden appears (it fights with its own AI orders).', () => { mk('Ambush', [[26, [A0, H]]], [[8, [tid(later)]], [6, [9, line('Now! Attack them!')]]]); }],
+    ['Win: beat the boss', 'The players win when one enemy troop is beaten.', () => { mk('Boss beaten', [[13, [tid(enemy), 0, 5]]], [[6, [0, line('Their leader has fallen!')]], [49, []]]); }],
+    ['Win: beat every enemy', 'The players win when every troop of player ' + (E + 1) + ' is beaten.', () => { mk('All enemies beaten', [[20, [E, 0]]], [[49, []]]); }],
+    ['Win: hold out', 'The players win after 10 minutes.', () => { mk('Held out', [[0, [600, 3]]], [[54, [line('We held them off!')]], [49, []]]); }],
+    ['Lose: protect a troop', 'The players lose if one of their troops is beaten.', () => { const own = s.troops.find(t => t.player === H); mk('Protected troop lost', [[13, [tid(own), 0, 5]]], [[50, []]]); }],
+    ['Reach the goal', 'The players win when a troop of theirs reaches an area.', () => { mk('Goal reached', [[26, [A0, H]]], [[97, [A0]], [49, []]]); }],
+    ['Story step counter', 'A variable remembers how far the story got; the next trigger waits for it.', () => {
+      const v = addVar(s, 'Stage', 0);
+      mk('Step 1', [[26, [A0, H]]], [[6, [0, line('The first part is done. On to the bridge!')]], [55, [v, 1]]]);
+      mk('Step 2', [[19, [v, 1, 1]], [0, [30, 3]]], [[6, [0, line('Step two begins.')]], [55, [v, 2]]]);
+    }],
+  ];
+}
+
+function trCheck(s) {
+  const w = [];
+  const troops = new Set(s.troops.map(t => t.id)), areas = new Set(s.rects.map(a => a.id)), vars = new Set((s.varList || []).map(v => v.id)), trigs = new Set(trigList(s).map(t => t.id));
+  const nl = (s.texts || []).length;
+  for (const t of trigList(s)) for (const [isC, list] of [[true, t.conds], [false, t.acts]]) list.forEach((c, k) => {
+    const def = (isC ? TC_BY : TA_BY).get(c.code); if (!def) return;
+    def.p.forEach((p, i) => {
+      if (!c.params[i]) return; const v = pVal(c.params[i]), where = `"${trName(t)}", ${isC ? 'condition' : 'action'} ${k + 1} (${def.title})`;
+      if (p.k === 'TroopID' && v >= 0 && !troops.has(v)) w.push(`${where}: troop #${v} is not in this map.`);
+      if (p.k === 'AreaID' && v >= 0 && !areas.has(v)) w.push(`${where}: area A${v} is not in this map.`);
+      if (p.k === 'VarID' && v < 1000 && !vars.has(v)) w.push(`${where}: variable #${v} does not exist.`);
+      if (p.k === 'TriggerID' && !trigs.has(v)) w.push(`${where}: trigger #${v} does not exist.`);
+      if ((p.k === 'TextID' || p.k === 'TextID-as-string') && +v >= TEXT_BASE && +v >= TEXT_BASE + nl) w.push(`${where}: story line ${+v - TEXT_BASE + 1} does not exist.`);
+      if (p.k === 'PlayerID' && !s.playerType[v]) w.push(`${where}: player ${v + 1} is an empty slot.`);
+    });
+  });
+  return w;
+}
+
+function buildTriggers() {
+  const box = $('trigBody'); box.innerHTML = '';
+  const s = S.stg;
+  if (!s) { box.append(el('p', { class: 'note', text: 'Open a map first: press Open map files… and pick its .map, .stg and .dds files.' })); return; }
+  const inv = trIsInvasion(s), orig = trOrigIds(), list = trigList(s);
+  const builtIn = t => inv && orig.has(t.id) && !t.acts.some(a => a.code === 6);
+
+  /* guide */
+  const guide = el('details', { class: 'wv-card wv-guide' });
+  try { if (localStorage.getItem('bmf.trGuide') !== 'closed') guide.open = true; } catch (_) { guide.open = true; }
+  guide.ontoggle = () => { try { localStorage.setItem('bmf.trGuide', guide.open ? 'open' : 'closed'); } catch (_) {} };
+  const ol = el('ol');
+  [['Triggers. ', 'A trigger waits until ALL its conditions are true, then runs its actions from top to bottom, once. Tick "Can fire again" to let it run again the next time its conditions are true. The game checks the triggers about once a second, from the top of the list.'],
+   ['No conditions = at the start. ', 'A trigger with no conditions (or "Always") runs as soon as the battle starts - good for opening words.'],
+   ['Waiting. ', '"Wait (seconds)" holds the rest of that trigger\'s actions; other triggers keep running. "Character says a line" waits until the line is over.'],
+   ['Story lines. ', 'Your own text, saved inside the map. Pick "+ New story line" in any text box, then type the line right under the action (300 letters at most). Lines have no voice; they stay on screen long enough to read.'],
+   ['Steps of a story. ', 'Use a variable (e.g. "Stage"): one trigger sets it to 1, the next waits for "Stage is exactly 1". See the Story step counter template.'],
+   ['Winning and losing. ', '"Mission complete" ends the battle with a win for the players, "Mission failed" with a loss. Play a story map in Invasion mode (all players on one side against the computer). If no trigger ends it, the battle ends when one side is wiped out, as usual.'],
+   ['Online. ', 'Only conditions and actions that run the same on every PC are offered (no camera scenes, no "selected troop", no letterbox). Story lines need the Battle for Bersia MP test build 36 or later on every PC.']
+  ].forEach(([b, t]) => ol.append(el('li', {}, el('b', { text: b }), t)));
+  guide.append(el('summary', { text: 'How triggers work' }), ol);
+  box.append(guide);
+
+  const w = trCheck(s);
+  if (w.length) { const wc = el('div', { class: 'wv-card wv-warn' }, el('h3', { text: 'Check these' })); const ul = el('ul'); w.slice(0, 30).forEach(x => ul.append(el('li', { text: x }))); if (w.length > 30) ul.append(el('li', { text: `… and ${w.length - 30} more.` })); wc.append(ul); box.append(wc); }
+
+  /* triggers */
+  const tc = el('div', { class: 'wv-card' }, el('h3', { text: 'Triggers' }));
+  const mine = list.filter(t => !builtIn(t)), wave = list.filter(builtIn);
+  if (!mine.length) tc.append(el('p', { class: 'note', text: 'No triggers of your own yet. Add one below, or start from a template.' }));
+  for (const t of mine) tc.append(trCard(s, t, false));
+  const nb = el('div', { class: 'row' });
+  nb.append(el('button', { type: 'button', class: 'btn primary', text: '+ New trigger', onclick: () => trEdit(() => { const t = newTrigger(s, 'Trigger ' + (mine.length + 1)); TR.open.add(t.id); }) }));
+  tc.append(nb);
+  if (wave.length) {
+    const wd = el('details', { class: 'tr-built' }); wd.open = TR.showBuiltIn; wd.ontoggle = () => { TR.showBuiltIn = wd.open; };
+    wd.append(el('summary', { text: `Invasion wave script (${wave.length} triggers, built in)` }));
+    for (const t of wave) wd.append(trCard(s, t, true));
+    tc.append(wd);
+  }
+  box.append(tc);
+
+  /* templates */
+  const tp = el('div', { class: 'wv-card' }, el('h3', { text: 'Start from a template' }), el('p', { class: 'note', text: 'Adds ready-made triggers that you can then change. Check the troops and areas they name.' }));
+  const tg = el('div', { class: 'tr-tpl' });
+  for (const [name, desc, fn] of trTemplates(s)) tg.append(el('button', { type: 'button', class: 'tp-item', style: '--c:var(--bronze)', onclick: () => trEdit(() => { fn(); toast('Added "' + name + '". It is open at the bottom of Triggers.'); }) }, el('span', { class: 'tp-name', text: name }), el('span', { class: 'tp-sub', text: desc })));
+  tp.append(tg); box.append(tp);
+
+  /* story lines */
+  const lc = el('div', { class: 'wv-card' }, el('h3', { text: 'Story lines' }), el('p', { class: 'note', text: 'Text shown by "Character says a line", subtitles and message windows. Saved inside the map file.' }));
+  const uses = new Map();
+  for (const t of list) for (const c of [...t.conds, ...t.acts]) { const def = (t.conds.includes(c) ? TC_BY : TA_BY).get(c.code); if (def) def.p.forEach((p, i) => { if ((p.k === 'TextID' || p.k === 'TextID-as-string') && c.params[i]) { const n = +pVal(c.params[i]) - TEXT_BASE; uses.set(n, (uses.get(n) || 0) + 1); } }); }
+  (s.texts || []).forEach((txt, k) => {
+    const ta = el('textarea', { rows: '2', maxlength: '300', class: 'tr-line', 'aria-label': 'Story line ' + (k + 1) }); ta.value = txt;
+    ta.onchange = () => { pushUndo(); s.texts[k] = trClean(ta.value); ta.value = s.texts[k]; };
+    const del = el('button', { type: 'button', class: 'btn tr-sm', text: 'Delete', title: uses.get(k) ? 'Used by ' + uses.get(k) + ' action(s): remove those first' : 'Delete this line' });
+    del.disabled = !!uses.get(k);
+    del.onclick = () => trEdit(() => { s.texts.splice(k, 1); trShiftText(s, k); });
+    lc.append(el('div', { class: 'tr-lrow' }, el('span', { class: 'tr-n', text: String(k + 1) }), ta, el('span', { class: 'tr-unit', text: uses.get(k) ? 'used ' + uses.get(k) + '×' : 'not used' }), del));
+  });
+  lc.append(el('div', { class: 'row' }, el('button', { type: 'button', class: 'btn', text: '+ Add a story line', onclick: () => trEdit(() => { s.texts = s.texts || []; s.texts.push('Type the line here.'); }) })));
+  box.append(lc);
+
+  /* variables */
+  const vc = el('div', { class: 'wv-card' }, el('h3', { text: 'Variables' }), el('p', { class: 'note', text: 'Numbers the script remembers (a story step, a counter). Each starts at its start value.' }));
+  if (s.varList) {
+    const vuse = new Map(), ov = trOrigVars();
+    for (const t of list) for (const [isC, L] of [[true, t.conds], [false, t.acts]]) for (const c of L) { const def = (isC ? TC_BY : TA_BY).get(c.code); if (def) def.p.forEach((p, i) => { if (p.k === 'VarID' && c.params[i]) { const id = pVal(c.params[i]); vuse.set(id, (vuse.get(id) || 0) + 1); } }); }
+    for (const v of s.varList) {
+      const nm = el('input', { type: 'text', value: v.name, maxlength: '40', 'aria-label': 'Variable name', style: 'width:160px' });
+      nm.onchange = () => { if (nm.value.trim()) trEdit(() => renameVar(v, nm.value.trim())); };
+      const st = el('input', { type: 'number', value: String(v.v.t === 1 ? pFloat(v.v) : v.v.b ? pInt(v.v) : 0), 'aria-label': 'Start value', style: 'width:80px' });
+      st.disabled = v.v.t !== 0; st.onchange = () => { if (isFinite(+st.value)) trEdit(() => { v.v = mkInt(Math.round(+st.value)); }); };
+      const del = el('button', { type: 'button', class: 'btn tr-sm', text: 'Delete' }); del.disabled = !!vuse.get(v.id) || (inv && ov.has(v.id));
+      del.title = del.disabled ? 'In use (or part of the Invasion script)' : 'Delete this variable';
+      if (inv && ov.has(v.id)) { nm.disabled = true; nm.title = 'Part of the Invasion script: the game looks it up by this name'; }
+      del.onclick = () => trEdit(() => { s.varList.splice(s.varList.indexOf(v), 1); });
+      vc.append(el('div', { class: 'tr-lrow' }, el('span', { class: 'tr-n', text: '#' + v.id }), nm, el('span', { class: 'tr-unit', text: 'starts at' }), st, el('span', { class: 'tr-unit', text: vuse.get(v.id) ? 'used ' + vuse.get(v.id) + '×' : 'not used' }), del));
+    }
+    vc.append(el('div', { class: 'row' }, el('button', { type: 'button', class: 'btn', text: '+ Add a variable', onclick: () => trEdit(() => addVar(s, 'Var' + (s.varList.length + 1), 0)) })));
+  }
+  box.append(vc);
+}
+/* a deleted story line: later lines move up one */
+function trShiftText(s, k) {
+  for (const t of trigList(s)) for (const [isC, L] of [[true, t.conds], [false, t.acts]]) for (const c of L) {
+    const def = (isC ? TC_BY : TA_BY).get(c.code); if (!def) continue;
+    def.p.forEach((p, i) => { if ((p.k === 'TextID' || p.k === 'TextID-as-string') && c.params[i]) { const n = +pVal(c.params[i]); if (n > TEXT_BASE + k && n < TEXT_BASE + 1000) setParam(c, i, p.t, n - 1); } });
+  }
+}
+function initTriggers() {
+  { const real = buildTriggers; buildTriggers = function () { try { real(); } catch (e) { console.error(e); const box = $('trigBody'); box.innerHTML = ''; box.append(el('p', { class: 'note', text: 'The triggers page could not be shown for this map (' + (e && e.message || e) + '). Please send a screenshot of this to the map editor thread, with the name of the map you opened.' })); } }; }
+  $('bTrig').onclick = () => {
+    const p = $('trigs'), open = p.hidden;
+    if (open && !$('waves').hidden) $('bWaves').click();
+    p.hidden = !open; document.querySelector('.app').classList.toggle('wv-open', open); document.querySelector('.app').classList.toggle('tr-open', open);
+    $('bTrig').setAttribute('aria-pressed', open ? 'true' : 'false'); $('bTrig').textContent = open ? 'Back to the map' : 'Triggers';
+    if (open) buildTriggers(); needDraw = true;
+  };
+}
+
+initTriggers();
 
 /* ===== 3D view (USER 2026-11-30: "more hands-on than the 2D editor") =====
    A WebGL2 view of the same map: the ground from the height grid (heights in cm, a cell is 125 cm), its tile colours and the
@@ -3200,7 +3844,7 @@ const V3 = (() => {
       const c = Math.floor(mouse3.cx), r = Math.floor(mouse3.cy);
       if (c >= 0 && r >= 0 && c < m.W && r < m.H) {
         const x = (c + 0.5) * CELL, y = (m.H - r - 0.5) * CELL;
-        propInst({ id: S.propSel, x, y, h: groundHeight(m, x, y), rot: Math.round(S.facing / 360 * 1024) & 0x3ff }, 0.55);
+        propInst({ id: S.propSel, x, y, h: groundHeight(m, x, y) + Math.round(S.propLift * 100), rot: Math.round(S.facing / 360 * 1024) & 0x3ff }, 0.55);
       }
     }
     if (S.stg && L.troops) for (const t of S.stg.troops) {
