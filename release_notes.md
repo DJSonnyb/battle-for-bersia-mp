@@ -1,8 +1,14 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 38** (everyone in a game must be on v1.5.1 Test 38)
+**REQUIRED TESTS FOR v1.5.1 TEST 39** (everyone in a game must be on v1.5.1 Test 39)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 38 (thanks Beedle for the Lucretia co-op reports):
+New in v1.5.1 Test 39 - a sweep for desync causes in online battles (single player is unchanged):
+- Found a big one: the game only works out a unit's animated skeleton (where its hands, weapons and so on are) when it is drawn on your screen, and units of the same model share one copy of it. Some battle moves read those positions anyway, so two PCs looking at different parts of the battlefield got different answers. In online battles every PC now works out the unit's own pose from the battle itself, whatever it is showing. This covers the Ogre hero's grab and throw (the cause of the Lucretia 2 desync), Bone Dragon shots, leaders, Lucretia, Morene, Leinhart and siege crews.
+- The maths behind skeletons, turning, grabbing and launch points now gives exactly the same result on every processor (Intel and AMD could differ in the last digit). Drawing still uses the normal fast maths, so frame rates should not change.
+- The netlog now records each PC's processor and whether the game runs on Windows or Wine/Proton.
+- Please test: the Ogre hero in Lucretia co-op missions 2 and 3, and any normal online game - tell us if anything looks odd (a held unit in the wrong place, odd animations) or runs slower. If a game desyncs, send the netlogs from EVERY PC - they now record which part of the game moved or turned each unit just before it.
+
+From Test 38 (thanks Beedle for the Lucretia co-op reports):
 - Lucretia co-op mission 1: fixed the desync at the dragon tomb. The tomb cut-scene waited for the hero to reach the tomb AND for the camera to be looking at it - and each PC checks its own camera, so it could start on one PC and not the other. In online battles it now starts when the hero reaches the tomb, on every PC. Single player is unchanged. No other mission uses that camera check.
 - Lucretia co-op missions 2 and 3 still desync for now. Both logs show the same thing: the Ogre hero ends up a tiny bit apart on the two PCs right as he starts certain moves (the scorpions are not the cause). Please try:
   1. Lucretia 3 co-op with player 2 on a **different hero** (not the Ogre).
