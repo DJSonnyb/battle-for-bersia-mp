@@ -1,8 +1,14 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 30** (everyone in a game must be on v1.5.1 Test 30)
+**REQUIRED TESTS FOR v1.5.1 TEST 32** (everyone in a game must be on v1.5.1 Test 32)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 30:
+New in v1.5.1 Test 32:
+- Co-op Kendal 16: the mission can now be finished. Only the Bone Dragon can hurt the giant Encablossa (the same as in Crusaders), but in Heroes the dragon's side didn't count the Encablossa as an enemy, so the dragon just sat there and the Encablossa's health never moved. The dragon now attacks it, and the cut-scene follows. You don't need to attack the Encablossa yourself - once the cut-scene has played, take the Battaloon to the marked area.
+
+From Test 31 (not released on its own):
+- Co-op: fewer lost orders in big fights. Lots of heals and spell hits at once (Curatio, Encablossa Spitters freezing whole troops) could fill a turn's orders, so the players' own commands that turn were lost (e.g. the Battaloon "just sitting there"). Heals and hits now take far less room, and some room is always kept free for the players' own commands.
+
+From Test 30:
 - The Dwarf, Elf Warrior, Dark Elf Guard, Lich, Ogre and the four Encablossa jobs now have their own picture next to their job description (they showed the job they were based on, or nothing for the Encablossa).
 - Co-op: using an officer's ability (e.g. Kendal's Duane or Thomas) put the players out of sync. The ability was started at each PC's own hero, so on player 2's PC it began at the wrong hero. A player's officers now always act around their own hero, the same on every PC.
 
@@ -67,6 +73,8 @@ Bersia Map Forge (from Test 21):
 From Test 20 (not released on its own):
 - Multiplayer and custom army files are saved more safely: the game writes a new copy first and only then swaps it in, keeping the previous one as a .bak. If an army file is broken, the .bak is loaded instead, and a file that could not be read is never saved over with empty armies.
 
+R18. Co-op Kendal 16: wait for the Bone Dragon to attack the giant Encablossa. Does its health go down and the cut-scene play? Then finish with the Battaloon and the summoning area. Does Kendal 17 load? If not, send KUF_netlog.txt from BOTH players.
+R17. Co-op big fights (Curatio with many troops, Encablossa Spitters): do all your commands still work? If any are ignored, send KUF_netlog.txt from BOTH players.
 R15. Co-op Kendal missions: use Duane's and Thomas's officer abilities (and other officers' abilities). Does it stay in sync? If not, send KUF_netlog.txt from BOTH players.
 R16. Open the job tree for the Dwarf, Elf Warrior, Dark Elf Guard, Lich, Ogre and an Encablossa troop. Does each show its own picture next to the description?
 R14. Co-op missions with officers and cavalry: does it stay in sync? As player 2, do you see the officer's red HP bar while both heroes fight it? If it goes out of sync, send KUF_netlog.txt from BOTH players.
