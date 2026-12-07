@@ -1,8 +1,17 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 34** (everyone in a game must be on v1.5.1 Test 34)
+**REQUIRED TESTS FOR v1.5.1 TEST 35** (everyone in a game must be on v1.5.1 Test 35)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 34:
+New in v1.5.1 Test 35:
+- Invasion: the battle now ends once every player has been beaten. Before, a beaten hero could still count as "fighting", so everyone was left watching until someone quit.
+- Roguelike Hero: reinforcements now level up with every wave. They arrived at the right level but then stayed there (e.g. a Dark Elf Archer still level 1 at wave 8).
+- Randomiser: a fresh roll every wave. Ruin and IceStorm bring the same troop back over several waves (e.g. waves 2-7), so whatever it became stayed for all of them - like a Swamp Mammoth turning up every wave. Each wave now gets its own copy of that troop with its own random kind. The battle has more troops to load, so tell us if loading or the frame rate gets worse.
+- Invasion: fixed a desync. When a computer troop used an ability (Elemental Boost, elementals and so on), the hit could land on a different turn on each PC. Ability hits in Invasion now come from the host's PC, as they already do in co-op. Versus is unchanged.
+- Achievement pop-up: the words now show. The heading, name and description are now drawn as part of the pop-up's own picture.
+- A hero's weapon (e.g. Ellen's sword) should no longer vanish part way through a battle. An animation could put an empty model in place of what the hero was holding.
+- If a game desyncs, please send the netlogs from EVERY PC. The netlog now records each Bone Dragon shot that hits and each ability hit, with the turn, so the logs show where the PCs went apart.
+
+From Test 34:
 - Fixed a crash while loading a battle with the Dwarf, Elf Warrior, Dark Elf Guard, Lich, Ogre or Encablossa troops (e.g. Ruin on Roguelike Hero). The game looked up these troops' sounds past the end of its own list and could get a nonsense value, depending on what was in memory. They now use the sounds of the troop they are based on. Thanks milkguy.
 - Custom Invasion maps (thanks Nokinsu for Camp Ambush):
   - The battle is won once the last wave in the map's groups is beaten. A map with 20 waves of groups no longer runs on with empty waves (the waves count came from the IceStorm script the map was made from).
