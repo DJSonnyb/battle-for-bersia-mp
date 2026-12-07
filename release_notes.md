@@ -1,11 +1,23 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 36** (everyone in a game must be on v1.5.1 Test 36)
+**REQUIRED TESTS FOR v1.5.1 TEST 37** (everyone in a game must be on v1.5.1 Test 37)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 36 - story maps:
+New in v1.5.1 Test 37:
+- **Missions** - a new mode in Create Game, after Co-op, for custom missions made in Bersia Map Forge. Every player is on one side against the computer; the map's own triggers decide the win ("Mission complete") or the loss ("Mission failed"), and if everyone is wiped out it is a loss. The number of players is the number of human slots the map has. Re-Spawn stays in the lobby options. No Invasion wave rules or variants.
+- Each mode now lists only its own maps: Versus the Versus maps (built-in and custom), Invasion the Invasion maps (Ruin, Ice Storm, Plains and custom maps with waves), Missions the custom missions.
+- Fixed: opening the lobby with any custom map switched the mode back to Versus and the players to 2 (custom Invasion lobbies showed "Versus").
+- Custom map names are shorter and no longer run over the other words: "Custom: 67_Camp_Ambush_Custom" now shows as "Camp Ambush Custom".
+- Versus maps can have objectives the sides fight over: a map's trigger can make one player's side win (e.g. the first side to reach an area).
+- The lobby's players now take a map's human slots in order, wherever they are in the map (e.g. players in slots 1-2 and 6-8, the computer in 3-5).
+- **Invasion reward troops (default Invasion only, not the variants).** Ruin and Ice Storm have always had bonus support troops waiting for each player (Longbows, Dark Elf Archers, Cavalry Archers, Storm Riders, Bomber Wings, on Ruin also Dirigibles and Black Wyverns), earned by wiping out enemy troops - but the PC game never counted the kills, so they never came. Now every enemy troop you wipe out earns reward points, and between waves (during the countdown) a reward troop joins you each time you pass 200, 300, 400 ... points - up to 9 per player (players 4-6 have none in these maps). The host's PC decides every kill and tells every PC on the same turn, so all PCs agree. Your army's levelling is unchanged. Please tell us if a reward troop joins you, and send the netlogs from EVERY PC if a game desyncs (the netlog shows each reward kill).
+
+Bersia Map Forge (updated):
+- Triggers page: a "Custom mission" box (a map with computer enemies that gets triggers ticks it by itself; untick it to keep a Versus map). New action "A player's side wins (Versus)" and a "Capture the objective (Versus)" template. "Check these" warns when "Mission complete" is used on a Versus map (it would make every side win) and when a mission has nothing that wins it.
+- Sides and spawn areas: "Human players" (1-6) on any map without waves, also maps with computer sides; every side says clearly what it is ("human, lobby seat 2", "computer enemy", and on Ruin / Ice Storm "holds reward troops").
+
+From Test 36 - story maps:
 - Custom maps can now have their own story lines. Map makers write them in Bersia Map Forge (below), and they are saved inside the map, so everyone who downloads the map gets them. They show in the game's normal message box with a character portrait, for long enough to read. They have no voice.
 - Dialogue stays in step on every PC in all online battles, not only in co-op. The host's PC decides when each line is over, so a story map's next events happen at the same moment for everyone.
-- Play story maps in **Invasion** mode (all players together against the computer). A map's own "Mission complete" or "Mission failed" ends the battle with a win or a loss for everyone; otherwise it ends when one side is wiped out, as usual.
 - Please test: a story line showing and staying long enough to read, and dialogue with 2 or 3 players without desyncs. If it desyncs, send the netlogs from EVERY PC.
 
 Bersia Map Forge (updated, thanks Nokinsu for the wish list):
