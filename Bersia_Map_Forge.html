@@ -772,9 +772,77 @@ function addWaveLine(s, w, o) {
   return l;
 }
 function removeWaveLine(w, l) { const a = l.trig.acts, i = a.indexOf(l.call); if (i >= 0) a.splice(i, 1); w.lines.splice(w.lines.indexOf(l), 1); }
+/* 2026-12-07 (Nokinsu's 20-wave Camp Ambush: the next wave came before the last one was beaten; his new troops had ids up to
+   ~380): the game's Invasion code only looks at troop ids below 230 when a wave starts (0x54A840 - higher ids never come), and
+   "every enemy troop beaten" (condition 20, the wave-end check) does not count ids 200 and up. New troops therefore take a free id
+   below 200 that no trigger names (first parameter of any action or condition, or a wave group), counting down from 199. */
+function scriptRefIds(s) {
+  const r = new Set();
+  for (const g of s.groups) for (const t of g.triggers) for (const c of [...t.conds, ...t.acts]) {
+    if (c.code === 185 && c.params.length === 14) { for (let i = 0; i < 10; i++) { const p = c.params[i]; if (p && p.t === 0 && p.b) r.add(pInt(p)); } continue; }
+    const p = c.params[0]; if (p && p.t === 0 && p.b) r.add(pInt(p));
+  }
+  return r;
+}
+function freeTroopId(s, taken) {
+  const used = new Set(s.troops.map(t => t.id)), refs = scriptRefIds(s);
+  for (let id = 199; id >= 0; id--) if (!used.has(id) && !refs.has(id) && !(taken && taken.has(id))) return id;
+  return Math.max(s.troops.reduce((m, t) => Math.max(m, t.id), 0), taken ? Math.max(0, ...taken) : 0) + 1;
+}
+/* wave troops with id 200 or more get a free id below 200 (their wave groups follow); troops some other trigger also names keep theirs */
+function renumberWaveTroops(s) {
+  const w = waveModel(s), byId = new Map(s.troops.map(t => [t.id, t])), other = new Set(), taken = new Set(), map = new Map();
+  for (const g of s.groups) for (const t of g.triggers) for (const c of [...t.conds, ...t.acts]) {
+    if (c.code === 185) continue;
+    const p = c.params[0]; if (p && p.t === 0 && p.b) other.add(pInt(p));
+  }
+  let left = 0;
+  const ids = new Set(); for (const l of w.lines) for (const id of lineGet(l).troops) ids.add(id);
+  for (const id of [...ids].sort((a, b) => a - b)) {
+    if (id < 200 || !byId.has(id)) continue;
+    if (other.has(id)) { left++; continue; }
+    const nid = freeTroopId(s, taken);
+    if (nid >= 200) { left++; continue; }
+    taken.add(nid); map.set(id, nid);
+  }
+  for (const [o, n] of map) { const t = byId.get(o); new DataView(t.raw.buffer, t.raw.byteOffset).setInt32(0x20, n, true); refreshTroop(t); }
+  for (const l of w.lines) { const g = lineGet(l); if (g.troops.some(x => map.has(x))) lineSet(l, { troops: g.troops.map(x => map.has(x) ? map.get(x) : x) }); }
+  return { moved: map.size, left };
+}
+/* The battle's real length is in the script, not in ACT_INVASION_BEGIN (183 - 8_Ruin and 9_IceStorm both say 50 and run 29 waves):
+   the triggers compare the variable WaveNum with E-2 (start the countdown), E-1 (start a wave; "last wave": WaveNum = E) and E
+   ("mission over" when every enemy is beaten). Waves 1 .. E-1 bring troops; E = 30 in both shipped maps. */
+function varIdByName(s, name) {
+  const b = s.vars; if (!b || b.length < 4) return -1;
+  const dv = new DataView(b.buffer, b.byteOffset, b.length), n = dv.getUint32(0, true); let p = 4;
+  for (let i = 0; i < n && p + 72 <= b.length; i++) {
+    let nm = ''; for (let k = 0; k < 32 && b[p + k]; k++) nm += String.fromCharCode(b[p + k]);
+    const id = dv.getInt32(p + 64, true), t = dv.getInt32(p + 68, true); p += 72;
+    if (t === 2) { if (p + 4 > b.length) break; p += 4 + dv.getUint32(p, true); } else p += 4;
+    if (nm.toLowerCase() === name.toLowerCase()) return id;
+  }
+  return -1;
+}
+function waveConds(s, wid) {
+  const r = [];
+  for (const g of s.groups) for (const t of g.triggers) for (const c of t.conds) if (c.code === 19 && c.params.length >= 2 && c.params[0].b && c.params[1].b && pInt(c.params[0]) === wid) r.push(c);
+  return r;
+}
+function waveEnd(s) {
+  const wid = varIdByName(s, 'WaveNum'); if (wid < 0) return null;
+  let end = 0; for (const c of waveConds(s, wid)) end = Math.max(end, pInt(c.params[1]));
+  return end >= 3 ? { wid, end } : null;
+}
+function setWaveCount(s, n) {   /* n = waves that bring troops; the script's end becomes n + 1 */
+  const e = waveEnd(s); if (!e || n < 2) return false;
+  const d = n + 1 - e.end;
+  for (const c of waveConds(s, e.wid)) { const v = pInt(c.params[1]); if (v >= e.end - 2) setPInt(c.params[1], v + d); }
+  const w = waveModel(s); if (w.begin) setPInt(w.begin.params[0], n);
+  return true;
+}
 function addTroop(s, from, name) {
   const raw = from.raw.slice(), v = new DataView(raw.buffer);
-  const id = s.troops.reduce((m, t) => Math.max(m, t.id), 0) + 1;
+  const id = freeTroopId(s);
   v.setInt32(0x20, id, true);
   if (name != null) { const b = new Uint8Array(32); const enc = new TextEncoder().encode(name).subarray(0, 31); b.set(enc); raw.set(b, 0); }
   const t = troopFromRaw(raw, s.troops.length); s.troops.push(t); return t;
@@ -852,7 +920,7 @@ function makeZip(files) {
   for (const x of parts.concat(cent, [end])) { all.set(x, p); p += x.length; }
   return all;
 }
-if (typeof module !== 'undefined') module.exports = { parseMap, buildMap, buildNav, parseRiver, riverFacing, riverDrawOrder, riverShapeProblem, resample, riverOutline, riverMask, insidePoly, riverBanks, newMap, parseStg, buildStg, waveModel, lineGet, lineSet, addWaveLine, removeWaveLine, addTroop, copyTroopKind, decodeDDS, encodeDDS, makeZip, groundHeight, rebuildForestGrids, tilesetIndex, crc32 };
+if (typeof module !== 'undefined') module.exports = { parseMap, buildMap, buildNav, parseRiver, riverFacing, riverDrawOrder, riverShapeProblem, resample, riverOutline, riverMask, insidePoly, riverBanks, newMap, parseStg, buildStg, waveModel, lineGet, lineSet, addWaveLine, removeWaveLine, addTroop, copyTroopKind, freeTroopId, renumberWaveTroops, waveEnd, setWaveCount, varIdByName, decodeDDS, encodeDDS, makeZip, groundHeight, rebuildForestGrids, tilesetIndex, crc32 };
 
 </script>
 <script>
@@ -2532,6 +2600,9 @@ function buildWaves() {
   const byId = new Map(S.stg.troops.map(t => [t.id, t]));
   const maxN = w.param ? pInt(w.param.params[6]) : 0, begin = w.begin ? pInt(w.begin.params[0]) : 0;
   const lastWave = Math.max(1, ...lines.map(x => x.to));
+  /* 2026-12-07 (Nokinsu: "I only made 20 waves and it carried on"): the number of waves is in the script (WaveNum checks, core.js
+     waveEnd), not in the Begin action - 8_Ruin / 9_IceStorm say 50 there and run 29 waves. Shown and set through the script. */
+  const wEnd = waveEnd(S.stg), nWaves = wEnd ? wEnd.end - 1 : begin;
 
   /* guide */
   const guide = el('details', { class: 'wv-card wv-guide' });
@@ -2539,6 +2610,7 @@ function buildWaves() {
   guide.ontoggle = () => { try { localStorage.setItem('bmf.wvGuide', guide.open ? 'open' : 'closed'); } catch (_) {} };
   const ol = el('ol');
   [['Groups. ', 'Each row under Wave groups is one group of enemy troops. A group attacks in every wave from its first wave to its last (1 – 1 means wave 1 only; 3 – 10 means waves 3 to 10), at the level you give it, with the AI orders you pick.'],
+   ['Number of waves. ', 'Under Settings: how many waves bring troops. The battle is won once the last of them is beaten, so make it the last wave your groups reach (the orange box offers to fix it when they differ).'],
    ['Adding troops. ', 'Use + troop at the end of a row and pick any kind under "New troop": every troop kind of the game is there (Bows, Foot, Horse, Air, Siege & support, Monsters & elementals), nothing to borrow. You can also copy a troop of this map or reuse an enemy troop that is not used yet. × removes a troop from that group (the troop stays in the map).'],
    ['Starting fresh. ', '"Start the waves from scratch" (under the groups) removes every group and the troops in them, and leaves one empty group for wave 1 to fill. Enemy troops that are in no group are left as they are: ones marked "At start: yes" (click a troop on the map) are on the field from the beginning, the others never come.'],
    ['Finding a troop. ', 'Every troop has a colour for its kind (see the key), its id after # and its number of soldiers. Click it to jump to it in Wave troops, where you can turn it into another kind of troop.'],
@@ -2551,8 +2623,9 @@ function buildWaves() {
   /* settings */
   const set = el('div', { class: 'wv-card' }, el('h3', { text: 'Settings' }));
   const r1 = el('div', { class: 'row' });
-  if (w.begin) r1.append(el('label', { for: 'wvBegin', text: 'Number of waves', title: 'How many waves the battle has' }), numIn('wvBegin', begin, 1, 999, v => setPInt(w.begin.params[0], v)));
-  if (w.param) r1.append(el('label', { for: 'wvMax', text: 'Most enemy troops out at once', title: 'If a wave has more troops than this, the rest wait until some are beaten' }), numIn('wvMax', maxN, 1, 230, v => setPInt(w.param.params[6], v)));
+  if (wEnd) r1.append(el('label', { for: 'wvBegin', text: 'Number of waves', title: 'How many waves bring enemy troops. The battle is won when the last one is beaten.' }), numIn('wvBegin', nWaves, 2, 200, v => setWaveCount(S.stg, v)));
+  else if (w.begin) r1.append(el('label', { for: 'wvBegin', text: 'Number of waves', title: 'How many waves the battle has' }), numIn('wvBegin', begin, 1, 999, v => setPInt(w.begin.params[0], v)));
+  if (w.param) r1.append(el('label', { for: 'wvMax', text: 'Most enemy troops out at once', title: 'When a wave starts, at most this many of its troops come; the rest of that wave never arrive' }), numIn('wvMax', maxN, 1, 230, v => setPInt(w.param.params[6], v)));
   set.append(r1);
   if (w.param) {
     const r2 = el('div', { class: 'row' }, el('span', { class: 'note', text: 'Spawn areas (each troop picks one of these at random, unless its group has a fixed area; "none" = slot not used):' }));
@@ -2576,7 +2649,7 @@ function buildWaves() {
   const bars = el('div', { class: 'wv-bars', role: 'list' });
   counts.forEach((c, i) => {
     const n = i + 1, over = maxN && c > maxN;
-    const b = el('button', { type: 'button', class: 'wv-bar' + (S.waveFilter === n ? ' on' : '') + (over ? ' over' : ''), title: `Wave ${n}: ${c} troops, average level ${lv[i]}` + (over ? ` (only ${maxN} can be out at once)` : ''), 'aria-label': `Wave ${n}, ${c} troops` });
+    const b = el('button', { type: 'button', class: 'wv-bar' + (S.waveFilter === n ? ' on' : '') + (over ? ' over' : ''), title: `Wave ${n}: ${c} troops, average level ${lv[i]}` + (over ? ` (only ${maxN} come, the rest never arrive)` : ''), 'aria-label': `Wave ${n}, ${c} troops` });
     b.append(el('span', { class: 'wv-lv', text: lv[i] ? String(lv[i]) : '' }), el('span', { class: 'wv-fill', style: `height:${Math.round(100 * c / top)}%` }), el('span', { class: 'wv-n', text: String(n) }));
     b.onclick = () => { S.waveFilter = S.waveFilter === n ? 0 : n; buildWaves(); };
     bars.append(b);
@@ -2590,16 +2663,25 @@ function buildWaves() {
   lines.forEach((x, li) => {
     if (!x.troops.length) warn.push(`Group ${li + 1} has no troops: add some with + troop, or delete the group.`);
     if (x.from > x.to) warn.push(`Group ${li + 1} runs from wave ${x.from} to ${x.to}, so it never comes. Make the first wave the smaller number.`);
-    if (begin && x.from > begin) warn.push(`Group ${li + 1} starts at wave ${x.from}, after the last wave (${begin}). Raise Number of waves or lower its first wave.`);
+    if (nWaves && x.from > nWaves) warn.push(`Group ${li + 1} starts at wave ${x.from}, after the last wave (${nWaves}). Raise Number of waves or lower its first wave.`);
     for (const id of x.troops) {
       if (!byId.has(id)) warn.push(`Group ${li + 1} lists troop #${id}, which is not in this map. Remove it with ×.`);
       for (const [lj, y] of seen.get(id) || []) if (Math.max(x.from, y.from) <= Math.min(x.to, y.to)) warn.push(`${byId.has(id) ? tLabel(byId.get(id)) : '#' + id} is in groups ${lj + 1} and ${li + 1} for the same waves: only group ${lj + 1} counts. Use a new troop (+ troop → Make a new troop like…) instead.`);
       if (!seen.has(id)) seen.set(id, []); seen.get(id).push([li, x]);
     }
   });
-  counts.forEach((c, i) => { if (maxN && c > maxN) warn.push(`Wave ${i + 1} has ${c} troops but only ${maxN} can be out at once - the rest wait until some are beaten.`); });
-  if (S.stg.troops.length > 230) warn.push(`The map has ${S.stg.troops.length} troops; the game allows 230 at most. Remove some troops from groups and delete unused ones.`);
-  if (warn.length) { const wc = el('div', { class: 'wv-card wv-warn' }, el('h3', { text: 'Check these' })); const ul = el('ul'); for (const x of warn.slice(0, 12)) ul.append(el('li', { text: x })); if (warn.length > 12) ul.append(el('li', { text: `…and ${warn.length - 12} more.` })); wc.append(ul); box.append(wc); }
+  counts.forEach((c, i) => { if (maxN && c > maxN) warn.push(`Wave ${i + 1} has ${c} troops but only ${maxN} come when a wave starts - the other ${c - maxN} never arrive. Raise Most enemy troops out at once or move troops to another wave.`); });
+  /* 2026-12-07 (Nokinsu's Camp Ambush, the next wave started early; ids up to ~380): limits of the game's Invasion code */
+  const fixes = [], wtop = [];
+  if (wEnd && lastWave < nWaves) { wtop.push(`The battle has ${nWaves} waves but your groups stop at wave ${lastWave}: waves ${lastWave + 1}-${nWaves} bring nobody, they just count down and pass.`); fixes.push([`Make it ${lastWave} waves`, () => setWaveCount(S.stg, lastWave)]); }
+  const hiW = [], midW = []; for (const id of new Set(lines.flatMap(x => x.troops))) { if (id >= 230) hiW.push(id); else if (id >= 200) midW.push(id); }
+  if (hiW.length) wtop.push(`${hiW.length} wave troop${hiW.length > 1 ? 's have ids' : ' has an id'} of 230 or more (#${hiW.slice(0, 6).join(', #')}${hiW.length > 6 ? '…' : ''}): the game never brings a troop like that into a wave.`);
+  if (midW.length) wtop.push(`${midW.length} wave troop${midW.length > 1 ? 's have ids' : ' has an id'} from 200 to 229 (#${midW.slice(0, 6).join(', #')}${midW.length > 6 ? '…' : ''}): the game does not count them when it checks that a wave is beaten, so the next wave starts while they are still fighting.`);
+  warn.unshift(...wtop);
+  if (hiW.length || midW.length) fixes.push(['Give them ids below 200', () => { const r = renumberWaveTroops(S.stg); toast(r.left ? `${r.moved} troops renumbered; ${r.left} could not be (no free ids below 200 - put fewer troops in the groups and reuse troops across waves)` : `${r.moved} troops renumbered`); }]);
+  if (warn.length) { const wc = el('div', { class: 'wv-card wv-warn' }, el('h3', { text: 'Check these' })); const ul = el('ul'); for (const x of warn.slice(0, 12)) ul.append(el('li', { text: x })); if (warn.length > 12) ul.append(el('li', { text: `…and ${warn.length - 12} more.` })); wc.append(ul);
+    if (fixes.length) { const fr = el('div', { class: 'row' }); for (const [t, f] of fixes) { const b = el('button', { type: 'button', class: 'btn', text: t }); b.onclick = () => { pushUndo(); f(); buildWaves(); needDraw = true; }; fr.append(b); } wc.append(fr); }
+    box.append(wc); }
 
   /* groups */
   /* AI numbers on offer: the ones the groups use (and used before "from scratch"), the AI file opened with "Explain the AI

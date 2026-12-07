@@ -1,8 +1,21 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 32** (everyone in a game must be on v1.5.1 Test 32)
+**REQUIRED TESTS FOR v1.5.1 TEST 34** (everyone in a game must be on v1.5.1 Test 34)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 32:
+New in v1.5.1 Test 34:
+- Fixed a crash while loading a battle with the Dwarf, Elf Warrior, Dark Elf Guard, Lich, Ogre or Encablossa troops (e.g. Ruin on Roguelike Hero). The game looked up these troops' sounds past the end of its own list and could get a nonsense value, depending on what was in memory. They now use the sounds of the troop they are based on. Thanks milkguy.
+- Custom Invasion maps (thanks Nokinsu for Camp Ambush):
+  - The battle is won once the last wave in the map's groups is beaten. A map with 20 waves of groups no longer runs on with empty waves (the waves count came from the IceStorm script the map was made from).
+  - Every wave troop now arrives. The game only brought troops numbered below 230 into a wave, and only troops below 200 counted when it checked that a wave was beaten - so on maps with many troops whole groups never came, and the next wave started while troops from the last one were still fighting. Both limits are lifted in online Invasion. Maps with lots of troops will play as their makers designed them, so expect them to be harder.
+- Achievement pop-up: the words now start to the right of the badge. If the words still don't show, please send the netlog - it now records what the pop-up needs to draw them.
+- Invasion: the netlog now lists each player's 4th unit every 900 turns, to find out why they sometimes can't move. If it happens, please send the netlogs from both PCs.
+
+Bersia Map Forge (updated):
+- Number of waves now shows and sets how many waves the battle really has (Ruin and IceStorm: 29). If your groups stop earlier, the Check these box offers "Make it N waves".
+- New troops get numbers below 200, so they come in their waves in every version of the game. Maps with troops numbered 200 or more get a warning and a "Give them ids below 200" button.
+- "Most enemy troops out at once" explained correctly: if a wave has more troops than that, the rest of that wave never arrive.
+
+From Test 32:
 - Co-op Kendal 16: the mission can now be finished. Only the Bone Dragon can hurt the giant Encablossa (the same as in Crusaders), but in Heroes the dragon's side didn't count the Encablossa as an enemy, so the dragon just sat there and the Encablossa's health never moved. The dragon now attacks it, and the cut-scene follows. You don't need to attack the Encablossa yourself - once the cut-scene has played, take the Battaloon to the marked area.
 
 From Test 31 (not released on its own):
