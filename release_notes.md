@@ -1,8 +1,15 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 37** (everyone in a game must be on v1.5.1 Test 37)
+**REQUIRED TESTS FOR v1.5.1 TEST 38** (everyone in a game must be on v1.5.1 Test 38)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 37:
+New in v1.5.1 Test 38 (thanks Beedle for the Lucretia co-op reports):
+- Lucretia co-op mission 1: fixed the desync at the dragon tomb. The tomb cut-scene waited for the hero to reach the tomb AND for the camera to be looking at it - and each PC checks its own camera, so it could start on one PC and not the other. In online battles it now starts when the hero reaches the tomb, on every PC. Single player is unchanged. No other mission uses that camera check.
+- Lucretia co-op missions 2 and 3 still desync for now. Both logs show the same thing: the Ogre hero ends up a tiny bit apart on the two PCs right as he starts certain moves (the scorpions are not the cause). Please try:
+  1. Lucretia 3 co-op with player 2 on a **different hero** (not the Ogre).
+  2. The **Ogre** hero in one of the normal Heroes co-op missions.
+- If a game desyncs, please send the netlogs from EVERY PC. The netlog now also records which part of the game moved each unit just before the desync, so the next Ogre log should show exactly what goes wrong.
+
+From Test 37:
 - **Missions** - a new mode in Create Game, after Co-op, for custom missions made in Bersia Map Forge. Every player is on one side against the computer; the map's own triggers decide the win ("Mission complete") or the loss ("Mission failed"), and if everyone is wiped out it is a loss. The number of players is the number of human slots the map has. Re-Spawn stays in the lobby options. No Invasion wave rules or variants.
 - Each mode now lists only its own maps: Versus the Versus maps (built-in and custom), Invasion the Invasion maps (Ruin, Ice Storm, Plains and custom maps with waves), Missions the custom missions.
 - Fixed: opening the lobby with any custom map switched the mode back to Versus and the players to 2 (custom Invasion lobbies showed "Versus").
