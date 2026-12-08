@@ -1,8 +1,38 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 39** (everyone in a game must be on v1.5.1 Test 39)
+**REQUIRED TESTS FOR v1.5.1 TEST 40** (everyone in a game must be on v1.5.1 Test 40)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-New in v1.5.1 Test 39 - a sweep for desync causes in online battles (single player is unchanged):
+**Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brings in Keaton's new save fixes.
+
+New in v1.5.1 Test 40:
+- Self-healing online battles. Every 30 turns the PCs now compare every troop's soldiers. If a troop has drifted apart on one PC, the host's PC sends its values and every PC puts that troop back in step, before it can become a desync. The desync message waits while a repair is under way. Single player is unchanged.
+- Lucretia co-op 2 (thanks Beedle for the logs): the desync came from the Ogre hero (Urukubarr). He has a hidden "keep moving" setting that was on for one PC and off for the other. It did nothing until he grabbed a soldier; then he and the soldier moved on one PC only. The self-healing now checks that setting too and puts it back in step while it is still harmless. The netlog also records every change to it, so if it still desyncs, the logs will show exactly what caused it.
+- Keaton's Community Patch 1.0.3 fixes (thanks Keaton), on top of his earlier fixes that were already in:
+  - Scorpions cast Shock Wave while walking, instead of walking up to their target or not using it.
+  - Elemental Boost applies its multiplier correctly.
+  - Computer troops load all their AI settings correctly and avoid enemies properly.
+  - Lip sync works in cut-scenes.
+  - Saves are written to a temporary file first, so a failed save can't spoil the old one.
+  - One more guard against an Ellen crash.
+  - Ellen's 100 SP special: her arrows now home in on enemies in her sight, spread over up to 5 of them. With no enemy in sight she shoots her normal arrows.
+  - For map makers: custom maps can have up to 255 troops (was 70) and be up to 1000x1000 (was 520x520), with the minimap scaled to fit. Maps within the old limits play exactly as before.
+  - Left out: the Crusaders level system (it would change Battle for Bersia's balance) and 11 briefing slots.
+- Lower CPU use: the game kept one processor core at 100% from the title screen on, just waiting for the next frame. It now rests until just before each frame. The frame rate should be the same.
+- The netlog now says which renderer each PC uses (Direct3D 9, Direct3D 9 on 12, or DXVK).
+
+Bersia Map Forge (updated):
+- New map sizes 200, 320, 400 and 520, and under "Big maps" 640, 800 and 1000. Big maps need Test 40 or later on every PC.
+- The troop list warns when more than 70 troops start on the field (needs Test 40 or later, up to 255) and when there are more than 255.
+
+T1. Lucretia co-op 2 with Urukubarr (the Ogre hero), grabbing soldiers. Send the netlogs from BOTH PCs, even if it doesn't desync.
+T2. Lucretia co-op 7: does the host have the Orc Sapper troop at the start? If yes, can it burn the camp? Does player 2 have any sappers? Send the netlogs from BOTH PCs.
+T3. A normal Versus or Invasion game: does it play and stay in sync as before? Do scorpions and computer troops behave sensibly?
+T4. Save, load and delete a campaign save. Does it all work?
+T5. Does the game use less CPU, with the same frame rate?
+T6. Map makers: a big map, or one with more than 70 troops, from Map Forge. Does it load and play online?
+If a game desyncs, send the netlogs from EVERY PC.
+
+From Test 39 - a sweep for desync causes in online battles (single player is unchanged):
 - Found a big one: the game only works out a unit's animated skeleton (where its hands, weapons and so on are) when it is drawn on your screen, and units of the same model share one copy of it. Some battle moves read those positions anyway, so two PCs looking at different parts of the battlefield got different answers. In online battles every PC now works out the unit's own pose from the battle itself, whatever it is showing. This covers the Ogre hero's grab and throw (the cause of the Lucretia 2 desync), Bone Dragon shots, leaders, Lucretia, Morene, Leinhart and siege crews.
 - The maths behind skeletons, turning, grabbing and launch points now gives exactly the same result on every processor (Intel and AMD could differ in the last digit). Drawing still uses the normal fast maths, so frame rates should not change.
 - The netlog now records each PC's processor and whether the game runs on Windows or Wine/Proton.

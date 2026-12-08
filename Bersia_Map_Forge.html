@@ -279,7 +279,8 @@ dialog form { display: grid; gap: 10px; }
   <form method="dialog" id="formNew">
     <h3>New flat map</h3>
     <p class="note">Builds a map from nothing, the way the mod builds Plains: one height, no trees, everything walkable. Your open stage file is kept, so start from an Invasion map's .stg (200 cells) or a Versus map's (320 cells).</p>
-    <div class="row"><label for="nSize">Size</label><select id="nSize"><option value="200">200 × 200 cells (Invasion, 250 m)</option><option value="320">320 × 320 cells (Versus, 400 m)</option></select></div>
+    <div class="row"><label for="nSize">Size</label><select id="nSize"><option value="200">200 × 200 cells (Invasion, 250 m)</option><option value="320">320 × 320 cells (Versus, 400 m)</option><option value="400">400 × 400 cells (500 m)</option><option value="520">520 × 520 cells (650 m, the largest the original game allows)</option><optgroup label="Big maps (Battle for Bersia v1.5.1 test 40 or later)"><option value="640">640 × 640 cells (800 m)</option><option value="800">800 × 800 cells (1000 m)</option><option value="1000">1000 × 1000 cells (1250 m)</option></optgroup></select></div>
+    <p class="note" id="nBigNote" hidden>Maps bigger than 520 cells need Battle for Bersia v1.5.1 test 40 or later on every player's PC (the minimap is scaled to fit). Bigger maps take longer to load and to edit here.</p>
     <div class="row"><label for="nTile">Ground</label><select id="nTile"></select></div>
     <div class="row"><label for="nHeight">Height</label><input type="number" id="nHeight" value="300" min="0" max="6375" step="25"></div>
     <div class="row" style="justify-content:flex-end"><button class="btn" value="cancel" type="submit">Cancel</button><button class="btn primary" value="ok" type="submit">Create</button></div>
@@ -1839,6 +1840,7 @@ function buildLayers() {
 }
 
 /* ---------- info, troops ---------- */
+const BIG_MAP = 520, TROOPS_OLD = 70, TROOPS_MAX = 255;   /* original game limits / Test 40 (Keaton's 1.0.3 MapSizeExpansion + TroopExpansion) */
 function refreshInfo() {
   const m = S.m, info = $('info');
   syncSky();
@@ -1846,7 +1848,7 @@ function refreshInfo() {
   let hmin = 1e9, hmax = -1e9; for (const v of m.heights) { hmin = Math.min(hmin, v); hmax = Math.max(hmax, v); }
   let blocked = 0, forest = 0; for (const a of m.attr) { if (a & 0x40) blocked++; if (a & 0x80) forest++; }
   const trees = m.props.filter(p => propKind(p.id) === 'Tree').length;
-  info.innerHTML = `<dt>Source</dt><dd>${esc(S.tplName || 'new map')}</dd><dt>Size</dt><dd>${m.W} × ${m.H} cells (${m.W * 1.25} m)</dd><dt>Heights</dt><dd>${hmin}–${hmax} cm</dd><dt>Trees</dt><dd>${trees}</dd><dt>Other props</dt><dd>${m.props.length - trees}</dd><dt>Blocked</dt><dd>${(100 * blocked / m.attr.length).toFixed(1)}%</dd><dt>Forest</dt><dd>${(100 * forest / m.attr.length).toFixed(1)}%</dd>` + (m.river ? `<dt>Water</dt><dd>${riverReady(m.river) ? 'at ' + Math.round(m.river.water) + ' cm' : 'unfinished (needs 2 points on each bank)'}</dd>` : '') + (S.stg ? `<dt>Stage file</dt><dd>${S.stg.troops.length} troops, ${S.stg.rects.length} areas</dd>` : '');
+  info.innerHTML = `<dt>Source</dt><dd>${esc(S.tplName || 'new map')}</dd><dt>Size</dt><dd>${m.W} × ${m.H} cells (${m.W * 1.25} m)${Math.max(m.W, m.H) > BIG_MAP ? '<br><span class="warn">Big map: needs Battle for Bersia v1.5.1 test 40 or later on every PC</span>' : ''}</dd><dt>Heights</dt><dd>${hmin}–${hmax} cm</dd><dt>Trees</dt><dd>${trees}</dd><dt>Other props</dt><dd>${m.props.length - trees}</dd><dt>Blocked</dt><dd>${(100 * blocked / m.attr.length).toFixed(1)}%</dd><dt>Forest</dt><dd>${(100 * forest / m.attr.length).toFixed(1)}%</dd>` + (m.river ? `<dt>Water</dt><dd>${riverReady(m.river) ? 'at ' + Math.round(m.river.water) + ' cm' : 'unfinished (needs 2 points on each bank)'}</dd>` : '') + (S.stg ? `<dt>Stage file</dt><dd>${S.stg.troops.length} troops, ${S.stg.rects.length} areas</dd>` : '');
   const sel = $('tileset'); sel.value = String(Math.max(0, tilesetIndex(m.tileset)));
 }
 let infoTimer = 0;
@@ -1871,6 +1873,11 @@ function buildTroopList() {
     list.append(row);
   }
   list.append(el('p', { class: 'note', text: 'Human player = a seat for a real player: the lobby\'s players take the human slots in order (1st player the first human slot, and so on) and bring their own armies; the troops placed here only mark where they start. Computer = played by the game with the troops placed here.' + (inv ? ' Invasion maps: the game adds extra players itself (up to 6).' : ' A new human player starts with 5 troops in the middle of the map: drag them into place (the whole side moves together).') }));
+  /* Test 40 (Keaton's Community Patch 1.0.3 TroopExpansion, per player in our exe): up to 255 troops on the field at once;
+     the original game kept a list of 70 and broke past it */
+  { const atStart = s.troops.filter(t => t.start).length;
+    if (atStart > TROOPS_MAX) list.append(el('p', { class: 'note warn', text: `${atStart} troops start on the field: the game can hold ${TROOPS_MAX} at most. Set some to arrive later or remove them.` }));
+    else if (atStart > TROOPS_OLD) list.append(el('p', { class: 'note warn', text: `${atStart} troops start on the field: more than ${TROOPS_OLD} needs Battle for Bersia v1.5.1 test 40 or later on every PC (up to ${TROOPS_MAX}). Waves and reinforcements add to this while they are out.` })); }
   for (const t of s.troops) { if (!byP.has(t.player)) byP.set(t.player, []); byP.get(t.player).push(t); }
   for (const [p, ts] of [...byP.entries()].sort((a, b) => a[0] - b[0])) {
     const now = ts.filter(t => t.start).length, pt = s.playerType[p] || 0;
@@ -2662,7 +2669,8 @@ async function loadProject(file) {
 }
 
 /* ---------- new map ---------- */
-$('bNew').onclick = () => $('dlgNew').showModal();
+$('bNew').onclick = () => { $('nBigNote').hidden = +$('nSize').value <= 520; $('dlgNew').showModal(); };
+$('nSize').onchange = () => { $('nBigNote').hidden = +$('nSize').value <= 520; };
 $('dlgNew').addEventListener('close', () => {
   if ($('dlgNew').returnValue !== 'ok') return;
   const W = +$('nSize').value, ts = +$('nTile').value, h = Math.max(0, Math.min(6375, +$('nHeight').value || 0));
@@ -2672,6 +2680,7 @@ $('dlgNew').addEventListener('close', () => {
   if (S.stg && !keepStg) { S.stg = null; toast('The open stage file belongs to a bigger map, so it was closed.'); }
   S.undo = []; S.redo = []; updUndo();
   $('banner').hidden = true; $('subtitle').textContent = 'New ' + TILESET_NAMES[ts].toLowerCase() + ' map';
+  if (W > BIG_MAP) toast(`A ${W} × ${W} map needs Battle for Bersia v1.5.1 test 40 or later on every player's PC.`, 7000);
   computeTileColours(); fitView(); redrawAll(); refreshInfo(); buildTroopList(); buildToolOpts();
 });
 $('tileset').onchange = () => {
