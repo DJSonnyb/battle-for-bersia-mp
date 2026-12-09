@@ -1,13 +1,30 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 40** (everyone in a game must be on v1.5.1 Test 40)
+**REQUIRED TESTS FOR v1.5.1 TEST 41** (everyone in a game must be on v1.5.1 Test 41)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
-**Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brings in Keaton's new save fixes.
+**Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 40:
+New in v1.5.1 Test 41:
+- Lucretia co-op 7 (thanks Beedle): the host's Orc Sappers are back, so the camps can be burnt again (it was a soft lock). The mission files made by the Crusaders installer still carried an old troop upgrade from before the current co-op rules, and it had turned some of the host's troops into a different kind of troop. These now load as the Crusaders mission has them:
+  - Lucretia 7: Orc Sappers (were Orc Heavy Riders)
+  - Lucretia 10 and Regnier 12: Orc Axemen (were Orc Heavy - Orc Axemen are never upgraded)
+  - Regnier 13: Orc Sappers (were Orc Heavy Riders) and a Wyvern (was a Dirigible)
+  - Gerald 9: Sappers (were Longbows)
+  - Kendal 16 and 17: Sappers (were Longbows) and Mortars (were Heavy Cavalry)
+  The levels stay as before, and the usual co-op rules still apply (Sappers become PyroTechs at higher levels, and a co-op support choice still replaces the Mortars and the Wyvern). You don't need to run the Crusaders installer again.
+
+T1. Lucretia co-op 7: does the host have the Orc Sapper troop at the start, and can it burn the camps? Send the netlogs from BOTH PCs.
+T2. Lucretia co-op 2 with Urukubarr (the Ogre hero), grabbing soldiers. Send the netlogs from BOTH PCs, even if it doesn't desync.
+T3. A normal Versus or Invasion game: does it play and stay in sync as before? Do scorpions and computer troops behave sensibly?
+T4. Save, load and delete a campaign save. Does it all work?
+T5. Does the game use less CPU, with the same frame rate?
+T6. Map makers: a big map, or one with more than 70 troops, from Map Forge. Does it load and play online?
+If a game desyncs, send the netlogs from EVERY PC.
+
+From Test 40 (nobody has played it yet, so these all still need testing):
 - Self-healing online battles. Every 30 turns the PCs now compare every troop's soldiers. If a troop has drifted apart on one PC, the host's PC sends its values and every PC puts that troop back in step, before it can become a desync. The desync message waits while a repair is under way. Single player is unchanged.
 - Lucretia co-op 2 (thanks Beedle for the logs): the desync came from the Ogre hero (Urukubarr). He has a hidden "keep moving" setting that was on for one PC and off for the other. It did nothing until he grabbed a soldier; then he and the soldier moved on one PC only. The self-healing now checks that setting too and puts it back in step while it is still harmless. The netlog also records every change to it, so if it still desyncs, the logs will show exactly what caused it.
-- Keaton's Community Patch 1.0.3 fixes (thanks Keaton), on top of his earlier fixes that were already in:
+- Keaton's Community Patch 1.0.3 fixes (thanks Keaton), on top of her earlier fixes that were already in:
   - Scorpions cast Shock Wave while walking, instead of walking up to their target or not using it.
   - Elemental Boost applies its multiplier correctly.
   - Computer troops load all their AI settings correctly and avoid enemies properly.
@@ -23,14 +40,6 @@ New in v1.5.1 Test 40:
 Bersia Map Forge (updated):
 - New map sizes 200, 320, 400 and 520, and under "Big maps" 640, 800 and 1000. Big maps need Test 40 or later on every PC.
 - The troop list warns when more than 70 troops start on the field (needs Test 40 or later, up to 255) and when there are more than 255.
-
-T1. Lucretia co-op 2 with Urukubarr (the Ogre hero), grabbing soldiers. Send the netlogs from BOTH PCs, even if it doesn't desync.
-T2. Lucretia co-op 7: does the host have the Orc Sapper troop at the start? If yes, can it burn the camp? Does player 2 have any sappers? Send the netlogs from BOTH PCs.
-T3. A normal Versus or Invasion game: does it play and stay in sync as before? Do scorpions and computer troops behave sensibly?
-T4. Save, load and delete a campaign save. Does it all work?
-T5. Does the game use less CPU, with the same frame rate?
-T6. Map makers: a big map, or one with more than 70 troops, from Map Forge. Does it load and play online?
-If a game desyncs, send the netlogs from EVERY PC.
 
 From Test 39 - a sweep for desync causes in online battles (single player is unchanged):
 - Found a big one: the game only works out a unit's animated skeleton (where its hands, weapons and so on are) when it is drawn on your screen, and units of the same model share one copy of it. Some battle moves read those positions anyway, so two PCs looking at different parts of the battlefield got different answers. In online battles every PC now works out the unit's own pose from the battle itself, whatever it is showing. This covers the Ogre hero's grab and throw (the cause of the Lucretia 2 desync), Bone Dragon shots, leaders, Lucretia, Morene, Leinhart and siege crews.
