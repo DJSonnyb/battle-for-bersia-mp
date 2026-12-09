@@ -1,17 +1,14 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 41** (everyone in a game must be on v1.5.1 Test 41)
+**REQUIRED TESTS FOR v1.5.1 TEST 42** (everyone in a game must be on v1.5.1 Test 42)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 41:
-- Lucretia co-op 7 (thanks Beedle): the host's Orc Sappers are back, so the camps can be burnt again (it was a soft lock). The mission files made by the Crusaders installer still carried an old troop upgrade from before the current co-op rules, and it had turned some of the host's troops into a different kind of troop. These now load as the Crusaders mission has them:
-  - Lucretia 7: Orc Sappers (were Orc Heavy Riders)
-  - Lucretia 10 and Regnier 12: Orc Axemen (were Orc Heavy - Orc Axemen are never upgraded)
-  - Regnier 13: Orc Sappers (were Orc Heavy Riders) and a Wyvern (was a Dirigible)
-  - Gerald 9: Sappers (were Longbows)
-  - Kendal 16 and 17: Sappers (were Longbows) and Mortars (were Heavy Cavalry)
-  The levels stay as before, and the usual co-op rules still apply (Sappers become PyroTechs at higher levels, and a co-op support choice still replaces the Mortars and the Wyvern). You don't need to run the Crusaders installer again.
+New in v1.5.1 Test 42 (replaces Test 41):
+- Lucretia co-op 7 (thanks Beedle): the host's Orc Sappers are back, so the camps can be burnt again (it was a soft lock). The mission files made by the Crusaders installer still carried an old troop change that had turned them into Orc Heavy Riders. You don't need to run the Crusaders installer again.
+- Lucretia co-op 10 and Regnier co-op 12: the host's Orc Axemen are Orc Axemen again (that old change had made them Orc Heavy - Orc Axemen are never upgraded).
+- Co-op Support choice: picking a support kind in Create Game no longer turns the host's own Mortars, Ballistas, Catapults or Scorpions into that support troop - they are ground troops and stay as they are. Only Storm Riders, Bomber Wings, Swamp Mammoths, Dirigibles and Wyverns are swapped (never the Battaloon or Bone Dragon).
+- Everything else in the co-op missions is as before.
 
 T1. Lucretia co-op 7: does the host have the Orc Sapper troop at the start, and can it burn the camps? Send the netlogs from BOTH PCs.
 T2. Lucretia co-op 2 with Urukubarr (the Ogre hero), grabbing soldiers. Send the netlogs from BOTH PCs, even if it doesn't desync.
