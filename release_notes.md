@@ -4,6 +4,13 @@ The official version is **v1.5.01** - use that for normal games. This test build
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
+Launcher 1.0.7 (10 December):
+- When the launcher can't check for updates it now says why (no internet, blocked by a firewall or antivirus, GitHub's hourly limit with the minutes left, and so on) instead of always "Could not reach GitHub".
+- If GitHub's update service doesn't answer, the launcher still finds the newest release another way.
+- Faster check: much less data is downloaded each time.
+- Players who don't receive test builds were told "No release found yet" - fixed.
+- The launcher offers this update itself. If yours can't check for updates at all, download BattleForBersiaLauncher-1.0.7.exe from this page.
+
 New in v1.5.1 Test 43:
 - Big custom maps download properly. When a player doesn't have the host's custom map, the game sends it to him - but any file over 4 MB used to arrive cut off, and a 1000x1000 Map Forge map is about 5 MB. Files up to 6 MB now arrive whole. Anything bigger is not sent at all, rather than sent broken.
 - Very large custom maps are now listed under the right mode (Versus, Invasion or Missions) in Create Game.
