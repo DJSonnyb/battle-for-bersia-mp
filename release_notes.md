@@ -1,10 +1,17 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 44** (everyone in a game must be on v1.5.1 Test 44)
+**REQUIRED TESTS FOR v1.5.1 TEST 45** (everyone in a game must be on v1.5.1 Test 45)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 44:
+New in v1.5.1 Test 45:
+- Gerald's new voice in the Heroes campaigns: all 85 of his story lines have new recordings. The installer builds them into your own English story voice files (Data\Voice\ENG - the originals are kept as *_original.xwb). English voices only; if a voice file isn't the Steam English one it is left alone and the installer says so.
+- Gerald's troop orders (selecting, moving and attacking with him) now use his Crusaders voice only, instead of a mix of his Heroes and Crusaders voices. These are taken from YOUR Crusaders install, so they come with the Crusaders installer: in the launcher, open the menu and choose "Reinstall Crusaders missions" (or run the Crusaders installer again). The original Heroes file is kept as W_PLR_Gerald_original.xwb.
+- To go back to the original voices: Steam > right-click KUF Heroes > Properties > Installed Files > Verify integrity of game files (the installers' uninstall also puts the originals back).
+- The installer is bigger this time (about 23 MB) because it carries the new recordings.
+- Nothing else has changed since Test 44 - all its fixes are in this build.
+
+From Test 44:
 - Co-op team colours (thanks Beedle): both players now get the colour they picked in the lobby. Before, player 1 always had the default colour and player 2 was always yellow.
 - Computer armies keep the colours of the campaign mission, so if you pick the same colour as an enemy army in that mission, you'll look alike - pick another colour in the lobby.
 - Everything from Test 43 is in this build too (below).
@@ -33,6 +40,8 @@ T4. Save, load and delete a campaign save. Does it all work?
 T5. Does the game use less CPU, with the same frame rate?
 T6. Map makers: a big map (up to 1000x1000), or one with more than 70 troops, from Map Forge - host it for players who DON'T have it yet. Does it download, load and play online?
 T7. Co-op: both players pick a colour in the lobby (not the default ones). Do both armies show the colours you picked, and do the computer armies keep their usual colours?
+T8. Gerald's voice: play the Heroes campaign missions where Gerald talks. Does every one of his lines play, with the new voice, at the right moment? Tell us any line that is silent, cut short or wrong.
+T9. Gerald's troop orders: after reinstalling the Crusaders missions, play as Gerald (any mode) and select, move and attack. Do you hear his Crusaders voice every time? Send the netlog if anything is silent.
 If a game desyncs, send the netlogs from EVERY PC.
 
 From Test 40 (nobody has played it yet, so these all still need testing):
