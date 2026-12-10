@@ -1,8 +1,13 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 43** (everyone in a game must be on v1.5.1 Test 43)
+**REQUIRED TESTS FOR v1.5.1 TEST 44** (everyone in a game must be on v1.5.1 Test 44)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
+
+New in v1.5.1 Test 44:
+- Co-op team colours (thanks Beedle): both players now get the colour they picked in the lobby. Before, player 1 always had the default colour and player 2 was always yellow.
+- Computer armies keep the colours of the campaign mission, so if you pick the same colour as an enemy army in that mission, you'll look alike - pick another colour in the lobby.
+- Everything from Test 43 is in this build too (below).
 
 Launcher 1.0.7 (10 December):
 - When the launcher can't check for updates it now says why (no internet, blocked by a firewall or antivirus, GitHub's hourly limit with the minutes left, and so on) instead of always "Could not reach GitHub".
@@ -11,10 +16,9 @@ Launcher 1.0.7 (10 December):
 - Players who don't receive test builds were told "No release found yet" - fixed.
 - The launcher offers this update itself. If yours can't check for updates at all, download BattleForBersiaLauncher-1.0.7.exe from this page.
 
-New in v1.5.1 Test 43:
+From Test 43:
 - Big custom maps download properly. When a player doesn't have the host's custom map, the game sends it to him - but any file over 4 MB used to arrive cut off, and a 1000x1000 Map Forge map is about 5 MB. Files up to 6 MB now arrive whole. Anything bigger is not sent at all, rather than sent broken.
 - Very large custom maps are now listed under the right mode (Versus, Invasion or Missions) in Create Game.
-- Everything from Test 42 is in this build too (below).
 
 From Test 42:
 - Lucretia co-op 7 (thanks Beedle): the host's Orc Sappers are back, so the camps can be burnt again (it was a soft lock). The mission files made by the Crusaders installer still carried an old troop change that had turned them into Orc Heavy Riders. You don't need to run the Crusaders installer again.
@@ -28,6 +32,7 @@ T3. A normal Versus or Invasion game: does it play and stay in sync as before? D
 T4. Save, load and delete a campaign save. Does it all work?
 T5. Does the game use less CPU, with the same frame rate?
 T6. Map makers: a big map (up to 1000x1000), or one with more than 70 troops, from Map Forge - host it for players who DON'T have it yet. Does it download, load and play online?
+T7. Co-op: both players pick a colour in the lobby (not the default ones). Do both armies show the colours you picked, and do the computer armies keep their usual colours?
 If a game desyncs, send the netlogs from EVERY PC.
 
 From Test 40 (nobody has played it yet, so these all still need testing):
