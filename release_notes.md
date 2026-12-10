@@ -1,10 +1,17 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 45** (everyone in a game must be on v1.5.1 Test 45)
+**REQUIRED TESTS FOR v1.5.1 TEST 46** (everyone in a game must be on v1.5.1 Test 46)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 45:
+New in v1.5.1 Test 46:
+- Map colours (thanks Nokinsu): Map Forge has a new Colour tool (in the Ground tools). It paints a colour over the ground, the props or the vegetation - a sun-baked patch, frosty ground, scorched earth, autumn trees - without changing the ground tiles. Tick Ground, Props and/or Vegetation, pick a colour, and paint with a soft or hard brush. Grey means no change; Erase puts back the game's own colours.
+- In the game the ground colour is smooth across the brush; each prop, tree or clump of grass takes the colour under its centre. Vegetation = trees, grass, reeds and bushes; everything else (rocks, ruins, walls, burnt bushes) counts as a prop.
+- Players need Test 46 or later to see the colours. The original game still plays these maps, just without the colours. The colours travel with a custom map when the game sends it to players who don't have it.
+- Get the new Map Forge from this page (Bersia_Map_Forge.html).
+- Everything from Test 45 is in this build too (below).
+
+From Test 45:
 - Gerald's new voice in the Heroes campaigns: all 85 of his story lines have new recordings. The installer builds them into your own English story voice files (Data\Voice\ENG - the originals are kept as *_original.xwb). English voices only; if a voice file isn't the Steam English one it is left alone and the installer says so.
 - Gerald's troop orders (selecting, moving and attacking with him) now use his Crusaders voice only, instead of a mix of his Heroes and Crusaders voices. These are taken from YOUR Crusaders install, so they come with the Crusaders installer: in the launcher, open the menu and choose "Reinstall Crusaders missions" (or run the Crusaders installer again). The original Heroes file is kept as W_PLR_Gerald_original.xwb.
 - To go back to the original voices: Steam > right-click KUF Heroes > Properties > Installed Files > Verify integrity of game files (the installers' uninstall also puts the originals back).
@@ -42,6 +49,7 @@ T6. Map makers: a big map (up to 1000x1000), or one with more than 70 troops, fr
 T7. Co-op: both players pick a colour in the lobby (not the default ones). Do both armies show the colours you picked, and do the computer armies keep their usual colours?
 T8. Gerald's voice: play the Heroes campaign missions where Gerald talks. Does every one of his lines play, with the new voice, at the right moment? Tell us any line that is silent, cut short or wrong.
 T9. Gerald's troop orders: after reinstalling the Crusaders missions, play as Gerald (any mode) and select, move and attack. Do you hear his Crusaders voice every time? Send the netlog if anything is silent.
+T10. Map colours: paint a map with the Colour tool (ground, props and trees), export it and play it. Do the colours show where you painted them, on the ground, props and trees? Does anything look wrong (black, flickering, missing ground or trees)? Send a screenshot and the netlog (it has a "map colours" line).
 If a game desyncs, send the netlogs from EVERY PC.
 
 From Test 40 (nobody has played it yet, so these all still need testing):
