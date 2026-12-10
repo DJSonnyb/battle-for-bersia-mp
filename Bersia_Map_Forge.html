@@ -29,8 +29,8 @@ h1 { font: 700 19px/1 var(--display); letter-spacing: .06em; margin: 0; color: v
 .btn.primary { background: var(--bronze); color: var(--bronze-ink); border-color: var(--bronze); font-weight: 600; }
 .btn:disabled { opacity: .45; cursor: default; }
 :focus-visible { outline: 2px solid var(--bronze); outline-offset: 2px; }
-.main { display: grid; grid-template-columns: 78px minmax(0, 1fr) 320px; min-height: 0; }
-.rail { display: flex; flex-direction: column; gap: 4px; padding: 8px 6px; border-right: 1px solid var(--line); background: var(--panel); overflow-y: auto; }
+.main { display: grid; grid-template-columns: auto minmax(0, 1fr) 320px; min-height: 0; }
+.rail { display: flex; flex-direction: column; gap: 4px; padding: 8px 6px; border-right: 1px solid var(--line); background: var(--panel); overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-gutter: stable; }
 .rail .sep { height: 1px; background: var(--line); margin: 4px 2px; }
 .tool { width: 64px; min-height: 46px; padding: 4px 2px 3px; border-radius: 6px; border: 1px solid transparent; background: none; cursor: pointer; display: grid; justify-items: center; align-content: center; gap: 2px; color: var(--dim); }
 .tool .tl { font-size: 10px; line-height: 1.15; text-align: center; }
@@ -46,7 +46,10 @@ h1 { font: 700 19px/1 var(--display); letter-spacing: .06em; margin: 0; color: v
 .banner { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); max-width: min(560px, calc(100% - 24px)); background: rgba(29,24,21,.94); border: 1px solid var(--bronze); border-radius: 8px; padding: 8px 14px; font-size: 13px; text-align: center; }
 .drop { position: absolute; inset: 12px; pointer-events: none; border: 2px dashed var(--bronze); border-radius: 12px; display: grid; place-items: center; background: rgba(20,16,14,.75); font: 600 16px var(--ui); color: var(--bronze); }
 aside { border-left: 1px solid var(--line); background: var(--panel); overflow-y: auto; min-width: 0; }
-section { padding: 12px 14px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+section { padding: 12px 14px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+section > *, .row > * { min-width: 0; }
+aside { overflow-x: hidden; scrollbar-width: thin; }
+aside select { max-width: 100%; text-overflow: ellipsis; }
 h2 { margin: 0; font: 600 11px var(--ui); letter-spacing: .12em; text-transform: uppercase; color: var(--bronze); }
 .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .row label { color: var(--dim); font-size: 12px; min-width: 64px; }
@@ -177,6 +180,15 @@ dialog form { display: grid; gap: 10px; }
 #dlgHelp p, #dlgHelp li { font-size: 13px; margin: 0; }
 #dlgHelp ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
 .namehint { font-size: 12px; margin: 0; }
+/* Short screens (1080p with Windows scaling at 125 % or 150 %): the tool rail goes to two columns of slightly smaller
+   buttons, so every tool is reachable without a sideways scrollbar. */
+@media (min-width: 861px) and (max-height: 1000px) {
+  .rail { display: grid; grid-template-columns: repeat(2, 60px); align-content: start; gap: 3px; padding: 6px 5px; }
+  .rail .grp, .rail .sep { grid-column: 1 / -1; }
+  .tool { width: 60px; min-height: 42px; padding: 3px 1px 2px; }
+  .tool svg { width: 19px; height: 19px; }
+  .tool .tl { font-size: 9.5px; }
+}
 @media (max-width: 860px) {
   .app { height: auto; }
   .main { grid-template-columns: 1fr; }

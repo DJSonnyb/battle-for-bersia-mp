@@ -1,10 +1,16 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 46** (everyone in a game must be on v1.5.1 Test 46)
+**REQUIRED TESTS FOR v1.5.1 TEST 47** (everyone in a game must be on v1.5.1 Test 47)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 46:
+New in v1.5.1 Test 47:
+- Gerald's cut-scene lines: 28 more lines with the new voice - his lines in the in-mission cut-scenes (Ellen's and Rupert's campaigns), his two castle orders ("Scouts found signs of Dark Legion troops..." and "We're going to attack Arein..."), and the opening narration of Rupert's campaign, which was read by Gerald's original voice actor. That makes 113 new lines in all. Two more story voice files are now updated (Data\Voice\ENG 0050 and 0090).
+- Subtitles that match the new recordings: "Paladins, support them with Curatio!" (it said "spellcast") and the start of Rupert's campaign now reads "...declare a Crusade to reclaim the Holy Ground." The installer changes just those words in your own English text files (Data\Text\ENG - the originals are kept as *_original.txt).
+- Map Forge fits a 1920x1080 screen (thanks Nokinsu): no more sideways scrollbars, also with Windows display scaling at 125% or 150%. On shorter screens the tools sit in two columns so every tool is in reach. Get the new Map Forge from this page (Bersia_Map_Forge.html).
+- The installer is about 29.5 MB because it carries the extra recordings. Nothing else has changed since Test 46 - everything from Test 46 is in this build too (below).
+
+From Test 46:
 - Map colours (thanks Nokinsu): Map Forge has a new Colour tool (in the Ground tools). It paints a colour over the ground, the props or the vegetation - a sun-baked patch, frosty ground, scorched earth, autumn trees - without changing the ground tiles. Tick Ground, Props and/or Vegetation, pick a colour, and paint with a soft or hard brush. Grey means no change; Erase puts back the game's own colours.
 - In the game the ground colour is smooth across the brush; each prop, tree or clump of grass takes the colour under its centre. Vegetation = trees, grass, reeds and bushes; everything else (rocks, ruins, walls, burnt bushes) counts as a prop.
 - Players need Test 46 or later to see the colours. The original game still plays these maps, just without the colours. The colours travel with a custom map when the game sends it to players who don't have it.
@@ -50,6 +56,8 @@ T7. Co-op: both players pick a colour in the lobby (not the default ones). Do bo
 T8. Gerald's voice: play the Heroes campaign missions where Gerald talks. Does every one of his lines play, with the new voice, at the right moment? Tell us any line that is silent, cut short or wrong.
 T9. Gerald's troop orders: after reinstalling the Crusaders missions, play as Gerald (any mode) and select, move and attack. Do you hear his Crusaders voice every time? Send the netlog if anything is silent.
 T10. Map colours: paint a map with the Colour tool (ground, props and trees), export it and play it. Do the colours show where you painted them, on the ground, props and trees? Does anything look wrong (black, flickering, missing ground or trees)? Send a screenshot and the netlog (it has a "map colours" line).
+T11. Gerald's cut-scenes: play the start of Rupert's campaign (the narration) and the Ellen and Rupert missions with cut-scenes where Gerald talks, and visit the castle when he gives his orders. Is every line his new voice, at the right moment, and does the subtitle match what he says? Tell us any line that is silent, cut short or still the old voice.
+T12. Map Forge on a 1920x1080 screen (any Windows scaling): can you reach every tool and setting without a sideways scrollbar?
 If a game desyncs, send the netlogs from EVERY PC.
 
 From Test 40 (nobody has played it yet, so these all still need testing):
