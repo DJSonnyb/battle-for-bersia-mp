@@ -1,10 +1,22 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 47** (everyone in a game must be on v1.5.1 Test 47)
+**REQUIRED TESTS FOR v1.5.1 TEST 48** (everyone in a game must be on v1.5.1 Test 48 - Test 47 and Test 48 players can't play together)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 47:
+New in v1.5.1 Test 48:
+- Big custom maps: orders now go to the right troop (thanks Nokinsu and Swipes). On maps with more than 255 troops, like Nokinsu's Camp Ambush, an order for a troop numbered above 255 went to a different troop. That caused the crash both players had around wave 13-14, "attack" sending everyone at the enemy ballistas, the 4th unit (the cavalry) not moving, and Curatio being cast across the map. Orders now carry the full troop number. The game's own maps never had that many troops, so they were not affected.
+- Because orders changed, everyone in a game must be on Test 48 - Test 47 and Test 48 can't play together.
+- Roguelike: troops keep what they gain from levelling up (thanks Swipes). Before, every wave put their attack and defence back to what they were at wave 1, so only the Attack +10% picks made them stronger. On very big maps every enemy troop now gets the wave scaling too (before, only the first 256 did).
+- Invasion reward troops are now announced. When you earn one in default Invasion (Storm Riders, Bomber Wings, Wyverns and the like, earned by wiping out enemy troops), you see "Reward earned: Storm Rider troop joins your army!" and the other players see "Player 2 earned a reward: Storm Rider troop" (players are numbered in lobby order, the host is Player 1). The message waits until any map message has finished.
+- Map Forge, the Crusaders installer and the launcher are unchanged.
+
+Tests for Test 48 (please send every player's KUF_netlog.txt afterwards):
+T48-1. Play Camp Ambush (or another big custom map) with 3 players. Does it get past wave 13-14 without crashing? Do attack orders go to the troop you picked? Does the 4th unit move when ordered? Does Curatio only reach troops in range? If units still get stuck or take odd paths, say where on the map and which unit.
+T48-2. Roguelike: does your hero's and your troops' damage go up as they level, not only with Attack +10%?
+T48-3. Default Invasion: when a reward troop joins, do you see the message, and do the other players see "Player N earned a reward"? Can you command the new troop?
+
+From Test 47:
 - Gerald's cut-scene lines: 28 more lines with the new voice - his lines in the in-mission cut-scenes (Ellen's and Rupert's campaigns), his two castle orders ("Scouts found signs of Dark Legion troops..." and "We're going to attack Arein..."), and the opening narration of Rupert's campaign, which was read by Gerald's original voice actor. That makes 113 new lines in all. Two more story voice files are now updated (Data\Voice\ENG 0050 and 0090).
 - Subtitles that match the new recordings: "Paladins, support them with Curatio!" (it said "spellcast") and the start of Rupert's campaign now reads "...declare a Crusade to reclaim the Holy Ground." The installer changes just those words in your own English text files (Data\Text\ENG - the originals are kept as *_original.txt).
 - Map Forge fits a 1920x1080 screen (thanks Nokinsu): no more sideways scrollbars, also with Windows display scaling at 125% or 150%. On shorter screens the tools sit in two columns so every tool is in reach. Get the new Map Forge from this page (Bersia_Map_Forge.html).
