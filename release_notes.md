@@ -1,10 +1,20 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 48** (everyone in a game must be on v1.5.1 Test 48 - Test 47 and Test 48 players can't play together)
+**REQUIRED TESTS FOR v1.5.1 TEST 49** (everyone in a game must be on v1.5.1 Test 49)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 48:
+New in v1.5.1 Test 49:
+- Updated custom maps now reach everyone. The lobby already checked that every player has the same version of the host's custom map, but each player's game remembered a map's check from when it first looked at it. So a player with an older copy downloaded the new one and was still seen as having the old one: the game kept downloading it every 20 seconds and Start said "A player lacks this map" until he restarted the game. And if the host saved a new version of his map with the game open, the lobby still showed the old version. Now the check is redone whenever a map's files change, and the host's lobby picks up a newly saved version by itself, so the other players download it straight away.
+- Your own copy is kept: when the game replaces your copy of a map with the host's version, your old files are kept next to it as .old files (for example Camp_Ambush.stg.old) and the chat says "Downloaded custom map ... (old copy kept)". This matters for map makers: the host's version always wins, so if you join a lobby whose host has an older copy of your map, you get his version - rename the .old files back to get yours. The .old files don't appear in the map list.
+- Nothing else has changed since Test 48 - everything from Test 48 is in this build too (below). Map Forge, the Crusaders installer and the launcher are unchanged.
+
+Tests for Test 49:
+T49-1. Host a custom map that another player has an older copy of (change something small in Map Forge and save it on the host's PC only). Does the other player download it once, and can you then start? Does his Data\Mission\Live folder have the .old files?
+T49-2. With the lobby open, change the map in Map Forge on the host's PC and save it. Within half a minute, does the other player download the new version (once), and can you start?
+The Test 48 tests below still apply.
+
+From Test 48:
 - Big custom maps: orders now go to the right troop (thanks Nokinsu and Swipes). On maps with more than 255 troops, like Nokinsu's Camp Ambush, an order for a troop numbered above 255 went to a different troop. That caused the crash both players had around wave 13-14, "attack" sending everyone at the enemy ballistas, the 4th unit (the cavalry) not moving, and Curatio being cast across the map. Orders now carry the full troop number. The game's own maps never had that many troops, so they were not affected.
 - Because orders changed, everyone in a game must be on Test 48 - Test 47 and Test 48 can't play together.
 - Roguelike: troops keep what they gain from levelling up (thanks Swipes). Before, every wave put their attack and defence back to what they were at wave 1, so only the Attack +10% picks made them stronger. On very big maps every enemy troop now gets the wave scaling too (before, only the first 256 did).
