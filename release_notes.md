@@ -1,10 +1,28 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 50d** (Test 50d, 50c, 50b and 50 can play together)
+**REQUIRED TESTS FOR v1.5.1 TEST 51** (Test 51 players can only play online with other Test 51 players - the new troop has to be on both PCs)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 50d (just run the new installer over Test 50c):
+New in v1.5.1 Test 51 (just run the new installer over Test 50d):
+- New human troop: the Elf Ranger - elven archers of Arein. Based on the Longbow (same 16 soldiers, health, attack and range) but:
+  - tougher against arrows (70% damage taken), earth magic (75%), lightning (normal, Longbows take 120%) and ice (normal, Longbows take 250%);
+  - weak up close: 130% damage from melee and 150% from frontal attacks, so a cavalry charge hurts them a lot;
+  - requirements Melee 5 and Ranged 20; on the human promotion tree under the Ballista; they get Fire at Will like the other archers.
+  They use the Dark Elf archer animations with the Arein elf body, and carry the elven longbow.
+- Elf looks in the Barracks: Golden Braid Elf, Leaf Clasp Elf and Antler Crown Elf, for the Elf Ranger and for the Elf Warrior.
+- Team colours on the elves: with team colours on, the green cloth of the Elf Ranger and the Elf Warrior now takes the team colour - all 12 lobby colours. Without team colours it stays green. The Arein elves in the campaign keep their own green.
+- Map Forge: the Elf Ranger can be picked in the Invasion wave editor (Bows group).
+
+Tests for Test 51:
+T51-1. Find the Elf Ranger on the human promotion tree (under the Ballista) and promote a troop to it. Do the name, icon, description and requirements (Melee 5, Ranged 20) look right?
+T51-2. Take Elf Rangers into battle. Do they look right while shooting, running, switching to swords, being knocked down and dying? Are any soldiers invisible, or shown as Dark Elves?
+T51-3. In the Barracks, try the three elf looks on Elf Rangers and on Elf Warriors. Does the preview picture show, and does the troop wear the look in battle?
+T51-4. In a lobby with team colours, play Elf Rangers and Elf Warriors in different colours (including black, white, turquoise, orange, pink and grey). Does the cloth take each colour?
+T51-5. Charge Elf Rangers with cavalry, and shoot at them with archers. Do they go down fast to the charge and hold up well against the arrows?
+The Test 50d tests below still apply.
+
+From Test 50d:
 - Ellen keeps her sword. Some of her moves (her 100 SP and 250 SP moves, and a special attack she uses when the computer controls her) put the sword away and take out her bow. If one of those moves was cut short - by a hit, a knock-down or another move - she was left with no weapon in her hands, or with her bow out, until she next finished one of those moves. Now her sword comes straight back. This only changes what you see, nothing in the fighting itself.
 
 Tests for Test 50d:
