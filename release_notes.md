@@ -1,10 +1,18 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 50** (everyone in a game must be on v1.5.1 Test 50)
+**REQUIRED TESTS FOR v1.5.1 TEST 50b** (Test 50b and Test 50 can play together - 50b only changes the Barracks)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 50:
+New in v1.5.1 Test 50b (just run the new installer over Test 50):
+- The new officer looks now have their own pictures in the Barracks item preview (before, the picture box was empty).
+- Orc and Dark Elf units no longer list every new look twice (once under each armour type they can wear) - each look is listed once.
+- Players on Test 50 and Test 50b can still play together.
+
+Tests for Test 50b:
+T50b-1. Open the Barracks armour list of an Orc Infantry, an Orc Axemen, a Dark Elf Archer, a Human Infantry and a Cavalry troop. Is every new look listed only once, and does each show its picture?
+
+From Test 50:
 - Officer looks for your troops (thanks Swipes and Admiral Iddy for the idea). The officer and elite outfits the campaign gives its enemy officers can now be bought in the Barracks as armour for ordinary troops. Each look is its own item with its own name, it is cosmetic only (no stat changes), and it is offered to every unit that uses that body:
   - Orc units (Infantry, Axemen, Riders, Sappers): Iron Cap Orc, Masked Orc, Spike Helmet Orc, Horned Visor Orc, Skull Helm Orc, Great Horn Orc.
   - Human units (Infantry, Archers, Longbows, Spearmen, Knights, Cavalry, Sappers, Mortars and the rest): Full Plate, Black Spike Helm, Templar Helm, Raven Visor, Barred Helm, Sallet Helm, Great Helm Knight, Horned Knight, Skull Knight, Dark Horned Knight.
