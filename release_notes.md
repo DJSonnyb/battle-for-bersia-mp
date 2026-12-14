@@ -1,13 +1,27 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 50b** (Test 50b and Test 50 can play together - 50b only changes the Barracks)
+**REQUIRED TESTS FOR v1.5.1 TEST 50c** (Test 50c, 50b and 50 can play together)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 50b (just run the new installer over Test 50):
+New in v1.5.1 Test 50c (just run the new installer over Test 50b) - more of Keaton's Community Patch 1.0.3 fixes, now installed with the mod (thanks Keaton):
+- Missing unit sounds: Ellen's, Morene's, Rupert's and Leinhart's attacks and the summoned elementals (Flame Wraith, Earth Golem, Ice Maiden, Thunder Rhino) had no sound, because their sound banks never loaded. They do now, and so do a few shared sounds such as the troops' victory cheer.
+- Elvish runes: the few lines spoken in Elvish (for example in Gerald's first missions) show rune letters again instead of a jumble of digits and punctuation.
+- Hironeiden Knights replies: 11 of their replies all played the same voice clip - each now plays its own (all voice languages).
+- Lip sync: two story lines now close the speaker's mouth when the line ends (all text languages).
+- If you had Keaton's 1.0.3 patch files in your game folder, the mod's own small pictures (the new troop type icons, the Fire at Will icon and the new lobby colour icons) could be missing - they now show with her files too. The lobby colour icons were moved to make room for the runes.
+- Your own copies of every replaced file are kept as *_original files, as before.
+
+Tests for Test 50c:
+T50c-1. Play a mission with Ellen, Morene, Rupert or Leinhart, and summon an elemental. Do their attacks make sound now?
+T50c-2. Play a mission with an Elvish line (Gerald's first missions). Do you see runes?
+T50c-3. Command a Hironeiden Knights troop several times. Do you hear different replies?
+T50c-4. In the multiplayer lobby, pick each team colour (including black, white, turquoise, orange, pink and grey). Does every colour show its icon? Do the new troop type icons and the Fire at Will icon still show?
+The Test 50b tests below still apply.
+
+From Test 50b:
 - The new officer looks now have their own pictures in the Barracks item preview (before, the picture box was empty).
 - Orc and Dark Elf units no longer list every new look twice (once under each armour type they can wear) - each look is listed once.
-- Players on Test 50 and Test 50b can still play together.
 
 Tests for Test 50b:
 T50b-1. Open the Barracks armour list of an Orc Infantry, an Orc Axemen, a Dark Elf Archer, a Human Infantry and a Cavalry troop. Is every new look listed only once, and does each show its picture?
