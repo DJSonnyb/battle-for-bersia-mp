@@ -1,10 +1,17 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 50c** (Test 50c, 50b and 50 can play together)
+**REQUIRED TESTS FOR v1.5.1 TEST 50d** (Test 50d, 50c, 50b and 50 can play together)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 50c (just run the new installer over Test 50b) - more of Keaton's Community Patch 1.0.3 fixes, now installed with the mod (thanks Keaton):
+New in v1.5.1 Test 50d (just run the new installer over Test 50c):
+- Ellen keeps her sword. Some of her moves (her 100 SP and 250 SP moves, and a special attack she uses when the computer controls her) put the sword away and take out her bow. If one of those moves was cut short - by a hit, a knock-down or another move - she was left with no weapon in her hands, or with her bow out, until she next finished one of those moves. Now her sword comes straight back. This only changes what you see, nothing in the fighting itself.
+
+Tests for Test 50d:
+T50d-1. Play as Ellen and use her 100 SP and 250 SP moves in a crowd, so they get interrupted. Does she always have her sword afterwards? Also watch an AI-controlled Ellen (for example as an ally or enemy in the campaign).
+The Test 50c tests below still apply.
+
+From Test 50c - more of Keaton's Community Patch 1.0.3 fixes, now installed with the mod (thanks Keaton):
 - Missing unit sounds: Ellen's, Morene's, Rupert's and Leinhart's attacks and the summoned elementals (Flame Wraith, Earth Golem, Ice Maiden, Thunder Rhino) had no sound, because their sound banks never loaded. They do now, and so do a few shared sounds such as the troops' victory cheer.
 - Elvish runes: the few lines spoken in Elvish (for example in Gerald's first missions) show rune letters again instead of a jumble of digits and punctuation.
 - Hironeiden Knights replies: 11 of their replies all played the same voice clip - each now plays its own (all voice languages).
