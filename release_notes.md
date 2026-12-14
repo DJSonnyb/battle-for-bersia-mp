@@ -1,10 +1,26 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 49** (everyone in a game must be on v1.5.1 Test 49)
+**REQUIRED TESTS FOR v1.5.1 TEST 50** (everyone in a game must be on v1.5.1 Test 50)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 49:
+New in v1.5.1 Test 50:
+- Officer looks for your troops (thanks Swipes and Admiral Iddy for the idea). The officer and elite outfits the campaign gives its enemy officers can now be bought in the Barracks as armour for ordinary troops. Each look is its own item with its own name, it is cosmetic only (no stat changes), and it is offered to every unit that uses that body:
+  - Orc units (Infantry, Axemen, Riders, Sappers): Iron Cap Orc, Masked Orc, Spike Helmet Orc, Horned Visor Orc, Skull Helm Orc, Great Horn Orc.
+  - Human units (Infantry, Archers, Longbows, Spearmen, Knights, Cavalry, Sappers, Mortars and the rest): Full Plate, Black Spike Helm, Templar Helm, Raven Visor, Barred Helm, Sallet Helm, Great Helm Knight, Horned Knight, Skull Knight, Dark Horned Knight.
+  - Dark Elf units (Archers, Fighters, Knights, Cavalry, Cavalry Archers): Gilded Crown Elf, Black Crown Elf, Crested Helm Elf, Beaked Helm Elf, Plumed Helm Elf.
+  - Paladins: Dragon Helm Paladin (black armour).
+- The old limit of three armour looks per unit is gone: the item list used to freeze if it offered more, and the cause has been found and avoided.
+- IMPORTANT: once you own one of these new items, do not go back to an older build (Test 49 or earlier) - an older build crashes when it shows the item.
+- Nothing else has changed since Test 49 - everything from Test 49 and Test 48 is in this build too (below). Map Forge, the Crusaders installer and the launcher are unchanged.
+
+Tests for Test 50:
+T50-1. In the Barracks, open the armour list of an Orc, a Human and a Dark Elf unit and a Paladin. Are the new looks listed with their names? Does the list scroll without freezing? Buy a few and equip them - does the name stay after leaving the menu, and after saving and loading?
+T50-2. Take troops wearing new looks into battle, in single player and in a network game. Does every soldier show the look, up close, from far away and when they die? Screenshots welcome.
+T50-3. Does a cavalry troop (human or dark elf) show the rider's new look correctly?
+The Test 49 and Test 48 tests below still apply.
+
+From Test 49:
 - Updated custom maps now reach everyone. The lobby already checked that every player has the same version of the host's custom map, but each player's game remembered a map's check from when it first looked at it. So a player with an older copy downloaded the new one and was still seen as having the old one: the game kept downloading it every 20 seconds and Start said "A player lacks this map" until he restarted the game. And if the host saved a new version of his map with the game open, the lobby still showed the old version. Now the check is redone whenever a map's files change, and the host's lobby picks up a newly saved version by itself, so the other players download it straight away.
 - Your own copy is kept: when the game replaces your copy of a map with the host's version, your old files are kept next to it as .old files (for example Camp_Ambush.stg.old) and the chat says "Downloaded custom map ... (old copy kept)". This matters for map makers: the host's version always wins, so if you join a lobby whose host has an older copy of your map, you get his version - rename the .old files back to get yours. The .old files don't appear in the map list.
 - Nothing else has changed since Test 48 - everything from Test 48 is in this build too (below). Map Forge, the Crusaders installer and the launcher are unchanged.
