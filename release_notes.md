@@ -1,10 +1,29 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 53** (Test 53 players can only play online with other Test 53 players - the new troops have to be on both PCs)
+**REQUIRED TESTS FOR v1.5.1 TEST 54** (Test 54 players can only play online with other Test 54 players - the new troops have to be on both PCs)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 53 (just run the new installer over Test 52):
+New in v1.5.1 Test 54 (just run the new installer over Test 53):
+- The javelin troop is back: the Javelineers. The game has always had a "Javelineer" soldier that the developers cut before finishing it - an action file and a few javelin animations (raising the javelin over the shoulder, the ready stance, a stab), but no throw, no javelin and no troop. It is now a working human troop:
+  - skirmishers: range 3500 (Sand-Stalkers 5000, Archers 7000), hard-hitting throws (30; Archers 20, Longbows 26), faster than Archers (140), but lightly armoured (110% damage from melee, arrows and charges); Archer health;
+  - 20 soldiers (5x4); requirements Melee 3 and Ranged 8; on the human promotion tree under the Catapult; Fire at Will;
+  - they throw javelins about as tall as themselves, which fly at the enemy like arrows do; when enemies reach them they draw a sword, like Archers, and go back to their javelins afterwards;
+  - in the Barracks their weapon list offers spears - both spear looks become javelin looks - and they wear the Archer's armour looks.
+- Fix for the Heavy Maulers (Test 53): the hammer look bought in the Barracks was not shown - every Mauler carried the first hammer look. They now carry the look you bought.
+- Map Forge: the Javelineers can be picked in the Invasion wave editor (Bows group).
+
+Tests for Test 54:
+T54-1. Find the Javelineers on the human promotion tree (under the Catapult) and promote a troop to it. Do the name, icon, description and requirements (Melee 3, Ranged 8) look right?
+T54-2. Take Javelineers into battle and let them throw. Does the throw look right? Does the javelin leave the hand at the right moment and fly point-first at the enemy? Do they have a new javelin in hand afterwards?
+T54-3. Let enemies reach them. Do they draw a sword and fight, and go back to javelins afterwards? Any soldiers frozen, invisible, stuck in a pose or holding nothing?
+T54-4. In the Barracks, buy both spear looks for Javelineers. Do they carry the matching javelin in battle? Try the armour looks too.
+T54-5. Fight Javelineers against archers, infantry and cavalry. Do they hit hard up close but go down quickly when caught?
+T54-6. Heavy Maulers: buy different hammer looks in the Barracks. Does the troop carry the look you bought in battle?
+T54-7. Play Archers, Longbows, Elf Rangers and Sand-Stalkers as normal. Do they still shoot arrows (not javelins) and behave as before?
+The Test 53 tests below still apply.
+
+From Test 53:
 - New human troop: the Heavy Maulers - hammer unit from Hironeiden, trained by Rupert (thanks Admiral Iddy for the idea). Knights in full plate who fight with Rupert's own moves and a war hammer:
   - they use the moves Rupert uses when the computer controls him (as an ally in Ellen's campaign): his three-blow combo ending in the big smash, his quick flurry, his stance, blocks and taunt. The lunges move them forward like they move Rupert, and the big smash can throw enemy soldiers into the air;
   - their hammer is a little smaller than Rupert's, and their blows reach as far as the hammer does;
