@@ -1,10 +1,34 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 52** (Test 52 players can only play online with other Test 52 players - the new troop has to be on both PCs)
+**REQUIRED TESTS FOR v1.5.1 TEST 53** (Test 53 players can only play online with other Test 53 players - the new troops have to be on both PCs)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 52 (just run the new installer over Test 51):
+New in v1.5.1 Test 53 (just run the new installer over Test 52):
+- New human troop: the Heavy Maulers - hammer unit from Hironeiden, trained by Rupert (thanks Admiral Iddy for the idea). Knights in full plate who fight with Rupert's own moves and a war hammer:
+  - they use the moves Rupert uses when the computer controls him (as an ally in Ellen's campaign): his three-blow combo ending in the big smash, his quick flurry, his stance, blocks and taunt. The lunges move them forward like they move Rupert, and the big smash can throw enemy soldiers into the air;
+  - their hammer is a little smaller than Rupert's, and their blows reach as far as the hammer does;
+  - very strong in melee: attack 25 per soldier (Knights 13, Ogres 30), 800 health per soldier (15 soldiers, the same total health as an Ogre troop), 70% damage taken in melee (like the Ogres);
+  - 90% damage from arrows (Knights take 72%), the usual human weakness to lightning, a bit slower than Knights;
+  - 15 soldiers (3 lines of 5); requirement Melee 18; on the human promotion tree in the top row, left of the Infantry (above the Spearmen); no spells;
+  - weapons: in the Barracks their weapon list offers Rupert's hammers in all five of his hammer looks (no swords), and they wear the full plate armour looks;
+  - new ability War Cry (a blue Enrage): costs 400 SP, heals the troop 15% and gives +10% damage for 15 seconds. Using it again while the cry is still going heals but does not make it last longer.
+- Fix for the Sand-Stalkers (Test 52): the game's archer code always built archer soldiers as human archers, so the Sand-Stalkers' soldiers were most likely humans instead of orcs. They are orc archers now.
+- Behind the scenes, to make room for more new troops in future: the game's icon sheet is twice as big, and new troops get their own soldier slots instead of borrowing unused ones. The unused javelin soldier slot is back as it was, for a later restore.
+- Map Forge: the Heavy Maulers can be picked in the Invasion wave editor (Foot group).
+
+Tests for Test 53:
+T53-1. Find the Heavy Maulers on the human promotion tree and promote a troop to it. Do the name, hammer icon, description and requirement (Melee 18) look right?
+T53-2. Take Heavy Maulers into battle. Does every soldier hold a hammer (never a sword)? Do they look right standing, walking, running, attacking, blocking, getting hit and dying? Any soldiers frozen, invisible or stuck in a pose?
+T53-3. Let them fight. Do the hammer blows connect with the enemy (not hitting the air)? How do the lunges look - do the soldiers drift far out of formation?
+T53-4. In the Barracks, open the Heavy Maulers' weapon list. Are only hammers offered, and do they show their pictures and names? Buy different hammer looks - does the troop carry that look in battle? Try the full plate armour looks too.
+T53-5. Use War Cry in and out of melee. Does the blue icon show (and a grey one when you can't use it)? Does the troop heal and play the war cry? Try using it again straight away - does it still cost SP and heal?
+T53-6. Fight Heavy Maulers against Knights, Ogres and archers. Do they feel strong in melee but still worth shooting at?
+T53-7. Take Sand-Stalkers into battle again. Are they orcs now (orc bodies and heads, orc looks from the Barracks)?
+T53-8. Play your other human troops (Infantry, Knights, Archers, Cavalry...) and heroes as normal. Anything different about how they move or fight?
+The Test 52 tests below still apply.
+
+From Test 52:
 - New orc troop: the Sand-Stalkers - orc archers of Hexter. Orcs on their own skeleton, using the Longbowman's bow animations, with the Dark Elf bow. A dual troop: tough enough to hold a melee, able to shoot, but weaker archers than the human and Dark Elf ones:
   - same damage taken as the Orc Heavy Infantry, except tougher in melee (80% damage taken) and weak to arrows (115%, Orc Heavy takes 72%) - they should lose a shoot-out with other archers;
   - 25 soldiers (5x5) with Orc Heavy health; arrow attack 17 (Archers 20, Dark Elf Archers 19), range 5000 (Archers 7000, Dark Elf Archers 6000);
