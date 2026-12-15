@@ -1,10 +1,17 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 55** (Test 55 players can only play online with other Test 55 players - the new troops have to be on both PCs)
+**REQUIRED TESTS FOR v1.5.1 TEST 55b** (Test 55b players can only play online with other Test 55b players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 55 (just run the new installer over Test 54):
+New in v1.5.1 Test 55b (just run the new installer over Test 55 or Test 54):
+- Crash fix: the game crashed whenever a troop of Ogre soldiers was built - for example Invasion waves or maps with Ogre troops (Swipes' two crashes today). This was in Tests 51 to 55. Ogre troops load normally again, each soldier still in one of the three Ogre colours.
+
+Tests for Test 55b:
+T55b-1. Play Invasion on Nokinsu's map (and any map with Ogre troops, yours or the enemy's). Does it load and play without crashing? Do the Ogres still come in their different colours?
+The Test 55 tests below still apply.
+
+From Test 55:
 - New human troop: the Sergeant Spearmen - shield and short-spear infantry of Hironeiden (thanks Admiral Iddy for the idea):
   - they hit lighter than swordsmen (melee 8, Infantry 10) but last much longer: 85% damage taken in melee, 60% from arrows and only 40% from the front (Infantry 100 / 80 / 100); 400 health per soldier, speed 115;
   - bonus against big targets: x1.5 melee damage against cavalry and cavalry archers, flyers, scorpions, the Battaloon, mammoths, the big Encablossa, elementals and Ogres - and their set spears stop charging cavalry from shrugging them off (normally foot soldiers barely hurt running or charging cavalry);
