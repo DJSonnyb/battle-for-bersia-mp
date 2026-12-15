@@ -1,10 +1,29 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 51** (Test 51 players can only play online with other Test 51 players - the new troop has to be on both PCs)
+**REQUIRED TESTS FOR v1.5.1 TEST 52** (Test 52 players can only play online with other Test 52 players - the new troop has to be on both PCs)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 51 (just run the new installer over Test 50d):
+New in v1.5.1 Test 52 (just run the new installer over Test 51):
+- New orc troop: the Sand-Stalkers - orc archers of Hexter. Orcs on their own skeleton, using the Longbowman's bow animations, with the Dark Elf bow. A dual troop: tough enough to hold a melee, able to shoot, but weaker archers than the human and Dark Elf ones:
+  - same damage taken as the Orc Heavy Infantry, except tougher in melee (80% damage taken) and weak to arrows (115%, Orc Heavy takes 72%) - they should lose a shoot-out with other archers;
+  - 25 soldiers (5x5) with Orc Heavy health; arrow attack 17 (Archers 20, Dark Elf Archers 19), range 5000 (Archers 7000, Dark Elf Archers 6000);
+  - when enemies close in they swap the bow for an orc axe, like the Orc Sappers do, and pick the bow back up afterwards;
+  - requirements Melee 9 and Ranged 10; on the orc promotion tree under the Orc H.Rider; abilities Enrage, Fire Arrow and Fire at Will;
+  - they wear the orc looks in the Barracks and take team colours like the other orcs.
+- Map Forge: the Sand-Stalkers can be picked in the Invasion wave editor (Bows group).
+
+Tests for Test 52:
+T52-1. Find the Sand-Stalkers on the orc promotion tree (under the Orc H.Rider) and promote a troop to it. Do the name, icon, description and requirements (Melee 9, Ranged 10) look right?
+T52-2. Take Sand-Stalkers into battle. Do they look right standing, walking, running, drawing and shooting? Do the arrows leave from the bow (not from the ground or above their heads)?
+T52-3. Let enemies reach them in melee. Do they swap to the axe and fight, and go back to the bow afterwards? Any soldiers frozen, invisible or stuck in a pose?
+T52-4. Get them hit, knocked down and killed. Do those moves and the orc sounds look and sound right?
+T52-5. In the Barracks, try the orc looks on Sand-Stalkers. Does the preview picture show, and do they wear the look in battle? With team colours on, do they take their colour?
+T52-6. Fight them against human or Dark Elf archers, then against infantry. Do they lose the archer duel but hold up well in melee? Try Enrage, Fire Arrow and Fire at Will.
+T52-7. Play your other orc troops (Infantry, Axemen, Heavy, Sappers, Riders) as normal. Anything different about how they move or fight?
+The Test 51 tests below still apply.
+
+From Test 51:
 - New human troop: the Elf Ranger - elven archers of Arein. Based on the Longbow (same 16 soldiers, health, attack and range) but:
   - tougher against arrows (70% damage taken), earth magic (75%), lightning (normal, Longbows take 120%) and ice (normal, Longbows take 250%);
   - weak up close: 130% damage from melee and 150% from frontal attacks, so a cavalry charge hurts them a lot;
