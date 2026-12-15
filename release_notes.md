@@ -1,10 +1,18 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 55d** (Test 55d players can only play online with other Test 55d players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 55e** (Test 55e players can only play online with other Test 55e players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 55d (just run the new installer over Test 54 or earlier - nothing to uninstall first):
+New in v1.5.1 Test 55e (just run the new installer over Test 55d or earlier - nothing to uninstall first):
+- Crash fix: Test 55d could crash as soon as the game started (Iddy's crash). The game has room for 72 troop types and the Dwarves with Rupert's weapons were the 73rd, so they spilled over into other game data. The game now makes room for extra troop types. A second, similar overflow in battle loading (a list with room for only 69 unit characters) was also fixed - it could cause random crashes when loading a battle with the new troops.
+
+Tests for Test 55e:
+T55e-1. Start the game (especially if 55d crashed for you on launch). Does it reach the menu?
+T55e-2. Play a battle with the new troops (Dwarves with Rupert's hammers / Mauler axes, Sergeant Spearmen, Spellswords, Heavy Maulers). Does it load and play without crashing?
+The Test 55d, 55b and 55 tests below still apply.
+
+From Test 55d:
 - Installer fix: the Test 55 and 55b installers stopped with "Data\FX\HealingTreeB.fxb is not the Steam version ... no original backup was found" and changed nothing, so nobody could update. That file is new in Test 55 (the blue Tree of Healing); the installer now adds new files properly.
 - Barracks and troop screens now show the soldiers of the new troops. Until now only the troop's leader was shown for the Javelineers, Sand-Stalkers, Heavy Maulers, Spellswords and Sergeant Spearmen, because the game had no soldier formation for them. Each now shows its own soldiers in the armour look you picked, holding their own weapons (javelins, hammers, short spears and big shields, bows, twin swords). Elf Rangers show their light-elf looks with bows. Dwarves carrying Rupert's weapons show the dwarves' formation.
 - Also contains the Test 55b Ogre crash fix below (55b itself could not be installed).
