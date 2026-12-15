@@ -1,10 +1,21 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 55b** (Test 55b players can only play online with other Test 55b players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 55d** (Test 55d players can only play online with other Test 55d players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 55b (just run the new installer over Test 55 or Test 54):
+New in v1.5.1 Test 55d (just run the new installer over Test 54 or earlier - nothing to uninstall first):
+- Installer fix: the Test 55 and 55b installers stopped with "Data\FX\HealingTreeB.fxb is not the Steam version ... no original backup was found" and changed nothing, so nobody could update. That file is new in Test 55 (the blue Tree of Healing); the installer now adds new files properly.
+- Barracks and troop screens now show the soldiers of the new troops. Until now only the troop's leader was shown for the Javelineers, Sand-Stalkers, Heavy Maulers, Spellswords and Sergeant Spearmen, because the game had no soldier formation for them. Each now shows its own soldiers in the armour look you picked, holding their own weapons (javelins, hammers, short spears and big shields, bows, twin swords). Elf Rangers show their light-elf looks with bows. Dwarves carrying Rupert's weapons show the dwarves' formation.
+- Also contains the Test 55b Ogre crash fix below (55b itself could not be installed).
+
+Tests for Test 55d:
+T55d-1. Run the installer over your current version. Does it finish without the HealingTreeB.fxb message?
+T55d-2. Open the troop screen / Barracks for Javelineers, Sand-Stalkers, Heavy Maulers, Spellswords, Sergeant Spearmen and Elf Rangers. Are the soldiers shown (not just the leader), in the right look and size, with the right weapons? Do the troop portraits still look right?
+T55d-3. Check other troops' screens (Infantry, Archers, Dark Elf Archers, Dwarves, Ogres). Do they look as before?
+The Test 55b and 55 tests below still apply.
+
+From Test 55b:
 - Crash fix: the game crashed whenever a troop of Ogre soldiers was built - for example Invasion waves or maps with Ogre troops (Swipes' two crashes today). This was in Tests 51 to 55. Ogre troops load normally again, each soldier still in one of the three Ogre colours.
 
 Tests for Test 55b:
