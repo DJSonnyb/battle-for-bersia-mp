@@ -139,7 +139,7 @@ T51-2. Take Elf Rangers into battle. Do they look right while shooting, running,
 T51-3. In the Barracks, try the three elf looks on Elf Rangers and on Elf Warriors. Does the preview picture show, and does the troop wear the look in battle?
 T51-4. In a lobby with team colours, play Elf Rangers and Elf Warriors in different colours (including black, white, turquoise, orange, pink and grey). Does the cloth take each colour?
 T51-5. Charge Elf Rangers with cavalry, and shoot at them with archers. Do they go down fast to the charge and hold up well against the arrows?
-The Test 50d tests below still apply.
+The Test 50d tests (on its release page) still apply.
 
 Notes and tests for Test 50d and earlier are on those test builds' own pages: https://github.com/DJSonnyb/battle-for-bersia-mp/releases
 
