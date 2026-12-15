@@ -1,10 +1,41 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 54** (Test 54 players can only play online with other Test 54 players - the new troops have to be on both PCs)
+**REQUIRED TESTS FOR v1.5.1 TEST 55** (Test 55 players can only play online with other Test 55 players - the new troops have to be on both PCs)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 54 (just run the new installer over Test 53):
+New in v1.5.1 Test 55 (just run the new installer over Test 54):
+- New human troop: the Sergeant Spearmen - shield and short-spear infantry of Hironeiden (thanks Admiral Iddy for the idea):
+  - they hit lighter than swordsmen (melee 8, Infantry 10) but last much longer: 85% damage taken in melee, 60% from arrows and only 40% from the front (Infantry 100 / 80 / 100); 400 health per soldier, speed 115;
+  - bonus against big targets: x1.5 melee damage against cavalry and cavalry archers, flyers, scorpions, the Battaloon, mammoths, the big Encablossa, elementals and Ogres - and their set spears stop charging cavalry from shrugging them off (normally foot soldiers barely hurt running or charging cavalry);
+  - no formation - they fight like normal infantry;
+  - three attacks: an overhand thrust from above the shoulder, an underhand thrust from the hip (hits twice and pushes back) and a slash;
+  - 25 soldiers (5x5); requirements Melee 8 and Frontal 5; top left of the human promotion tree;
+  - short spears about as tall as the soldier, and big shields: two great round shields, a kite shield, five hero shields (lion, steel, jewelled, crested heater, heater) and Walter's four paladin shields, all scaled up. Infantry and Heavy Infantry armour looks.
+- New dark elf troop: the Spellswords - dark elves with Lucretia's moves (the ones she uses when the computer controls her) and her two swords:
+  - very fast (speed 160) with quick dual-sword combos, but lighter blows than Dark Fighters;
+  - better resistance to fire, ice, lightning, holy and curse (75% damage taken, Dark Fighters 90%) and earth (200%, Dark Fighters 250%);
+  - new ability Elemental Assault: a stronger Elemental Boost (+75% instead of +50%) using the troop's best element; they also keep Tree of Healing, and computer-controlled Spellswords use Elemental Assault where Dark Elf troops would use Elemental Boost;
+  - 20 soldiers (5x4); requirements Melee 12 plus 5 in any element (fire, lightning, ice, earth or curse); on the dark elf promotion tree under the Dark Elf Guard;
+  - they can wear all the Dark Fighter and Dark Knight armour looks.
+- Elf Rangers: their abilities are now Elemental Boost, Tree of Healing and Fire at Will (a mirror of the Dark Elf Archers), and their Tree of Healing glows blue instead of red. The Dark Elves' tree is still red.
+- Heavy Maulers (thanks Admiral Iddy): besides Rupert's hammers, their Barracks weapon list now offers axes too - the Knight's two-handed axe and two long-handled dwarven axes (single and double blade), scaled up to hammer size. They work like a halberd unit.
+- Dwarves: their Barracks weapon list now also offers Rupert's five hammers and the three Mauler axes (sized for a dwarf). A Dwarf troop carrying one of these uses Rupert's moves - combo, heavy smash, flurry, leap - holding the weapon in the left hand like Rupert. With their own dwarf axes they fight as before. Stats are unchanged.
+- Map Forge: the Spellswords and the Sergeant Spearmen can be picked in the Invasion wave editor (Foot group).
+
+Tests for Test 55:
+T55-1. Find the Sergeant Spearmen (top left of the human tree) and the Spellswords (dark elf tree, under the Dark Elf Guard) and promote a troop to each. Do the names, icons, pictures, descriptions and requirements look right? Does the Spellsword requirement accept any element at 5?
+T55-2. Take Sergeant Spearmen into battle. Do the three attacks look right? Does the spear ever go through the shield? Any soldiers frozen, invisible, stuck in a pose or holding nothing?
+T55-3. Fight Sergeant Spearmen against cavalry (charging and standing), scorpions, Ogres and infantry. Do they beat cavalry and big targets but lose to swordsmen in a straight fight?
+T55-4. In the Barracks, buy the different shields and spears for Sergeant Spearmen. Do they show their pictures and names, and does the troop carry the one you bought?
+T55-5. Take Spellswords into battle. Do Lucretia's moves look right on them (no janky jumps or dashes)? Use Elemental Assault and Tree of Healing. Do computer-controlled Spellswords use Elemental Assault?
+T55-6. Elf Rangers: use Elemental Boost and Tree of Healing. Is their tree blue? Is the Dark Elf Archers' tree still red?
+T55-7. Heavy Maulers: buy each of the three axes. Do they show their pictures and names, and does the troop carry the axe you bought?
+T55-8. Dwarves: buy one of Rupert's hammers or a Mauler axe for a Dwarf troop. In battle do they use Rupert's moves with the weapon in the left hand? Do their combos finish and the leap work? Then swap back to a dwarf axe - do they fight as normal dwarves again?
+T55-9. Play your other troops and heroes as normal (Infantry, Knights, Dark Fighters, Dwarves without the new weapons, Lucretia, Rupert). Anything different?
+The Test 54 tests below still apply.
+
+From Test 54:
 - The javelin troop is back: the Javelineers. The game has always had a "Javelineer" soldier that the developers cut before finishing it - an action file and a few javelin animations (raising the javelin over the shoulder, the ready stance, a stab), but no throw, no javelin and no troop. It is now a working human troop:
   - skirmishers: range 3500 (Sand-Stalkers 5000, Archers 7000), hard-hitting throws (30; Archers 20, Longbows 26), faster than Archers (140), but lightly armoured (110% damage from melee, arrows and charges); Archer health;
   - 20 soldiers (5x4); requirements Melee 3 and Ranged 8; on the human promotion tree under the Catapult; Fire at Will;
