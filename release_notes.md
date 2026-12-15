@@ -5,6 +5,7 @@ The official version is **v1.5.01** - use that for normal games. This test build
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
 New in v1.5.1 Test 55e (just run the new installer over Test 55d or earlier - nothing to uninstall first):
+- Launcher 1.0.8: "Check for updates" could crash the launcher when a release had very long notes (Iddy's launcher crash). The news panel now shows the latest notes and a "Read more on GitHub" link for the rest. The launcher offers the update itself.
 - Crash fix: Test 55d could crash as soon as the game started (Iddy's crash). The game has room for 72 troop types and the Dwarves with Rupert's weapons were the 73rd, so they spilled over into other game data. The game now makes room for extra troop types. A second, similar overflow in battle loading (a list with room for only 69 unit characters) was also fixed - it could cause random crashes when loading a battle with the new troops.
 
 Tests for Test 55e:
