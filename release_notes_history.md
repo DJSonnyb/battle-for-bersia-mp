@@ -1,10 +1,17 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 56** (Test 56 players can only play online with other Test 56 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 57** (Test 57 players can only play online with other Test 57 players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 56 (just run the new installer over Test 55g or earlier - nothing to uninstall first):
+New in v1.5.1 Test 57 (just run the new installer over Test 56 or earlier - nothing to uninstall first):
+- Weapon looks now show in solo games on multiplayer maps (solo Invasion, solo Versus / Missions). In those games your own army lost the gear chosen in the Barracks when the battle started, so troops fought with their default weapons - for example Dwarves given Rupert's hammers fought with normal dwarf gear and without Rupert's moves (thanks to Admiral Iddy for spotting it). Your army now keeps its chosen weapons, shields and looks, as it already did online. Equipment stays cosmetic only.
+
+Tests for Test 57:
+T57-1. Solo Invasion (or solo Versus) with Barracks weapon choices: Dwarves with Rupert's hammers or the long axes, Thane's War Hammers, the High Knights' swords, the Sergeants' shields. Do they show in battle, and do the hammer Dwarves use Rupert's moves?
+T57-2. The same troops online: still as before?
+
+From Test 56:
 
 New troop - Arein High Knights:
 - Elite male elf knights in new Arein armour, fighting with Gerald's own moves: his sword combos, dashes and finishers.
