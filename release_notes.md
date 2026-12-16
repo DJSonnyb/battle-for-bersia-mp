@@ -1,10 +1,32 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 55f** (Test 55f players can only play online with other Test 55f players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 55g** (Test 55g players can only play online with other Test 55g players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 55f (just run the new installer over Test 55d or earlier - nothing to uninstall first):
+New in v1.5.1 Test 55g (just run the new installer over Test 55f or earlier - nothing to uninstall first). Thanks to Admiral Iddy for the test video:
+- Elf Rangers now shoot. They held their bows and never fired, because the troop was set up as a human archer troop while its soldiers are elves. They now use the Dark Elf Archers' troop type. Longbows can still change into Elf Rangers.
+- Elf Rangers have their own voices: the Dark Elf Archer's acknowledgements, with your side's reporter for battle reports.
+- Elf Rangers no longer overlap: they kept the Longbow's spacing, but elves are bigger. They now stand as far apart as Dark Elf Archers. Still 16 soldiers.
+- Heavy Maulers are now 16 soldiers in 4 rows of 4 (was 15, which left a gap at the back).
+- Javelineers: the javelin now points forward and slightly up from the draw to the release, instead of tipping down into an overhand dagger grip.
+- Barracks previews of the new troops are drawn at the right size. They were drawn up to three times too big and spilled over the slots beside them, which made them look as if they were lying down.
+- Spellswords: the skill requirement now reads "Any Element" (it showed "e a").
+- Orc troops can now learn Ranged, so Sand-Stalkers can be chosen.
+- New description pictures for the Heavy Maulers, Sergeant Spearmen, Spellswords, Javelineers and Elf Rangers.
+- Campaign: a troop whose soldier look fails to load now shows its default look instead of invisible soldiers.
+- Extra logging for two open problems: a campaign that stops on the loading screen with the new troops, and Dwarves with Rupert's weapons. KUF_netlog.txt (next to Heroes.exe) now records which loading step failed, the game's own error messages, and each troop's gear as a battle loads.
+
+Tests for Test 55g:
+T55g-1. Elf Rangers: do they shoot (normal attacks and Fire at Will)? Do they use the elf voices? Do they still overlap?
+T55g-2. Sand-Stalkers: can an orc leader learn Ranged and pick them? Do they shoot, switch to their axes in melee and back, and use orc voices?
+T55g-3. Javelineers: does the throw look right now?
+T55g-4. Heavy Maulers: 16 soldiers in even rows of 4?
+T55g-5. Barracks / troop screens for the new troops: are the soldiers the right size and standing up? Does the Spellswords' requirement read "Any Element"?
+T55g-6. Campaign with the new troops: does the battle load? If it stops on the loading screen, please send KUF_netlog.txt straight afterwards.
+T55g-7. ONLINE match with Dwarves carrying Rupert's hammers / Mauler axes: do they show and use those weapons? (They are not expected to in solo matches.) Please send KUF_netlog.txt afterwards.
+
+From Test 55f:
 - Test 55f is Test 55e under a new name: the launcher took any installer ending in "e_Install.bat" for the Encablossa edition, so it never offered Test 55e. Nothing else changed.
 - Launcher 1.0.8: "Check for updates" could crash the launcher when a release had very long notes (Iddy's launcher crash). The news panel now shows the latest notes and a "Read more on GitHub" link for the rest. The launcher offers the update itself.
 - Crash fix: Test 55d could crash as soon as the game started (Iddy's crash). The game has room for 72 troop types and the Dwarves with Rupert's weapons were the 73rd, so they spilled over into other game data. The game now makes room for extra troop types. A second, similar overflow in battle loading (a list with room for only 69 unit characters) was also fixed - it could cause random crashes when loading a battle with the new troops.
@@ -63,86 +85,4 @@ T55-8. Dwarves: buy one of Rupert's hammers or a Mauler axe for a Dwarf troop. I
 T55-9. Play your other troops and heroes as normal (Infantry, Knights, Dark Fighters, Dwarves without the new weapons, Lucretia, Rupert). Anything different?
 The Test 54 tests below still apply.
 
-From Test 54:
-- The javelin troop is back: the Javelineers. The game has always had a "Javelineer" soldier that the developers cut before finishing it - an action file and a few javelin animations (raising the javelin over the shoulder, the ready stance, a stab), but no throw, no javelin and no troop. It is now a working human troop:
-  - skirmishers: range 3500 (Sand-Stalkers 5000, Archers 7000), hard-hitting throws (30; Archers 20, Longbows 26), faster than Archers (140), but lightly armoured (110% damage from melee, arrows and charges); Archer health;
-  - 20 soldiers (5x4); requirements Melee 3 and Ranged 8; on the human promotion tree under the Catapult; Fire at Will;
-  - they throw javelins about as tall as themselves, which fly at the enemy like arrows do; when enemies reach them they draw a sword, like Archers, and go back to their javelins afterwards;
-  - in the Barracks their weapon list offers spears - both spear looks become javelin looks - and they wear the Archer's armour looks.
-- Fix for the Heavy Maulers (Test 53): the hammer look bought in the Barracks was not shown - every Mauler carried the first hammer look. They now carry the look you bought.
-- Map Forge: the Javelineers can be picked in the Invasion wave editor (Bows group).
-
-Tests for Test 54:
-T54-1. Find the Javelineers on the human promotion tree (under the Catapult) and promote a troop to it. Do the name, icon, description and requirements (Melee 3, Ranged 8) look right?
-T54-2. Take Javelineers into battle and let them throw. Does the throw look right? Does the javelin leave the hand at the right moment and fly point-first at the enemy? Do they have a new javelin in hand afterwards?
-T54-3. Let enemies reach them. Do they draw a sword and fight, and go back to javelins afterwards? Any soldiers frozen, invisible, stuck in a pose or holding nothing?
-T54-4. In the Barracks, buy both spear looks for Javelineers. Do they carry the matching javelin in battle? Try the armour looks too.
-T54-5. Fight Javelineers against archers, infantry and cavalry. Do they hit hard up close but go down quickly when caught?
-T54-6. Heavy Maulers: buy different hammer looks in the Barracks. Does the troop carry the look you bought in battle?
-T54-7. Play Archers, Longbows, Elf Rangers and Sand-Stalkers as normal. Do they still shoot arrows (not javelins) and behave as before?
-The Test 53 tests below still apply.
-
-From Test 53:
-- New human troop: the Heavy Maulers - hammer unit from Hironeiden, trained by Rupert (thanks Admiral Iddy for the idea). Knights in full plate who fight with Rupert's own moves and a war hammer:
-  - they use the moves Rupert uses when the computer controls him (as an ally in Ellen's campaign): his three-blow combo ending in the big smash, his quick flurry, his stance, blocks and taunt. The lunges move them forward like they move Rupert, and the big smash can throw enemy soldiers into the air;
-  - their hammer is a little smaller than Rupert's, and their blows reach as far as the hammer does;
-  - very strong in melee: attack 25 per soldier (Knights 13, Ogres 30), 800 health per soldier (15 soldiers, the same total health as an Ogre troop), 70% damage taken in melee (like the Ogres);
-  - 90% damage from arrows (Knights take 72%), the usual human weakness to lightning, a bit slower than Knights;
-  - 15 soldiers (3 lines of 5); requirement Melee 18; on the human promotion tree in the top row, left of the Infantry (above the Spearmen); no spells;
-  - weapons: in the Barracks their weapon list offers Rupert's hammers in all five of his hammer looks (no swords), and they wear the full plate armour looks;
-  - new ability War Cry (a blue Enrage): costs 400 SP, heals the troop 15% and gives +10% damage for 15 seconds. Using it again while the cry is still going heals but does not make it last longer.
-- Fix for the Sand-Stalkers (Test 52): the game's archer code always built archer soldiers as human archers, so the Sand-Stalkers' soldiers were most likely humans instead of orcs. They are orc archers now.
-- Behind the scenes, to make room for more new troops in future: the game's icon sheet is twice as big, and new troops get their own soldier slots instead of borrowing unused ones. The unused javelin soldier slot is back as it was, for a later restore.
-- Map Forge: the Heavy Maulers can be picked in the Invasion wave editor (Foot group).
-
-Tests for Test 53:
-T53-1. Find the Heavy Maulers on the human promotion tree and promote a troop to it. Do the name, hammer icon, description and requirement (Melee 18) look right?
-T53-2. Take Heavy Maulers into battle. Does every soldier hold a hammer (never a sword)? Do they look right standing, walking, running, attacking, blocking, getting hit and dying? Any soldiers frozen, invisible or stuck in a pose?
-T53-3. Let them fight. Do the hammer blows connect with the enemy (not hitting the air)? How do the lunges look - do the soldiers drift far out of formation?
-T53-4. In the Barracks, open the Heavy Maulers' weapon list. Are only hammers offered, and do they show their pictures and names? Buy different hammer looks - does the troop carry that look in battle? Try the full plate armour looks too.
-T53-5. Use War Cry in and out of melee. Does the blue icon show (and a grey one when you can't use it)? Does the troop heal and play the war cry? Try using it again straight away - does it still cost SP and heal?
-T53-6. Fight Heavy Maulers against Knights, Ogres and archers. Do they feel strong in melee but still worth shooting at?
-T53-7. Take Sand-Stalkers into battle again. Are they orcs now (orc bodies and heads, orc looks from the Barracks)?
-T53-8. Play your other human troops (Infantry, Knights, Archers, Cavalry...) and heroes as normal. Anything different about how they move or fight?
-The Test 52 tests below still apply.
-
-From Test 52:
-- New orc troop: the Sand-Stalkers - orc archers of Hexter. Orcs on their own skeleton, using the Longbowman's bow animations, with the Dark Elf bow. A dual troop: tough enough to hold a melee, able to shoot, but weaker archers than the human and Dark Elf ones:
-  - same damage taken as the Orc Heavy Infantry, except tougher in melee (80% damage taken) and weak to arrows (115%, Orc Heavy takes 72%) - they should lose a shoot-out with other archers;
-  - 25 soldiers (5x5) with Orc Heavy health; arrow attack 17 (Archers 20, Dark Elf Archers 19), range 5000 (Archers 7000, Dark Elf Archers 6000);
-  - when enemies close in they swap the bow for an orc axe, like the Orc Sappers do, and pick the bow back up afterwards;
-  - requirements Melee 9 and Ranged 10; on the orc promotion tree under the Orc H.Rider; abilities Enrage, Fire Arrow and Fire at Will;
-  - they wear the orc looks in the Barracks and take team colours like the other orcs.
-- Map Forge: the Sand-Stalkers can be picked in the Invasion wave editor (Bows group).
-
-Tests for Test 52:
-T52-1. Find the Sand-Stalkers on the orc promotion tree (under the Orc H.Rider) and promote a troop to it. Do the name, icon, description and requirements (Melee 9, Ranged 10) look right?
-T52-2. Take Sand-Stalkers into battle. Do they look right standing, walking, running, drawing and shooting? Do the arrows leave from the bow (not from the ground or above their heads)?
-T52-3. Let enemies reach them in melee. Do they swap to the axe and fight, and go back to the bow afterwards? Any soldiers frozen, invisible or stuck in a pose?
-T52-4. Get them hit, knocked down and killed. Do those moves and the orc sounds look and sound right?
-T52-5. In the Barracks, try the orc looks on Sand-Stalkers. Does the preview picture show, and do they wear the look in battle? With team colours on, do they take their colour?
-T52-6. Fight them against human or Dark Elf archers, then against infantry. Do they lose the archer duel but hold up well in melee? Try Enrage, Fire Arrow and Fire at Will.
-T52-7. Play your other orc troops (Infantry, Axemen, Heavy, Sappers, Riders) as normal. Anything different about how they move or fight?
-The Test 51 tests below still apply.
-
-From Test 51:
-- New human troop: the Elf Ranger - elven archers of Arein. Based on the Longbow (same 16 soldiers, health, attack and range) but:
-  - tougher against arrows (70% damage taken), earth magic (75%), lightning (normal, Longbows take 120%) and ice (normal, Longbows take 250%);
-  - weak up close: 130% damage from melee and 150% from frontal attacks, so a cavalry charge hurts them a lot;
-  - requirements Melee 5 and Ranged 20; on the human promotion tree under the Ballista; they get Fire at Will like the other archers.
-  They use the Dark Elf archer animations with the Arein elf body, and carry the elven longbow.
-- Elf looks in the Barracks: Golden Braid Elf, Leaf Clasp Elf and Antler Crown Elf, for the Elf Ranger and for the Elf Warrior.
-- Team colours on the elves: with team colours on, the green cloth of the Elf Ranger and the Elf Warrior now takes the team colour - all 12 lobby colours. Without team colours it stays green. The Arein elves in the campaign keep their own green.
-- Map Forge: the Elf Ranger can be picked in the Invasion wave editor (Bows group).
-
-Tests for Test 51:
-T51-1. Find the Elf Ranger on the human promotion tree (under the Ballista) and promote a troop to it. Do the name, icon, description and requirements (Melee 5, Ranged 20) look right?
-T51-2. Take Elf Rangers into battle. Do they look right while shooting, running, switching to swords, being knocked down and dying? Are any soldiers invisible, or shown as Dark Elves?
-T51-3. In the Barracks, try the three elf looks on Elf Rangers and on Elf Warriors. Does the preview picture show, and does the troop wear the look in battle?
-T51-4. In a lobby with team colours, play Elf Rangers and Elf Warriors in different colours (including black, white, turquoise, orange, pink and grey). Does the cloth take each colour?
-T51-5. Charge Elf Rangers with cavalry, and shoot at them with archers. Do they go down fast to the charge and hold up well against the arrows?
-The Test 50d tests (on its release page) still apply.
-
-Notes and tests for Test 50d and earlier are on those test builds' own pages: https://github.com/DJSonnyb/battle-for-bersia-mp/releases
-
-Installing this test build replaces your current version; to go back, run the launcher and install v1.5.01.
+Older test notes (Test 54 and earlier) are on the earlier test releases.

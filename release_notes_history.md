@@ -4,7 +4,29 @@ The official version is **v1.5.01** - use that for normal games. This test build
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 55e (just run the new installer over Test 55d or earlier - nothing to uninstall first):
+New in v1.5.1 Test 55g (just run the new installer over Test 55f or earlier - nothing to uninstall first). Thanks to Admiral Iddy for the test video:
+- Elf Rangers now shoot. They held their bows and never fired, because the troop was set up as a human archer troop while its soldiers are elves. They now use the Dark Elf Archers' troop type. Longbows can still change into Elf Rangers.
+- Elf Rangers have their own voices: the Dark Elf Archer's acknowledgements, with your side's reporter for battle reports.
+- Elf Rangers no longer overlap: they kept the Longbow's spacing, but elves are bigger. They now stand as far apart as Dark Elf Archers. Still 16 soldiers.
+- Heavy Maulers are now 16 soldiers in 4 rows of 4 (was 15, which left a gap at the back).
+- Javelineers: the javelin now points forward and slightly up from the draw to the release, instead of tipping down into an overhand dagger grip.
+- Barracks previews of the new troops are drawn at the right size. They were drawn up to three times too big and spilled over the slots beside them, which made them look as if they were lying down.
+- Spellswords: the skill requirement now reads "Any Element" (it showed "e a").
+- Orc troops can now learn Ranged, so Sand-Stalkers can be chosen.
+- New description pictures for the Heavy Maulers, Sergeant Spearmen, Spellswords, Javelineers and Elf Rangers.
+- Campaign: a troop whose soldier look fails to load now shows its default look instead of invisible soldiers.
+- Extra logging for two open problems: a campaign that stops on the loading screen with the new troops, and Dwarves with Rupert's weapons. KUF_netlog.txt (next to Heroes.exe) now records which loading step failed, the game's own error messages, and each troop's gear as a battle loads.
+
+Tests for Test 55g:
+T55g-1. Elf Rangers: do they shoot (normal attacks and Fire at Will)? Do they use the elf voices? Do they still overlap?
+T55g-2. Sand-Stalkers: can an orc leader learn Ranged and pick them? Do they shoot, switch to their axes in melee and back, and use orc voices?
+T55g-3. Javelineers: does the throw look right now?
+T55g-4. Heavy Maulers: 16 soldiers in even rows of 4?
+T55g-5. Barracks / troop screens for the new troops: are the soldiers the right size and standing up? Does the Spellswords' requirement read "Any Element"?
+T55g-6. Campaign with the new troops: does the battle load? If it stops on the loading screen, please send KUF_netlog.txt straight afterwards.
+T55g-7. ONLINE match with Dwarves carrying Rupert's hammers / Mauler axes: do they show and use those weapons? (They are not expected to in solo matches.) Please send KUF_netlog.txt afterwards.
+
+From Test 55e (just run the new installer over Test 55d or earlier - nothing to uninstall first):
 - Crash fix: Test 55d could crash as soon as the game started (Iddy's crash). The game has room for 72 troop types and the Dwarves with Rupert's weapons were the 73rd, so they spilled over into other game data. The game now makes room for extra troop types. A second, similar overflow in battle loading (a list with room for only 69 unit characters) was also fixed - it could cause random crashes when loading a battle with the new troops.
 
 Tests for Test 55e:
