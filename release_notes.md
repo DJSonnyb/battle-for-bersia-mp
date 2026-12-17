@@ -1,15 +1,18 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 58d** (Test 58d players can only play online with other Test 58d players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 58f** (Test 58f players can only play online with other Test 58f players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 58d (just run the new installer over Test 58c or earlier - nothing to uninstall first). The Crusaders installer and launcher 1.0.9 are unchanged. Thanks to ArchNeo for the logs:
-- The new looks now show in solo games on the multiplayer maps (solo Invasion, solo Versus): Slayer and Battle Harness Dwarves, the Elf Warriors' new armour and the other added looks. Solo took your army from a copy saved before the chosen look was applied, so these troops came out in their plain look (multiplayer was fine). Each troop now gets the look chosen in the Barracks.
+New in v1.5.1 Test 58f (just run the new installer over Test 58d or earlier - nothing to uninstall first). The Crusaders installer and launcher 1.0.9 are unchanged:
+- Second go at the new looks in solo games (Test 58d's fix didn't take): solo now takes each troop's look from the right army - 58d could pick up a troop with the same number from one of your other armies. If the looks still don't show, KUF_netlog.txt now also says which army it used and the look each troop has in the Barracks.
 
-Tests for Test 58d:
-T58d-1. SOLO Invasion or solo Versus with Dwarves in the Slayer or Battle Harness look and Elf Warriors in their new armour: do the looks show? If not, please send KUF_netlog.txt (in the game folder, next to Heroes.exe) - its "solo army:" lines show each troop's look.
-T58d-2. The same army online: still as before?
+Tests for Test 58f:
+T58f-1. SOLO Invasion or solo Versus with Dwarves in the Slayer or Battle Harness look and Elf Warriors in their new armour: do the looks show? If not, please send KUF_netlog.txt (in the game folder, next to Heroes.exe).
+T58f-2. The same army online: still as before?
+
+From Test 58d:
+- First fix for the new looks in solo games (solo took your army from a copy saved before the chosen look was applied) - it didn't take, see Test 58f. Thanks to ArchNeo for the logs.
 
 From Test 58c:
 - KUF_netlog.txt lists your own army's troops in every battle with the look each one is given (logging only).
