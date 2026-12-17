@@ -1,10 +1,16 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 57** (Test 57 players can only play online with other Test 57 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 57b** (Test 57b players can only play online with other Test 57b players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 57 (just run the new installer over Test 56 or earlier - nothing to uninstall first):
+New in v1.5.1 Test 57b (just run the new installer over Test 57 or earlier - nothing to uninstall first):
+- Fixed a crash in the single-player campaign when one of the new troops (Javelineers, Sergeant Spearmen, Spellswords, Elf Warriors, Arein High Knights and the others) had a battle report to show - e.g. "Javelineers: ...". The new troops now use their base troop's battle reports (thanks to Admiral Iddy for the crash report).
+
+Tests for Test 57b:
+T57b-1. Single-player campaign with new troops in your army: play a full battle - no crash when they fight, take losses or rout, and their reports show.
+
+From Test 57:
 - Weapon looks now show in solo games on multiplayer maps (solo Invasion, solo Versus / Missions). In those games your own army lost the gear chosen in the Barracks when the battle started, so troops fought with their default weapons - for example Dwarves given Rupert's hammers fought with normal dwarf gear and without Rupert's moves (thanks to Admiral Iddy for spotting it). Your army now keeps its chosen weapons, shields and looks, as it already did online. Equipment stays cosmetic only.
 
 Tests for Test 57:
