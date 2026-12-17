@@ -1,10 +1,53 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 57b** (Test 57b players can only play online with other Test 57b players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 58** (Test 58 players can only play online with other Test 58 players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 57b (just run the new installer over Test 57 or earlier - nothing to uninstall first):
+New in v1.5.1 Test 58 (just run the new installer over Test 57b or earlier - nothing to uninstall first). Thanks to Admiral Iddy for the test video behind most of these:
+
+Thane:
+- His name now shows in battle and in the Barracks list (it said "Infantry" / "Text Not Found"), and the army picker shows his own portrait.
+- His own voice: new recorded lines for selecting him, orders, formations and victory, like the other heroes (he used the dwarf troop's lines before).
+- Skills: Holy and Frontal are now either / or. Learn Holy to lead Paladins, or Frontal to lead Dwarves - his own troop can be Dwarves again (they need Frontal).
+- His war hammers look grittier, closer to Rupert's.
+- Less hammer clipping: Thane and the Dwarves holding hammers or axes (including the Battle Harness and Slayer looks) now hold their weapon further forward, so the haft no longer runs through their body.
+
+Arein High Knights:
+- Their own voice lines (they borrowed the human Knights' before).
+- Two of their special combo moves had the greatsword passing through their own head and body - the sword hand is now turned so the blade clears them. A third special move had them mime a bow shot with an arrow in hand; it is now one of Gerald's sword combos.
+
+Dwarves:
+- New ability War Cry: the troop roars a battle cry (the dwarf victory cheer), heals 15% of its HP and deals 10% more damage for 15 seconds. Using it again while the cry lasts heals but does not lengthen it. Gives Thane's Dwarves healing and a damage boost in place of magic.
+
+Elf Rangers:
+- 16 soldiers (8 x 2) instead of 25 - they were far too strong.
+- Magic is now Fire, Lightning, Ice and Earth only (no Holy or Curse). A troop that knows Holy must delete the Holy skill before it can change into Elf Rangers - the game tells you so.
+
+Other fixes:
+- Changing a troop's job in the multiplayer Barracks now resets its equipment to the new troop's defaults, so no gear from the old job is carried over.
+- Elf Warriors' Arein armour looks now show in solo battles.
+- Barracks previews of all the new troops and looks are redrawn at the game's own camera angle, centred and upright (they looked like they were lying back).
+- Sand-Stalkers' heads no longer tilt sideways.
+
+Crusaders installer (BattleForBersiaMP_Crusaders_Installer.bat) and launcher 1.0.9:
+- The installer now has two separate parts: the Crusaders co-op missions (with the Crusaders music), and the Crusaders voices. Install either or both, and remove either on its own - so you can keep the missions and still have the original Heroes voices.
+- The voices part now covers Kendal, Regnier and Lucretia as well as Gerald: their troop orders (select, move, attack, formations) use their Crusaders voices.
+- Launcher 1.0.9: More menu > "Use Crusaders voices for Gerald, Kendal, Regnier, Lucretia" and "Remove Crusaders voices (back to the Heroes voices)", next to the missions options. Running the installer by hand asks 1 (missions), 2 (voices) or 3 (both).
+- Already installed the Crusaders missions before? Nothing changes - Gerald keeps his Crusaders voice until you remove the voices.
+
+Tests for Test 58:
+T58-1. Thane: does his name show in battle and in the Barracks, and his portrait in the army picker? Do his new voice lines play when you select and order him? Learn Holy, then Frontal (only one at a time) - can his troop become Dwarves with Frontal?
+T58-2. Thane and hammer / axe Dwarves (plain, Battle Harness, Slayer): any hammer or haft still going through the body when they stand, walk or fight?
+T58-3. Arein High Knights: do their new voice lines play (select, orders, under attack, victory)? Watch them fight for a while - any sword through the head or body, or an arrow in hand?
+T58-4. Dwarves: use War Cry - do they cheer, heal and hit harder for 15 seconds?
+T58-5. Elf Rangers: 16 soldiers? Only Fire, Lightning, Ice and Earth to learn? Try changing a Longbow troop that knows Holy into Elf Rangers - are you told to delete Holy first?
+T58-6. Multiplayer Barracks: change a troop's job - is its equipment reset to the new troop's defaults? Do the previews look upright and centred?
+T58-7. Solo battle with Elf Warriors in Arein armour - does the armour show?
+T58-8. Crusaders installer / launcher 1.0.9: install the missions only, then the voices only, then remove the voices - do Gerald, Kendal, Regnier and Lucretia switch between their Crusaders and Heroes voices, and do the missions stay?
+T58-9. ONLINE match (everyone on Test 58) with Thane, High Knights, Dwarves and Elf Rangers: does it stay in sync with no crashes?
+
+From Test 57b:
 - Fixed a crash in the single-player campaign when one of the new troops (Javelineers, Sergeant Spearmen, Spellswords, Elf Warriors, Arein High Knights and the others) had a battle report to show - e.g. "Javelineers: ...". The new troops now use their base troop's battle reports (thanks to Admiral Iddy for the crash report).
 
 Tests for Test 57b:
@@ -50,26 +93,4 @@ T56-3. The new looks: equip Battle Harness, Slayer, Horned Helm and Winged Helm 
 T56-4. Battles with lots of deaths (any troops): do corpses and far-away units look normal now?
 T56-5. ONLINE match (everyone on Test 56) with the new troops, looks and Thane: does it stay in sync with no crashes?
 
-From Test 55g (thanks to Admiral Iddy for the test video):
-- Elf Rangers now shoot. They held their bows and never fired, because the troop was set up as a human archer troop while its soldiers are elves. They now use the Dark Elf Archers' troop type. Longbows can still change into Elf Rangers.
-- Elf Rangers have their own voices: the Dark Elf Archer's acknowledgements, with your side's reporter for battle reports.
-- Elf Rangers no longer overlap: they kept the Longbow's spacing, but elves are bigger. They now stand as far apart as Dark Elf Archers. Still 16 soldiers.
-- Heavy Maulers are now 16 soldiers in 4 rows of 4 (was 15, which left a gap at the back).
-- Javelineers: the javelin now points forward and slightly up from the draw to the release, instead of tipping down into an overhand dagger grip.
-- Barracks previews of the new troops are drawn at the right size. They were drawn up to three times too big and spilled over the slots beside them, which made them look as if they were lying down.
-- Spellswords: the skill requirement now reads "Any Element" (it showed "e a").
-- Orc troops can now learn Ranged, so Sand-Stalkers can be chosen.
-- New description pictures for the Heavy Maulers, Sergeant Spearmen, Spellswords, Javelineers and Elf Rangers.
-- Campaign: a troop whose soldier look fails to load now shows its default look instead of invisible soldiers.
-- Extra logging for two open problems: a campaign that stops on the loading screen with the new troops, and Dwarves with Rupert's weapons. KUF_netlog.txt (next to Heroes.exe) now records which loading step failed, the game's own error messages, and each troop's gear as a battle loads.
-
-Tests for Test 55g:
-T55g-1. Elf Rangers: do they shoot (normal attacks and Fire at Will)? Do they use the elf voices? Do they still overlap?
-T55g-2. Sand-Stalkers: can an orc leader learn Ranged and pick them? Do they shoot, switch to their axes in melee and back, and use orc voices?
-T55g-3. Javelineers: does the throw look right now?
-T55g-4. Heavy Maulers: 16 soldiers in even rows of 4?
-T55g-5. Barracks / troop screens for the new troops: are the soldiers the right size and standing up? Does the Spellswords' requirement read "Any Element"?
-T55g-6. Campaign with the new troops: does the battle load? If it stops on the loading screen, please send KUF_netlog.txt straight afterwards.
-T55g-7. ONLINE match with Dwarves carrying Rupert's hammers / Mauler axes: do they show and use those weapons? (They are not expected to in solo matches.) Please send KUF_netlog.txt afterwards.
-
-Older notes (Test 55f and earlier): release_notes_history.md in the repository.
+Older notes (Test 55g and earlier): release_notes_history.md in the repository.
