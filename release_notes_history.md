@@ -1,17 +1,22 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 58h** (Test 58h players can only play online with other Test 58h players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 58i** (Test 58i players can only play online with other Test 58i players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 58h (just run the new installer over Test 58g or earlier - nothing to uninstall first). The Crusaders installer and launcher 1.0.9 are unchanged. Thanks to Iddy for testing:
+New in v1.5.1 Test 58i (just run the new installer over Test 58h or earlier - nothing to uninstall first). The Crusaders installer and launcher 1.0.9 are unchanged:
+- Thane: Frontal now really shows in his Learn list. Test 58h added it, but the game only shows a troop the non-magic skills its current job uses, and none of Thane's troop jobs on the way to the Dwarves uses Frontal. Holy and Frontal are still either / or.
+
+Tests for Test 58i:
+T58i-1. Thane: is Frontal in his Learn list? Learn it, then change his troop to Dwarves.
+
+From Test 58h:
 - Arein High Knights: the armour you pick in the Barracks (Soldier / Captain / High Elf) now shows - they always came out in the blue Soldier armour, online and solo.
 - Look items now count on either armour page - the troop's or its officer's (troop page first). Battle Harness / Slayer Dwarves and the Elf Warriors' looks put on the officer page did nothing before.
-- Thane: Frontal (and Holy) are now always in his Learn list. Holy and Frontal are still either / or.
+- Thane: Frontal (and Holy) added to his Learn list (Frontal still hidden by the game - fixed in Test 58i).
 
 Tests for Test 58h:
 T58h-1. High Knights in each Arein armour, Dwarves in Battle Harness / Slayer, Elf Warriors in their new armour - online and solo: right look?
-T58h-2. Thane: is Frontal in his Learn list? Learn it, then change his troop to Dwarves.
 
 From Test 58g:
 - Barracks (custom / multiplayer armies): changing a troop's job, or resetting it with X, now takes ALL its equipment off - nothing equipped, plain look. In battle a troop with nothing equipped uses its job's own equipment. Equip a look item afterwards if you want a different look. A hero's own weapons stay on when the hero's troop changes job (before, they were swapped for the job's defaults).
