@@ -1,10 +1,24 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 58** (Test 58 players can only play online with other Test 58 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 58b** (Test 58b players can only play online with other Test 58b players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 58 (just run the new installer over Test 57b or earlier - nothing to uninstall first). Thanks to Admiral Iddy for the test video behind most of these:
+New in v1.5.1 Test 58b (just run the new installer over Test 58 or earlier - nothing to uninstall first). The Crusaders installer and launcher 1.0.9 are unchanged from Test 58:
+- Thane: his name now shows in the Barracks troop list too (it still said "Text Not Found" there in Test 58).
+- Thane can now learn Frontal so his troop can become Dwarves. Holy and Frontal are still either / or: if he already knows one, the game tells you which to delete first.
+- Changing a troop's job in the Barracks now really resets its equipment to the new troop's defaults, in custom battles and solo too (Test 58's fix only worked once an online battle had started). Gear from the old job no longer stays on - e.g. High Knights carrying a shield in the off hand.
+- Elf Warriors in the new light-elf and Arein armour looks now have Barracks previews.
+- Barracks previews of all the new troops and looks are redrawn from a camera looking down on them, as the game's own pictures are - feet on the ground and facing forward, no longer leaning back. The Arein High Knights' previews are a little smaller.
+
+Tests for Test 58b:
+T58b-1. Barracks: does Thane's name show in the troop list? Can he learn Frontal (after deleting Holy) and lead Dwarves?
+T58b-2. Barracks: change a troop's job (e.g. a troop with a shield into High Knights) - is the old gear gone? Try it in a custom battle army and a multiplayer army.
+T58b-3. Barracks previews: do the new troops (Sergeants, Javelineers, Maulers, Spellswords, Sand-Stalkers, Elf Rangers, Elf Warriors, Dwarves, Thane, High Knights) look grounded and the right size next to the game's own troops? Do the Elf Warriors' new looks show? Do the Elf Rangers' Arein looks show?
+T58b-4. SOLO battle (solo Invasion or solo Versus) with Dwarves in the Battle Harness look and Elf Warriors in Arein armour: do the looks show? Whether they do or not, please send KUF_netlog.txt (in the game folder, next to Heroes.exe) straight after that battle.
+
+From Test 58:
+Thanks to Admiral Iddy for the test video behind most of these:
 
 Thane:
 - His name now shows in battle and in the Barracks list (it said "Infantry" / "Text Not Found"), and the army picker shows his own portrait.
