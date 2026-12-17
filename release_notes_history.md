@@ -1,10 +1,16 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 58b** (Test 58b players can only play online with other Test 58b players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 58c** (Test 58c players can only play online with other Test 58c players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 58b (just run the new installer over Test 58 or earlier - nothing to uninstall first). The Crusaders installer and launcher 1.0.9 are unchanged from Test 58:
+New in v1.5.1 Test 58c (just run the new installer over Test 58b or earlier - nothing to uninstall first). Only the game's log changes - nothing in gameplay. The Crusaders installer and launcher 1.0.9 are unchanged:
+- KUF_netlog.txt now lists your own army's troops in every battle, with the look each one is given, to track down why the new looks (Battle Harness / Slayer Dwarves, Elf Warriors' new armour) don't show in solo games. Before, the list stopped after 60 lines for the whole game session and was filled by the Invasion enemy waves.
+
+Tests for Test 58c:
+T58c-1. SOLO battle (solo Invasion, solo Versus or Troop Battle) with Dwarves in the Slayer or Battle Harness look and Elf Warriors in their new armour: do the looks show? Either way, please send KUF_netlog.txt (in the game folder, next to Heroes.exe) straight after that battle - it now has "solo army:" lines for each of your troops.
+
+From Test 58b:
 - Thane: his name now shows in the Barracks troop list too (it still said "Text Not Found" there in Test 58).
 - Thane can now learn Frontal so his troop can become Dwarves. Holy and Frontal are still either / or: if he already knows one, the game tells you which to delete first.
 - Changing a troop's job in the Barracks now really resets its equipment to the new troop's defaults, in custom battles and solo too (Test 58's fix only worked once an online battle had started). Gear from the old job no longer stays on - e.g. High Knights carrying a shield in the off hand.
