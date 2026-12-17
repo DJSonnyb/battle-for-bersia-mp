@@ -1,10 +1,20 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 58f** (Test 58f players can only play online with other Test 58f players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 58g** (Test 58g players can only play online with other Test 58g players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 58f (just run the new installer over Test 58d or earlier - nothing to uninstall first). The Crusaders installer and launcher 1.0.9 are unchanged:
+New in v1.5.1 Test 58g (just run the new installer over Test 58f or earlier - nothing to uninstall first). The Crusaders installer and launcher 1.0.9 are unchanged:
+- Barracks (custom / multiplayer armies): changing a troop's job, or resetting it with X, now takes ALL its equipment off - nothing equipped, plain look. In battle a troop with nothing equipped uses its job's own equipment. Equip a look item afterwards if you want a different look. A hero's own weapons stay on when the hero's troop changes job (before, they were swapped for the job's defaults).
+- New troops (Dwarves, Elf Warriors, etc.) with nothing equipped stay that way - their default items are no longer put back on.
+
+Tests for Test 58g:
+T58g-1. Barracks: give a troop a weapon / shield / look item, then change its job - is everything taken off? Same with X (reset to level 1)?
+T58g-2. Change the job of a hero's own troop (e.g. Thane Holy -> Frontal, Dwarves): does the hero keep his weapons?
+T58g-3. Troops with nothing equipped in battle (online and solo): normal weapons and looks?
+T58g-4. Everything from Test 58f below (looks in solo games).
+
+From Test 58f:
 - Second go at the new looks in solo games (Test 58d's fix didn't take): solo now takes each troop's look from the right army - 58d could pick up a troop with the same number from one of your other armies. If the looks still don't show, KUF_netlog.txt now also says which army it used and the look each troop has in the Barracks.
 
 Tests for Test 58f:
