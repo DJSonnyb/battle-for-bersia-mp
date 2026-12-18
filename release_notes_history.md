@@ -1,10 +1,27 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 58i** (Test 58i players can only play online with other Test 58i players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 59** (Test 59 players can only play online with other Test 59 players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 58i (just run the new installer over Test 58h or earlier - nothing to uninstall first). The Crusaders installer and launcher 1.0.9 are unchanged:
+New in v1.5.1 Test 59 (just run the new installer over Test 58i or earlier - nothing to uninstall first). **The Crusaders installer is updated too** - run it again and pick 1 (or 3) to get the Crusaders campaigns. Launcher 1.0.9 is unchanged:
+- **Co-op Story** (first public test): play a whole campaign with a friend. In a Co-op lobby, the map list now goes on after the co-op missions with "Story:" entries - Ellen, Rupert, Leinhart, Walter, Urukubarr, Morene, Cirith, Gerald, Lucretia, Kendal, Regnier, and Continue.
+  - The host picks a hero for a New Game of that campaign, or "Story: Continue" to carry on from one of their own saves. The host runs the campaign as in single player: world map, castles, pub, briefings, saving.
+  - Player 2 follows the host's world map (watch only), picks their troops in the briefing, and joins every co-op mission of the campaign with their own story army. That army starts as a copy of their multiplayer army, then levels up on its own and is kept on their PC (Documents\KUF2 Heroes\CoopStoryArmy.sav).
+  - Player 2's pub offers troops from their own side when their hero is from the other side of the war.
+  - A campaign mission that isn't a co-op mission is played by the host alone.
+  - Not yet: the campaign endings - finishing a campaign's last mission counts as a normal win for now.
+- **Crusaders campaigns in Co-op Story** (Gerald, Lucretia, Kendal, Regnier): the Crusaders installer now also adds each campaign's world map, castles, place names, briefings, pub text, world-map and briefing voices, and the four ending missions (plus Regnier's world-map mission X3008). All of it is taken from your own Crusaders install, like the missions. **Both players need the new Crusaders installer** for these.
+- **Solo Invasion: your allied armies fight.** In an Invasion played alone, the copies of your army in the other player slots used to stand still all battle. They now attack the waves the way the waves' own troops fight (thanks to Admiral Iddy for testing it). Online games are unchanged.
+- Everything else is as in Test 58i.
+
+Tests for Test 59:
+T59-1. Normal games (Versus, Co-op, Invasion and the other modes) online and solo: anything different from Test 58i?
+T59-2. Co-op Story with a Heroes hero (e.g. Story: Ellen): New Game, the host's world map on player 2's screen, briefing, the first few missions together. Then save, leave, and try Story: Continue.
+T59-3. Co-op Story with each Crusaders campaign (both players run the new Crusaders installer first): Story: Gerald / Lucretia / Kendal / Regnier - does the world map load with its place names, castles, pub and voices? Do the briefings and the first missions work?
+T59-4. Solo Invasion with different troop types in your army: do your allied copies attack the waves? Any that still stand still?
+
+From Test 58i:
 - Thane: Frontal now really shows in his Learn list. Test 58h added it, but the game only shows a troop the non-magic skills its current job uses, and none of Thane's troop jobs on the way to the Dwarves uses Frontal. Holy and Frontal are still either / or.
 
 Tests for Test 58i:
