@@ -1,10 +1,28 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 60** (Test 60 players can only play online with other Test 60 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 61** (Test 61 players can only play online with other Test 61 players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 60 (just run the new installer over Test 59 or earlier - nothing to uninstall first). The Crusaders installer and launcher 1.0.9 are unchanged:
+New in v1.5.1 Test 61 (just run the new installer over Test 60 or earlier - nothing to uninstall first). The Crusaders installer and launcher 1.0.9 are unchanged:
+- **New troop: Dwarf Battle Tank** (human side) - a sealed, armour-plated dwarven war machine on iron wheels, with twin cannons, a spiked skirt and a flag carrying the winged emblem of the Battaloon and Bomber Wing. It is a single-unit troop that takes a normal troop slot, and is available in multiplayer, custom battles and the single-player job tree.
+  - **How to get it:** it is an upgrade of the **Mortar** - Melee 12, Ranged 12 and Gunpowder 15. In the job tree it sits under the Catapult.
+  - **Its shot:** the cannons fire nearly straight ahead; the shell drops onto the target and explodes with splash damage over a wider area than the Mortar's.
+  - **Its armour:** melee, ranged and charge attacks do no damage to it, and the spikes hurt troops that fight it in melee. But it takes heavy damage from Lightning and extra damage from Explosive attacks (like the Swamp Mammoth).
+  - It has its own icon, job picture and Barracks picture, and the Map Forge has it in its troop lists.
+- **Job tree layout:** the Elf Ranger now sits next to the Archer (between the Archer and the Sapper), the Javelineers under the Ballista, and the Dwarf Battle Tank under the Catapult. New lines: Infantry - Heavy Maulers, Spearmen - Sergeants, Elf Warriors - Arein High Knights, Longbow - Elf Ranger, and Archer - Elf Ranger - Sapper. The lines only show the way up - a job change still depends on the skill levels, as before.
+- Everything else is as in Test 60.
+
+Tests for Test 61:
+T61-1. Barracks: train Mortars to Melee 12, Ranged 12 and Gunpowder 15 - can they become a Dwarf Battle Tank? Do its icon, job picture and Barracks picture look right?
+T61-2. Battle: does the shot come straight out of the barrels and drop onto the target with an explosion? Does it hit hills or walls before it reaches the target?
+T61-3. Movement: do the wheels turn at the right speed for how fast it moves? How do turning, the firing recoil and its death look?
+T61-4. Damage: send melee troops and archers at it - does it take no damage, and do the melee troops slowly lose men to the spikes? Then try Lightning magic and Explosive attacks on it - does it go down fast?
+T61-5. Single player: does the tank show in the job tree and work in story missions? Is there a soldier or captain walking beside it who shouldn't be there?
+T61-6. Job tree: are the new places and lines right, with no lines crossing?
+T61-7. ONLINE match (everyone on Test 61) with tanks on both sides: does it stay in sync with no crashes?
+
+From Test 60:
 - **Slayer look remade** (Dwarves): a new head with a tall flame mohawk, heavy brow, big nose, pierced ears, bushy brows and moustache, and a long beard of braids with gold beads; a new bare, muscled torso with tanned skin, tattoos and freckles; more detailed hands; the loincloth's back flaps now hang over the leather skirt.
 - **Thane: new face** under his helm - new eyes, nose and brow, with a short full beard, moustache and two side braids. His helm and armour are unchanged, apart from a fine grain on the gold plate so it is less clean and shiny.
 - **New Dwarves look: Worn Battle Harness** - the Battle Harness with worn, darker metal, tarnished brass and a long dark beard falling over the chest plate. It is a new armour item for Dwarves in the Barracks (thanks to Admiral Iddy for the idea - the Battle Harness looked too clean).
