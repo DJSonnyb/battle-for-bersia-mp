@@ -1,10 +1,20 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 61** (Test 61 players can only play online with other Test 61 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 61b** (Test 61b players can only play online with other Test 61b players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 61 (just run the new installer over Test 60 or earlier - nothing to uninstall first). The Crusaders installer and launcher 1.0.9 are unchanged:
+New in v1.5.1 Test 61b (just run the new installer over Test 61 or earlier - nothing to uninstall first). The Crusaders installer and launcher 1.0.9 are unchanged:
+- **Crash fix: the game could crash when leaving a battle** (back to the menus or the Barracks). It came in with Test 60's Worn Battle Harness look, not the tank: the game kept that look's model in a spot it also uses by mistake when it unloads weapon models, so after a few battles it threw the model away while it was still in use. The look has moved to a safe spot, and the game now skips that mistaken unload altogether. Thanks to everyone who sent logs and the crash file.
+- **Dwarf Battle Tank in the Barracks:** the tank's own Barracks picture now shows - the Barracks showed a mortar man with a sword and shield instead.
+- Everything else is as in Test 61.
+
+Tests for Test 61b:
+T61b-1. Play several battles in a row (solo and online, with and without Dwarves in the Worn Battle Harness or Slayer looks), going back to the menus and the Barracks in between - any crash when a battle ends?
+T61b-2. Barracks: does the Dwarf Battle Tank show the tank picture? Do the Dwarves' Battle Harness, Slayer, Thane and Worn Battle Harness looks still show in battle and in the Barracks?
+T61b-3. Everything in the Test 61 list below.
+
+From Test 61:
 - **New troop: Dwarf Battle Tank** (human side) - a sealed, armour-plated dwarven war machine on iron wheels, with twin cannons, a spiked skirt and a flag carrying the winged emblem of the Battaloon and Bomber Wing. It is a single-unit troop that takes a normal troop slot, and is available in multiplayer, custom battles and the single-player job tree.
   - **How to get it:** it is an upgrade of the **Mortar** - Melee 12, Ranged 12 and Gunpowder 15. In the job tree it sits under the Catapult.
   - **Its shot:** the cannons fire nearly straight ahead; the shell drops onto the target and explodes with splash damage over a wider area than the Mortar's.
