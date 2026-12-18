@@ -1,10 +1,29 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 59** (Test 59 players can only play online with other Test 59 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 60** (Test 60 players can only play online with other Test 60 players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 59 (just run the new installer over Test 58i or earlier - nothing to uninstall first). **The Crusaders installer is updated too** - run it again and pick 1 (or 3) to get the Crusaders campaigns. Launcher 1.0.9 is unchanged:
+New in v1.5.1 Test 60 (just run the new installer over Test 59 or earlier - nothing to uninstall first). The Crusaders installer and launcher 1.0.9 are unchanged:
+- **Slayer look remade** (Dwarves): a new head with a tall flame mohawk, heavy brow, big nose, pierced ears, bushy brows and moustache, and a long beard of braids with gold beads; a new bare, muscled torso with tanned skin, tattoos and freckles; more detailed hands; the loincloth's back flaps now hang over the leather skirt.
+- **Thane: new face** under his helm - new eyes, nose and brow, with a short full beard, moustache and two side braids. His helm and armour are unchanged, apart from a fine grain on the gold plate so it is less clean and shiny.
+- **New Dwarves look: Worn Battle Harness** - the Battle Harness with worn, darker metal, tarnished brass and a long dark beard falling over the chest plate. It is a new armour item for Dwarves in the Barracks (thanks to Admiral Iddy for the idea - the Battle Harness looked too clean).
+- **Battle Harness and Worn Battle Harness:** smoother gauntlet hands with steel plates.
+- **Dwarves with hammers and axes** (plain, Battle Harness, Worn, Slayer): both hands now grip the haft - the axes and hammers no longer go through the body, and the hands are no longer high up on the weapon head (thanks to Admiral Iddy).
+- **Sergeant Spearmen:** the short spear now sits in the fist.
+- **Sand-Stalkers:** the bow is turned while they stand, walk and run, so it no longer goes through their legs.
+- Everything else is as in Test 59.
+
+Tests for Test 60:
+T60-1. Dwarves with hammers and axes (plain, Battle Harness, Worn Battle Harness, Slayer) and Thane: are both hands on the haft? Anything going through the body when they stand, walk or fight?
+T60-2. Sergeant Spearmen and Sand-Stalkers: is the spear in the fist? Does the bow still go through the legs?
+T60-3. Slayer: how does he look in battle and in the Barracks? Any dark or black squares around the hair (mohawk, beard, brows)? With several Slayer troops on screen, does the game slow down?
+T60-4. Thane: how does his new face look? Does any of the beard show through his helm?
+T60-5. Worn Battle Harness: equip it on Dwarves in the Barracks - does it show in battle, online and solo? Any dark squares around the long beard, and does the beard move with him?
+T60-6. ONLINE match (everyone on Test 60) with these looks: does it stay in sync with no crashes?
+
+From Test 59:
+- The Crusaders installer was updated in Test 59 - if you haven't run it since then, run it again and pick 1 (or 3) to get the Crusaders campaigns.
 - **Co-op Story** (first public test): play a whole campaign with a friend. In a Co-op lobby, the map list now goes on after the co-op missions with "Story:" entries - Ellen, Rupert, Leinhart, Walter, Urukubarr, Morene, Cirith, Gerald, Lucretia, Kendal, Regnier, and Continue.
   - The host picks a hero for a New Game of that campaign, or "Story: Continue" to carry on from one of their own saves. The host runs the campaign as in single player: world map, castles, pub, briefings, saving.
   - Player 2 follows the host's world map (watch only), picks their troops in the briefing, and joins every co-op mission of the campaign with their own story army. That army starts as a copy of their multiplayer army, then levels up on its own and is kept on their PC (Documents\KUF2 Heroes\CoopStoryArmy.sav).
