@@ -1,11 +1,24 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 64c** (Test 64c players can only play online with other Test 64c players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 64d** (Test 64d players can only play online with other Test 64d players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 64c (just run the new installer over Test 64b or earlier - nothing to uninstall first). The Crusaders installer and launcher 1.0.9 are unchanged; the **Map Forge is updated** (see below):
-- **Dwarven Cannoneers fire now:** their draw motion moved each soldier off his firing spot, so they kept walking back, drawing again and never got to aim or shoot (the fast "digging" loop). They now stay on the spot, aim and fire.
+New in v1.5.1 Test 64d (just run the new installer over Test 64c or earlier - nothing to uninstall first). The Crusaders installer, launcher 1.0.9 and the Map Forge are unchanged:
+- **Tank and Dwarven Cannoneers now fire:** they set up, but the game never counted them as "planted" in their firing spot, so every reload and fire order was ignored and they kept setting up over and over (the Cannoneers taking the cannon off their backs again and again). They now plant when set up, reload, aim and fire, and are freed again when they pack up. The real Mortar troop is unchanged.
+- Thanks to ArchNeo for the netlog that showed this.
+- Everything else is as in Test 64c.
+
+Tests for Test 64d:
+T64d-1. Tank: does it face the enemy, fire both shells, reload and fire again? Do the shells hit and do damage?
+T64d-2. Cannoneers: do they draw the cannon once, aim, fire, reload and keep firing (no more repeated drawing)?
+T64d-3. At close range and in melee: do the tank and the Cannoneers still spin? Do the Cannoneers fight with their axes?
+T64d-4. Order them to move while firing: do they pack up and follow?
+T64d-5. If anything above goes wrong, please send KUF_netlog.txt from the game folder after the battle.
+T64d-6. Everything in the Test 64c list below.
+
+From Test 64c:
+- **Dwarven Cannoneers stay on their firing spot:** their draw motion moved each soldier off his firing spot, so they kept walking back and drawing again (the fast "digging" loop). They now stay on the spot. (They still didn't fire - fixed in Test 64d.)
 - **Tank and Cannoneers face the enemy:** they used the Mortar's side-on firing stance, so they turned sideways to shoot. They now face their target.
 - **Tank turning:** it turned instantly (it had the catapult's turn rate), which looked odd in melee. It now turns at a steady pace.
 - **Barracks preview:** the tank shows one tank (not twelve) and the Cannoneers show their 8 soldiers.
