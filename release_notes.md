@@ -1,10 +1,19 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 64** (Test 64 players can only play online with other Test 64 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 64b** (Test 64b players can only play online with other Test 64b players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 64 (just run the new installer over Test 63b or earlier - nothing to uninstall first). The Map Forge is updated (it lists the new troop); the Crusaders installer and launcher 1.0.9 are unchanged:
+New in v1.5.1 Test 64b (just run the new installer over Test 64 or earlier - nothing to uninstall first). The Crusaders installer, launcher 1.0.9 and the Map Forge are unchanged:
+- **Dwarven Cannoneers, drawing the cannon:** the cannon no longer passes through their back and hood as they swing it off the shoulder - it stays on their back until their hands reach it.
+- **Dwarven Cannoneers, packing up:** they now lift the cannon over the shoulder and set it back on their back (before, their hands were empty and the cannon simply appeared on their back).
+- Everything else is as in Test 64.
+
+Tests for Test 64b:
+T64b-1. Watch a Cannoneers troop deploy and pack up several times (also when ordered to move or charged mid-fire): do they hold the cannon the whole time, with no cannon passing through their bodies?
+T64b-2. Everything in the Test 64 list below.
+
+From Test 64:
 - **New troop - Dwarven Cannoneers:** dwarves armed with the dwarf officer's hand cannon. A separate job, like the Dwarves (job change needs Melee 8, Gunpowder 10 and Teamwork 6).
   - 8 soldiers (half a Mortar troop), but each shot is a double-strength explosive shell, so the troop's damage over time is about the same as a Mortar's.
   - They fire almost flat, straight at the enemy in front of them, not in a high arc. Their range is short (well below the archers').
