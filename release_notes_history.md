@@ -1,10 +1,23 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 62** (Test 62 players can only play online with other Test 62 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 63** (Test 63 players can only play online with other Test 63 players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 62 (just run the new installer over Test 61f or earlier - nothing to uninstall first). The Crusaders installer, launcher 1.0.9 and the Map Forge are unchanged:
+New in v1.5.1 Test 63 (just run the new installer over Test 62 or earlier - nothing to uninstall first). The Crusaders installer, launcher 1.0.9 and the Map Forge are unchanged:
+- **Dwarf Battle Tank fires from both barrels:** each shot now fires two shells, one from each cannon. Each shell does half the damage, so a full volley does the same damage as before, split over two blasts.
+- **Dwarf Battle Tank engine sound:** it now rumbles as it moves, with the catapult's movement sound (before, it moved silently).
+- **Dwarf Battle Tank destruction:** when it is destroyed it blows apart - an explosion with the catapult's break-up sound and flying scrap, the front-left wheel is blown off, and the hull crashes down onto the broken corner with the barrels drooping. The wreck stays on the field, burning and smoking.
+- Everything else is as in Test 62.
+
+Tests for Test 63:
+T63-1. Fire the tank at near and far targets: do you see two shells, one from each barrel? Does any shell disappear in mid-air?
+T63-2. Does the tank's damage feel about the same as in Test 62?
+T63-3. Does the tank make its engine sound while moving, and go quiet when it stops?
+T63-4. Destroy a tank: does the wheel fly off and the hull collapse, and does the wreck keep burning? Any slowdown with several burning wrecks on the field?
+T63-5. Everything in the Test 62 list below.
+
+From Test 62:
 - **Kendal's new look - "Kendal's Templar Plate":** a second armour for Kendal, based on his Kingdom Under Fire II design - full gothic plate with a tall spiked helm, sculpted pauldrons, side banners and crest streamers. Pick it on Kendal's armour page in the Barracks; take it off to go back to his classic look. It is cosmetic only, like the other looks.
   - The front tabard shows your team colour, in all 12 colours.
   - It has its own Barracks picture, portrait and item picture.
