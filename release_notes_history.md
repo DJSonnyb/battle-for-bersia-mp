@@ -1,10 +1,29 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 64d** (Test 64d players can only play online with other Test 64d players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 64f** (Test 64f players can only play online with other Test 64f players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 64d (just run the new installer over Test 64c or earlier - nothing to uninstall first). The Crusaders installer, launcher 1.0.9 and the Map Forge are unchanged:
+New in v1.5.1 Test 64f (just run the new installer over Test 64d or earlier - nothing to uninstall first). The Crusaders installer, launcher 1.0.9 and the Map Forge are unchanged:
+- **Tank shells:** the tank now fires the Bomber Wing's cannonball (smoke trail and fiery burst) instead of mortar shells, and both barrels fire on the same arc (before, each shell got its own random angle, so the two flew off differently). Blast size and damage are unchanged.
+- **Tank in melee:** heroes' blows no longer turn the tank round or shove it across the field. It still takes the damage. It still turns to face what it is attacking.
+- **Elf Rangers in the Barracks / troop screens** now show as Elf Rangers, not as Dark Elf Archers.
+- **Leader troop and Paladins:** a leader troop that has been made Paladins can now change back to Infantry, Heavy Infantry or Knights without resetting the troop (the job's skill requirements still apply).
+- **Javelineers** no longer have the archers' ability (Fire at Will) - they have no troop abilities.
+- **Netlog:** the tank / Cannoneer lines now last the whole battle (they were used up early).
+- Everything else is as in Test 64d.
+
+Tests for Test 64f:
+T64f-1. Tank: do its shells look like the Bomber Wing's, fly on one arc together and hit the target? Is the damage about right?
+T64f-2. Tank in melee: hit it with a hero - does it stay put and not spin round? Does it still fight back?
+T64f-3. Cannoneers: do they aim and fire (several volleys)? We have not seen them fire yet - please send KUF_netlog.txt from the game folder after a battle with them, whatever happens.
+T64f-4. Open an Elf Ranger troop in the Barracks: do the soldiers in the preview look like Elf Rangers?
+T64f-5. Make a leader troop Paladins, then change it back to Knights: is it allowed, and are its level and skills kept?
+T64f-6. Javelineers: no abilities listed?
+T64f-7. Kendal with his War Hammer: if the hammer goes through him or is not in his hands, note when (standing, walking, attacking, which move) and which armour - a screenshot or short clip helps.
+T64f-8. Everything in the Test 64d list below.
+
+From Test 64d:
 - **Tank and Dwarven Cannoneers now fire:** they set up, but the game never counted them as "planted" in their firing spot, so every reload and fire order was ignored and they kept setting up over and over (the Cannoneers taking the cannon off their backs again and again). They now plant when set up, reload, aim and fire, and are freed again when they pack up. The real Mortar troop is unchanged.
 - Thanks to ArchNeo for the netlog that showed this.
 - Everything else is as in Test 64c.
