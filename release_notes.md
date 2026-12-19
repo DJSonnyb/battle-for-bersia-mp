@@ -1,10 +1,27 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 61d** (Test 61d players can only play online with other Test 61d players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 61f** (Test 61f players can only play online with other Test 61f players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 61d (just run the new installer over Test 61c or earlier - nothing to uninstall first). The Crusaders installer and launcher 1.0.9 are unchanged:
+New in v1.5.1 Test 61f (just run the new installer over Test 61d or earlier - nothing to uninstall first). The Crusaders installer, launcher 1.0.9 and the Map Forge are unchanged:
+- **Dwarf Battle Tank no longer spins in place:** it turned at the catapult's very slow speed, and the aiming code kept restarting the turn, so it never faced the target and never fired. It now turns like a foot soldier (about a half-turn per second), the way the Mortar aims.
+- **Dwarf Battle Tank's new look:** worn, battle-used armour - darker grime in the seams, rust runs, mud splashed up the lower hull and skirt, scratched and chipped plates, and less of the flat shine that flared white on the panels.
+- **Thane, less stunlock** (thanks Beedle and Iddy): he gets back up faster after being knocked down (about 1.7 s to 1.2 s) or knocked into the air (2.5 s to 1.85 s), and his flinch and stagger from ordinary hits are shorter. His attack wind-ups are a little quicker (up to the first blow only - the blows themselves are unchanged).
+- **Thane's charged Y slam now jumps:** when you let go of Y he leaps up and comes down with the smash. His normal combo finisher is unchanged.
+- **Seamless co-op story: the host's troops keep their own story levels.** Before, the host's hero could be raised to the co-op level and that level was then saved into his campaign army (for example from 10 to 25, then 35). Player 2 already kept his own levels.
+- **Invasion reward troops removed again** (online Invasion): the maps' parked support troops are no longer handed to players for kills, and the "Reward earned" messages are gone. With 6 players it made Invasion too easy and filled the screen.
+- Everything else is as in Test 61d.
+
+Tests for Test 61f:
+T61f-1. Dwarf Battle Tank: give it targets near and far, in front and behind - does it turn to face them and fire, and keep firing as targets move?
+T61f-2. Does the tank's new worn look show in battle (all team colours), and does anything look wrong or too dark?
+T61f-3. Thane: does he still get stunlocked by groups of enemies? Do the quicker wind-ups and the jumping Y slam look and feel right, and does the slam still hit where he lands?
+T61f-4. Seamless co-op story: the host's hero and troops should keep their story levels from mission to mission. Please send the host's KUF_netlog.txt - lines starting "co-op story: the host's own troops keep their story levels" show it working.
+T61f-5. Online Invasion (IceStorm, Ruin): no extra troops should join your army from kills, and no "Reward earned" messages.
+T61f-6. Everything in the Test 61d, 61c, 61b and 61 lists below.
+
+From Test 61d:
 - **The cause of the Randomiser crash, fixed at the source:** the Sand-Stalkers are orcs on the human archers' unit type, and the game could swap them to a human soldier's model data when they changed weapons. An orc body with human animations crashed the game the moment it was knocked back by a big hit (Storm Riders, Wyverns, traps). Sand-Stalkers now always swap to orc equivalents. Test 61c's safety net stays in too.
 - Everything else is as in Test 61c.
 
