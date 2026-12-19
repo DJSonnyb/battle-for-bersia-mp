@@ -1,10 +1,20 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 61b** (Test 61b players can only play online with other Test 61b players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 61c** (Test 61c players can only play online with other Test 61c players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 61b (just run the new installer over Test 61 or earlier - nothing to uninstall first). The Crusaders installer and launcher 1.0.9 are unchanged:
+New in v1.5.1 Test 61c (just run the new installer over Test 61b or earlier - nothing to uninstall first). The Crusaders installer and launcher 1.0.9 are unchanged:
+- **Crash fix: Invasion Randomiser games crashing for everyone at once** (6 players on IceStorm at wave 7, 3 players on Ruin). A unit was told to play a "big hit" animation its body does not have, and the game crashed looking it up. The game now notices this and has the unit stand instead, and writes a line to the log ("animation guard") naming the body involved, so the unit behind it can be found and fixed properly.
+- **Crash fix: the tactical map** could crash when the troop it was following was gone.
+- Everything else is as in Test 61b.
+
+Tests for Test 61c:
+T61c-1. Invasion Randomiser with 3 to 6 players (IceStorm and Ruin), past wave 7, with Storm Riders, Wyverns and traps flying about - any crash? Please send everyone's KUF_netlog.txt even if it does not crash: search it for "animation guard" - those lines tell us which unit needs its animations fixed.
+T61c-2. Open the tactical map after one of your troops has been wiped out - any crash?
+T61c-3. Everything in the Test 61b and Test 61 lists below.
+
+From Test 61b:
 - **Crash fix: the game could crash when leaving a battle** (back to the menus or the Barracks). It came in with Test 60's Worn Battle Harness look, not the tank: the game kept that look's model in a spot it also uses by mistake when it unloads weapon models, so after a few battles it threw the model away while it was still in use. The look has moved to a safe spot, and the game now skips that mistaken unload altogether. Thanks to everyone who sent logs and the crash file.
 - **Dwarf Battle Tank in the Barracks:** the tank's own Barracks picture now shows - the Barracks showed a mortar man with a sword and shield instead.
 - Everything else is as in Test 61.
