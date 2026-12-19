@@ -294,7 +294,7 @@ dialog form { display: grid; gap: 10px; }
   <form method="dialog" id="formNew">
     <h3>New flat map</h3>
     <p class="note">Builds a map from nothing, the way the mod builds Plains: one height, no trees, everything walkable. Your open stage file is kept, so start from an Invasion map's .stg (200 cells) or a Versus map's (320 cells).</p>
-    <div class="row"><label for="nSize">Size</label><select id="nSize"><option value="200">200 × 200 cells (Invasion, 250 m)</option><option value="320">320 × 320 cells (Versus, 400 m)</option><option value="400">400 × 400 cells (500 m)</option><option value="520">520 × 520 cells (650 m, the largest the original game allows)</option><optgroup label="Big maps (Battle for Bersia v1.5.1 test 40 or later)"><option value="640">640 × 640 cells (800 m)</option><option value="800">800 × 800 cells (1000 m)</option><option value="1000">1000 × 1000 cells (1250 m)</option></optgroup></select></div>
+    <div class="row"><label for="nSize">Size</label><select id="nSize"><option value="200">200 × 200 cells (Invasion, 250 m)</option><option value="320">320 × 320 cells (Versus, 400 m)</option><option value="520">520 × 520 cells (650 m, the largest the original game allows)</option><optgroup label="Big maps (Battle for Bersia v1.5.1 test 40 or later)"><option value="640">640 × 640 cells (800 m)</option><option value="800">800 × 800 cells (1000 m)</option><option value="1000">1000 × 1000 cells (1250 m)</option></optgroup></select></div>
     <p class="note" id="nBigNote" hidden>Maps bigger than 520 cells need Battle for Bersia v1.5.1 test 40 or later on every player's PC (the minimap is scaled to fit). Bigger maps take longer to load and to edit here.</p>
     <div class="row"><label for="nTile">Ground</label><select id="nTile"></select></div>
     <div class="row"><label for="nHeight">Height</label><input type="number" id="nHeight" value="300" min="0" max="6375" step="25"></div>
@@ -620,6 +620,30 @@ function newMap(W, tilesetIdx, height, seed) {
   const heights = new Int16Array((W + 1) * (H + 1)).fill(height);
   return { order: [0, 1, 2, 3, 5], raw: {}, tileset: TILESETS[tilesetIdx], tilesetChanged: true, W, H, tiles, heights, props: [], attr: new Uint8Array(W * H), aw: W, ah: H,
     open: { w: 64, h: 64, data: new Uint8Array(4096).fill(255) }, fuel: { w: 64, h: 64, data: new Uint8Array(4096) } };
+}
+/* USER 2026-12-19 (Nokinsu: a 400 x 400 map crashed when a trigger removed a prop, and had an empty minimap; Keaton: "Game supports
+   200x200, 320x320 and 520x520 and with the new community patch ... anything above up to 1000x1000, but nothing in between the
+   vanilla sizes"): the sizes a map may have, and a resize that keeps everything where it is - cells are added on the north and
+   east edges (world x / y are measured from the south-west corner), as Block (0x60) so nobody walks there; heights and ground
+   tiles continue the old edge. */
+const GAME_SIZES = [200, 320, 520];
+const mapSizeOk = W => GAME_SIZES.includes(W) || (W > 520 && W <= 1000);
+const goodMapSize = W => W <= 200 ? 200 : W <= 320 ? 320 : W <= 520 ? 520 : Math.min(1000, W);
+function resizeMap(m, W2) {
+  const W = m.W, H = m.H, H2 = W2, cl = (v, n) => Math.min(v, n - 1);
+  const tiles = new Uint16Array(W2 * H2), heights = new Int16Array((W2 + 1) * (H2 + 1));
+  for (let r = 0; r < H2; r++) for (let c = 0; c < W2; c++) tiles[r * W2 + c] = m.tiles[cl(r, H) * W + cl(c, W)];
+  for (let r = 0; r <= H2; r++) for (let c = 0; c <= W2; c++) heights[r * (W2 + 1) + c] = m.heights[cl(r, H + 1) * (W + 1) + cl(c, W + 1)];
+  const aw2 = Math.round(m.aw * W2 / W), ah2 = Math.round(m.ah * H2 / H), attr = new Uint8Array(aw2 * ah2).fill(0x60);
+  for (let r = 0; r < m.ah; r++) attr.set(m.attr.subarray(r * m.aw, (r + 1) * m.aw), r * aw2);
+  let tint = null;
+  if (m.tint) tint = m.tint.map(L => { if (!L) return null; const o = new Uint8Array(3 * W2 * H2).fill(128);
+    for (let r = 0; r < H2; r++) for (let c = 0; c < W2; c++) { const i = 3 * (r * W2 + c), j = 3 * (cl(r, H) * W + cl(c, W)); o[i] = L[j]; o[i + 1] = L[j + 1]; o[i + 2] = L[j + 2]; }
+    return o; });
+  const raw = {}; for (const k of [0, 1, 2, 3, 5]) if (m.raw[k]) raw[k] = m.raw[k];   /* the chunks sized by the map are rebuilt */
+  const order = m.order.filter(id => id <= 5 && id !== 4 || (id === 4 || id === 14) && m.river);
+  if (m.river) for (const k of [4, 14]) if (m.raw[k]) raw[k] = m.raw[k];
+  return Object.assign({}, m, { W: W2, H: H2, tiles, heights, attr, aw: aw2, ah: ah2, tint, raw, order, riverEdited: !!m.river || m.riverEdited });
 }
 function rng(s) { let x = s >>> 0; return () => { x = (Math.imul(x, 1103515245) + 12345) >>> 0; return x >>> 16; }; }
 
@@ -1951,8 +1975,15 @@ function refreshInfo() {
   let hmin = 1e9, hmax = -1e9; for (const v of m.heights) { hmin = Math.min(hmin, v); hmax = Math.max(hmax, v); }
   let blocked = 0, forest = 0; for (const a of m.attr) { if (a & 0x40) blocked++; if (a & 0x80) forest++; }
   const trees = m.props.filter(p => propKind(p.id) === 'Tree').length;
-  info.innerHTML = `<dt>Source</dt><dd>${esc(S.tplName || 'new map')}</dd><dt>Size</dt><dd>${m.W} × ${m.H} cells (${m.W * 1.25} m)${Math.max(m.W, m.H) > BIG_MAP ? '<br><span class="warn">Big map: needs Battle for Bersia v1.5.1 test 40 or later on every PC</span>' : ''}</dd><dt>Heights</dt><dd>${hmin}–${hmax} cm</dd><dt>Trees</dt><dd>${trees}</dd><dt>Other props</dt><dd>${m.props.length - trees}</dd><dt>Blocked</dt><dd>${(100 * blocked / m.attr.length).toFixed(1)}%</dd><dt>Forest</dt><dd>${(100 * forest / m.attr.length).toFixed(1)}%</dd>` + (m.river ? `<dt>Water</dt><dd>${riverReady(m.river) ? 'at ' + Math.round(m.river.water) + ' cm' : 'unfinished (needs 2 points on each bank)'}</dd>` : '') + (S.stg ? `<dt>Stage file</dt><dd>${S.stg.troops.length} troops, ${S.stg.rects.length} areas</dd>` : '');
+  info.innerHTML = `<dt>Source</dt><dd>${esc(S.tplName || 'new map')}</dd><dt>Size</dt><dd>${m.W} × ${m.H} cells (${m.W * 1.25} m)${Math.max(m.W, m.H) > BIG_MAP ? '<br><span class="warn">Big map: needs Battle for Bersia v1.5.1 test 40 or later on every PC</span>' : ''}${mapSizeOk(m.W) ? '' : `<br><span class="warn">The game cannot play this size (it plays 200, 320, 520 and, with Battle for Bersia, 640 to 1000): removing a prop crashes it and the minimap stays empty.</span><br><button type="button" class="btn" id="bFixSize">Resize to ${goodMapSize(m.W)} × ${goodMapSize(m.W)}</button>`}</dd><dt>Heights</dt><dd>${hmin}–${hmax} cm</dd><dt>Trees</dt><dd>${trees}</dd><dt>Other props</dt><dd>${m.props.length - trees}</dd><dt>Blocked</dt><dd>${(100 * blocked / m.attr.length).toFixed(1)}%</dd><dt>Forest</dt><dd>${(100 * forest / m.attr.length).toFixed(1)}%</dd>` + (m.river ? `<dt>Water</dt><dd>${riverReady(m.river) ? 'at ' + Math.round(m.river.water) + ' cm' : 'unfinished (needs 2 points on each bank)'}</dd>` : '') + (S.stg ? `<dt>Stage file</dt><dd>${S.stg.troops.length} troops, ${S.stg.rects.length} areas</dd>` : '');
   const sel = $('tileset'); sel.value = String(Math.max(0, tilesetIndex(m.tileset)));
+  const fx = $('bFixSize'); if (fx) fx.onclick = () => {
+    const W2 = goodMapSize(S.m.W);
+    S.m = resizeMap(S.m, W2); S.tplBytes = null; S.tplCrc = 0; S.origTiles = null; S.mini = null;
+    S.undo = []; S.redo = []; updUndo();   /* the undo steps hold the old size */
+    computeTileColours(); fitView(); redrawAll(); refreshInfo(); buildToolOpts();
+    toast(`Resized to ${W2} × ${W2}. Everything stays where it was; the new ground on the north and east edges is Block, so nobody walks there (paint it open if you want the room). Export again to get the fixed map (this step cannot be undone).`, 9000);
+  };
 }
 let infoTimer = 0;
 const refreshInfoSoon = () => { clearTimeout(infoTimer); infoTimer = setTimeout(refreshInfo, 250); };
@@ -2683,6 +2714,7 @@ async function openFiles(files) {
       $('expName').value = BUILTIN_MAPS.some(b => b.toLowerCase() === base.toLowerCase()) ? base + '_Custom' : base; showNameHint();
       $('banner').hidden = true;
       $('subtitle').textContent = 'Editing ' + fm.name;
+      if (!mapSizeOk(m.W)) stageNote = `This map is ${m.W} × ${m.H} cells, a size the game cannot play: it crashes when a trigger removes a prop and shows no minimap. Use "Resize to ${goodMapSize(m.W)} × ${goodMapSize(m.W)}" under Map info.`;
     }
     if (fs) {
       if (!S.m) throw new Error('Open the .map file together with the .stg file.');

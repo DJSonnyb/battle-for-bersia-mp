@@ -1,10 +1,30 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 64b** (Test 64b players can only play online with other Test 64b players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 64c** (Test 64c players can only play online with other Test 64c players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 64b (just run the new installer over Test 64 or earlier - nothing to uninstall first). The Crusaders installer, launcher 1.0.9 and the Map Forge are unchanged:
+New in v1.5.1 Test 64c (just run the new installer over Test 64b or earlier - nothing to uninstall first). The Crusaders installer and launcher 1.0.9 are unchanged; the **Map Forge is updated** (see below):
+- **Dwarven Cannoneers fire now:** their draw motion moved each soldier off his firing spot, so they kept walking back, drawing again and never got to aim or shoot (the fast "digging" loop). They now stay on the spot, aim and fire.
+- **Tank and Cannoneers face the enemy:** they used the Mortar's side-on firing stance, so they turned sideways to shoot. They now face their target.
+- **Tank turning:** it turned instantly (it had the catapult's turn rate), which looked odd in melee. It now turns at a steady pace.
+- **Barracks preview:** the tank shows one tank (not twelve) and the Cannoneers show their 8 soldiers.
+- **Kendal's second look (the KUF2 look):** the armour has its shine back (it looked washed out next to his first look), and the side banners and the three streamers on his helmet now swing and flow as he moves, like a tabard, instead of being stuck in place.
+- **Tank firing - help wanted:** if the tank still doesn't fire, please send your KUF_netlog.txt after the battle (it is in the game folder). This build writes extra lines about the tank and the Cannoneers to it, which will show what goes wrong.
+- **Map Forge - map sizes:** the game only plays maps of 200 x 200, 320 x 320 and 520 x 520, and with Battle for Bersia (Test 40 and later) any size from 640 up to 1000. A 400 x 400 map has no minimap and crashes the game when a trigger removes a prop, so 400 x 400 is gone from New map. A map of an unplayable size now shows a warning when opened, with a "Resize to..." button that adds ground on the north and east edges (as Block, so nobody walks there - paint it open if you want the room) and keeps every prop, troop, area and wave where it was. Then export the map again.
+- Everything else is as in Test 64b.
+
+Tests for Test 64c:
+T64c-1. Cannoneers: do they deploy, aim and fire at the enemy in front of them, reload, and fire again? Do their shells hit? Do they pack up and move when ordered?
+T64c-2. Charge the Cannoneers with infantry: do they fight with their axes only (no cannon in their hands in melee)?
+T64c-3. Tank: does it face the enemy and fire? Does it turn at a sensible speed in melee? Does it play the catapult / ballista move sound? If it doesn't fire, send KUF_netlog.txt.
+T64c-4. Barracks: does the tank show one tank and the Cannoneers 8 soldiers?
+T64c-5. Kendal's KUF2 look: does the armour shine like his first look? Do the side banners and helmet streamers move naturally in battle (running, attacking, standing) without passing through his body?
+T64c-6. Kendal's first look: is it exactly as before?
+T64c-7. Map Forge: open a map of an odd size (e.g. 400 x 400), use "Resize to 520 x 520", export, and play it: does the minimap show, and do prop-removing triggers work without a crash?
+T64c-8. Everything in the Test 64b list below.
+
+From Test 64b:
 - **Dwarven Cannoneers, drawing the cannon:** the cannon no longer passes through their back and hood as they swing it off the shoulder - it stays on their back until their hands reach it.
 - **Dwarven Cannoneers, packing up:** they now lift the cannon over the shoulder and set it back on their back (before, their hands were empty and the cannon simply appeared on their back).
 - Everything else is as in Test 64.
