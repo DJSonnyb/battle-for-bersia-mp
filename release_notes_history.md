@@ -1,10 +1,18 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 61c** (Test 61c players can only play online with other Test 61c players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 61d** (Test 61d players can only play online with other Test 61d players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 61c (just run the new installer over Test 61b or earlier - nothing to uninstall first). The Crusaders installer and launcher 1.0.9 are unchanged:
+New in v1.5.1 Test 61d (just run the new installer over Test 61c or earlier - nothing to uninstall first). The Crusaders installer and launcher 1.0.9 are unchanged:
+- **The cause of the Randomiser crash, fixed at the source:** the Sand-Stalkers are orcs on the human archers' unit type, and the game could swap them to a human soldier's model data when they changed weapons. An orc body with human animations crashed the game the moment it was knocked back by a big hit (Storm Riders, Wyverns, traps). Sand-Stalkers now always swap to orc equivalents. Test 61c's safety net stays in too.
+- Everything else is as in Test 61c.
+
+Tests for Test 61d:
+T61d-1. Invasion Randomiser with Sand-Stalkers in your army, against Storm Riders / Wyverns / traps: do they get knocked back and fight on normally - no crash, no frozen or odd poses? Please send KUF_netlog.txt: lines starting "Sand-Stalker model switch" or "animation guard" tell us what happened.
+T61d-2. Everything in the Test 61c, 61b and 61 lists below.
+
+From Test 61c:
 - **Crash fix: Invasion Randomiser games crashing for everyone at once** (6 players on IceStorm at wave 7, 3 players on Ruin). A unit was told to play a "big hit" animation its body does not have, and the game crashed looking it up. The game now notices this and has the unit stand instead, and writes a line to the log ("animation guard") naming the body involved, so the unit behind it can be found and fixed properly.
 - **Crash fix: the tactical map** could crash when the troop it was following was gone.
 - Everything else is as in Test 61b.
