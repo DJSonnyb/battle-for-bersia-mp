@@ -1,10 +1,29 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 63b** (Test 63b players can only play online with other Test 63b players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 64** (Test 64 players can only play online with other Test 64 players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 63b (just run the new installer over Test 63 or earlier - nothing to uninstall first). The Crusaders installer, launcher 1.0.9 and the Map Forge are unchanged:
+New in v1.5.1 Test 64 (just run the new installer over Test 63b or earlier - nothing to uninstall first). The Map Forge is updated (it lists the new troop); the Crusaders installer and launcher 1.0.9 are unchanged:
+- **New troop - Dwarven Cannoneers:** dwarves armed with the dwarf officer's hand cannon. A separate job, like the Dwarves (job change needs Melee 8, Gunpowder 10 and Teamwork 6).
+  - 8 soldiers (half a Mortar troop), but each shot is a double-strength explosive shell, so the troop's damage over time is about the same as a Mortar's.
+  - They fire almost flat, straight at the enemy in front of them, not in a high arc. Their range is short (well below the archers').
+  - Gunpowder raises their shell damage; Teamwork makes them reload faster.
+  - They carry the cannon slung across their back, draw it to fire, and switch to the dwarves' one-handed axes in close combat - where they are weak.
+  - They use Iddy's dwarf voice lines, like the Dwarf troop.
+- **Cannon looks for the Cannoneers:** their second equipment page now lists the Dwarven Cannon plus six new looks - Bronze, Black and Gold, Runed, Verdigris, Long Dwarven Cannon and Dwarven Blunderbuss. The chosen look shows both in their hands and on their backs. Cosmetic only.
+- Everything else is as in Test 63b.
+
+Tests for Test 64:
+T64-1. Make a Dwarven Cannoneers troop and use it in battle (solo and online): do they draw the cannon, fire, reload and pack it away properly? Does every soldier fire?
+T64-2. Damage and range: do their shells hit where they aim, and does the damage feel about right next to a Mortar troop? Is the range too short or too long?
+T64-3. Charge them with infantry: do they switch to their axes and fight? Do they go back to the cannon afterwards?
+T64-4. Level up Teamwork: does the reload get faster?
+T64-5. Try each cannon look in the Barracks: does its picture show, and does the same look appear in their hands and on their backs in battle (and for the other players online)?
+T64-6. Voices: do the Cannoneers use the dwarf voice lines?
+T64-7. Everything in the Test 63b list below.
+
+From Test 63b:
 - **Dwarf troop voices louder:** the Dwarves' voice lines were quieter than Thane's. They now play at the same level as Thane's lines.
 - Everything else is as in Test 63.
 
