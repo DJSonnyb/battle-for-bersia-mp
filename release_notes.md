@@ -1,10 +1,24 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 61f** (Test 61f players can only play online with other Test 61f players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 62** (Test 62 players can only play online with other Test 62 players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 61f (just run the new installer over Test 61d or earlier - nothing to uninstall first). The Crusaders installer, launcher 1.0.9 and the Map Forge are unchanged:
+New in v1.5.1 Test 62 (just run the new installer over Test 61f or earlier - nothing to uninstall first). The Crusaders installer, launcher 1.0.9 and the Map Forge are unchanged:
+- **Kendal's new look - "Kendal's Templar Plate":** a second armour for Kendal, based on his Kingdom Under Fire II design - full gothic plate with a tall spiked helm, sculpted pauldrons, side banners and crest streamers. Pick it on Kendal's armour page in the Barracks; take it off to go back to his classic look. It is cosmetic only, like the other looks.
+  - The front tabard shows your team colour, in all 12 colours.
+  - It has its own Barracks picture, portrait and item picture.
+- **Two new weapons for Kendal:** "Kendal's Templar Mace" (right-hand weapon page) and "Kendal's Templar Warhammer" (left-hand page), also from his Kingdom Under Fire II design. They are cosmetic only and work with either look.
+- Everything else is as in Test 61f.
+
+Tests for Test 62:
+T62-1. Equip Kendal's Templar Plate in the Barracks and play a battle (solo and online): does Kendal appear in the new armour, and do the other players see it too? Take it off again: is he back to his classic look?
+T62-2. Try his attacks and special skills: any stretched or broken parts, or weapons not in his hands? (Known: the victory / cut-scene moves where he lifts his face plate were made for his classic helmet - with the new armour they look different. That is expected, not a bug.)
+T62-3. Play in a few different team colours (including black, white, turquoise, orange, pink and grey): does his tabard show your colour?
+T62-4. Equip the Templar Mace and Templar Warhammer: do they show in his hands in battle, with either look?
+T62-5. Everything in the Test 61f list below.
+
+From Test 61f:
 - **Dwarf Battle Tank no longer spins in place:** it turned at the catapult's very slow speed, and the aiming code kept restarting the turn, so it never faced the target and never fired. It now turns like a foot soldier (about a half-turn per second), the way the Mortar aims.
 - **Dwarf Battle Tank's new look:** worn, battle-used armour - darker grime in the seams, rust runs, mud splashed up the lower hull and skirt, scratched and chipped plates, and less of the flat shine that flared white on the panels.
 - **Thane, less stunlock** (thanks Beedle and Iddy): he gets back up faster after being knocked down (about 1.7 s to 1.2 s) or knocked into the air (2.5 s to 1.85 s), and his flinch and stagger from ordinary hits are shorter. His attack wind-ups are a little quicker (up to the first blow only - the blows themselves are unchanged).
