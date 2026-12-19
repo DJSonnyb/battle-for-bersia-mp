@@ -1,0 +1,874 @@
+**REQUIRED TESTS FOR v1.5.1 TEST 62** (Test 62 players can only play online with other Test 62 players - everyone needs to update)
+
+The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
+
+**Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
+
+New in v1.5.1 Test 62 (just run the new installer over Test 61f or earlier - nothing to uninstall first). The Crusaders installer, launcher 1.0.9 and the Map Forge are unchanged:
+- **Kendal's new look - "Kendal's Templar Plate":** a second armour for Kendal, based on his Kingdom Under Fire II design - full gothic plate with a tall spiked helm, sculpted pauldrons, side banners and crest streamers. Pick it on Kendal's armour page in the Barracks; take it off to go back to his classic look. It is cosmetic only, like the other looks.
+  - The front tabard shows your team colour, in all 12 colours.
+  - It has its own Barracks picture, portrait and item picture.
+- **Two new weapons for Kendal:** "Kendal's Templar Mace" (right-hand weapon page) and "Kendal's Templar Warhammer" (left-hand page), also from his Kingdom Under Fire II design. They are cosmetic only and work with either look.
+- Everything else is as in Test 61f.
+
+Tests for Test 62:
+T62-1. Equip Kendal's Templar Plate in the Barracks and play a battle (solo and online): does Kendal appear in the new armour, and do the other players see it too? Take it off again: is he back to his classic look?
+T62-2. Try his attacks and special skills: any stretched or broken parts, or weapons not in his hands? (Known: the victory / cut-scene moves where he lifts his face plate were made for his classic helmet - with the new armour they look different. That is expected, not a bug.)
+T62-3. Play in a few different team colours (including black, white, turquoise, orange, pink and grey): does his tabard show your colour?
+T62-4. Equip the Templar Mace and Templar Warhammer: do they show in his hands in battle, with either look?
+T62-5. Everything in the Test 61f list below.
+
+From Test 61f:
+- **Dwarf Battle Tank no longer spins in place:** it turned at the catapult's very slow speed, and the aiming code kept restarting the turn, so it never faced the target and never fired. It now turns like a foot soldier (about a half-turn per second), the way the Mortar aims.
+- **Dwarf Battle Tank's new look:** worn, battle-used armour - darker grime in the seams, rust runs, mud splashed up the lower hull and skirt, scratched and chipped plates, and less of the flat shine that flared white on the panels.
+- **Thane, less stunlock** (thanks Beedle and Iddy): he gets back up faster after being knocked down (about 1.7 s to 1.2 s) or knocked into the air (2.5 s to 1.85 s), and his flinch and stagger from ordinary hits are shorter. His attack wind-ups are a little quicker (up to the first blow only - the blows themselves are unchanged).
+- **Thane's charged Y slam now jumps:** when you let go of Y he leaps up and comes down with the smash. His normal combo finisher is unchanged.
+- **Seamless co-op story: the host's troops keep their own story levels.** Before, the host's hero could be raised to the co-op level and that level was then saved into his campaign army (for example from 10 to 25, then 35). Player 2 already kept his own levels.
+- **Invasion reward troops removed again** (online Invasion): the maps' parked support troops are no longer handed to players for kills, and the "Reward earned" messages are gone. With 6 players it made Invasion too easy and filled the screen.
+- Everything else is as in Test 61d.
+
+Tests for Test 61f:
+T61f-1. Dwarf Battle Tank: give it targets near and far, in front and behind - does it turn to face them and fire, and keep firing as targets move?
+T61f-2. Does the tank's new worn look show in battle (all team colours), and does anything look wrong or too dark?
+T61f-3. Thane: does he still get stunlocked by groups of enemies? Do the quicker wind-ups and the jumping Y slam look and feel right, and does the slam still hit where he lands?
+T61f-4. Seamless co-op story: the host's hero and troops should keep their story levels from mission to mission. Please send the host's KUF_netlog.txt - lines starting "co-op story: the host's own troops keep their story levels" show it working.
+T61f-5. Online Invasion (IceStorm, Ruin): no extra troops should join your army from kills, and no "Reward earned" messages.
+T61f-6. Everything in the Test 61d, 61c, 61b and 61 lists below.
+
+From Test 61d:
+- **The cause of the Randomiser crash, fixed at the source:** the Sand-Stalkers are orcs on the human archers' unit type, and the game could swap them to a human soldier's model data when they changed weapons. An orc body with human animations crashed the game the moment it was knocked back by a big hit (Storm Riders, Wyverns, traps). Sand-Stalkers now always swap to orc equivalents. Test 61c's safety net stays in too.
+- Everything else is as in Test 61c.
+
+Tests for Test 61d:
+T61d-1. Invasion Randomiser with Sand-Stalkers in your army, against Storm Riders / Wyverns / traps: do they get knocked back and fight on normally - no crash, no frozen or odd poses? Please send KUF_netlog.txt: lines starting "Sand-Stalker model switch" or "animation guard" tell us what happened.
+T61d-2. Everything in the Test 61c, 61b and 61 lists below.
+
+From Test 61c:
+- **Crash fix: Invasion Randomiser games crashing for everyone at once** (6 players on IceStorm at wave 7, 3 players on Ruin). A unit was told to play a "big hit" animation its body does not have, and the game crashed looking it up. The game now notices this and has the unit stand instead, and writes a line to the log ("animation guard") naming the body involved, so the unit behind it can be found and fixed properly.
+- **Crash fix: the tactical map** could crash when the troop it was following was gone.
+- Everything else is as in Test 61b.
+
+Tests for Test 61c:
+T61c-1. Invasion Randomiser with 3 to 6 players (IceStorm and Ruin), past wave 7, with Storm Riders, Wyverns and traps flying about - any crash? Please send everyone's KUF_netlog.txt even if it does not crash: search it for "animation guard" - those lines tell us which unit needs its animations fixed.
+T61c-2. Open the tactical map after one of your troops has been wiped out - any crash?
+T61c-3. Everything in the Test 61b and Test 61 lists below.
+
+From Test 61b:
+- **Crash fix: the game could crash when leaving a battle** (back to the menus or the Barracks). It came in with Test 60's Worn Battle Harness look, not the tank: the game kept that look's model in a spot it also uses by mistake when it unloads weapon models, so after a few battles it threw the model away while it was still in use. The look has moved to a safe spot, and the game now skips that mistaken unload altogether. Thanks to everyone who sent logs and the crash file.
+- **Dwarf Battle Tank in the Barracks:** the tank's own Barracks picture now shows - the Barracks showed a mortar man with a sword and shield instead.
+- Everything else is as in Test 61.
+
+Tests for Test 61b:
+T61b-1. Play several battles in a row (solo and online, with and without Dwarves in the Worn Battle Harness or Slayer looks), going back to the menus and the Barracks in between - any crash when a battle ends?
+T61b-2. Barracks: does the Dwarf Battle Tank show the tank picture? Do the Dwarves' Battle Harness, Slayer, Thane and Worn Battle Harness looks still show in battle and in the Barracks?
+T61b-3. Everything in the Test 61 list below.
+
+From Test 61:
+- **New troop: Dwarf Battle Tank** (human side) - a sealed, armour-plated dwarven war machine on iron wheels, with twin cannons, a spiked skirt and a flag carrying the winged emblem of the Battaloon and Bomber Wing. It is a single-unit troop that takes a normal troop slot, and is available in multiplayer, custom battles and the single-player job tree.
+  - **How to get it:** it is an upgrade of the **Mortar** - Melee 12, Ranged 12 and Gunpowder 15. In the job tree it sits under the Catapult.
+  - **Its shot:** the cannons fire nearly straight ahead; the shell drops onto the target and explodes with splash damage over a wider area than the Mortar's.
+  - **Its armour:** melee, ranged and charge attacks do no damage to it, and the spikes hurt troops that fight it in melee. But it takes heavy damage from Lightning and extra damage from Explosive attacks (like the Swamp Mammoth).
+  - It has its own icon, job picture and Barracks picture, and the Map Forge has it in its troop lists.
+- **Job tree layout:** the Elf Ranger now sits next to the Archer (between the Archer and the Sapper), the Javelineers under the Ballista, and the Dwarf Battle Tank under the Catapult. New lines: Infantry - Heavy Maulers, Spearmen - Sergeants, Elf Warriors - Arein High Knights, Longbow - Elf Ranger, and Archer - Elf Ranger - Sapper. The lines only show the way up - a job change still depends on the skill levels, as before.
+- Everything else is as in Test 60.
+
+Tests for Test 61:
+T61-1. Barracks: train Mortars to Melee 12, Ranged 12 and Gunpowder 15 - can they become a Dwarf Battle Tank? Do its icon, job picture and Barracks picture look right?
+T61-2. Battle: does the shot come straight out of the barrels and drop onto the target with an explosion? Does it hit hills or walls before it reaches the target?
+T61-3. Movement: do the wheels turn at the right speed for how fast it moves? How do turning, the firing recoil and its death look?
+T61-4. Damage: send melee troops and archers at it - does it take no damage, and do the melee troops slowly lose men to the spikes? Then try Lightning magic and Explosive attacks on it - does it go down fast?
+T61-5. Single player: does the tank show in the job tree and work in story missions? Is there a soldier or captain walking beside it who shouldn't be there?
+T61-6. Job tree: are the new places and lines right, with no lines crossing?
+T61-7. ONLINE match (everyone on Test 61) with tanks on both sides: does it stay in sync with no crashes?
+
+From Test 60:
+- **Slayer look remade** (Dwarves): a new head with a tall flame mohawk, heavy brow, big nose, pierced ears, bushy brows and moustache, and a long beard of braids with gold beads; a new bare, muscled torso with tanned skin, tattoos and freckles; more detailed hands; the loincloth's back flaps now hang over the leather skirt.
+- **Thane: new face** under his helm - new eyes, nose and brow, with a short full beard, moustache and two side braids. His helm and armour are unchanged, apart from a fine grain on the gold plate so it is less clean and shiny.
+- **New Dwarves look: Worn Battle Harness** - the Battle Harness with worn, darker metal, tarnished brass and a long dark beard falling over the chest plate. It is a new armour item for Dwarves in the Barracks (thanks to Admiral Iddy for the idea - the Battle Harness looked too clean).
+- **Battle Harness and Worn Battle Harness:** smoother gauntlet hands with steel plates.
+- **Dwarves with hammers and axes** (plain, Battle Harness, Worn, Slayer): both hands now grip the haft - the axes and hammers no longer go through the body, and the hands are no longer high up on the weapon head (thanks to Admiral Iddy).
+- **Sergeant Spearmen:** the short spear now sits in the fist.
+- **Sand-Stalkers:** the bow is turned while they stand, walk and run, so it no longer goes through their legs.
+- Everything else is as in Test 59.
+
+Tests for Test 60:
+T60-1. Dwarves with hammers and axes (plain, Battle Harness, Worn Battle Harness, Slayer) and Thane: are both hands on the haft? Anything going through the body when they stand, walk or fight?
+T60-2. Sergeant Spearmen and Sand-Stalkers: is the spear in the fist? Does the bow still go through the legs?
+T60-3. Slayer: how does he look in battle and in the Barracks? Any dark or black squares around the hair (mohawk, beard, brows)? With several Slayer troops on screen, does the game slow down?
+T60-4. Thane: how does his new face look? Does any of the beard show through his helm?
+T60-5. Worn Battle Harness: equip it on Dwarves in the Barracks - does it show in battle, online and solo? Any dark squares around the long beard, and does the beard move with him?
+T60-6. ONLINE match (everyone on Test 60) with these looks: does it stay in sync with no crashes?
+
+From Test 59:
+- The Crusaders installer was updated in Test 59 - if you haven't run it since then, run it again and pick 1 (or 3) to get the Crusaders campaigns.
+- **Co-op Story** (first public test): play a whole campaign with a friend. In a Co-op lobby, the map list now goes on after the co-op missions with "Story:" entries - Ellen, Rupert, Leinhart, Walter, Urukubarr, Morene, Cirith, Gerald, Lucretia, Kendal, Regnier, and Continue.
+  - The host picks a hero for a New Game of that campaign, or "Story: Continue" to carry on from one of their own saves. The host runs the campaign as in single player: world map, castles, pub, briefings, saving.
+  - Player 2 follows the host's world map (watch only), picks their troops in the briefing, and joins every co-op mission of the campaign with their own story army. That army starts as a copy of their multiplayer army, then levels up on its own and is kept on their PC (Documents\KUF2 Heroes\CoopStoryArmy.sav).
+  - Player 2's pub offers troops from their own side when their hero is from the other side of the war.
+  - A campaign mission that isn't a co-op mission is played by the host alone.
+  - Not yet: the campaign endings - finishing a campaign's last mission counts as a normal win for now.
+- **Crusaders campaigns in Co-op Story** (Gerald, Lucretia, Kendal, Regnier): the Crusaders installer now also adds each campaign's world map, castles, place names, briefings, pub text, world-map and briefing voices, and the four ending missions (plus Regnier's world-map mission X3008). All of it is taken from your own Crusaders install, like the missions. **Both players need the new Crusaders installer** for these.
+- **Solo Invasion: your allied armies fight.** In an Invasion played alone, the copies of your army in the other player slots used to stand still all battle. They now attack the waves the way the waves' own troops fight (thanks to Admiral Iddy for testing it). Online games are unchanged.
+- Everything else is as in Test 58i.
+
+Tests for Test 59:
+T59-1. Normal games (Versus, Co-op, Invasion and the other modes) online and solo: anything different from Test 58i?
+T59-2. Co-op Story with a Heroes hero (e.g. Story: Ellen): New Game, the host's world map on player 2's screen, briefing, the first few missions together. Then save, leave, and try Story: Continue.
+T59-3. Co-op Story with each Crusaders campaign (both players run the new Crusaders installer first): Story: Gerald / Lucretia / Kendal / Regnier - does the world map load with its place names, castles, pub and voices? Do the briefings and the first missions work?
+T59-4. Solo Invasion with different troop types in your army: do your allied copies attack the waves? Any that still stand still?
+
+From Test 58i:
+- Thane: Frontal now really shows in his Learn list. Test 58h added it, but the game only shows a troop the non-magic skills its current job uses, and none of Thane's troop jobs on the way to the Dwarves uses Frontal. Holy and Frontal are still either / or.
+
+Tests for Test 58i:
+T58i-1. Thane: is Frontal in his Learn list? Learn it, then change his troop to Dwarves.
+
+From Test 58h:
+- Arein High Knights: the armour you pick in the Barracks (Soldier / Captain / High Elf) now shows - they always came out in the blue Soldier armour, online and solo.
+- Look items now count on either armour page - the troop's or its officer's (troop page first). Battle Harness / Slayer Dwarves and the Elf Warriors' looks put on the officer page did nothing before.
+- Thane: Frontal (and Holy) added to his Learn list (Frontal still hidden by the game - fixed in Test 58i).
+
+Tests for Test 58h:
+T58h-1. High Knights in each Arein armour, Dwarves in Battle Harness / Slayer, Elf Warriors in their new armour - online and solo: right look?
+
+From Test 58g:
+- Barracks (custom / multiplayer armies): changing a troop's job, or resetting it with X, now takes ALL its equipment off - nothing equipped, plain look. In battle a troop with nothing equipped uses its job's own equipment. Equip a look item afterwards if you want a different look. A hero's own weapons stay on when the hero's troop changes job (before, they were swapped for the job's defaults).
+- New troops (Dwarves, Elf Warriors, etc.) with nothing equipped stay that way - their default items are no longer put back on.
+
+Tests for Test 58g:
+T58g-1. Barracks: give a troop a weapon / shield / look item, then change its job - is everything taken off? Same with X (reset to level 1)?
+T58g-2. Change the job of a hero's own troop (e.g. Thane Holy -> Frontal, Dwarves): does the hero keep his weapons?
+T58g-3. Troops with nothing equipped in battle (online and solo): normal weapons and looks?
+T58g-4. Everything from Test 58f below (looks in solo games).
+
+From Test 58f:
+- Second go at the new looks in solo games (Test 58d's fix didn't take): solo now takes each troop's look from the right army - 58d could pick up a troop with the same number from one of your other armies. If the looks still don't show, KUF_netlog.txt now also says which army it used and the look each troop has in the Barracks.
+
+Tests for Test 58f:
+T58f-1. SOLO Invasion or solo Versus with Dwarves in the Slayer or Battle Harness look and Elf Warriors in their new armour: do the looks show? If not, please send KUF_netlog.txt (in the game folder, next to Heroes.exe).
+T58f-2. The same army online: still as before?
+
+From Test 58d:
+- First fix for the new looks in solo games (solo took your army from a copy saved before the chosen look was applied) - it didn't take, see Test 58f. Thanks to ArchNeo for the logs.
+
+From Test 58c:
+- KUF_netlog.txt lists your own army's troops in every battle with the look each one is given (logging only).
+
+From Test 58b:
+- Thane: his name now shows in the Barracks troop list too (it still said "Text Not Found" there in Test 58).
+- Thane can now learn Frontal so his troop can become Dwarves. Holy and Frontal are still either / or: if he already knows one, the game tells you which to delete first.
+- Changing a troop's job in the Barracks now really resets its equipment to the new troop's defaults, in custom battles and solo too (Test 58's fix only worked once an online battle had started). Gear from the old job no longer stays on - e.g. High Knights carrying a shield in the off hand.
+- Elf Warriors in the new light-elf and Arein armour looks now have Barracks previews.
+- Barracks previews of all the new troops and looks are redrawn from a camera looking down on them, as the game's own pictures are - feet on the ground and facing forward, no longer leaning back. The Arein High Knights' previews are a little smaller.
+
+Tests for Test 58b:
+T58b-1. Barracks: does Thane's name show in the troop list? Can he learn Frontal (after deleting Holy) and lead Dwarves?
+T58b-2. Barracks: change a troop's job (e.g. a troop with a shield into High Knights) - is the old gear gone? Try it in a custom battle army and a multiplayer army.
+T58b-3. Barracks previews: do the new troops (Sergeants, Javelineers, Maulers, Spellswords, Sand-Stalkers, Elf Rangers, Elf Warriors, Dwarves, Thane, High Knights) look grounded and the right size next to the game's own troops? Do the Elf Warriors' new looks show? Do the Elf Rangers' Arein looks show?
+T58b-4. SOLO battle (solo Invasion or solo Versus) with Dwarves in the Battle Harness look and Elf Warriors in Arein armour: do the looks show? Whether they do or not, please send KUF_netlog.txt (in the game folder, next to Heroes.exe) straight after that battle.
+
+From Test 58:
+Thanks to Admiral Iddy for the test video behind most of these:
+
+Thane:
+- His name now shows in battle and in the Barracks list (it said "Infantry" / "Text Not Found"), and the army picker shows his own portrait.
+- His own voice: new recorded lines for selecting him, orders, formations and victory, like the other heroes (he used the dwarf troop's lines before).
+- Skills: Holy and Frontal are now either / or. Learn Holy to lead Paladins, or Frontal to lead Dwarves - his own troop can be Dwarves again (they need Frontal).
+- His war hammers look grittier, closer to Rupert's.
+- Less hammer clipping: Thane and the Dwarves holding hammers or axes (including the Battle Harness and Slayer looks) now hold their weapon further forward, so the haft no longer runs through their body.
+
+Arein High Knights:
+- Their own voice lines (they borrowed the human Knights' before).
+- Two of their special combo moves had the greatsword passing through their own head and body - the sword hand is now turned so the blade clears them. A third special move had them mime a bow shot with an arrow in hand; it is now one of Gerald's sword combos.
+
+Dwarves:
+- New ability War Cry: the troop roars a battle cry (the dwarf victory cheer), heals 15% of its HP and deals 10% more damage for 15 seconds. Using it again while the cry lasts heals but does not lengthen it. Gives Thane's Dwarves healing and a damage boost in place of magic.
+
+Elf Rangers:
+- 16 soldiers (8 x 2) instead of 25 - they were far too strong.
+- Magic is now Fire, Lightning, Ice and Earth only (no Holy or Curse). A troop that knows Holy must delete the Holy skill before it can change into Elf Rangers - the game tells you so.
+
+Other fixes:
+- Changing a troop's job in the multiplayer Barracks now resets its equipment to the new troop's defaults, so no gear from the old job is carried over.
+- Elf Warriors' Arein armour looks now show in solo battles.
+- Barracks previews of all the new troops and looks are redrawn at the game's own camera angle, centred and upright (they looked like they were lying back).
+- Sand-Stalkers' heads no longer tilt sideways.
+
+Crusaders installer (BattleForBersiaMP_Crusaders_Installer.bat) and launcher 1.0.9:
+- The installer now has two separate parts: the Crusaders co-op missions (with the Crusaders music), and the Crusaders voices. Install either or both, and remove either on its own - so you can keep the missions and still have the original Heroes voices.
+- The voices part now covers Kendal, Regnier and Lucretia as well as Gerald: their troop orders (select, move, attack, formations) use their Crusaders voices.
+- Launcher 1.0.9: More menu > "Use Crusaders voices for Gerald, Kendal, Regnier, Lucretia" and "Remove Crusaders voices (back to the Heroes voices)", next to the missions options. Running the installer by hand asks 1 (missions), 2 (voices) or 3 (both).
+- Already installed the Crusaders missions before? Nothing changes - Gerald keeps his Crusaders voice until you remove the voices.
+
+Tests for Test 58:
+T58-1. Thane: does his name show in battle and in the Barracks, and his portrait in the army picker? Do his new voice lines play when you select and order him? Learn Holy, then Frontal (only one at a time) - can his troop become Dwarves with Frontal?
+T58-2. Thane and hammer / axe Dwarves (plain, Battle Harness, Slayer): any hammer or haft still going through the body when they stand, walk or fight?
+T58-3. Arein High Knights: do their new voice lines play (select, orders, under attack, victory)? Watch them fight for a while - any sword through the head or body, or an arrow in hand?
+T58-4. Dwarves: use War Cry - do they cheer, heal and hit harder for 15 seconds?
+T58-5. Elf Rangers: 16 soldiers? Only Fire, Lightning, Ice and Earth to learn? Try changing a Longbow troop that knows Holy into Elf Rangers - are you told to delete Holy first?
+T58-6. Multiplayer Barracks: change a troop's job - is its equipment reset to the new troop's defaults? Do the previews look upright and centred?
+T58-7. Solo battle with Elf Warriors in Arein armour - does the armour show?
+T58-8. Crusaders installer / launcher 1.0.9: install the missions only, then the voices only, then remove the voices - do Gerald, Kendal, Regnier and Lucretia switch between their Crusaders and Heroes voices, and do the missions stay?
+T58-9. ONLINE match (everyone on Test 58) with Thane, High Knights, Dwarves and Elf Rangers: does it stay in sync with no crashes?
+
+From Test 57b:
+- Fixed a crash in the single-player campaign when one of the new troops (Javelineers, Sergeant Spearmen, Spellswords, Elf Warriors, Arein High Knights and the others) had a battle report to show - e.g. "Javelineers: ...". The new troops now use their base troop's battle reports (thanks to Admiral Iddy for the crash report).
+
+Tests for Test 57b:
+T57b-1. Single-player campaign with new troops in your army: play a full battle - no crash when they fight, take losses or rout, and their reports show.
+
+From Test 57:
+- Weapon looks now show in solo games on multiplayer maps (solo Invasion, solo Versus / Missions). In those games your own army lost the gear chosen in the Barracks when the battle started, so troops fought with their default weapons - for example Dwarves given Rupert's hammers fought with normal dwarf gear and without Rupert's moves (thanks to Admiral Iddy for spotting it). Your army now keeps its chosen weapons, shields and looks, as it already did online. Equipment stays cosmetic only.
+
+Tests for Test 57:
+T57-1. Solo Invasion (or solo Versus) with Barracks weapon choices: Dwarves with Rupert's hammers or the long axes, Thane's War Hammers, the High Knights' swords, the Sergeants' shields. Do they show in battle, and do the hammer Dwarves use Rupert's moves?
+T57-2. The same troops online: still as before?
+
+From Test 56:
+
+New troop - Arein High Knights:
+- Elite male elf knights in new Arein armour, fighting with Gerald's own moves: his sword combos, dashes and finishers.
+- Human job tree, directly under the Elf Warrior. Needs Melee 18 + Earth 8.
+- Based on the Knight, but 16 soldiers (4 x 4), 600 HP each (+30 per level). Faster than Knights, harder hitting, and tougher against melee and arrows. Like all elves they are weak to lightning and resist earth.
+- Abilities: Elemental Boost and the blue Tree of Healing.
+- Weapons: the new Arein Greatsword (default), or Gerald's Sword and his other three blades - all chosen in the Barracks.
+- Three looks in the armour slot: Arein Soldier Armor, Arein Captain Armor and Arein High Elf Armor. Each has a team-coloured cape.
+
+New hero - Thane (human side, after Rupert in the hero list):
+- A dwarf lord in gold armour with an open helm. He uses Rupert's full moveset and stats, with Admiral Iddy's dwarf voice lines.
+- Y is now a charged jump smash: hold Y to charge (up to about 3 seconds). The longer the charge, the wider the shockwave and the more damage it does.
+- Weapons: Thane's War Hammer (silver and gold) or Thane's Black War Hammer, plus Rupert's other hammers and the dwarves' two-handed axes.
+- His own troop can be Dwarves, so he can lead an all-dwarf army. A new army led by Thane gets a full army like Rupert's.
+
+New looks (armour slot in the Barracks):
+- Dwarves: Battle Harness (great helm, steel chest plate, pauldrons and a lamellar skirt), Slayer (bare-chested with a mohawk and a team-coloured loincloth), and the game's Horned Helm and Winged Helm dwarves.
+- Elf Archers and Elf Warriors: Arein Soldier Armor, Arein Captain Armor and Arein High Elf Armor, each with a team-coloured cape (the High Elf look has a robe at the back instead).
+- New Barracks pictures and item pictures for all of these, and painted portraits for the dwarf looks and Thane.
+
+Fixes:
+- Weapons of the new troops (Sergeant Spearmen's spears and shields, the Dwarves' hammers and axes) shared their model numbers with the game's corpse and far-away models. Dead or distant units could show our weapons, or our weapons could show as corpses. They now have their own numbers; armies saved earlier are converted automatically.
+
+Map Forge: Arein High Knights added to the Foot troops.
+
+Tests for Test 56:
+T56-1. Arein High Knights: can an Elf Warrior or Knight change into them? Check the job tree spot, both sword choices and the three armour looks in the Barracks. In battle: do they use Gerald's moves with the sword in hand, does the cape follow them, and do Elemental Boost and the blue Tree of Healing work?
+T56-2. Thane: pick him in a match. Hold Y for a short and a full charge - does the jump smash get bigger? Can his own troop be Dwarves? Do both War Hammers and the axes show in the Barracks and in battle? Do his voice lines play?
+T56-3. The new looks: equip Battle Harness, Slayer, Horned Helm and Winged Helm on Dwarves, and the three Arein armours on Elf Archers and Elf Warriors. Do they show in battle, with your team colour? Any clipping when they move or fight?
+T56-4. Battles with lots of deaths (any troops): do corpses and far-away units look normal now?
+T56-5. ONLINE match (everyone on Test 56) with the new troops, looks and Thane: does it stay in sync with no crashes?
+
+From Test 55g (thanks to Admiral Iddy for the test video):
+- Elf Rangers now shoot. They held their bows and never fired, because the troop was set up as a human archer troop while its soldiers are elves. They now use the Dark Elf Archers' troop type. Longbows can still change into Elf Rangers.
+- Elf Rangers have their own voices: the Dark Elf Archer's acknowledgements, with your side's reporter for battle reports.
+- Elf Rangers no longer overlap: they kept the Longbow's spacing, but elves are bigger. They now stand as far apart as Dark Elf Archers. Still 16 soldiers.
+- Heavy Maulers are now 16 soldiers in 4 rows of 4 (was 15, which left a gap at the back).
+- Javelineers: the javelin now points forward and slightly up from the draw to the release, instead of tipping down into an overhand dagger grip.
+- Barracks previews of the new troops are drawn at the right size. They were drawn up to three times too big and spilled over the slots beside them, which made them look as if they were lying down.
+- Spellswords: the skill requirement now reads "Any Element" (it showed "e a").
+- Orc troops can now learn Ranged, so Sand-Stalkers can be chosen.
+- New description pictures for the Heavy Maulers, Sergeant Spearmen, Spellswords, Javelineers and Elf Rangers.
+- Campaign: a troop whose soldier look fails to load now shows its default look instead of invisible soldiers.
+- Extra logging for two open problems: a campaign that stops on the loading screen with the new troops, and Dwarves with Rupert's weapons. KUF_netlog.txt (next to Heroes.exe) now records which loading step failed, the game's own error messages, and each troop's gear as a battle loads.
+
+Tests for Test 55g:
+T55g-1. Elf Rangers: do they shoot (normal attacks and Fire at Will)? Do they use the elf voices? Do they still overlap?
+T55g-2. Sand-Stalkers: can an orc leader learn Ranged and pick them? Do they shoot, switch to their axes in melee and back, and use orc voices?
+T55g-3. Javelineers: does the throw look right now?
+T55g-4. Heavy Maulers: 16 soldiers in even rows of 4?
+T55g-5. Barracks / troop screens for the new troops: are the soldiers the right size and standing up? Does the Spellswords' requirement read "Any Element"?
+T55g-6. Campaign with the new troops: does the battle load? If it stops on the loading screen, please send KUF_netlog.txt straight afterwards.
+T55g-7. ONLINE match with Dwarves carrying Rupert's hammers / Mauler axes: do they show and use those weapons? (They are not expected to in solo matches.) Please send KUF_netlog.txt afterwards.
+
+From Test 55e (just run the new installer over Test 55d or earlier - nothing to uninstall first):
+- Crash fix: Test 55d could crash as soon as the game started (Iddy's crash). The game has room for 72 troop types and the Dwarves with Rupert's weapons were the 73rd, so they spilled over into other game data. The game now makes room for extra troop types. A second, similar overflow in battle loading (a list with room for only 69 unit characters) was also fixed - it could cause random crashes when loading a battle with the new troops.
+
+Tests for Test 55e:
+T55e-1. Start the game (especially if 55d crashed for you on launch). Does it reach the menu?
+T55e-2. Play a battle with the new troops (Dwarves with Rupert's hammers / Mauler axes, Sergeant Spearmen, Spellswords, Heavy Maulers). Does it load and play without crashing?
+The Test 55d, 55b and 55 tests below still apply.
+
+From Test 55d:
+- Installer fix: the Test 55 and 55b installers stopped with "Data\FX\HealingTreeB.fxb is not the Steam version ... no original backup was found" and changed nothing, so nobody could update. That file is new in Test 55 (the blue Tree of Healing); the installer now adds new files properly.
+- Barracks and troop screens now show the soldiers of the new troops. Until now only the troop's leader was shown for the Javelineers, Sand-Stalkers, Heavy Maulers, Spellswords and Sergeant Spearmen, because the game had no soldier formation for them. Each now shows its own soldiers in the armour look you picked, holding their own weapons (javelins, hammers, short spears and big shields, bows, twin swords). Elf Rangers show their light-elf looks with bows. Dwarves carrying Rupert's weapons show the dwarves' formation.
+- Also contains the Test 55b Ogre crash fix below (55b itself could not be installed).
+
+Tests for Test 55d:
+T55d-1. Run the installer over your current version. Does it finish without the HealingTreeB.fxb message?
+T55d-2. Open the troop screen / Barracks for Javelineers, Sand-Stalkers, Heavy Maulers, Spellswords, Sergeant Spearmen and Elf Rangers. Are the soldiers shown (not just the leader), in the right look and size, with the right weapons? Do the troop portraits still look right?
+T55d-3. Check other troops' screens (Infantry, Archers, Dark Elf Archers, Dwarves, Ogres). Do they look as before?
+The Test 55b and 55 tests below still apply.
+
+From Test 55b:
+- Crash fix: the game crashed whenever a troop of Ogre soldiers was built - for example Invasion waves or maps with Ogre troops (Swipes' two crashes today). This was in Tests 51 to 55. Ogre troops load normally again, each soldier still in one of the three Ogre colours.
+
+Tests for Test 55b:
+T55b-1. Play Invasion on Nokinsu's map (and any map with Ogre troops, yours or the enemy's). Does it load and play without crashing? Do the Ogres still come in their different colours?
+The Test 55 tests below still apply.
+
+From Test 55:
+- New human troop: the Sergeant Spearmen - shield and short-spear infantry of Hironeiden (thanks Admiral Iddy for the idea):
+  - they hit lighter than swordsmen (melee 8, Infantry 10) but last much longer: 85% damage taken in melee, 60% from arrows and only 40% from the front (Infantry 100 / 80 / 100); 400 health per soldier, speed 115;
+  - bonus against big targets: x1.5 melee damage against cavalry and cavalry archers, flyers, scorpions, the Battaloon, mammoths, the big Encablossa, elementals and Ogres - and their set spears stop charging cavalry from shrugging them off (normally foot soldiers barely hurt running or charging cavalry);
+  - no formation - they fight like normal infantry;
+  - three attacks: an overhand thrust from above the shoulder, an underhand thrust from the hip (hits twice and pushes back) and a slash;
+  - 25 soldiers (5x5); requirements Melee 8 and Frontal 5; top left of the human promotion tree;
+  - short spears about as tall as the soldier, and big shields: two great round shields, a kite shield, five hero shields (lion, steel, jewelled, crested heater, heater) and Walter's four paladin shields, all scaled up. Infantry and Heavy Infantry armour looks.
+- New dark elf troop: the Spellswords - dark elves with Lucretia's moves (the ones she uses when the computer controls her) and her two swords:
+  - very fast (speed 160) with quick dual-sword combos, but lighter blows than Dark Fighters;
+  - better resistance to fire, ice, lightning, holy and curse (75% damage taken, Dark Fighters 90%) and earth (200%, Dark Fighters 250%);
+  - new ability Elemental Assault: a stronger Elemental Boost (+75% instead of +50%) using the troop's best element; they also keep Tree of Healing, and computer-controlled Spellswords use Elemental Assault where Dark Elf troops would use Elemental Boost;
+  - 20 soldiers (5x4); requirements Melee 12 plus 5 in any element (fire, lightning, ice, earth or curse); on the dark elf promotion tree under the Dark Elf Guard;
+  - they can wear all the Dark Fighter and Dark Knight armour looks.
+- Elf Rangers: their abilities are now Elemental Boost, Tree of Healing and Fire at Will (a mirror of the Dark Elf Archers), and their Tree of Healing glows blue instead of red. The Dark Elves' tree is still red.
+- Heavy Maulers (thanks Admiral Iddy): besides Rupert's hammers, their Barracks weapon list now offers axes too - the Knight's two-handed axe and two long-handled dwarven axes (single and double blade), scaled up to hammer size. They work like a halberd unit.
+- Dwarves: their Barracks weapon list now also offers Rupert's five hammers and the three Mauler axes (sized for a dwarf). A Dwarf troop carrying one of these uses Rupert's moves - combo, heavy smash, flurry, leap - holding the weapon in the left hand like Rupert. With their own dwarf axes they fight as before. Stats are unchanged.
+- Map Forge: the Spellswords and the Sergeant Spearmen can be picked in the Invasion wave editor (Foot group).
+
+Tests for Test 55:
+T55-1. Find the Sergeant Spearmen (top left of the human tree) and the Spellswords (dark elf tree, under the Dark Elf Guard) and promote a troop to each. Do the names, icons, pictures, descriptions and requirements look right? Does the Spellsword requirement accept any element at 5?
+T55-2. Take Sergeant Spearmen into battle. Do the three attacks look right? Does the spear ever go through the shield? Any soldiers frozen, invisible, stuck in a pose or holding nothing?
+T55-3. Fight Sergeant Spearmen against cavalry (charging and standing), scorpions, Ogres and infantry. Do they beat cavalry and big targets but lose to swordsmen in a straight fight?
+T55-4. In the Barracks, buy the different shields and spears for Sergeant Spearmen. Do they show their pictures and names, and does the troop carry the one you bought?
+T55-5. Take Spellswords into battle. Do Lucretia's moves look right on them (no janky jumps or dashes)? Use Elemental Assault and Tree of Healing. Do computer-controlled Spellswords use Elemental Assault?
+T55-6. Elf Rangers: use Elemental Boost and Tree of Healing. Is their tree blue? Is the Dark Elf Archers' tree still red?
+T55-7. Heavy Maulers: buy each of the three axes. Do they show their pictures and names, and does the troop carry the axe you bought?
+T55-8. Dwarves: buy one of Rupert's hammers or a Mauler axe for a Dwarf troop. In battle do they use Rupert's moves with the weapon in the left hand? Do their combos finish and the leap work? Then swap back to a dwarf axe - do they fight as normal dwarves again?
+T55-9. Play your other troops and heroes as normal (Infantry, Knights, Dark Fighters, Dwarves without the new weapons, Lucretia, Rupert). Anything different?
+The Test 54 tests below still apply.
+
+From Test 54:
+- The javelin troop is back: the Javelineers. The game has always had a "Javelineer" soldier that the developers cut before finishing it - an action file and a few javelin animations (raising the javelin over the shoulder, the ready stance, a stab), but no throw, no javelin and no troop. It is now a working human troop:
+  - skirmishers: range 3500 (Sand-Stalkers 5000, Archers 7000), hard-hitting throws (30; Archers 20, Longbows 26), faster than Archers (140), but lightly armoured (110% damage from melee, arrows and charges); Archer health;
+  - 20 soldiers (5x4); requirements Melee 3 and Ranged 8; on the human promotion tree under the Catapult; Fire at Will;
+  - they throw javelins about as tall as themselves, which fly at the enemy like arrows do; when enemies reach them they draw a sword, like Archers, and go back to their javelins afterwards;
+  - in the Barracks their weapon list offers spears - both spear looks become javelin looks - and they wear the Archer's armour looks.
+- Fix for the Heavy Maulers (Test 53): the hammer look bought in the Barracks was not shown - every Mauler carried the first hammer look. They now carry the look you bought.
+- Map Forge: the Javelineers can be picked in the Invasion wave editor (Bows group).
+
+Tests for Test 54:
+T54-1. Find the Javelineers on the human promotion tree (under the Catapult) and promote a troop to it. Do the name, icon, description and requirements (Melee 3, Ranged 8) look right?
+T54-2. Take Javelineers into battle and let them throw. Does the throw look right? Does the javelin leave the hand at the right moment and fly point-first at the enemy? Do they have a new javelin in hand afterwards?
+T54-3. Let enemies reach them. Do they draw a sword and fight, and go back to javelins afterwards? Any soldiers frozen, invisible, stuck in a pose or holding nothing?
+T54-4. In the Barracks, buy both spear looks for Javelineers. Do they carry the matching javelin in battle? Try the armour looks too.
+T54-5. Fight Javelineers against archers, infantry and cavalry. Do they hit hard up close but go down quickly when caught?
+T54-6. Heavy Maulers: buy different hammer looks in the Barracks. Does the troop carry the look you bought in battle?
+T54-7. Play Archers, Longbows, Elf Rangers and Sand-Stalkers as normal. Do they still shoot arrows (not javelins) and behave as before?
+The Test 53 tests below still apply.
+
+From Test 53:
+- New human troop: the Heavy Maulers - hammer unit from Hironeiden, trained by Rupert (thanks Admiral Iddy for the idea). Knights in full plate who fight with Rupert's own moves and a war hammer:
+  - they use the moves Rupert uses when the computer controls him (as an ally in Ellen's campaign): his three-blow combo ending in the big smash, his quick flurry, his stance, blocks and taunt. The lunges move them forward like they move Rupert, and the big smash can throw enemy soldiers into the air;
+  - their hammer is a little smaller than Rupert's, and their blows reach as far as the hammer does;
+  - very strong in melee: attack 25 per soldier (Knights 13, Ogres 30), 800 health per soldier (15 soldiers, the same total health as an Ogre troop), 70% damage taken in melee (like the Ogres);
+  - 90% damage from arrows (Knights take 72%), the usual human weakness to lightning, a bit slower than Knights;
+  - 15 soldiers (3 lines of 5); requirement Melee 18; on the human promotion tree in the top row, left of the Infantry (above the Spearmen); no spells;
+  - weapons: in the Barracks their weapon list offers Rupert's hammers in all five of his hammer looks (no swords), and they wear the full plate armour looks;
+  - new ability War Cry (a blue Enrage): costs 400 SP, heals the troop 15% and gives +10% damage for 15 seconds. Using it again while the cry is still going heals but does not make it last longer.
+- Fix for the Sand-Stalkers (Test 52): the game's archer code always built archer soldiers as human archers, so the Sand-Stalkers' soldiers were most likely humans instead of orcs. They are orc archers now.
+- Behind the scenes, to make room for more new troops in future: the game's icon sheet is twice as big, and new troops get their own soldier slots instead of borrowing unused ones. The unused javelin soldier slot is back as it was, for a later restore.
+- Map Forge: the Heavy Maulers can be picked in the Invasion wave editor (Foot group).
+
+Tests for Test 53:
+T53-1. Find the Heavy Maulers on the human promotion tree and promote a troop to it. Do the name, hammer icon, description and requirement (Melee 18) look right?
+T53-2. Take Heavy Maulers into battle. Does every soldier hold a hammer (never a sword)? Do they look right standing, walking, running, attacking, blocking, getting hit and dying? Any soldiers frozen, invisible or stuck in a pose?
+T53-3. Let them fight. Do the hammer blows connect with the enemy (not hitting the air)? How do the lunges look - do the soldiers drift far out of formation?
+T53-4. In the Barracks, open the Heavy Maulers' weapon list. Are only hammers offered, and do they show their pictures and names? Buy different hammer looks - does the troop carry that look in battle? Try the full plate armour looks too.
+T53-5. Use War Cry in and out of melee. Does the blue icon show (and a grey one when you can't use it)? Does the troop heal and play the war cry? Try using it again straight away - does it still cost SP and heal?
+T53-6. Fight Heavy Maulers against Knights, Ogres and archers. Do they feel strong in melee but still worth shooting at?
+T53-7. Take Sand-Stalkers into battle again. Are they orcs now (orc bodies and heads, orc looks from the Barracks)?
+T53-8. Play your other human troops (Infantry, Knights, Archers, Cavalry...) and heroes as normal. Anything different about how they move or fight?
+The Test 52 tests below still apply.
+
+From Test 52:
+- New orc troop: the Sand-Stalkers - orc archers of Hexter. Orcs on their own skeleton, using the Longbowman's bow animations, with the Dark Elf bow. A dual troop: tough enough to hold a melee, able to shoot, but weaker archers than the human and Dark Elf ones:
+  - same damage taken as the Orc Heavy Infantry, except tougher in melee (80% damage taken) and weak to arrows (115%, Orc Heavy takes 72%) - they should lose a shoot-out with other archers;
+  - 25 soldiers (5x5) with Orc Heavy health; arrow attack 17 (Archers 20, Dark Elf Archers 19), range 5000 (Archers 7000, Dark Elf Archers 6000);
+  - when enemies close in they swap the bow for an orc axe, like the Orc Sappers do, and pick the bow back up afterwards;
+  - requirements Melee 9 and Ranged 10; on the orc promotion tree under the Orc H.Rider; abilities Enrage, Fire Arrow and Fire at Will;
+  - they wear the orc looks in the Barracks and take team colours like the other orcs.
+- Map Forge: the Sand-Stalkers can be picked in the Invasion wave editor (Bows group).
+
+Tests for Test 52:
+T52-1. Find the Sand-Stalkers on the orc promotion tree (under the Orc H.Rider) and promote a troop to it. Do the name, icon, description and requirements (Melee 9, Ranged 10) look right?
+T52-2. Take Sand-Stalkers into battle. Do they look right standing, walking, running, drawing and shooting? Do the arrows leave from the bow (not from the ground or above their heads)?
+T52-3. Let enemies reach them in melee. Do they swap to the axe and fight, and go back to the bow afterwards? Any soldiers frozen, invisible or stuck in a pose?
+T52-4. Get them hit, knocked down and killed. Do those moves and the orc sounds look and sound right?
+T52-5. In the Barracks, try the orc looks on Sand-Stalkers. Does the preview picture show, and do they wear the look in battle? With team colours on, do they take their colour?
+T52-6. Fight them against human or Dark Elf archers, then against infantry. Do they lose the archer duel but hold up well in melee? Try Enrage, Fire Arrow and Fire at Will.
+T52-7. Play your other orc troops (Infantry, Axemen, Heavy, Sappers, Riders) as normal. Anything different about how they move or fight?
+The Test 51 tests below still apply.
+
+From Test 51:
+- New human troop: the Elf Ranger - elven archers of Arein. Based on the Longbow (same 16 soldiers, health, attack and range) but:
+  - tougher against arrows (70% damage taken), earth magic (75%), lightning (normal, Longbows take 120%) and ice (normal, Longbows take 250%);
+  - weak up close: 130% damage from melee and 150% from frontal attacks, so a cavalry charge hurts them a lot;
+  - requirements Melee 5 and Ranged 20; on the human promotion tree under the Ballista; they get Fire at Will like the other archers.
+  They use the Dark Elf archer animations with the Arein elf body, and carry the elven longbow.
+- Elf looks in the Barracks: Golden Braid Elf, Leaf Clasp Elf and Antler Crown Elf, for the Elf Ranger and for the Elf Warrior.
+- Team colours on the elves: with team colours on, the green cloth of the Elf Ranger and the Elf Warrior now takes the team colour - all 12 lobby colours. Without team colours it stays green. The Arein elves in the campaign keep their own green.
+- Map Forge: the Elf Ranger can be picked in the Invasion wave editor (Bows group).
+
+Tests for Test 51:
+T51-1. Find the Elf Ranger on the human promotion tree (under the Ballista) and promote a troop to it. Do the name, icon, description and requirements (Melee 5, Ranged 20) look right?
+T51-2. Take Elf Rangers into battle. Do they look right while shooting, running, switching to swords, being knocked down and dying? Are any soldiers invisible, or shown as Dark Elves?
+T51-3. In the Barracks, try the three elf looks on Elf Rangers and on Elf Warriors. Does the preview picture show, and does the troop wear the look in battle?
+T51-4. In a lobby with team colours, play Elf Rangers and Elf Warriors in different colours (including black, white, turquoise, orange, pink and grey). Does the cloth take each colour?
+T51-5. Charge Elf Rangers with cavalry, and shoot at them with archers. Do they go down fast to the charge and hold up well against the arrows?
+The Test 50d tests below still apply.
+
+From Test 50d:
+- Ellen keeps her sword. Some of her moves (her 100 SP and 250 SP moves, and a special attack she uses when the computer controls her) put the sword away and take out her bow. If one of those moves was cut short - by a hit, a knock-down or another move - she was left with no weapon in her hands, or with her bow out, until she next finished one of those moves. Now her sword comes straight back. This only changes what you see, nothing in the fighting itself.
+
+Tests for Test 50d:
+T50d-1. Play as Ellen and use her 100 SP and 250 SP moves in a crowd, so they get interrupted. Does she always have her sword afterwards? Also watch an AI-controlled Ellen (for example as an ally or enemy in the campaign).
+The Test 50c tests below still apply.
+
+From Test 50c - more of Keaton's Community Patch 1.0.3 fixes, now installed with the mod (thanks Keaton):
+- Missing unit sounds: Ellen's, Morene's, Rupert's and Leinhart's attacks and the summoned elementals (Flame Wraith, Earth Golem, Ice Maiden, Thunder Rhino) had no sound, because their sound banks never loaded. They do now, and so do a few shared sounds such as the troops' victory cheer.
+- Elvish runes: the few lines spoken in Elvish (for example in Gerald's first missions) show rune letters again instead of a jumble of digits and punctuation.
+- Hironeiden Knights replies: 11 of their replies all played the same voice clip - each now plays its own (all voice languages).
+- Lip sync: two story lines now close the speaker's mouth when the line ends (all text languages).
+- If you had Keaton's 1.0.3 patch files in your game folder, the mod's own small pictures (the new troop type icons, the Fire at Will icon and the new lobby colour icons) could be missing - they now show with her files too. The lobby colour icons were moved to make room for the runes.
+- Your own copies of every replaced file are kept as *_original files, as before.
+
+Tests for Test 50c:
+T50c-1. Play a mission with Ellen, Morene, Rupert or Leinhart, and summon an elemental. Do their attacks make sound now?
+T50c-2. Play a mission with an Elvish line (Gerald's first missions). Do you see runes?
+T50c-3. Command a Hironeiden Knights troop several times. Do you hear different replies?
+T50c-4. In the multiplayer lobby, pick each team colour (including black, white, turquoise, orange, pink and grey). Does every colour show its icon? Do the new troop type icons and the Fire at Will icon still show?
+The Test 50b tests below still apply.
+
+From Test 50b:
+- The new officer looks now have their own pictures in the Barracks item preview (before, the picture box was empty).
+- Orc and Dark Elf units no longer list every new look twice (once under each armour type they can wear) - each look is listed once.
+
+Tests for Test 50b:
+T50b-1. Open the Barracks armour list of an Orc Infantry, an Orc Axemen, a Dark Elf Archer, a Human Infantry and a Cavalry troop. Is every new look listed only once, and does each show its picture?
+
+From Test 50:
+- Officer looks for your troops (thanks Swipes and Admiral Iddy for the idea). The officer and elite outfits the campaign gives its enemy officers can now be bought in the Barracks as armour for ordinary troops. Each look is its own item with its own name, it is cosmetic only (no stat changes), and it is offered to every unit that uses that body:
+  - Orc units (Infantry, Axemen, Riders, Sappers): Iron Cap Orc, Masked Orc, Spike Helmet Orc, Horned Visor Orc, Skull Helm Orc, Great Horn Orc.
+  - Human units (Infantry, Archers, Longbows, Spearmen, Knights, Cavalry, Sappers, Mortars and the rest): Full Plate, Black Spike Helm, Templar Helm, Raven Visor, Barred Helm, Sallet Helm, Great Helm Knight, Horned Knight, Skull Knight, Dark Horned Knight.
+  - Dark Elf units (Archers, Fighters, Knights, Cavalry, Cavalry Archers): Gilded Crown Elf, Black Crown Elf, Crested Helm Elf, Beaked Helm Elf, Plumed Helm Elf.
+  - Paladins: Dragon Helm Paladin (black armour).
+- The old limit of three armour looks per unit is gone: the item list used to freeze if it offered more, and the cause has been found and avoided.
+- IMPORTANT: once you own one of these new items, do not go back to an older build (Test 49 or earlier) - an older build crashes when it shows the item.
+- Nothing else has changed since Test 49 - everything from Test 49 and Test 48 is in this build too (below). Map Forge, the Crusaders installer and the launcher are unchanged.
+
+Tests for Test 50:
+T50-1. In the Barracks, open the armour list of an Orc, a Human and a Dark Elf unit and a Paladin. Are the new looks listed with their names? Does the list scroll without freezing? Buy a few and equip them - does the name stay after leaving the menu, and after saving and loading?
+T50-2. Take troops wearing new looks into battle, in single player and in a network game. Does every soldier show the look, up close, from far away and when they die? Screenshots welcome.
+T50-3. Does a cavalry troop (human or dark elf) show the rider's new look correctly?
+The Test 49 and Test 48 tests below still apply.
+
+From Test 49:
+- Updated custom maps now reach everyone. The lobby already checked that every player has the same version of the host's custom map, but each player's game remembered a map's check from when it first looked at it. So a player with an older copy downloaded the new one and was still seen as having the old one: the game kept downloading it every 20 seconds and Start said "A player lacks this map" until he restarted the game. And if the host saved a new version of his map with the game open, the lobby still showed the old version. Now the check is redone whenever a map's files change, and the host's lobby picks up a newly saved version by itself, so the other players download it straight away.
+- Your own copy is kept: when the game replaces your copy of a map with the host's version, your old files are kept next to it as .old files (for example Camp_Ambush.stg.old) and the chat says "Downloaded custom map ... (old copy kept)". This matters for map makers: the host's version always wins, so if you join a lobby whose host has an older copy of your map, you get his version - rename the .old files back to get yours. The .old files don't appear in the map list.
+- Nothing else has changed since Test 48 - everything from Test 48 is in this build too (below). Map Forge, the Crusaders installer and the launcher are unchanged.
+
+Tests for Test 49:
+T49-1. Host a custom map that another player has an older copy of (change something small in Map Forge and save it on the host's PC only). Does the other player download it once, and can you then start? Does his Data\Mission\Live folder have the .old files?
+T49-2. With the lobby open, change the map in Map Forge on the host's PC and save it. Within half a minute, does the other player download the new version (once), and can you start?
+The Test 48 tests below still apply.
+
+From Test 48:
+- Big custom maps: orders now go to the right troop (thanks Nokinsu and Swipes). On maps with more than 255 troops, like Nokinsu's Camp Ambush, an order for a troop numbered above 255 went to a different troop. That caused the crash both players had around wave 13-14, "attack" sending everyone at the enemy ballistas, the 4th unit (the cavalry) not moving, and Curatio being cast across the map. Orders now carry the full troop number. The game's own maps never had that many troops, so they were not affected.
+- Because orders changed, everyone in a game must be on Test 48 - Test 47 and Test 48 can't play together.
+- Roguelike: troops keep what they gain from levelling up (thanks Swipes). Before, every wave put their attack and defence back to what they were at wave 1, so only the Attack +10% picks made them stronger. On very big maps every enemy troop now gets the wave scaling too (before, only the first 256 did).
+- Invasion reward troops are now announced. When you earn one in default Invasion (Storm Riders, Bomber Wings, Wyverns and the like, earned by wiping out enemy troops), you see "Reward earned: Storm Rider troop joins your army!" and the other players see "Player 2 earned a reward: Storm Rider troop" (players are numbered in lobby order, the host is Player 1). The message waits until any map message has finished.
+- Map Forge, the Crusaders installer and the launcher are unchanged.
+
+Tests for Test 48 (please send every player's KUF_netlog.txt afterwards):
+T48-1. Play Camp Ambush (or another big custom map) with 3 players. Does it get past wave 13-14 without crashing? Do attack orders go to the troop you picked? Does the 4th unit move when ordered? Does Curatio only reach troops in range? If units still get stuck or take odd paths, say where on the map and which unit.
+T48-2. Roguelike: does your hero's and your troops' damage go up as they level, not only with Attack +10%?
+T48-3. Default Invasion: when a reward troop joins, do you see the message, and do the other players see "Player N earned a reward"? Can you command the new troop?
+
+From Test 47:
+- Gerald's cut-scene lines: 28 more lines with the new voice - his lines in the in-mission cut-scenes (Ellen's and Rupert's campaigns), his two castle orders ("Scouts found signs of Dark Legion troops..." and "We're going to attack Arein..."), and the opening narration of Rupert's campaign, which was read by Gerald's original voice actor. That makes 113 new lines in all. Two more story voice files are now updated (Data\Voice\ENG 0050 and 0090).
+- Subtitles that match the new recordings: "Paladins, support them with Curatio!" (it said "spellcast") and the start of Rupert's campaign now reads "...declare a Crusade to reclaim the Holy Ground." The installer changes just those words in your own English text files (Data\Text\ENG - the originals are kept as *_original.txt).
+- Map Forge fits a 1920x1080 screen (thanks Nokinsu): no more sideways scrollbars, also with Windows display scaling at 125% or 150%. On shorter screens the tools sit in two columns so every tool is in reach. Get the new Map Forge from this page (Bersia_Map_Forge.html).
+- The installer is about 29.5 MB because it carries the extra recordings. Nothing else has changed since Test 46 - everything from Test 46 is in this build too (below).
+
+From Test 46:
+- Map colours (thanks Nokinsu): Map Forge has a new Colour tool (in the Ground tools). It paints a colour over the ground, the props or the vegetation - a sun-baked patch, frosty ground, scorched earth, autumn trees - without changing the ground tiles. Tick Ground, Props and/or Vegetation, pick a colour, and paint with a soft or hard brush. Grey means no change; Erase puts back the game's own colours.
+- In the game the ground colour is smooth across the brush; each prop, tree or clump of grass takes the colour under its centre. Vegetation = trees, grass, reeds and bushes; everything else (rocks, ruins, walls, burnt bushes) counts as a prop.
+- Players need Test 46 or later to see the colours. The original game still plays these maps, just without the colours. The colours travel with a custom map when the game sends it to players who don't have it.
+- Get the new Map Forge from this page (Bersia_Map_Forge.html).
+- Everything from Test 45 is in this build too (below).
+
+From Test 45:
+- Gerald's new voice in the Heroes campaigns: all 85 of his story lines have new recordings. The installer builds them into your own English story voice files (Data\Voice\ENG - the originals are kept as *_original.xwb). English voices only; if a voice file isn't the Steam English one it is left alone and the installer says so.
+- Gerald's troop orders (selecting, moving and attacking with him) now use his Crusaders voice only, instead of a mix of his Heroes and Crusaders voices. These are taken from YOUR Crusaders install, so they come with the Crusaders installer: in the launcher, open the menu and choose "Reinstall Crusaders missions" (or run the Crusaders installer again). The original Heroes file is kept as W_PLR_Gerald_original.xwb.
+- To go back to the original voices: Steam > right-click KUF Heroes > Properties > Installed Files > Verify integrity of game files (the installers' uninstall also puts the originals back).
+- The installer is bigger this time (about 23 MB) because it carries the new recordings.
+- Nothing else has changed since Test 44 - all its fixes are in this build.
+
+From Test 44:
+- Co-op team colours (thanks Beedle): both players now get the colour they picked in the lobby. Before, player 1 always had the default colour and player 2 was always yellow.
+- Computer armies keep the colours of the campaign mission, so if you pick the same colour as an enemy army in that mission, you'll look alike - pick another colour in the lobby.
+- Everything from Test 43 is in this build too (below).
+
+Launcher 1.0.7 (10 December):
+- When the launcher can't check for updates it now says why (no internet, blocked by a firewall or antivirus, GitHub's hourly limit with the minutes left, and so on) instead of always "Could not reach GitHub".
+- If GitHub's update service doesn't answer, the launcher still finds the newest release another way.
+- Faster check: much less data is downloaded each time.
+- Players who don't receive test builds were told "No release found yet" - fixed.
+- The launcher offers this update itself. If yours can't check for updates at all, download BattleForBersiaLauncher-1.0.7.exe from this page.
+
+From Test 43:
+- Big custom maps download properly. When a player doesn't have the host's custom map, the game sends it to him - but any file over 4 MB used to arrive cut off, and a 1000x1000 Map Forge map is about 5 MB. Files up to 6 MB now arrive whole. Anything bigger is not sent at all, rather than sent broken.
+- Very large custom maps are now listed under the right mode (Versus, Invasion or Missions) in Create Game.
+
+From Test 42:
+- Lucretia co-op 7 (thanks Beedle): the host's Orc Sappers are back, so the camps can be burnt again (it was a soft lock). The mission files made by the Crusaders installer still carried an old troop change that had turned them into Orc Heavy Riders. You don't need to run the Crusaders installer again.
+- Lucretia co-op 10 and Regnier co-op 12: the host's Orc Axemen are Orc Axemen again (that old change had made them Orc Heavy - Orc Axemen are never upgraded).
+- Co-op Support choice: picking a support kind in Create Game no longer turns the host's own Mortars, Ballistas, Catapults or Scorpions into that support troop - they are ground troops and stay as they are. Only Storm Riders, Bomber Wings, Swamp Mammoths, Dirigibles and Wyverns are swapped (never the Battaloon or Bone Dragon).
+- Everything else in the co-op missions is as before.
+
+T1. Lucretia co-op 7: does the host have the Orc Sapper troop at the start, and can it burn the camps? Send the netlogs from BOTH PCs.
+T2. Lucretia co-op 2 with Urukubarr (the Ogre hero), grabbing soldiers. Send the netlogs from BOTH PCs, even if it doesn't desync.
+T3. A normal Versus or Invasion game: does it play and stay in sync as before? Do scorpions and computer troops behave sensibly?
+T4. Save, load and delete a campaign save. Does it all work?
+T5. Does the game use less CPU, with the same frame rate?
+T6. Map makers: a big map (up to 1000x1000), or one with more than 70 troops, from Map Forge - host it for players who DON'T have it yet. Does it download, load and play online?
+T7. Co-op: both players pick a colour in the lobby (not the default ones). Do both armies show the colours you picked, and do the computer armies keep their usual colours?
+T8. Gerald's voice: play the Heroes campaign missions where Gerald talks. Does every one of his lines play, with the new voice, at the right moment? Tell us any line that is silent, cut short or wrong.
+T9. Gerald's troop orders: after reinstalling the Crusaders missions, play as Gerald (any mode) and select, move and attack. Do you hear his Crusaders voice every time? Send the netlog if anything is silent.
+T10. Map colours: paint a map with the Colour tool (ground, props and trees), export it and play it. Do the colours show where you painted them, on the ground, props and trees? Does anything look wrong (black, flickering, missing ground or trees)? Send a screenshot and the netlog (it has a "map colours" line).
+T11. Gerald's cut-scenes: play the start of Rupert's campaign (the narration) and the Ellen and Rupert missions with cut-scenes where Gerald talks, and visit the castle when he gives his orders. Is every line his new voice, at the right moment, and does the subtitle match what he says? Tell us any line that is silent, cut short or still the old voice.
+T12. Map Forge on a 1920x1080 screen (any Windows scaling): can you reach every tool and setting without a sideways scrollbar?
+If a game desyncs, send the netlogs from EVERY PC.
+
+From Test 40 (nobody has played it yet, so these all still need testing):
+- Self-healing online battles. Every 30 turns the PCs now compare every troop's soldiers. If a troop has drifted apart on one PC, the host's PC sends its values and every PC puts that troop back in step, before it can become a desync. The desync message waits while a repair is under way. Single player is unchanged.
+- Lucretia co-op 2 (thanks Beedle for the logs): the desync came from the Ogre hero (Urukubarr). He has a hidden "keep moving" setting that was on for one PC and off for the other. It did nothing until he grabbed a soldier; then he and the soldier moved on one PC only. The self-healing now checks that setting too and puts it back in step while it is still harmless. The netlog also records every change to it, so if it still desyncs, the logs will show exactly what caused it.
+- Keaton's Community Patch 1.0.3 fixes (thanks Keaton), on top of her earlier fixes that were already in:
+  - Scorpions cast Shock Wave while walking, instead of walking up to their target or not using it.
+  - Elemental Boost applies its multiplier correctly.
+  - Computer troops load all their AI settings correctly and avoid enemies properly.
+  - Lip sync works in cut-scenes.
+  - Saves are written to a temporary file first, so a failed save can't spoil the old one.
+  - One more guard against an Ellen crash.
+  - Ellen's 100 SP special: her arrows now home in on enemies in her sight, spread over up to 5 of them. With no enemy in sight she shoots her normal arrows.
+  - For map makers: custom maps can have up to 255 troops (was 70) and be up to 1000x1000 (was 520x520), with the minimap scaled to fit. Maps within the old limits play exactly as before.
+  - Left out: the Crusaders level system (it would change Battle for Bersia's balance) and 11 briefing slots.
+- Lower CPU use: the game kept one processor core at 100% from the title screen on, just waiting for the next frame. It now rests until just before each frame. The frame rate should be the same.
+- The netlog now says which renderer each PC uses (Direct3D 9, Direct3D 9 on 12, or DXVK).
+
+Bersia Map Forge (updated):
+- New map sizes 200, 320, 400 and 520, and under "Big maps" 640, 800 and 1000. Big maps need Test 40 or later on every PC.
+- The troop list warns when more than 70 troops start on the field (needs Test 40 or later, up to 255) and when there are more than 255.
+
+From Test 39 - a sweep for desync causes in online battles (single player is unchanged):
+- Found a big one: the game only works out a unit's animated skeleton (where its hands, weapons and so on are) when it is drawn on your screen, and units of the same model share one copy of it. Some battle moves read those positions anyway, so two PCs looking at different parts of the battlefield got different answers. In online battles every PC now works out the unit's own pose from the battle itself, whatever it is showing. This covers the Ogre hero's grab and throw (the cause of the Lucretia 2 desync), Bone Dragon shots, leaders, Lucretia, Morene, Leinhart and siege crews.
+- The maths behind skeletons, turning, grabbing and launch points now gives exactly the same result on every processor (Intel and AMD could differ in the last digit). Drawing still uses the normal fast maths, so frame rates should not change.
+- The netlog now records each PC's processor and whether the game runs on Windows or Wine/Proton.
+- Please test: the Ogre hero in Lucretia co-op missions 2 and 3, and any normal online game - tell us if anything looks odd (a held unit in the wrong place, odd animations) or runs slower. If a game desyncs, send the netlogs from EVERY PC - they now record which part of the game moved or turned each unit just before it.
+
+From Test 38 (thanks Beedle for the Lucretia co-op reports):
+- Lucretia co-op mission 1: fixed the desync at the dragon tomb. The tomb cut-scene waited for the hero to reach the tomb AND for the camera to be looking at it - and each PC checks its own camera, so it could start on one PC and not the other. In online battles it now starts when the hero reaches the tomb, on every PC. Single player is unchanged. No other mission uses that camera check.
+- Lucretia co-op missions 2 and 3 still desync for now. Both logs show the same thing: the Ogre hero ends up a tiny bit apart on the two PCs right as he starts certain moves (the scorpions are not the cause). Please try:
+  1. Lucretia 3 co-op with player 2 on a **different hero** (not the Ogre).
+  2. The **Ogre** hero in one of the normal Heroes co-op missions.
+- If a game desyncs, please send the netlogs from EVERY PC. The netlog now also records which part of the game moved each unit just before the desync, so the next Ogre log should show exactly what goes wrong.
+
+From Test 37:
+- **Missions** - a new mode in Create Game, after Co-op, for custom missions made in Bersia Map Forge. Every player is on one side against the computer; the map's own triggers decide the win ("Mission complete") or the loss ("Mission failed"), and if everyone is wiped out it is a loss. The number of players is the number of human slots the map has. Re-Spawn stays in the lobby options. No Invasion wave rules or variants.
+- Each mode now lists only its own maps: Versus the Versus maps (built-in and custom), Invasion the Invasion maps (Ruin, Ice Storm, Plains and custom maps with waves), Missions the custom missions.
+- Fixed: opening the lobby with any custom map switched the mode back to Versus and the players to 2 (custom Invasion lobbies showed "Versus").
+- Custom map names are shorter and no longer run over the other words: "Custom: 67_Camp_Ambush_Custom" now shows as "Camp Ambush Custom".
+- Versus maps can have objectives the sides fight over: a map's trigger can make one player's side win (e.g. the first side to reach an area).
+- The lobby's players now take a map's human slots in order, wherever they are in the map (e.g. players in slots 1-2 and 6-8, the computer in 3-5).
+- **Invasion reward troops (default Invasion only, not the variants).** Ruin and Ice Storm have always had bonus support troops waiting for each player (Longbows, Dark Elf Archers, Cavalry Archers, Storm Riders, Bomber Wings, on Ruin also Dirigibles and Black Wyverns), earned by wiping out enemy troops - but the PC game never counted the kills, so they never came. Now every enemy troop you wipe out earns reward points, and between waves (during the countdown) a reward troop joins you each time you pass 200, 300, 400 ... points - up to 9 per player (players 4-6 have none in these maps). The host's PC decides every kill and tells every PC on the same turn, so all PCs agree. Your army's levelling is unchanged. Please tell us if a reward troop joins you, and send the netlogs from EVERY PC if a game desyncs (the netlog shows each reward kill).
+
+Bersia Map Forge (updated):
+- Triggers page: a "Custom mission" box (a map with computer enemies that gets triggers ticks it by itself; untick it to keep a Versus map). New action "A player's side wins (Versus)" and a "Capture the objective (Versus)" template. "Check these" warns when "Mission complete" is used on a Versus map (it would make every side win) and when a mission has nothing that wins it.
+- Sides and spawn areas: "Human players" (1-6) on any map without waves, also maps with computer sides; every side says clearly what it is ("human, lobby seat 2", "computer enemy", and on Ruin / Ice Storm "holds reward troops").
+
+From Test 36 - story maps:
+- Custom maps can now have their own story lines. Map makers write them in Bersia Map Forge (below), and they are saved inside the map, so everyone who downloads the map gets them. They show in the game's normal message box with a character portrait, for long enough to read. They have no voice.
+- Dialogue stays in step on every PC in all online battles, not only in co-op. The host's PC decides when each line is over, so a story map's next events happen at the same moment for everyone.
+- Please test: a story line showing and staying long enough to read, and dialogue with 2 or 3 players without desyncs. If it desyncs, send the netlogs from EVERY PC.
+
+Bersia Map Forge (updated, thanks Nokinsu for the wish list):
+- New **Triggers** page (button next to Waves) for dialogue, reinforcements, ambushes and your own win or lose rules, on any map. A trigger waits until all its conditions are true, then runs its actions in order. There are 51 conditions and 121 actions. Ones that would play differently on each PC online (camera scenes, "selected troop", cut-scene skipping) are not offered. Start from a template: opening words, reinforcements arrive, ambush, win when the boss falls, win when every enemy is beaten, hold out for 10 minutes, reach the goal, lose if a protected troop falls, story step counter. Type story lines right under "Character says a line". Story lines need Test 36 or later on every PC.
+- Spawn areas: every corner of every area can be dragged to resize it, without selecting the area first, and corners now win over a troop standing close by.
+- New **Grass** tool: paints grass, reeds and small bushes, like the tree tool. They don't hide troops, but fire spreads through them. Tick "Remove grass instead" to paint it away.
+- "+ troop" in Waves now opens a search panel with categories, instead of one long list.
+- Props can float or stand on other props: "Above ground" when placing a prop, "Stack on the prop already there" (needs Game look), and an "Above ground" box (or Page Up / Page Down) for selected props. Heights are kept when you reshape the ground.
+
+From Test 35:
+- Invasion: the battle now ends once every player has been beaten. Before, a beaten hero could still count as "fighting", so everyone was left watching until someone quit.
+- Roguelike Hero: reinforcements now level up with every wave. They arrived at the right level but then stayed there (e.g. a Dark Elf Archer still level 1 at wave 8).
+- Randomiser: a fresh roll every wave. Ruin and IceStorm bring the same troop back over several waves (e.g. waves 2-7), so whatever it became stayed for all of them - like a Swamp Mammoth turning up every wave. Each wave now gets its own copy of that troop with its own random kind. The battle has more troops to load, so tell us if loading or the frame rate gets worse.
+- Invasion: fixed a desync. When a computer troop used an ability (Elemental Boost, elementals and so on), the hit could land on a different turn on each PC. Ability hits in Invasion now come from the host's PC, as they already do in co-op. Versus is unchanged.
+- Achievement pop-up: the words now show. The heading, name and description are now drawn as part of the pop-up's own picture.
+- A hero's weapon (e.g. Ellen's sword) should no longer vanish part way through a battle. An animation could put an empty model in place of what the hero was holding.
+- If a game desyncs, please send the netlogs from EVERY PC. The netlog now records each Bone Dragon shot that hits and each ability hit, with the turn, so the logs show where the PCs went apart.
+
+From Test 34:
+- Fixed a crash while loading a battle with the Dwarf, Elf Warrior, Dark Elf Guard, Lich, Ogre or Encablossa troops (e.g. Ruin on Roguelike Hero). The game looked up these troops' sounds past the end of its own list and could get a nonsense value, depending on what was in memory. They now use the sounds of the troop they are based on. Thanks milkguy.
+- Custom Invasion maps (thanks Nokinsu for Camp Ambush):
+  - The battle is won once the last wave in the map's groups is beaten. A map with 20 waves of groups no longer runs on with empty waves (the waves count came from the IceStorm script the map was made from).
+  - Every wave troop now arrives. The game only brought troops numbered below 230 into a wave, and only troops below 200 counted when it checked that a wave was beaten - so on maps with many troops whole groups never came, and the next wave started while troops from the last one were still fighting. Both limits are lifted in online Invasion. Maps with lots of troops will play as their makers designed them, so expect them to be harder.
+- Achievement pop-up: the words now start to the right of the badge. If the words still don't show, please send the netlog - it now records what the pop-up needs to draw them.
+- Invasion: the netlog now lists each player's 4th unit every 900 turns, to find out why they sometimes can't move. If it happens, please send the netlogs from both PCs.
+
+Bersia Map Forge (updated):
+- Number of waves now shows and sets how many waves the battle really has (Ruin and IceStorm: 29). If your groups stop earlier, the Check these box offers "Make it N waves".
+- New troops get numbers below 200, so they come in their waves in every version of the game. Maps with troops numbered 200 or more get a warning and a "Give them ids below 200" button.
+- "Most enemy troops out at once" explained correctly: if a wave has more troops than that, the rest of that wave never arrive.
+
+From Test 32:
+- Co-op Kendal 16: the mission can now be finished. Only the Bone Dragon can hurt the giant Encablossa (the same as in Crusaders), but in Heroes the dragon's side didn't count the Encablossa as an enemy, so the dragon just sat there and the Encablossa's health never moved. The dragon now attacks it, and the cut-scene follows. You don't need to attack the Encablossa yourself - once the cut-scene has played, take the Battaloon to the marked area.
+
+From Test 31 (not released on its own):
+- Co-op: fewer lost orders in big fights. Lots of heals and spell hits at once (Curatio, Encablossa Spitters freezing whole troops) could fill a turn's orders, so the players' own commands that turn were lost (e.g. the Battaloon "just sitting there"). Heals and hits now take far less room, and some room is always kept free for the players' own commands.
+
+From Test 30:
+- The Dwarf, Elf Warrior, Dark Elf Guard, Lich, Ogre and the four Encablossa jobs now have their own picture next to their job description (they showed the job they were based on, or nothing for the Encablossa).
+- Co-op: using an officer's ability (e.g. Kendal's Duane or Thomas) put the players out of sync. The ability was started at each PC's own hero, so on player 2's PC it began at the wrong hero. A player's officers now always act around their own hero, the same on every PC.
+
+From Test 29 (thanks to Dr.dray's decompiled game code):
+- Co-op: player 2 now sees the enemy officer's red HP bar while player 1's hero is in the fight too. Player 1's side of the game used up each hit before player 2's side could read it.
+- Online battles stay in sync in more cases:
+  - Officers and troop leaders used to react to "the player" - in an online game that was a different hero on each PC (officers charging a hero, leaders pulling a soldier in front of them). They now react to the nearest hero, the same on every PC.
+  - Enemy AI that wakes up when it is seen on the minimap now checks the same side on every PC.
+  - Cavalry charge knock-backs and hero knock-downs (e.g. Rupert's grab) no longer depend on each PC's camera.
+- Single player plays exactly as before.
+
+From Test 28 (Roguelike Hero):
+- The hero's Scout is no longer given as a Reinforcement. It was being switched on as if it were a held-back troop, which is why it appeared off the map.
+- Reinforcements now arrive at the same level as your hero (including "+3 levels" cards and your upgrades), not at level 1.
+- Your hero's SP maximum now goes up as the hero levels during the waves (it stayed where it started before).
+- This should also stop Orc Axemen standing still: they brace when enemy cavalry is close, and the Scout parked off the map near their entry point kept them braced.
+
+From Test 27:
+- Co-op: Curatio and other healing spells now heal every troop fully. A big cast (lots of troops in reach) used to overflow the turn's orders, so some heals - and sometimes other orders that turn - were lost on both PCs, leaving troops stuck at 70-80% health.
+
+From Test 26:
+- Fixed the second crash when an achievement is unlocked during a battle (e.g. "Unbreakable Wall" at wave 17 on Ruin). Test 24 fixed the pop-up's picture; this fixes its text. The same pop-up is used for every achievement.
+
+From Test 25:
+- Co-op: player 2 now sees an enemy officer's red HP bar while fighting it, also after player 1's hero joins the fight (it used to disappear for player 2).
+
+Launcher 1.0.6:
+- Fixed "Launcher 1.0.5 available - click to update" showing again and again. Update once more to 1.0.6 and it goes away.
+
+From Test 24:
+- Fixed a crash for every player when an achievement was unlocked during a battle (e.g. "Hold the Line" in Invasion). The achievement pop-up now shows without crashing.
+
+From Test 23:
+- Co-op Kendal 14: the Encablossa now keep coming back until the count runs out. Before, each one came back only once, so with two players they ran out with 200+ seconds left.
+- Co-op Kendal 17 and Regnier 14 (the final missions inside Encablossa): your army was set far too low, about level 12-16 against level 33 Encablossa, because the stalks were counted as enemy troops when working out the levels. The army is now about level 35 (hero 37) against Encablossa at 40, and the stalks keep their original level.
+- Kendal 15 (the run to the city) is unchanged: those Encablossa hit very hard in the original game too, so keep running.
+
+From Test 22:
+- Fixed two crashes when a player has no troop on the field (the game now carries on instead of closing).
+
+Bersia Map Forge (updated):
+- Fixed troops getting stuck at broken castle walls, walking left and right. Map Forge laid the troops' route map over Block next to broken walls, so troops were sent into ground they can't cross. The route map now stays off Block there, and gaps in castle walls stay open as passages. Re-export your map to get the fix.
+- Orc Sappers are no longer offered as a new troop.
+- Fixed "Start the waves from scratch" making the new troops fight for the players on maps with an allied computer player (like IceStorm). New troops now always go to the enemy. Maps already made this way show a "Make them enemies" button on the Waves page.
+- Every AI number of an Invasion map (1-14 and 51-56) can now be picked for a group, with a short description, without opening the AI file.
+- The sides list now shows a computer player on your team as "computer, your side" instead of "enemy AI".
+
+From Test 21:
+- Fixed a crash in Invasion with the Randomiser on (both players crashed at wave 5 on IceStorm). The Randomiser could turn an enemy troop into Orc Sappers, which crashed on a map that never had them. Orc Sappers are no longer picked (Sappers and PyroTechs were already left out). Sappers that a map places itself, like Ruin's, are not affected.
+- Randomiser: enemy troops a map has on the field from the start without a wave now become troops that hold a spot (archers, mortars, ballistas, catapults, scorpions, Encablossa Spitters). IceStorm and Ruin have none, so nothing changes there. The golems and wraiths that stood still are still being looked into: if it happens again, please send KUF_netlog.txt (it now lists elementals with their position).
+- Randomiser: troops that change kind now also take the new kind's race, so elementals, orcs, undead and so on walk, heal and get targeted like they should.
+- Fixed a crash when closing the game after an online battle.
+- Custom maps: when a player downloads the host's custom map, the minimap picture now comes with it (it was white before).
+- KUF_netlog.txt now also lists elementals and sapper troops that are standing around, with where they are.
+
+Bersia Map Forge (from Test 21):
+- Waves can be made from scratch without borrowing from other maps. "+ troop" → "New troop" lists every troop kind of the game, sorted into Bows, Foot, Horse, Air, Siege & support and Monsters & elementals - including Battaloons, PyroTechs, the dark elementals and the Dwarf, Elf Warrior, Dark Elf Guard, Lich and Ogre.
+- "Start the waves from scratch" clears every wave group and its troops and leaves one empty group for wave 1.
+- "Turn it into…" also lists every kind, and a troop keeps the place it arrives at when you change its kind.
+- Sappers, PyroTechs and Orc Sappers are marked as work troops that don't attack.
+
+From Test 20 (not released on its own):
+- Multiplayer and custom army files are saved more safely: the game writes a new copy first and only then swaps it in, keeping the previous one as a .bak. If an army file is broken, the .bak is loaded instead, and a file that could not be read is never saved over with empty armies.
+
+R18. Co-op Kendal 16: wait for the Bone Dragon to attack the giant Encablossa. Does its health go down and the cut-scene play? Then finish with the Battaloon and the summoning area. Does Kendal 17 load? If not, send KUF_netlog.txt from BOTH players.
+R17. Co-op big fights (Curatio with many troops, Encablossa Spitters): do all your commands still work? If any are ignored, send KUF_netlog.txt from BOTH players.
+R15. Co-op Kendal missions: use Duane's and Thomas's officer abilities (and other officers' abilities). Does it stay in sync? If not, send KUF_netlog.txt from BOTH players.
+R16. Open the job tree for the Dwarf, Elf Warrior, Dark Elf Guard, Lich, Ogre and an Encablossa troop. Does each show its own picture next to the description?
+R14. Co-op missions with officers and cavalry: does it stay in sync? As player 2, do you see the officer's red HP bar while both heroes fight it? If it goes out of sync, send KUF_netlog.txt from BOTH players.
+R13. Roguelike Hero: pick Reinforcement cards a few waves in. Do the new troops arrive at your hero's level, with no Scout? Does your SP bar get bigger as you level? Do the Orc Axemen keep coming at you? If any troops stand still, send KUF_netlog.txt.
+R12. Co-op: cast Curatio with many troops in reach (e.g. Ellen 2). Do all troops heal back to full?
+R11. Co-op as player 2: fight an enemy officer together with player 1. Does player 2 keep seeing its red HP bar?
+R10. Unlock an achievement in a battle. Does the pop-up show without a crash?
+R8. Co-op Kendal 14: do the Encablossa keep coming until the count ends, and does the mission still finish?
+R9. Co-op Kendal 17 / Regnier 14: are your troops around level 35 now, and can the stalks be destroyed as normal?
+R1. Play Invasion with the Randomiser on (IceStorm and Ruin). Does it get past wave 5 without crashing?
+R2. Do the enemy waves all come at you? If any (e.g. Golems or Wraiths) stand still, send KUF_netlog.txt.
+R3. Join a game on a custom map you don't have. Does the minimap show after the download?
+R4. Close the game after an online battle. Does it close without a crash?
+R5. Do your armies save and load as before? Does it stay in sync with two or more players? If not, send KUF_netlog.txt from ALL players.
+R6. Map Forge: start an Invasion map's waves from scratch with New troop kinds and play it. Do all the kinds show up and fight?
+R7. Custom maps with castle walls (re-exported with the new Map Forge): do troops get through the gaps in broken walls without getting stuck?
+
+From Test 19:
+- Enemy troops no longer spin on the spot near walls. The enemy AI never sends a troop straight to its target: every fraction of a second it orders a short move along the straight line towards it. With a wall in between, that point lands behind or inside the wall, and the troop was sent to this side, then the far side, then this side again. Now, when a wall is in the way, the troop is sent to its real target and finds its way round. On open ground nothing changes.
+- Covers every kind of move the Invasion waves use (engage, follow, cavalry charge, cavalry archers).
+- Only Versus and Invasion battles on maps with a navigation file change. Co-op plays as before.
+
+Bersia Map Forge (updated):
+- Rocks and buildings now mark the spot they stand on as a soft obstacle that soldiers step round, as the game's own maps do. Before, it was a hard spot that threw soldiers back when they touched it. Older maps are fixed when you export them again.
+
+S1. Play Nokinsu's 67_Camp_Ambush_Custom in Invasion. Do the enemy troops come round the walls and the water to you, without spinning on the spot?
+S2. Does Invasion on a game map without walls (e.g. Ruin) play the same as before?
+S3. Does it stay in sync with two or more players? If not, send KUF_netlog.txt from ALL players.
+
+From Test 18:
+- Enemies no longer stand at a wall turning on the spot. When a troop was given an order close to its last one, the game skipped planning a route and sent it straight at its target; at the first wall it counted itself as arrived, got the same order again, and so on. Now a troop always plans a route round the walls when it gets an order and has none in progress.
+- KUF_netlog.txt: the "map files" line showed a cut-off file name on long install paths, so it said "navigation mesh none" even when the file was there (thanks Keaton). Fixed.
+- KUF_netlog.txt now also says whether the game itself loaded the map's navigation mesh ("navigation mesh in this battle: loaded" or "none"), about a second into the battle.
+
+From Test 17:
+- Test 16's route fix and Test 15's enemy-hero removal now also work in a battle you play on your own from the multiplayer menu (Test 16 only did it with two or more players).
+- KUF_netlog.txt now says when a battle is played alone and whether the map has a navigation file.
+
+From Test 16:
+- Troops find their way round walls and cliffs on maps with Block marks. Before, a troop only planned its route when it got a new order, then chased its enemy in a straight line and got stuck on walls (or spun on the spot). Now a moving troop plans its route again once a second.
+- Only Versus and Invasion battles on maps with a navigation file (.nav) change. Co-op plays as before.
+
+W1. Play Nokinsu's 67_Camp_Ambush_Custom (or any Map Forge map with walls) in Invasion, alone or with others. Do the enemy waves find their way round the walls to you instead of getting stuck or spinning?
+W2. Does the battle run as smoothly as before with lots of troops on the field?
+W3. Does it stay in sync with two or more players? If not, send KUF_netlog.txt from ALL players.
+
+From Test 15:
+- Invasion: enemy heroes now really show up. The game wipes the leader of every computer troop when a network battle loads, and that also wiped the heroes the Randomiser added in Test 11. Troops led by one of the 11 heroes now keep their hero. All other enemy troops still have no leader, as before.
+- Invasion maps can have their own enemy heroes. In Bersia Map Forge, Waves page, "Led by" puts a hero at the head of an enemy foot troop.
+- Enemy heroes from the map are taken off the field 10 seconds after being knocked out, the same as the Randomiser's.
+
+Bersia Map Forge (updated):
+- Waves page: "Led by" column for enemy foot troops (needs Test 15 in the game).
+- Block marks now stop every troop, including the ones you lead. Maps painted with the older Block tool show a "Make them solid for everyone" button under Block.
+- "Block round them" (Select props): makes tents, walls, ruins and rocks solid in one click.
+- Water is saved so the game draws it, and there is a warning when the river banks are drawn in a way the game can't use.
+- Navigation: troops now keep a margin from Block marks, the way the game's own maps do it, so they don't get stuck or spin on the spot along walls.
+
+E1. Play Invasion with the Randomiser on. Do enemy heroes show up now? KUF_netlog.txt lists each one ("led by hero character").
+E2. Make an Invasion map in Map Forge with a hero under "Led by" and play it. Does the hero lead that troop and fight with its own attacks and specials?
+E3. Knock an enemy hero down. Is it taken off the field after about 10 seconds, and does the wave still end normally?
+E4. Do the other enemy troops look and behave as before? Does it stay in sync? If not, send KUF_netlog.txt from ALL players.
+
+From Test 14:
+- Achievements: 31 to unlock in bronze, silver and gold, all about the multiplayer modes - from "First Steps" (finish an online battle) to "Master of Heroes" (win with all 11 heroes) and "King of the Hill" (win a 6-player free-for-all).
+- Each player's own PC counts their battles, wins, modes, hosting, heroes and more at the end of every online battle (win or loss; quits and spectating don't count).
+- When you unlock one, a banner with its badge slides down at the top of the screen. Knocking out enemy heroes and surviving long Invasions unlock theirs during the battle.
+- Your progress is saved in Documents\KUF2 Heroes\BFB_Achievements.dat.
+
+Launcher 1.0.5 (updates itself):
+- New ACHIEVEMENTS tab: every badge (locked ones greyed out), progress bars, the date each was unlocked and your totals.
+
+A1. Finish an online battle (win or lose). Does the "First Steps" banner appear at the top? Does it look right and go away after a few seconds?
+A2. Host a battle and finish it - "Open House". Win a Versus battle - "First Blood".
+A3. Close the game and open the launcher's ACHIEVEMENTS tab. Are your unlocked badges there with today's date?
+A4. Does everything stay in sync? If not, send KUF_netlog.txt from ALL players.
+
+From Test 13:
+- Two extra maps now come with the mod, found by Keaton in an old build of Heroes:
+  - 9_Spiral: an Invasion map with its own ground.
+  - 6_ToukenCliff: Touken Cliff for 6 players.
+- They show in Create Game as "Custom: 9_Spiral" and "Custom: 6_ToukenCliff". Everyone on Test 13 already has them.
+- The lobby now lists up to 32 custom maps (it was 8).
+
+K1. Play 9_Spiral in Invasion. Does it load, do the waves arrive, and does it stay in sync?
+K2. Play 6_ToukenCliff in Versus with as many players as you can. Does every start position work?
+
+Bersia Map Forge (updated, works with any version):
+- Sky and light: pick the sky for your map, with its light and fog, from the ones the game's own maps use. For a cave map, pick "Dark, no sky (cave)" (as in the cave missions). It needs the map's .stg open.
+
+S1. Export a map with a different sky (for example the cave one) and play it. Does the sky change, and do the light and fog look right?
+
+From Test 12:
+- Co-op: when player 2's hero is knocked down (the "wiggle the stick to get up" state), player 2's camera no longer gets stuck following the host for the rest of the battle. It stays on player 2's own hero.
+- Co-op: if all of player 2's troops are really beaten and player 2 is watching the host, the camera comes back to player 2's own troops as soon as player 2 has a fighting troop again.
+- Invasion: fixed how Test 11 checks whether a knocked-out enemy hero has already been taken off the field, so it is not removed over and over.
+
+C1. Play a co-op mission and let player 2's hero get knocked down. Does player 2's camera stay on their own hero, and does everything carry on normally after getting back up? Best tested where the hero is player 2's only troop.
+C2. Does it stay in sync? If not, send KUF_netlog.txt from BOTH players.
+
+From Test 11:
+- Invasion Randomiser: about 1 in 12 of the enemy foot troops it makes now has a hero as leader, picked at random from all 11 (Ellen, Leinhart, Rupert, Morene, Cirith, Urukubarr, Walter, Gerald, Regnier, Kendal, Lucretia). They fight the way enemy heroes do in the campaign, with their own attacks and specials.
+- An enemy hero that stays knocked down for 10 seconds is taken off the field. If its troop is in a later wave, it comes back then. Your own heroes are not affected.
+
+R1. Play Invasion with the Randomiser on. Do enemy heroes show up, and does the battle load without crashing? KUF_netlog.txt lists every hero placed ("led by hero character").
+R2. Knock an enemy hero down. Is it removed after about 10 seconds? Does the wave still end normally?
+R3. Does it stay in sync with two or more players? If not, send KUF_netlog.txt from ALL players.
+R4. How do the heroes feel - too strong, too weak, too many, too few?
+
+From Test 10:
+- Invasion maps: each wave group can now always arrive in the same spawn area (for example archers on a cliff top, cavalry on a flank). Set it in Bersia Map Forge, Waves page, "Arrives:" under each group. Without this setting troops arrive in a random area as before. Older versions ignore the setting.
+
+Bersia Map Forge (updated, works with any version):
+- Block now really stops troops. When you export, the editor makes a navigation file (.nav) from the red Block marks and puts it in the zip with the map. Copy it into Data\Mission\Live with the other map files. Players who join get it from the host automatically.
+- Castle walls and gates placed in the editor stop troops on their own until they are broken or opened.
+- Waves page: "Arrives:" setting for each group (needs Test 10 in the game).
+- If the Waves page can't be shown for a map, it now says why instead of staying blank.
+
+N1. Make a map with Block painted along a cliff (or round a hill top), export it and play it. Do troops stop at the Block marks and walk round them? KUF_netlog.txt should say "navigation mesh found" for the map.
+N2. Does the map take noticeably longer to load than before? Does it stay in sync with two players?
+N3. Invasion map: give one wave group a fixed area ("Arrives: Area ...") and play to that wave. Do all its troops arrive in that area?
+
+From Test 9:
+- Co-op: Curatio and other healing spells heal properly again. When a spell healed several troops at once, most of the heals were dropped (and any orders given at that same moment could be lost too).
+
+H1. Play a co-op mission with a hero who has Curatio (or another healing spell) and heal hurt troops. Do they visibly heal? Does it stay in sync? If not, send KUF_netlog.txt from BOTH players.
+
+From Test 8:
+- Custom maps show up in Create Game: map files you put in the Live folder (for example from Bersia Map Forge) can now be picked for Versus and Invasion under their own names. Before, a custom map only worked if it was named after one of the game's own maps.
+- Maps that use bridge props (with a modded prop table) should no longer crash the game. Not tested yet.
+
+M1. Put a custom map (its .map, .stg and .dds files) in Data\Mission\Live, start Create Game and step through the maps for Versus and for Invasion. Does your map show up under its own name, and does the battle load on it?
+M2. Play a whole game on the custom map with another player (both need the map files and Test 8). Does it stay in sync?
+
+From Test 7:
+- Co-op desync fix (Gerald 8 and others): officer spells that pick their own targets (Chilling Ice, Fire Ball, Meteor, Poison Needle and one more) now aim around the hero the officer belongs to on both PCs. Before, each PC aimed around its own player's hero, so player 2's officer spells could hit different units on each PC and put the game out of sync at once.
+- Gerald 8 co-op: both players no longer get a stray 3rd unit on the far side of the map. It was a hidden marker the mission uses, not a real troop.
+
+G3. Play Gerald 8 in co-op and use the officer assist with ice spells (and Fire Ball if you have it), as both host and player 2. Does it stay in sync? If not, send KUF_netlog.txt from BOTH players.
+G4. Gerald 8: do both players start with only their real troops, next to each other?
+
+From Test 6:
+- Extra desync logging for co-op: it records every soldier of both players' armies, so a desync log now shows exactly which soldier went out of sync first and what it was doing. This is for the desync where your army drifts out of sync just after an enemy troop is wiped out (Gerald 7, Morene 2).
+
+G1. Play any co-op missions as normal. If one goes OUT OF SYNC, send KUF_netlog.txt from BOTH players straight after the battle. Every log helps.
+G2. Gerald 7 in co-op: fight the first orc group (it went out of sync there in Test 5). Send both logs if it does again.
+
+From Test 5:
+- Launcher 1.0.4: the MAP EDITOR tab always fetches the newest Bersia Map Forge, even when it is updated in the same release.
+- Co-op desync fix (Leinhart 1): spells that hit units the moment they are cast, or while they last (Lightning Bolt, Electric Shock, Blizzard, Poison Needle, Shock Wave and others), are now worked out on the host's PC only and shared with player 2, like the other spell hits already were. Enemy officers cast these in co-op, which could put the game out of sync.
+- More detail in the desync log.
+
+C1. Play Leinhart 1 in co-op (two players) right through, and fight near enemy officers while they cast spells. Does it stay in sync? If it goes OUT OF SYNC, send KUF_netlog.txt from BOTH players straight after the battle.
+C2. Play Morene 2 in co-op. Same as above.
+C3. Do spells (yours and the enemy's) still hit and look right? Damage may land a fraction of a second after the effect.
+C4. Enemy officers: is their red HP bar showing? If not, please send a screenshot.
+
+From Test 4:
+- Extra desync logging for co-op.
+
+From Test 3:
+- Dwarf voices reworked after Admiral Iddy's feedback: a bit louder, slightly compressed and less bright so they sit with the game's own voices, and "spread out" (open formation) no longer starts late.
+
+From Test 2:
+- Games with 3 or more players no longer go out of sync when the connection between two players breaks. Their orders now get through via the other players, and a player who really has gone is dropped at the same moment on every PC.
+
+From Test 1:
+- Dwarf troops speak with their own voices (recorded by Admiral Iddy) instead of the Heavy Infantry voices.
+
+N1. Play a game with 3 or more players (Versus or Invasion), ideally including someone whose connection has been dropping out. Does it stay in sync? If the battle pauses for a few seconds and then carries on, that's the fix working - please send everyone's KUF_netlog.txt (look for lines starting "relay:").
+N2. Have one player quit or close the game mid-battle. Do the others carry on together without going out of sync?
+
+D1. Make an army with a Dwarf troop and play a battle (any mode). Select the Dwarves and give them orders: move, attack, stop, retreat and the three formations. Do they answer with the new lines?
+D2. Fight with them until they report being attacked, take heavy losses, and win a fight. Do those lines play?
+D2b. Victory lines: wipe out an enemy troop with the Dwarves and win a battle. Does a Dwarf victory line play? Does a Heavy Infantry troop say its victory line in the same situation?
+D3. Do the new voices fit in with the other troops' voices? Too loud, too quiet, or too clean (the game's own voices sound a bit rougher)? Tell us which lines stood out.
+D4. Check other troops still sound as before.
+If the Dwarves are silent, send KUF_netlog.txt.
+
+Installing this test build replaces your current version; to go back, run the launcher and install v1.5.01.
