@@ -8,11 +8,14 @@ New in v1.6.1 Test 4 (just run the new installer over Test 3, 2, 1 or v1.6 - not
 - **Village buildings**: a thatched cottage, a two-storey house and a market stall, in the game's own stone, timber and canvas.
 - **Spikes**: a row of stakes, a cheval de frise (crossed spikes) and a cluster of stakes, from the game's trap wood.
 - **Boulders and rocks**: five boulders (grey, brown, sandstone, mossy, snow) to match the different lands, and two rock clusters (grey, brown).
-- All thirteen are in Map Forge's Prop tool, marked "new": the buildings and spikes under "Buildings, walls, camps, spikes", the boulders and rocks under the rocks. They are solid - placing one blocks the ground under it straight away - and cannot be broken. Players need Test 4 or later to see them.
+- **Standalone towers** (thanks Nokinsu): a tower on its own for each castle - Hironeiden, Esse and Ecclesia use the tower their own walls have, Kallishire the round tower of its corner wall. Put one between two straight walls, or anywhere on its own.
+- **Wooden walls** (thanks Nokinsu): a long wooden wall and a wooden wall corner, each in the human camp's style and the dark camp's style.
+- **A house for each side** (thanks Nokinsu): stone houses in Kallishire, Hironeiden and Esse stone, an Ecclesia town house with battlements, and an orc long hut - each made from that side's own wall or camp textures.
+- All twenty-six are in Map Forge's Prop tool, marked "new": the buildings, towers, walls and spikes under "Buildings, walls, camps, spikes", the boulders and rocks under the rocks. They are solid - placing one blocks the ground under it straight away - and cannot be broken. Players need Test 4 or later to see them.
 - **Kallishire corner wall fix**: part of its new round tower was facing inwards, so some of it could show see-through in game. Fixed.
 
 Tests for Test 4:
-T4-1. Place each new building, spike piece, boulder and rock cluster: does each show with the right texture, standing on the ground (also on slopes)? Turn them with Facing.
+T4-1. Place each new house, tower, wooden wall, spike piece, boulder and rock cluster: does each show with the right texture, standing on the ground (also on slopes)? Turn them with Facing.
 T4-2. Can troops walk through any of them (they should not)? Do troops walk round them properly?
 T4-3. Look at the Kallishire corner wall's tower from all sides: is any of it see-through?
 T4-4. Everything in the Test 3, Test 2 and Test 1 lists below.
