@@ -1,0 +1,2 @@
+{"0x1002251d":"k_ret","0x10024f90":"k_memset","0x10025150":"k_memmove","0x100247d0":"k_strrchr","0x10026ba0":"k_strcpy_s",
+ "0x10026c30":"k_strcat_s","0x10026da0":"k_stricmp","0x1003c710":"k_sqrtsd"}

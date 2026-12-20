@@ -1,0 +1,32 @@
+group,bank,line,text
+1 Gerald - cut-scene,0010,2003,"Shut up, Rupert! We're not gonna die today!"
+1 Gerald - cut-scene,0010,2040,"Are you an Ecclesian Regular, soldier?"
+1 Gerald - cut-scene,0010,2042,"Well, thanks for your help, but you are no longer needed here."
+1 Gerald - cut-scene,0010,2046,"Rupert, we're heading toward the inner castle with the remaining forces. Farewell, Lady."
+1 Gerald - cut-scene,0050,2007,What business do you Ecclesian soldiers have here?
+1 Gerald - cut-scene,0050,2008,Remove your arms and take off the helmet. Or we will consider you an enemy.
+1 Gerald - cut-scene,0070,2003,The banks are still wet. Something's going on here. Let's scout upstream.
+1 Gerald - cut-scene,0070,2024,"Ellen, take some sappers. Detour south and open the watergate. Rupert and I will create a diversion."
+1 Gerald - cut-scene,0080,2010,Protect the catapults so that they can bring down the walls! Don't get tangled with the enemy near the castle! Watch out for the archers on the wall!
+1 Gerald - cut-scene,1060,2210,"Rupert, we're barely holding the inner wall. But the outer wall is a nightmare. Even with catapults, we're hardly slowing them down. "
+1 Gerald - castle (his portrait),9000,2395,Scouts found signs of Dark Legion troops. We're going to search the Glaucus River.
+1 Gerald - castle (his portrait),9000,2429,We're going to attack Arein. Assemble the men at the gate as soon as they're ready.
+2 Unsure - please listen,0010,2001,Have Winters Battalion take on the Scorpions!
+2 Unsure - please listen,0010,2007,Vanguard!
+2 Unsure - please listen,0010,2008,For the Glory of Ecclesia!!
+2 Unsure - please listen,0010,2119,Just arrived!
+2 Unsure - please listen,0010,2160,Halt!
+2 Unsure - please listen,0010,2161,Wait... Something's not righ...
+2 Unsure - please listen,0070,2000,The Glaucus River.
+2 Unsure - please listen,0070,2020,Just what I thought...
+2 Unsure - please listen,0070,2023,"Even if we warned them, they'd still have to come through here to get to Arein. Let's take out the dam and let the river flood before our Dark Elf friends suspect anything. "
+2 Unsure - please listen,0090,2008,What should we name our boy?
+2 Unsure - please listen,1000,2130,The pigs entrenched themselves in the open field. Can't go straight.
+2 Unsure - please listen,1000,2230,Scorpions!
+2 Unsure - please listen,1060,2230,Swamp mammoths! Two of them!!
+3 Narrator - Rupert intro (his actor),1000,2000,"The Greyhampton Massacre, committed by Dark Legion forces, compels Hironeiden to declare a Crusade to recover Holy Ground."
+3 Narrator - Rupert intro (his actor),1000,2001,But Regnier's intervention forces Hironeiden to retreat further back into its own territories.
+3 Narrator - Rupert intro (his actor),1000,2002,"In the end, 97 days into the war, Hironeiden forces are pushed back to their capital."
+3 Narrator - Rupert intro (his actor),1000,2003,"Cornered and desperate, Hironeiden sends out a messenger, begging support from Elves and Dwarves."
+3 Narrator - Rupert intro (his actor),1000,2004,Rupert is chosen to escort the messenger party.
+3 Narrator - Rupert intro (his actor),1000,2005,The following takes place between day 105 and day 140 of the war.

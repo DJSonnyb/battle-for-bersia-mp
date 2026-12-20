@@ -1,12 +1,11 @@
 # Building Battle for Bersia MP
 
-The build is reproducible: following these steps gives **byte-identical** files to the v1.4 release.
+The build is reproducible: following these steps gives **byte-identical** files to the v1.6 release.
 
 | Output | SHA-256 |
 |---|---|
-| `dist/Heroes_MP_v1.4.exe` | `51df96a69ae1fcb4ee3854cbee341da1c2b5bc1e5d807fcfac4a0df588114888` |
-| `Data/Interface/Interface_Misc.txt` (installed) | `f9ca955d87282cb491acc6be80958bc697a939f617fa029fd2bb5d2b7070fab2` |
-| `dist/BattleForBersiaMP_v1.4_Install.bat` | `98dd1c3d9b7464fa0733070bd1e8cc29d0063f3cd86ccfab9888787c7e00be9a` |
+| `dist/Heroes_MP_v1.6.exe` | `6e9c18b2f1922e45d5f0e701bff91fc824bd96f2881c88523643e8df9e69ca5e` |
+| `dist/BattleForBersiaMP_v1.6_Install.bat` | `481271f849b7f507a435d819c80ec265f88bdc057d1382e7b096d8e05067847b` |
 
 ## 1. What you need
 
@@ -41,7 +40,7 @@ docker run --rm -v "$PWD":/src -v "/path/to/KUF Heroes":/game:ro -w /src \
 ## 2. Build
 
 ```
-export KUF_GAME="/path/to/KUF Heroes"              # the install folder (contains Data/Mission)
+export KUF_GAME="/path/to/KUF Heroes"              # the install folder (contains Data/Mission; Data/Voice/ENG for Gerald's re-dubbed lines)
 export KUF_HEROES_EXE="$KUF_GAME/Heroes.exe"        # the original Steam exe
 ./build.sh
 ```
@@ -53,10 +52,10 @@ export KUF_HEROES_EXE="$KUF_GAME/Heroes.exe"        # the original Steam exe
    * compiles `net/net.c`, which includes `net/eq.c`, with clang into `net/net.bin`, `net/netdata.bin` and `net/ktext.bin`;
    * writes the hook assembly `newcode/kuf.asm` and assembles it with nasm.
 2. `scripts/relink.py` puts the built code into `out/patch_heroes_multi_lobby.py` and fixes the jump targets.
-3. `out/patch_heroes_multi_lobby.py <original Heroes.exe> dist/Heroes_MP_v1.4.exe` applies every patch. Each patch is checked against the original bytes first. The script then adds the sections.
-4. `scripts/exe_patcher.py` writes `dist/BattleForBersiaMP_v1.4_Install.bat`, the release installer. It stores `Heroes.exe` as a copy/insert delta against the Steam original. It applies `ui/Interface_Misc.diff` to your `Interface_Misc.txt` and stores the result whole, so it installs over any player's copy of that file.
+3. `out/patch_heroes_multi_lobby.py <original Heroes.exe> dist/Heroes_MP_v1.6.exe` applies every patch. Each patch is checked against the original bytes first. The script then adds the sections.
+4. `scripts/exe_patcher.py` writes `dist/BattleForBersiaMP_v1.6_Install.bat`, the release installer. It stores `Heroes.exe` as a copy/insert delta against the Steam original. It applies `ui/Interface_Misc.diff` to your `Interface_Misc.txt` and stores the result whole, so it installs over any player's copy of that file.
 
-`./build.sh E` builds the separate Encablossa test build (`Heroes_MP_v1.4E.exe`), which is not part of the Nexus release.
+`./build.sh E` builds the separate Encablossa test build (`Heroes_MP_v1.6E.exe`), which is not part of the Nexus release.
 
 `KUF_BUILD_STAMP` is set by `build.sh` to the release's build id, which goes into the multiplayer version fingerprint.
 Unset it (`KUF_BUILD_STAMP= ./build.sh`) for a development build. That build uses the compile time, so players cannot
@@ -66,7 +65,7 @@ accidentally mix it with the release.
 
 ```
 sha256sum dist/*
-python3 tools/inspect_installer.py dist/BattleForBersiaMP_v1.4_Install.bat
+python3 tools/inspect_installer.py dist/BattleForBersiaMP_v1.6_Install.bat
 ```
 
 Compare the hashes with the table at the top. `inspect_installer.py` prints the source and target hashes. It also counts the
@@ -78,9 +77,21 @@ copy runs taken from the player's own exe and the inserted bytes (the mod's code
 
 1. `crusconv/convert.py` converts the Crusaders mission files into the Heroes stage layout. `crusconv/music.py` renames the music bank.
 2. `scripts/crus_installer.py` (`KUF_CRUS_DATA` = the extracted Crusaders data) compares every converted file with its Crusaders original. It stores either "copy file X" or a copy/insert delta, with SHA-256 checks.
-3. `scripts/crus_bat.py` writes the .bat.
+3. `scripts/crus_extras.py THAT.bat` (test 45) appends the extra files (Gerald's troop commands: `$KUF_CRUS_DATA/SysVoice/ENG` + `$KUF_GAME/Data/SysVoice/ENG`) and writes `dist/crus_payload.bin` again.
+4. `scripts/crus_bat.py` writes the .bat.
 
 No Crusaders file is stored in this repository or in the installer.
+
+Co-op Story's Crusaders campaigns (Gerald, Lucretia, Kendal, Regnier - chapters 7-10) are added on top of that payload
+(Test 59; `heroes_list.txt` = the Heroes `dir /s /b` listing with the paths made relative to the KUF Heroes folder):
+
+1. `crusconv/campaign.py KUF_CRUS_DATA heroes_list.txt cruscamp H V E X` converts each campaign's world map, castles, place names,
+   briefings, pub text and world-map / briefing voice to Heroes chapter files (H 7, V 8, E 9, X 10). `KUF_CRUS_DATA` also needs
+   `Mission/Mission/Worldmap`, `Mission/Mission/Briefing` and `Map/Map` (WMBLOCKINFO_HN/VL/EL/HT.DAT).
+2. `crusconv/convert.py KUF_CRUS_DATA heroes_list.txt cruscamp H0200 V2200 E1140 X3140 X3008` converts the campaign-only missions
+   (the four endings and Regnier's world-map mission X3008, which is not a co-op mission).
+3. `scripts/crus_campaign_installer.py` appends them to `dist/crus_payload.bin` (after step 3 above; copy or delta, SHA-256
+   checked, "missions" part) and `scripts/crus_bat.py` writes the .bat.
 
 ## Testing the installer scripts without Windows
 

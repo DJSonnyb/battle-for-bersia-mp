@@ -6,11 +6,37 @@
    - starts the game through Steam, edits the Graphics settings in Documents\KUF2 Heroes\KUFH.ini,
      opens the netlog / game folder, updates itself (asset BattleForBersiaLauncher-X.Y.Z.exe) */
 
-#define LAUNCHER_VER L"1.0.3"
+/* 1.0.6 (USER 2026-12-06: "Launcher 1.0.5 available - click to update" never went away): 1.0.5 kept LV_PAT at 4, so it saw its
+   own 1.0.5 asset as newer and offered itself forever. The version string is now made from these three numbers. */
+/* 1.0.7 (USER 2026-12-10, Beedle: "GitHub is not reachable"; GitHub answered normally from here): every failure said "Could not
+   reach GitHub". Now: the reason is shown (no internet / blocked / timed out / secure connection / GitHub's hourly limit for the
+   connection with the minutes left / an HTTP error); compressed replies; 6 releases instead of 30 (the reply was ~1 MB, each
+   release carries the full notes); one retry on a network error; the official release is asked for by name (/releases/latest) -
+   it was 40th of 83 releases, past the 30 read, so non-testers got "No release found yet"; and if GitHub's update service fails,
+   the plain files tag.txt / stable/tag.txt of the test-builds branch (raw.githubusercontent.com, outside that limit) give the
+   release and its installer's address. */
+/* 1.0.8 (USER 2026-12-15 17:03: Iddy's launcher crashed on "Check for updates" once Test 55e was out): the news panel drew the
+   WHOLE release notes (55e: 73,588 characters, ~32,400 px tall - GDI's 32,767 limit), and the update check freed the old notes
+   on its own thread while the window could still be drawing them. Now the check hands the new notes to the window thread
+   (WM_APP_BODY), which swaps them in - nothing is freed while it is drawn; the news text is cut at about 12,000 characters at a
+   line end, with a pointer to "Read more on GitHub". */
+/* 1.0.9 (USER 2026-12-17 15:40: "making the two crusaders install options seperate ... one option for the campaign files and one
+   for the sound files for those who prefer the original heroes voice lines"): the Crusaders installer (Test 58) has two parts -
+   the co-op missions and the Crusaders voices of Gerald, Kendal, Regnier and Lucretia - and the menu installs / removes each on
+   its own (installer argument missions / voices / uninstall-missions / uninstall-voices). The voices part is listed in
+   BattleForBersiaMP_Crusaders_voices.txt. An installer in the game folder that predates the parts is downloaded again first; if
+   the newest one offered (e.g. the official release's) still predates them, the missions items run it as 1.0.8 did and the voices
+   items say they need Test 58 or newer. */
 #define LV_MAJ 1
 #define LV_MIN 0
-#define LV_PAT 3
-#define REPO_API L"/repos/DJSonnyb/battle-for-bersia-mp/releases?per_page=30"
+#define LV_PAT 9
+#define LV_S2(x) L#x
+#define LV_S(a, b, c) LV_S2(a) L"." LV_S2(b) L"." LV_S2(c)
+#define LAUNCHER_VER LV_S(LV_MAJ, LV_MIN, LV_PAT)
+#define REPO_API L"/repos/DJSonnyb/battle-for-bersia-mp/releases?per_page=6"
+#define REPO_LATEST L"/repos/DJSonnyb/battle-for-bersia-mp/releases/latest"
+#define REPO_RAW L"https://raw.githubusercontent.com/DJSonnyb/battle-for-bersia-mp/test-builds/"
+#define REPO_DL L"https://github.com/DJSonnyb/battle-for-bersia-mp/releases/download/"
 #define REPO_PAGE L"https://github.com/DJSonnyb/battle-for-bersia-mp/releases"
 
 typedef unsigned short WCHAR;
@@ -95,6 +121,8 @@ IMP BOOL WINAPI FindNextFileW(HANDLE, WIN32_FIND_DATAW *);
 IMP BOOL WINAPI FindClose(HANDLE);
 IMP DWORD WINAPI GetEnvironmentVariableW(LPCWSTR, LPWSTR, DWORD);
 IMP void WINAPI Sleep(DWORD);
+IMP DWORD WINAPI GetLastError(void);
+IMP void WINAPI GetSystemTimeAsFileTime(UINT64 *);
 /* user32 */
 IMP WORD WINAPI RegisterClassExW(const WNDCLASSEXW *);
 IMP HWND WINAPI CreateWindowExW(DWORD, LPCWSTR, LPCWSTR, DWORD, int, int, int, int, HWND, HMENU, HINSTANCE, void *);
@@ -123,6 +151,7 @@ IMP BOOL WINAPI ScreenToClient(HWND, POINT *);
 IMP BOOL WINAPI ClientToScreen(HWND, POINT *);
 IMP int WINAPI FillRect(HDC, const RECT *, HBRUSH);
 IMP int WINAPI DrawTextW(HDC, LPCWSTR, int, RECT *, UINT);
+typedef struct { LONG cx, cy; } SIZE_; IMP int WINAPI GetTextExtentPoint32W(HDC, LPCWSTR, int, SIZE_ *);
 IMP HMENU WINAPI CreatePopupMenu(void);
 IMP BOOL WINAPI AppendMenuW(HMENU, UINT, ULONG_PTR, LPCWSTR);
 IMP BOOL WINAPI TrackPopupMenu(HMENU, UINT, int, int, int, HWND, const RECT *);
@@ -161,6 +190,7 @@ IMP BOOL WINAPI WinHttpQueryDataAvailable(HINTERNET, DWORD *);
 IMP BOOL WINAPI WinHttpReadData(HINTERNET, void *, DWORD, DWORD *);
 IMP BOOL WINAPI WinHttpCloseHandle(HINTERNET);
 IMP BOOL WINAPI WinHttpCrackUrl(LPCWSTR, DWORD, DWORD, URL_COMPONENTS *);
+IMP BOOL WINAPI WinHttpSetOption(HINTERNET, DWORD, void *, DWORD);
 /* gdiplus (flat API) */
 IMP int WINAPI GdiplusStartup(ULONG_PTR *, const GdiplusStartupInput *, void *);
 IMP int WINAPI GdipCreateBitmapFromStream(void *, void **);
@@ -183,6 +213,7 @@ IMP int WINAPI GdipFillRectangleI(void *, void *, int, int, int, int);
 IMP int WINAPI GdipDrawLineI(void *, void *, int, int, int, int);
 IMP int WINAPI GdipGetImageWidth(void *, UINT *);
 IMP int WINAPI GdipGetImageHeight(void *, UINT *);
+IMP int WINAPI GdipDrawImageRectRectI(void *, void *, int, int, int, int, int, int, int, int, int, void *, void *, void *);
 
 int _fltused = 1;
 void *memset(void *d, int c, SIZE_T n) { BYTE *p = d; while (n--) *p++ = (BYTE)c; return d; }
@@ -207,7 +238,7 @@ static LPWSTR u8w(const char *s, int n) { int k = MultiByteToWideChar(65001, 0, 
 
 /* ---------------------------------------------------------------- state */
 enum { ST_IDLE, ST_CHECKING, ST_DOWNLOADING, ST_INSTALLING, ST_SELFUPDATE };
-enum { TAB_HOME, TAB_SETTINGS, TAB_LOGS, TAB_FORGE };
+enum { TAB_HOME, TAB_SETTINGS, TAB_LOGS, TAB_FORGE, TAB_ACH };   /* 1.0.5: + ACHIEVEMENTS */
 static HWND hwnd;
 static HINSTANCE hinst;
 static float dpi = 1.0f;
@@ -218,10 +249,11 @@ static WCHAR selfpath[520], selfdir[520], gamedir[520], inipath[560], kufini[560
 static WCHAR installed[64], installed_note[160];
 static WCHAR status[256];
 static WCHAR rel_tag[64], rel_name[128], rel_date[16], rel_url[1024], rel_page[512];
-static LPWSTR rel_body;                        /* news text */
+static LPWSTR rel_body;                        /* news text - window thread only (1.0.8) */
+static LPWSTR new_body;                        /* 1.0.8: the check thread's new news text, posted with WM_APP_BODY */
 static WCHAR launcher_url[1024], launcher_newver[32];
 static WCHAR crus_url[1024];                   /* Crusaders missions installer (any visible release) */
-static WCHAR forge_url[1024], forge_msg[200];  /* 1.0.3 (USER): Bersia Map Forge - newest release that has it, test builds included */
+static WCHAR forge_url[1024], forge_key[1100], forge_msg[200];  /* 1.0.4: forge_key = url + upload time */  /* 1.0.3 (USER): Bersia Map Forge - newest release that has it, test builds included */
 static volatile int forge_busy;
 static LPWSTR install_log;                     /* last installer output */
 static int news_scroll, news_h;
@@ -229,16 +261,18 @@ static int opt_test, opt_close = 1, opt_enc;
 static int gx_an = 16, gx_sr = 2, gx_sm = 512, gx_dd = 150, gx_aa = 0;
 static int hover = -1, pressed = -1;
 static void *img_bg, *img_logo;
-static HFONT f_tab, f_btn, f_head, f_text, f_small, f_big;
+static HFONT f_tab, f_tab_s, f_tab_xs, f_btn, f_head, f_text, f_small, f_big;
+static void *img_ach_on, *img_ach_off;
 
 /* hot regions rebuilt at each paint */
 typedef struct { RECT r; int id; } HOT;
-static HOT hots[64];
+static HOT hots[128];
 static int nhots;
-static void hot(int x, int y, int w, int h, int id) { if (nhots < 64) { hots[nhots].r.left = x; hots[nhots].r.top = y; hots[nhots].r.right = x + w; hots[nhots].r.bottom = y + h; hots[nhots].id = id; nhots++; } }
-enum { H_MIN = 1, H_CLOSE, H_TAB0, H_TAB1, H_TAB2, H_TAB3, H_FORGE, H_FORGEDIR, H_MAIN, H_MORE, H_CHANGELOG, H_SELFUPD, H_NEWS,
-       H_TEST, H_ENC, H_CLOSEOPT, H_FOLDER, H_GX = 30, H_LOGNET = 50, H_LOGDIR, H_LOGDUMP, H_LOGCOPY };
+static void hot(int x, int y, int w, int h, int id) { if (nhots < 128) { hots[nhots].r.left = x; hots[nhots].r.top = y; hots[nhots].r.right = x + w; hots[nhots].r.bottom = y + h; hots[nhots].id = id; nhots++; } }
+enum { H_MIN = 1, H_CLOSE, H_TAB0, H_TAB1, H_TAB2, H_TAB3, H_TAB4, H_FORGE, H_FORGEDIR, H_MAIN, H_MORE, H_CHANGELOG, H_SELFUPD, H_NEWS,
+       H_TEST, H_ENC, H_CLOSEOPT, H_FOLDER, H_GX = 30, H_LOGNET = 50, H_LOGDIR, H_LOGDUMP, H_LOGCOPY, H_ACH = 100 };
 #define WM_APP_UPDATE (0x8000 + 1)
+#define WM_APP_BODY (0x8000 + 0x40)   /* 1.0.8: lParam = new news text (heap), for the window thread to swap in */
 
 /* ---------------------------------------------------------------- files / ini */
 static int exists(LPCWSTR p) { return GetFileAttributesW(p) != 0xFFFFFFFF; }
@@ -292,6 +326,39 @@ static void kuf_ini_path(void)
     SHGetFolderPathW(NULL, 5 /* CSIDL_PERSONAL */, NULL, 0, docs);
     path_join(kufini, docs, L"KUF2 Heroes\\KUFH.ini");
 }
+/* ---------------------------------------------------------------- 1.0.5 achievements (the game writes Documents\KUF2 Heroes\BFB_Achievements.dat:
+   'BFBA', version 1, 32 stats, hero bits, co-op bits [4], unlocked bits [2], unlock times [64] (seconds since 1970), FNV checksum) */
+#include "ach_list.inc"
+typedef struct { DWORD magic, ver, st[32], heroes, coop[4], got[2], when[64], sum; } ACHF;
+static ACHF achf;
+static int ach_ok;                             /* 1 = file read and valid */
+static int ach_sel = -1;                       /* badge shown in the detail panel */
+static void ach_read(void)
+{
+    WCHAR p[560]; int n = wlen(kufini);
+    ach_ok = 0; memset(&achf, 0, sizeof achf);
+    if (n < 9) return;
+    wcpy(p, kufini, 560); p[n - 8] = 0; wcat(p, L"BFB_Achievements.dat", 560);   /* ...\KUFH.ini -> ...\BFB_Achievements.dat */
+    DWORD len = 0; BYTE *b = read_all(p, &len);
+    if (!b) return;
+    if (len == sizeof achf) {
+        memcpy(&achf, b, sizeof achf);
+        DWORD h = 0x811C9DC5u ^ 0x42464241u;
+        for (DWORD i = 0; i < sizeof achf - 4; i++) { h ^= b[i]; h *= 16777619u; }
+        ach_ok = achf.magic == 0x41424642u && achf.ver == 1 && h == achf.sum;
+        if (!ach_ok) memset(&achf, 0, sizeof achf);
+    }
+    mfree(b);
+}
+static int ach_got(int i) { return ach_ok && (achf.got[i >> 5] >> (i & 31)) & 1; }
+static void ach_date(DWORD t, LPWSTR out)      /* "3 Dec 2026" */
+{
+    static LPCWSTR mn[12] = { L"Jan", L"Feb", L"Mar", L"Apr", L"May", L"Jun", L"Jul", L"Aug", L"Sep", L"Oct", L"Nov", L"Dec" };
+    int z = (int)(t / 86400) + 719468, era = z / 146097, doe = z - era * 146097, yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+    int y = yoe + era * 400, doy = doe - (365 * yoe + yoe / 4 - yoe / 100), mp = (5 * doy + 2) / 153, d = doy - (153 * mp + 2) / 5 + 1, m = mp < 10 ? mp + 3 : mp - 9;
+    if (m <= 2) y++;
+    WCHAR b[16]; witoa(d, out); wcat(out, L" ", 32); wcat(out, mn[m - 1], 32); wcat(out, L" ", 32); witoa(y, b); wcat(out, b, 32);
+}
 static void gx_read(void)
 {
     gx_an = GetPrivateProfileIntW(L"BattleForBersia", L"Anisotropy", 16, kufini);
@@ -312,37 +379,56 @@ static void gx_write(void)
 
 /* ---------------------------------------------------------------- HTTP */
 static HINTERNET hs;
-static BYTE *http_get(LPCWSTR url, DWORD *outlen, HANDLE file)   /* file != NULL: stream to file, report progress */
+/* 1.0.7: what the last request of a thread got - HTTP status (0 = no answer), the WinHTTP error, GitHub's rate-limit headers */
+typedef struct { DWORD code, err; int rl_left; UINT64 rl_reset; } HRES;
+static int wtoi(LPCWSTR s) { int v = 0, k = 0; while (s && s[k] >= '0' && s[k] <= '9') v = v * 10 + (s[k++] - '0'); return k ? v : -1; }
+static UINT64 wtou64(LPCWSTR s) { UINT64 v = 0; for (int k = 0; s && s[k] >= '0' && s[k] <= '9'; k++) v = v * 10 + (s[k] - '0'); return v; }
+static BYTE *http_get2(LPCWSTR url, DWORD *outlen, HANDLE file, HRES *res);
+static BYTE *http_get(LPCWSTR url, DWORD *outlen, HANDLE file) { return http_get2(url, outlen, file, NULL); }
+static BYTE *http_get2(LPCWSTR url, DWORD *outlen, HANDLE file, HRES *res)   /* file != NULL: stream to file, report progress */
 {
+    HRES dummy; if (!res) res = &dummy;
+    res->code = 0; res->err = 0; res->rl_left = -1; res->rl_reset = 0;
     URL_COMPONENTS uc; WCHAR host[256], path[2048];
     memset(&uc, 0, sizeof uc); uc.dwStructSize = sizeof uc;
     uc.lpszHostName = host; uc.dwHostNameLength = 256; uc.lpszUrlPath = path; uc.dwUrlPathLength = 2048;
-    if (!WinHttpCrackUrl(url, 0, 0, &uc)) return NULL;
-    if (!hs) hs = WinHttpOpen(L"BattleForBersiaLauncher/" LAUNCHER_VER, 4, NULL, NULL, 0);
-    if (!hs) hs = WinHttpOpen(L"BattleForBersiaLauncher/" LAUNCHER_VER, 0, NULL, NULL, 0);
-    if (!hs) return NULL;
+    if (!WinHttpCrackUrl(url, 0, 0, &uc)) { res->err = GetLastError(); return NULL; }
+    if (!hs) {
+        hs = WinHttpOpen(L"BattleForBersiaLauncher/" LAUNCHER_VER, 4, NULL, NULL, 0);
+        if (!hs) hs = WinHttpOpen(L"BattleForBersiaLauncher/" LAUNCHER_VER, 0, NULL, NULL, 0);
+        if (hs) { DWORD dc = 3; WinHttpSetOption(hs, 118, &dc, 4); }   /* 1.0.7: gzip / deflate replies (Windows 8.1+; older: plain, as before) */
+    }
+    if (!hs) { res->err = GetLastError(); return NULL; }
     HINTERNET hc = WinHttpConnect(hs, host, uc.nPort, 0), hr = NULL;
     BYTE *buf = NULL; DWORD len = 0, cap = 0, ok = 0;
     if (hc) hr = WinHttpOpenRequest(hc, L"GET", path, NULL, NULL, NULL, uc.nScheme == 2 ? 0x800000 : 0);
+    if (!hc || !hr) res->err = GetLastError();
     if (hr && WinHttpSendRequest(hr, L"Accept: application/vnd.github+json, application/octet-stream\r\n", (DWORD)-1, NULL, 0, 0, 0) && WinHttpReceiveResponse(hr, NULL)) {
         DWORD code = 0, sz = 4, total = 0;
         WinHttpQueryHeaders(hr, 19 | 0x20000000, NULL, &code, &sz, NULL);
+        res->code = code;
+        { WCHAR hv[32]; DWORD hl = sizeof hv;
+          if (WinHttpQueryHeaders(hr, 65535, L"X-RateLimit-Remaining", hv, &hl, NULL)) res->rl_left = wtoi(hv);
+          hl = sizeof hv; if (WinHttpQueryHeaders(hr, 65535, L"X-RateLimit-Reset", hv, &hl, NULL)) res->rl_reset = wtou64(hv);
+          hl = sizeof hv; if (!res->rl_reset && WinHttpQueryHeaders(hr, 65535, L"Retry-After", hv, &hl, NULL) && wtoi(hv) >= 0) {
+              UINT64 ft; GetSystemTimeAsFileTime(&ft); res->rl_reset = ft / 10000000ULL - 11644473600ULL + (UINT64)wtoi(hv); if (res->rl_left < 0) res->rl_left = 0; } }
         sz = 4; if (!WinHttpQueryHeaders(hr, 5 | 0x20000000, NULL, &total, &sz, NULL)) total = 0;
         if (code == 200) {
             ok = 1;
             DWORD acc = 0;
             for (;;) {
                 DWORD avail = 0, got = 0;
-                if (!WinHttpQueryDataAvailable(hr, &avail)) { ok = 0; break; }
+                if (!WinHttpQueryDataAvailable(hr, &avail)) { res->err = GetLastError(); ok = 0; break; }
                 if (!avail) break;
                 if (len + avail + 1 > cap) { cap = (len + avail + 1) * 2; buf = remem(buf, cap); }
-                if (!WinHttpReadData(hr, buf + len, avail, &got)) { ok = 0; break; }
+                if (!WinHttpReadData(hr, buf + len, avail, &got)) { res->err = GetLastError(); ok = 0; break; }
                 if (file) { DWORD w = 0; WriteFile(file, buf + len, got, &w, NULL); if (w != got) { ok = 0; break; } }
                 else len += got;
                 if (file && total) { acc += got; progress = (int)((UINT64)acc * 1000 / total); if (progress > 1000) progress = 1000; PostMessageW(hwnd, WM_APP_UPDATE, 0, 0); }
             }
         }
     }
+    else if (hr && !res->err) res->err = GetLastError();
     if (hr) WinHttpCloseHandle(hr);
     if (hc) WinHttpCloseHandle(hc);
     if (!ok) { mfree(buf); return NULL; }
@@ -412,13 +498,16 @@ static int ver3(const char *s, int *a, int *b, int *c)   /* "...-1.2.3.exe" */
 }
 static void set_w(LPWSTR dst, int cap, const char *s) { LPWSTR w = u8w(s, -1); wcpy(dst, w, cap); mfree(w); }
 
+#define NEWS_MAX 12000   /* 1.0.8: news text cut at the first line end past this many bytes */
 static LPWSTR tidy_body(const char *md)   /* light markdown clean-up for the news panel */
 {
     int n = 0; while (md[n]) n++;
-    char *o = mem(n * 3 + 8); int k = 0, bol = 1;
+    char *o = mem(n * 3 + 256); int k = 0, bol = 1;
+    static const char more[] = "\n(Older notes: press \"Read more on GitHub\".)";
     for (int i = 0; i < n; i++) {
         char c = md[i];
         if (c == '\r') continue;
+        if ((bol && k >= NEWS_MAX) || (k >= 2 * NEWS_MAX && ((BYTE)c & 0xC0) != 0x80)) { for (int j = 0; more[j]; j++) o[k++] = more[j]; break; }   /* 1.0.8 (hard stop never splits a character) */
         if (bol) {
             while (md[i] == '#') i++;
             if (md[i] == ' ' && i > 0 && md[i - 1] == '#') i++;
@@ -435,19 +524,19 @@ static LPWSTR tidy_body(const char *md)   /* light markdown clean-up for the new
     return w;
 }
 
-static int parse_releases(const char *json)
+static int parse_releases(const char *json, int found)   /* 1.0.7: found = a release already chosen by an earlier list */
 {
-    int found = 0;
     js = json; jws();
-    if (*js != '[') return 0;
-    js++;
+    int one = *js == '{';                                  /* 1.0.7: /releases/latest answers with one release, not a list */
+    if (*js != '[' && !one) return found;
+    if (!one) js++;
     while (*js) {
         jws();
         if (*js == ']') break;
         if (*js == ',') { js++; continue; }
         if (*js != '{') { jskip(); continue; }
         js++;
-        char *tag = 0, *name = 0, *body = 0, *date = 0, *page = 0, *bat = 0, *bat_e = 0, *lurl = 0, *lname = 0, *crus = 0, *forge = 0;
+        char *tag = 0, *name = 0, *body = 0, *date = 0, *page = 0, *bat = 0, *bat_e = 0, *lurl = 0, *lname = 0, *crus = 0, *forge = 0, *forge_t = 0;
         int pre = 0, draft = 0;
         while (*js) {
             jws();
@@ -470,7 +559,7 @@ static int parse_releases(const char *json)
                     if (*js == ',') { js++; continue; }
                     if (*js != '{') { jskip(); continue; }
                     js++;
-                    char *an = 0, *au = 0;
+                    char *an = 0, *au = 0, *at = 0;
                     while (*js) {
                         jws();
                         if (*js == '}') { js++; break; }
@@ -479,22 +568,28 @@ static int parse_releases(const char *json)
                         if (!k2) break;
                         if (seq(k2, "name") && *js == '"') { mfree(an); an = jstr(); }
                         else if (seq(k2, "browser_download_url") && *js == '"') { mfree(au); au = jstr(); }
+                        else if (seq(k2, "updated_at") && *js == '"') { mfree(at); at = jstr(); }
                         else jskip();
                         mfree(k2);
                     }
                     if (an && au) {
                         if (s_has(an, "Crusaders") && s_ends(an, ".bat")) { if (!crus) { crus = au; au = 0; } }
-                        else if (s_has(an, "Map_Forge") && s_ends(an, ".html")) { if (!forge) { forge = au; au = 0; } }
+                        else if (s_has(an, "Map_Forge") && s_ends(an, ".html")) { if (!forge) { forge = au; au = 0; forge_t = at; at = 0; } }
                         else if (s_ends(an, "E_Install.bat")) { if (!bat_e) { bat_e = au; au = 0; } }
                         else if (s_ends(an, "_Install.bat")) { if (!bat) { bat = au; au = 0; } }
                         else if (s_has(an, "BattleForBersiaLauncher") && s_ends(an, ".exe")) { if (!lurl) { lurl = au; lname = an; an = 0; au = 0; } }
                     }
-                    mfree(an); mfree(au);
+                    mfree(an); mfree(au); mfree(at);
                 }
             } else jskip();
             mfree(key);
         }
-        if (!draft && forge && !forge_url[0]) set_w(forge_url, 1024, forge);   /* the map editor: newest release that has it, for everyone */
+        if (!draft && forge && !forge_url[0]) {   /* the map editor: newest release that has it, for everyone */
+            set_w(forge_url, 1024, forge);
+            /* 1.0.4 (USER): re-download when the file is replaced in the same release, not only when the link changes */
+            wcpy(forge_key, forge_url, 1100);
+            if (forge_t) { WCHAR t[64]; set_w(t, 64, forge_t); wcat(forge_key, L"#", 1100); wcat(forge_key, t, 1100); }
+        }
         if (!draft && (!pre || opt_test)) {
             if (lurl && !launcher_url[0]) {
                 int a, b, c;
@@ -513,31 +608,107 @@ static int parse_releases(const char *json)
                 rel_date[0] = 0; if (date) { char d[11]; for (int i = 0; i < 10 && date[i]; i++) d[i] = date[i], d[i + 1] = 0; set_w(rel_date, 16, d); }
                 set_w(rel_url, 1024, use);
                 rel_page[0] = 0; if (page) set_w(rel_page, 512, page);
-                mfree(rel_body); rel_body = tidy_body(body ? body : "");
+                mfree(new_body); new_body = tidy_body(body ? body : "");
             }
         }
-        mfree(tag); mfree(name); mfree(body); mfree(date); mfree(page); mfree(bat); mfree(bat_e); mfree(lurl); mfree(lname); mfree(crus); mfree(forge);
+        mfree(tag); mfree(name); mfree(body); mfree(date); mfree(page); mfree(bat); mfree(bat_e); mfree(lurl); mfree(lname); mfree(crus); mfree(forge); mfree(forge_t);
+        if (one) break;
     }
     return found;
 }
 
 /* ---------------------------------------------------------------- background work */
 static void set_status(LPCWSTR s) { wcpy(status, s, 256); PostMessageW(hwnd, WM_APP_UPDATE, 0, 0); }
+/* 1.0.7: one request with a retry after a network error (no answer at all) */
+static BYTE *api_get(LPCWSTR path, HRES *r)
+{
+    WCHAR u[300]; wcpy(u, L"https://api.github.com", 300); wcat(u, path, 300);
+    for (int t = 0; t < 2; t++) {
+        BYTE *j = http_get2(u, NULL, NULL, r);
+        if (j || r->code) return j;
+        Sleep(2500);
+    }
+    return NULL;
+}
+/* 1.0.7: the reason a check failed, in plain words */
+static void why_failed(const HRES *r, LPWSTR out, int cap)
+{
+    WCHAR t[16];
+    if (r->code == 403 || r->code == 429) {
+        if (r->rl_left == 0 && r->rl_reset) {
+            UINT64 ft; GetSystemTimeAsFileTime(&ft); UINT64 now = ft / 10000000ULL - 11644473600ULL;
+            int mins = r->rl_reset > now ? (int)((r->rl_reset - now + 59) / 60) : 1;
+            wcpy(out, L"GitHub's hourly limit for this internet connection is used up - try again in ", cap); witoa(mins, t); wcat(out, t, cap);
+            wcat(out, mins == 1 ? L" minute." : L" minutes.", cap);
+        } else { wcpy(out, L"GitHub refused the update check (", cap); witoa((int)r->code, t); wcat(out, t, cap); wcat(out, L") - try again later.", cap); }
+        return;
+    }
+    if (r->code) { wcpy(out, L"GitHub answered with an error (", cap); witoa((int)r->code, t); wcat(out, t, cap); wcat(out, L") - try again later.", cap); return; }
+    switch (r->err) {
+    case 12007: wcpy(out, L"No internet connection (github.com could not be found).", cap); break;
+    case 12002: wcpy(out, L"GitHub took too long to answer - check your connection.", cap); break;
+    case 12029: case 12030: case 12031:
+        wcpy(out, L"Could not connect to GitHub - a firewall or antivirus may be blocking the launcher.", cap); break;
+    case 12175: case 12157: case 12038: case 12044: case 12045: case 12169:
+        wcpy(out, L"The secure connection to GitHub failed (Windows updates, or an antivirus checking HTTPS).", cap); break;
+    default:
+        wcpy(out, L"Could not reach GitHub (error ", cap); witoa((int)r->err, t); wcat(out, t, cap); wcat(out, L").", cap);
+    }
+}
+/* 1.0.7: GitHub's update service failed - the release from the test-builds branch's tag.txt (stable/tag.txt for the official
+   one), its installer at the release's usual address. No news text, launcher or map editor update this way. */
+static int raw_fallback(int test, HRES *r)
+{
+    WCHAR u[300]; BYTE *t, *n;
+    wcpy(u, REPO_RAW, 300); wcat(u, test ? L"tag.txt" : L"stable/tag.txt", 300);
+    t = http_get2(u, NULL, NULL, r);
+    if (!t) return 0;
+    char *p = (char *)t; int k = 0;
+    while (p[k] && p[k] != '\r' && p[k] != '\n' && p[k] != ' ') k++;
+    p[k] = 0;
+    if (k < 2 || k > 60 || p[0] != 'v') { mfree(t); return 0; }
+    set_w(rel_tag, 64, p); mfree(t);
+    wcpy(u, REPO_RAW, 300); wcat(u, test ? L"title.txt" : L"stable/title.txt", 300);
+    HRES r2; n = http_get2(u, NULL, NULL, &r2);
+    if (n) { char *q = (char *)n; int m = 0; while (q[m] && q[m] != '\r' && q[m] != '\n') m++; q[m] = 0; if (m) set_w(rel_name, 128, q); else wcpy(rel_name, rel_tag, 128); mfree(n); }
+    else wcpy(rel_name, rel_tag, 128);
+    wcpy(rel_url, REPO_DL, 1024); wcat(rel_url, rel_tag, 1024); wcat(rel_url, L"/BattleForBersiaMP_", 1024); wcat(rel_url, rel_tag, 1024); wcat(rel_url, L"_Install.bat", 1024);
+    wcpy(crus_url, REPO_DL, 1024); wcat(crus_url, rel_tag, 1024); wcat(crus_url, L"/BattleForBersiaMP_Crusaders_Installer.bat", 1024);
+    wcpy(rel_page, REPO_PAGE, 512); wcat(rel_page, L"/tag/", 512); wcat(rel_page, rel_tag, 512);
+    rel_date[0] = 0;
+    mfree(new_body); new_body = mem(2 * 200);
+    wcpy(new_body, L"GitHub's update service did not answer, so this release was found another way. Its notes are on the releases page.", 200);
+    return 1;
+}
 static DWORD WINAPI check_thread(void *arg)
 {
     (void)arg;
     state = ST_CHECKING; set_status(L"Checking for updates...");
-    launcher_url[0] = 0; crus_url[0] = 0; forge_url[0] = 0;
-    DWORD n = 0;
-    BYTE *j = http_get(L"https://api.github.com" REPO_API, &n, NULL);
-    if (!j) { state = ST_IDLE; set_status(L"Could not reach GitHub - you can still play."); return 0; }
+    launcher_url[0] = 0; crus_url[0] = 0; forge_url[0] = 0; forge_key[0] = 0;
     rel_tag[0] = 0;
-    int ok = parse_releases((const char *)j);
-    mfree(j);
+    HRES r1, r2, r3; WCHAR why[200]; why[0] = 0;
+    int found = 0, test = opt_test, via_raw = 0;
+    BYTE *j = api_get(REPO_API, &r1);                     /* the newest releases: test builds, the map editor */
+    if (j) { found = parse_releases((const char *)j, found); mfree(j); }
+    else why_failed(&r1, why, 200);
+    if (!found && (j || !test)) {                         /* the official release by name (it is far down the list); a tester */
+        BYTE *l = api_get(REPO_LATEST, &r2);              /* whose list failed is not offered it - that would go backwards */
+        if (l) { found = parse_releases((const char *)l, found); mfree(l); }
+        else if (!why[0]) why_failed(&r2, why, 200);
+    }
+    if (!found) { found = raw_fallback(test, &r3); via_raw = found; }   /* GitHub's update service failed: the plain files */
+    if (new_body) { if (!PostMessageW(hwnd, WM_APP_BODY, 0, (LPARAM)new_body)) mfree(new_body); new_body = NULL; }   /* 1.0.8 */
     state = ST_IDLE;
-    if (!ok) set_status(opt_test ? L"No release found yet." : L"No release found yet (testers: tick \"Receive test builds\").");
-    else if (installed[0] && !installed_note[0] && weq(installed, rel_tag)) set_status(L"Up to date.");
-    else { WCHAR t[200]; wcpy(t, L"New version available: ", 200); wcat(t, rel_name, 200); set_status(t); }
+    if (!found) {
+        if (why[0]) { WCHAR t[256]; wcpy(t, why, 256); wcat(t, L" You can still play.", 256); set_status(t); }
+        else set_status(test ? L"No release found yet." : L"No release found yet (testers: tick \"Receive test builds\").");
+        return 0;
+    }
+    WCHAR t[256];
+    if (installed[0] && !installed_note[0] && weq(installed, rel_tag)) wcpy(t, L"Up to date.", 256);
+    else { wcpy(t, L"New version available: ", 256); wcat(t, rel_name, 256); }
+    if (via_raw && why[0]) { wcat(t, L" (", 256); wcat(t, why, 256); wcat(t, L")", 256); }
+    set_status(t);
     return 0;
 }
 
@@ -584,7 +755,14 @@ static LPWSTR run_capture(LPWSTR cmd, LPCWSTR dir, DWORD *exitcode, LPCWSTR inpu
 
 static int install_mode;   /* 0 install/update/repair, 1 uninstall */
 static int crus_installed(void) { WCHAR p[560]; path_join(p, gamedir, L"BattleForBersiaMP_Crusaders_files.txt"); return gamedir[0] && exists(p); }
+static int crusv_installed(void) { WCHAR p[560]; path_join(p, gamedir, L"BattleForBersiaMP_Crusaders_voices.txt"); return gamedir[0] && exists(p); }
 static int crus_mode;              /* 0 install (find Crusaders automatically), 1 remove, 2 install with crus_dir typed in */
+static int crus_voices;            /* 1.0.9: 0 the co-op missions, 1 the Crusaders hero voices */
+static int crus_bat_parts(LPCWSTR bat)   /* 1.0.9: the installer knows the two parts (Test 58 and later) */
+{
+    BYTE *b = read_all(bat, NULL); if (!b) return 0;
+    int r = s_has((const char *)b, "uninstall-voices"); mfree(b); return r;
+}
 static WCHAR crus_dir[520];
 #define WM_APP_CRUSDIR (0x8000 + 2)
 static DWORD WINAPI crus_thread(void *arg)
@@ -592,7 +770,7 @@ static DWORD WINAPI crus_thread(void *arg)
     (void)arg;
     WCHAR bat[560], tmp[560], cmd[1400], in[600];
     path_join(bat, gamedir, L"BattleForBersiaMP_Crusaders_Install.bat");
-    if (crus_mode != 1) {
+    if (crus_mode != 1 || !exists(bat) || !crus_bat_parts(bat)) {   /* 1.0.9: also when removing with an installer older than the parts */
         if (!crus_url[0]) { state = ST_IDLE; set_status(L"No Crusaders installer found in the releases."); return 0; }
         path_join(tmp, gamedir, L"BattleForBersiaMP_Crusaders_Install.download");
         state = ST_DOWNLOADING; progress = 0; set_status(L"Downloading the Crusaders missions installer...");
@@ -603,26 +781,33 @@ static DWORD WINAPI crus_thread(void *arg)
         if (!r) { DeleteFileW(tmp); state = ST_IDLE; set_status(L"Download failed - try again."); return 0; }
         mfree(r);
         if (!MoveFileExW(tmp, bat, 1)) { state = ST_IDLE; set_status(L"Could not save the installer in the game folder."); return 0; }
-    } else if (!exists(bat)) { state = ST_IDLE; set_status(L"Crusaders installer not found in the game folder."); return 0; }
+    }
+    int parts = crus_bat_parts(bat);   /* an installer from before Test 58 has no parts: it would install everything for any argument */
+    if (!parts && crus_voices) { state = ST_IDLE; set_status(L"The Crusaders voices option needs the Test 58 Crusaders installer or newer."); return 0; }
     state = ST_INSTALLING; progress = -1;
-    set_status(crus_mode == 1 ? L"Removing the Crusaders missions..." : L"Building the Crusaders missions from your Crusaders install (this can take a minute)...");
-    wcpy(cmd, L"cmd.exe /d /c \"\"", 1400); wcat(cmd, bat, 1400); wcat(cmd, crus_mode == 1 ? L"\" uninstall\"" : L"\"\"", 1400);
+    set_status(crus_mode == 1 ? (crus_voices ? L"Putting the Heroes voices back..." : L"Removing the Crusaders missions...") :
+               crus_voices ? L"Building the Crusaders voices from your Crusaders install..." : L"Building the Crusaders missions from your Crusaders install (this can take a minute)...");
+    wcpy(cmd, L"cmd.exe /d /c \"\"", 1400); wcat(cmd, bat, 1400);
+    if (!parts) wcat(cmd, crus_mode == 1 ? L"\" uninstall\"" : L"\"\"", 1400);   /* the old installer: as 1.0.8 ran it */
+    else wcat(cmd, crus_mode == 1 ? (crus_voices ? L"\" uninstall-voices\"" : L"\" uninstall-missions\"") : crus_voices ? L"\" voices\"" : L"\" missions\"", 1400);
     LPCWSTR input = NULL;
     if (crus_mode == 2) { wcpy(in, L"n\r\n", 600); wcat(in, crus_dir, 600); wcat(in, L"\r\n\r\n", 600); input = in; }
     DWORD code = 0;
     LPWSTR out = run_capture(cmd, gamedir, &code, input);
     mfree(install_log); install_log = out;
     state = ST_IDLE;
-    if (crus_mode == 1) set_status(out && wcontains(out, L"Removed") ? L"Crusaders missions removed." : L"Nothing removed - see the LOGS tab.");
-    else if (out && wcontains(out, L"Crusaders files are installed.")) set_status(L"Crusaders missions installed - Gerald, Lucretia, Regnier and Kendal are in the Co-op list.");
-    else if (out && wcontains(out, L"Cancelled.") && crus_mode == 0) { set_status(L"Could not find The Crusaders automatically."); PostMessageW(hwnd, WM_APP_CRUSDIR, 0, 0); }
-    else set_status(L"Crusaders missions not installed - see the LOGS tab (it needs the Steam version of The Crusaders, English voices).");
+    if (crus_mode == 1) set_status(out && wcontains(out, L"Removed") ? (crus_voices ? L"Heroes voices restored for Gerald, Kendal, Regnier and Lucretia." : L"Crusaders missions removed.") : L"Nothing removed - see the LOGS tab.");
+    else if (!crus_voices && out && wcontains(out, L"Crusaders files are installed.")) set_status(L"Crusaders missions installed - Gerald, Lucretia, Regnier and Kendal are in the Co-op list.");
+    else if (crus_voices && out && wcontains(out, L"Crusaders voices are installed")) set_status(L"Crusaders voices installed - Gerald, Kendal, Regnier and Lucretia's troop orders use them.");
+    else if (out && wcontains(out, L"Cancelled.") && crus_mode == 0) { set_status(L"Could not find The Crusaders automatically."); PostMessageW(hwnd, WM_APP_CRUSDIR, crus_voices, 0); }
+    else set_status(crus_voices ? L"Crusaders voices not installed - see the LOGS tab (it needs the Steam version of The Crusaders, English voices)." :
+                    L"Crusaders missions not installed - see the LOGS tab (it needs the Steam version of The Crusaders, English voices).");
     return 0;
 }
-static void start_crus(int mode)
+static void start_crus(int mode, int voices)
 {
     if (state != ST_IDLE || !gamedir[0]) return;
-    crus_mode = mode; state = ST_DOWNLOADING;
+    crus_mode = mode; crus_voices = voices; state = ST_DOWNLOADING;
     CreateThread(NULL, 0, crus_thread, NULL, 0, NULL);
 }
 static DWORD WINAPI install_thread(void *arg)
@@ -675,14 +860,14 @@ static DWORD WINAPI forge_thread(void *arg)
     int open = arg != NULL;
     forge_path(dst);
     ini_get(L"MapForge", L"Url", have, 1024);
-    if (forge_url[0] && (!exists(dst) || !weq(have, forge_url))) {
+    if (forge_url[0] && (!exists(dst) || !weq(have, forge_key))) {
         path_join(tmp, gamedir[0] ? gamedir : selfdir, L"Bersia_Map_Forge.download");
         forge_set(L"Downloading the latest map editor...");
         HANDLE f = CreateFileW(tmp, 0x40000000, 0, NULL, 2, 0x80, NULL);
         BYTE *r = f != (HANDLE)-1 ? http_get(forge_url, NULL, f) : NULL;
         if (f != (HANDLE)-1) CloseHandle(f);
         progress = 0;
-        if (r && MoveFileExW(tmp, dst, 1)) { mfree(r); ini_set(L"MapForge", L"Url", forge_url); }
+        if (r && MoveFileExW(tmp, dst, 1)) { mfree(r); ini_set(L"MapForge", L"Url", forge_key); }
         else { mfree(r); DeleteFileW(tmp); forge_set(exists(dst) ? L"Could not download the newest map editor - opening the one you have." : L"Could not download the map editor - check your connection."); }
     }
     if (exists(dst)) {
@@ -802,11 +987,11 @@ static void line(int x1, int y1, int x2, int y2, DWORD c, float w) { void *pen =
 
 /* text is drawn after the GDI+ pass: queue it */
 typedef struct { RECT r; HFONT f; DWORD col; UINT fl; LPCWSTR s; WCHAR own[200]; } TXT;
-static TXT txts[96];
+static TXT txts[192];
 static int ntxt;
 static void text(int x, int y, int w, int h, HFONT f, DWORD col, UINT fl, LPCWSTR s)
 {
-    if (ntxt >= 96) return;
+    if (ntxt >= 192) return;
     TXT *t = &txts[ntxt++];
     t->r.left = x; t->r.top = y; t->r.right = x + w; t->r.bottom = y + h; t->f = f; t->col = col; t->fl = fl | 0x800;
     if (wlen(s) < 199) { wcpy(t->own, s, 200); t->s = t->own; } else t->s = s;
@@ -874,15 +1059,23 @@ static void paint(HDC dc)
     if (img_logo) GdipDrawImageRectI(gfx, img_logo, S(640), S(2), S(300), S(92));
 
     /* tabs */
-    static LPCWSTR tn[4] = { L"HOME", L"SETTINGS", L"LOGS", L"MAP EDITOR" };
+    static LPCWSTR tn[5] = { L"HOME", L"SETTINGS", L"LOGS", L"MAP EDITOR", L"ACHIEVEMENTS" };
+    /* 1.0.5: five tabs - each as wide as its word, the smaller tab font when they would reach the logo */
+    int tws[5], tot = 0, gap = S(28); HFONT tf = f_tab;
+    for (int pass = 0; pass < 3; pass++) {
+        tf = pass == 0 ? f_tab : pass == 1 ? f_tab_s : f_tab_xs; gap = pass == 2 ? S(22) : S(28);
+        SelectObject(dc, tf); tot = 0;
+        for (int i = 0; i < 5; i++) { SIZE_ z = { 0, 0 }; GetTextExtentPoint32W(dc, tn[i], wlen(tn[i]), &z); tws[i] = z.cx; tot += z.cx + gap; }
+        if (S(40) + tot - gap <= S(650)) break;
+    }
     int tx = S(40);
-    for (int i = 0; i < 4; i++) {
-        int tw = i == 1 ? S(170) : i == 3 ? S(200) : S(110);
+    for (int i = 0; i < 5; i++) {
+        int tw = tws[i];
         int on = tab == i, hv = hover == H_TAB0 + i;
-        text(tx, S(30), tw, S(40), f_tab, on ? WHITE : hv ? PALE : DIM, 4 | 0x20, tn[i]);
-        if (on) { line(tx, S(80), tx + tw - S(30), S(80), ARGB(255, 196, 46, 38), (float)S(3)); line(tx, S(84), tx + tw - S(30), S(84), ARGB(160, 232, 182, 104), 1.0f); }
-        hot(tx, S(24), tw - S(20), S(56), H_TAB0 + i);
-        tx += tw + S(10);
+        text(tx, S(30), tw + S(4), S(40), tf, on ? WHITE : hv ? PALE : DIM, 4 | 0x20, tn[i]);
+        if (on) { line(tx, S(80), tx + tw, S(80), ARGB(255, 196, 46, 38), (float)S(3)); line(tx, S(84), tx + tw, S(84), ARGB(160, 232, 182, 104), 1.0f); }
+        hot(tx, S(24), tw + S(8), S(56), H_TAB0 + i);
+        tx += tw + gap;
     }
     
     /* window buttons */
@@ -908,7 +1101,9 @@ static void paint(HDC dc)
         WCHAR line2[200]; wcpy(line2, L"Latest: ", 200); wcat(line2, rel_tag[0] ? rel_name : (state == ST_CHECKING ? L"checking..." : L"-"), 200);
         if (opt_test) wcat(line2, L"   (test builds on)", 200);
         text(S(40), S(216), S(410), S(24), f_text, PALE, 0x20 | 0x8000, line2);
-        text(S(40), S(402), S(410), S(24), f_small, DIM, 0x20 | 0x8000, !gamedir[0] ? L"" : crus_installed() ? L"Crusaders co-op missions: installed" :
+        text(S(40), S(402), S(410), S(24), f_small, DIM, 0x20 | 0x8000, !gamedir[0] ? L"" :
+             crus_installed() ? (crusv_installed() ? L"Crusaders co-op missions: installed   Crusaders voices: on" : L"Crusaders co-op missions: installed") :
+             crusv_installed() ? L"Crusaders co-op missions: not installed   Crusaders voices: on" :
              crus_url[0] ? L"Crusaders co-op missions: not installed (\x22EE menu > Install Crusaders missions)" : L"Crusaders co-op missions: not installed");
         text(S(40), S(250), S(410), S(80), f_text, GOLD, 0x10, status);
 
@@ -955,6 +1150,66 @@ static void paint(HDC dc)
              L"Saved straight away to Documents\\KUF2 Heroes\\KUFH.ini and used from the next battle. "
              L"In multiplayer, Draw Distance and Shadow Range stay at the original values for every player. "
              L"Anti-Aliasing needs a game restart; set it back to Off if water or effects look wrong.");
+    } else if (tab == TAB_ACH) {
+        static const DWORD tcol[3] = { RGB(232, 160, 98), RGB(213, 220, 228), RGB(242, 201, 74) };
+        static LPCWSTR tname[3] = { L"Bronze", L"Silver", L"Gold" };
+        int have = 0, ht[3] = { 0, 0, 0 }, nt[3] = { 0, 0, 0 };
+        for (int i = 0; i < ACH_N; i++) { nt[ach_defs[i].tier]++; if (ach_got(i)) { have++; ht[ach_defs[i].tier]++; } }
+        text(S(40), S(118), S(240), S(36), f_big, WHITE, 0x20, L"Achievements");
+        WCHAR t[160], b[32];
+        witoa(have, t); wcat(t, L" of ", 160); witoa(ACH_N, b); wcat(t, b, 160); wcat(t, L" unlocked", 160);
+        text(S(40), S(160), S(240), S(26), f_head, GOLD, 0x20 | 4, t);
+        for (int k = 0; k < 3; k++) {
+            int y = S(198) + k * S(28);
+            rrect(S(42), y + S(7), S(12), S(12), S(6), ARGB(255, (tcol[k] & 0xFF), (tcol[k] >> 8) & 0xFF, (tcol[k] >> 16) & 0xFF), 0);
+            wcpy(t, tname[k], 160); wcat(t, L"   ", 160); witoa(ht[k], b); wcat(t, b, 160); wcat(t, L" / ", 160); witoa(nt[k], b); wcat(t, b, 160);
+            text(S(64), y, S(200), S(26), f_text, PALE, 0x20 | 4, t);
+        }
+        static LPCWSTR sl[5] = { L"Online battles", L"Wins", L"Versus wins", L"Best win streak", L"Co-op missions" };
+        static const int si[5] = { AS_BATTLES, AS_WINS, AS_VS_WINS, AS_BEST_STREAK, AS_COOP_WINS };
+        rrect(S(40), S(296), S(236), S(160), S(8), ARGB(170, 16, 9, 8), ARGB(150, 176, 128, 70));
+        for (int k = 0; k < 5; k++) {
+            int y = S(306) + k * S(28);
+            text(S(54), y, S(150), S(26), f_text, DIM, 0x20 | 4, sl[k]);
+            witoa((int)achf.st[si[k]], b);
+            text(S(54), y, S(208), S(26), f_text, WHITE, 0x20 | 4 | 2, b);
+        }
+        text(S(40), S(466), S(240), S(90), f_small, DIM, 0x10, ach_ok ? L"Counted by the game at the end of each online battle (Battle for Bersia MP 1.5.1 Test 14 or later)."
+             : L"Nothing yet - finish an online battle with Battle for Bersia MP 1.5.1 Test 14 or later and your achievements show here.");
+        /* badge grid, 8 a row */
+        int gx0 = S(304), gy0 = S(112), cs = S(76);
+        int sel = hover >= H_ACH && hover < H_ACH + ACH_N ? hover - H_ACH : ach_sel;
+        if (sel < 0) { for (int i = 0; i < ACH_N && sel < 0; i++) if (!ach_got(i)) sel = i; if (sel < 0) sel = 0; }
+        for (int i = 0; i < ACH_N; i++) {
+            int x = gx0 + (i % 8) * cs, y = gy0 + (i / 8) * cs, g = ach_got(i), on = i == sel;
+            rrect(x, y, cs - S(8), cs - S(8), S(8), on ? ARGB(220, 60, 30, 22) : ARGB(150, 16, 9, 8), on ? ARGB(255, 232, 182, 104) : ARGB(110, 176, 128, 70));
+            void *im = g ? img_ach_on : img_ach_off;
+            if (im) GdipDrawImageRectRectI(gfx, im, x + S(6), y + S(4), cs - S(20), cs - S(20), i * 64, 0, 64, 64, 2, NULL, NULL, NULL);
+            int tg = ach_defs[i].target, v = (int)achf.st[ach_defs[i].st];
+            if (!g && tg > 1 && v > 0) {
+                int bw = cs - S(24);
+                rrect(x + S(8), y + cs - S(16), bw, S(4), S(2), ARGB(200, 30, 16, 12), 0);
+                rrect(x + S(8), y + cs - S(16), bw * (v < tg ? v : tg) / tg, S(4), S(2), ARGB(255, 232, 182, 104), 0);
+            }
+            hot(x, y, cs - S(8), cs - S(8), H_ACH + i);
+        }
+        /* detail of the hovered / clicked badge */
+        int dy = gy0 + 4 * cs + S(8), dx = gx0, dw = 8 * cs - S(8), dh = S(560) - dy;
+        rrect(dx, dy, dw, dh, S(8), ARGB(185, 16, 9, 8), ARGB(170, 176, 128, 70));
+        int g = ach_got(sel), tier = ach_defs[sel].tier, tg = ach_defs[sel].target, v = (int)achf.st[ach_defs[sel].st];
+        void *im = g ? img_ach_on : img_ach_off;
+        if (im) GdipDrawImageRectRectI(gfx, im, dx + S(14), dy + (dh - S(72)) / 2, S(72), S(72), sel * 64, 0, 64, 64, 2, NULL, NULL, NULL);
+        text(dx + S(100), dy + S(12), dw - S(300), S(28), f_head, WHITE, 0x20 | 4, ach_defs[sel].name);
+        text(dx + S(100), dy + S(12), dw - S(116), S(28), f_text, tcol[tier], 0x20 | 4 | 2, tname[tier]);
+        text(dx + S(100), dy + S(42), dw - S(116), S(26), f_text, PALE, 0x20 | 4, ach_defs[sel].desc);
+        if (g) { WCHAR d[32]; d[0] = 0; if (achf.when[sel]) ach_date(achf.when[sel], d); wcpy(t, L"Unlocked", 160); if (d[0]) { wcat(t, L"  ", 160); wcat(t, d, 160); } text(dx + S(100), dy + S(72), dw - S(116), S(26), f_text, GOLD, 0x20 | 4, t); }
+        else {
+            int vv = v < tg ? v : tg;
+            wcpy(t, L"Progress  ", 160); witoa(vv, b); wcat(t, b, 160); wcat(t, L" / ", 160); witoa(tg, b); wcat(t, b, 160);
+            text(dx + S(100), dy + S(72), S(170), S(26), f_text, DIM, 0x20 | 4, t);
+            rrect(dx + S(270), dy + S(81), S(240), S(8), S(3), ARGB(200, 30, 16, 12), ARGB(150, 176, 128, 70));
+            if (vv > 0) rrect(dx + S(271), dy + S(82), S(238) * vv / tg, S(6), S(2), ARGB(255, 232, 182, 104), 0);
+        }
     } else if (tab == TAB_FORGE) {
         text(S(40), S(130), S(600), S(36), f_big, WHITE, 0x20, L"Bersia Map Forge");
         text(S(40), S(178), S(600), S(200), f_text, PALE, 0x10,
@@ -1053,6 +1308,8 @@ static void more_menu(void)
     AppendMenuW(m, 0x800, 0, NULL);
     AppendMenuW(m, crus_url[0] ? 0 : 1, 7, crus_installed() ? L"Reinstall Crusaders missions" : L"Install Crusaders missions (needs The Crusaders)");
     AppendMenuW(m, crus_installed() ? 0 : 1, 8, L"Remove Crusaders missions");
+    AppendMenuW(m, crus_url[0] ? 0 : 1, 9, crusv_installed() ? L"Reinstall Crusaders voices" : L"Use Crusaders voices for Gerald, Kendal, Regnier, Lucretia");
+    AppendMenuW(m, crusv_installed() || crus_installed() ? 0 : 1, 10, L"Remove Crusaders voices (back to the Heroes voices)");
     AppendMenuW(m, 0x800, 0, NULL);
     AppendMenuW(m, gamedir[0] ? 0 : 1, 4, L"Open game folder");
     AppendMenuW(m, 0, 5, L"Release page");
@@ -1066,14 +1323,17 @@ static void more_menu(void)
     else if (c == 4) open_path(gamedir);
     else if (c == 5) open_path(REPO_PAGE);
     else if (c == 6) play();
-    else if (c == 7) start_crus(0);
-    else if (c == 8 && MessageBoxW(hwnd, L"Remove the Crusaders co-op missions?", L"Crusaders missions", 0x24) == 6) start_crus(1);
+    else if (c == 7) start_crus(0, 0);
+    else if (c == 8 && MessageBoxW(hwnd, L"Remove the Crusaders co-op missions?", L"Crusaders missions", 0x24) == 6) start_crus(1, 0);
+    else if (c == 9) start_crus(0, 1);
+    else if (c == 10 && MessageBoxW(hwnd, L"Put the Heroes voices back for Gerald, Kendal, Regnier and Lucretia?", L"Crusaders voices", 0x24) == 6) start_crus(1, 1);
 }
 static void click(int id)
 {
     if (id == H_MIN) ShowWindow(hwnd, 6);
     else if (id == H_CLOSE) PostMessageW(hwnd, 0x10, 0, 0);
-    else if (id >= H_TAB0 && id <= H_TAB3) { tab = id - H_TAB0; if (tab == TAB_FORGE && !forge_msg[0]) start_forge(0); }
+    else if (id >= H_TAB0 && id <= H_TAB4) { tab = id - H_TAB0; if (tab == TAB_FORGE && !forge_msg[0]) start_forge(0); if (tab == TAB_ACH) ach_read(); }
+    else if (id >= H_ACH && id < H_ACH + ACH_N) ach_sel = id - H_ACH;
     else if (id == H_FORGE) start_forge(1);
     else if (id == H_FORGEDIR) { WCHAR p[560]; path_join(p, gamedir, L"Data\\Mission\\Live"); open_path(exists(p) ? p : gamedir); }
     else if (id == H_MAIN) {
@@ -1119,6 +1379,7 @@ static LRESULT WINAPI wndproc(HWND h, UINT m, WPARAM w, LPARAM l)
         return 0;
     }
     case 0x2A3: if (hover != -1) { hover = -1; InvalidateRect(h, NULL, 0); } return 0;   /* WM_MOUSELEAVE */
+    case 0x6: if ((w & 0xFFFF) && tab == TAB_ACH) { ach_read(); InvalidateRect(h, NULL, 0); } break;   /* 1.0.5 WM_ACTIVATE: back from the game - fresh achievements */
     case 0x20:             /* WM_SETCURSOR */
         if ((l & 0xFFFF) == 1) { SetCursor(LoadCursorW(NULL, (LPCWSTR)(ULONG_PTR)(hover >= 0 && hover != H_NEWS ? 32649 : 32512))); return 1; }
         break;
@@ -1138,12 +1399,13 @@ static LRESULT WINAPI wndproc(HWND h, UINT m, WPARAM w, LPARAM l)
         if (tab == TAB_HOME) { news_scroll -= (short)((w >> 16) & 0xFFFF) / 120 * S(40); if (news_scroll < 0) news_scroll = 0; InvalidateRect(h, NULL, 0); }
         return 0;
     case WM_APP_UPDATE: InvalidateRect(h, NULL, 0); return 0;
+    case WM_APP_BODY: mfree(rel_body); rel_body = (LPWSTR)l; news_scroll = 0; InvalidateRect(h, NULL, 0); return 0;   /* 1.0.8 */
     case WM_APP_CRUSDIR: {   /* Crusaders not found by the installer: let the player pick its folder */
         BROWSEINFOW bi; WCHAR disp[520], p[520];
         memset(&bi, 0, sizeof bi);
         bi.hwndOwner = h; bi.pszDisplayName = disp; bi.lpszTitle = L"Choose your Kingdom Under Fire: The Crusaders folder (the one with the Data folder)"; bi.ulFlags = 1 | 0x40;
         void *pidl = SHBrowseForFolderW(&bi);
-        if (pidl) { if (SHGetPathFromIDListW(pidl, p)) { wcpy(crus_dir, p, 520); start_crus(2); } CoTaskMemFree(pidl); }
+        if (pidl) { if (SHGetPathFromIDListW(pidl, p)) { wcpy(crus_dir, p, 520); start_crus(2, (int)w); } CoTaskMemFree(pidl); }
         InvalidateRect(h, NULL, 0);
         return 0;
     }
@@ -1179,8 +1441,8 @@ void start(void)
     HDC sdc = GetDC(NULL); dpi = GetDeviceCaps(sdc, 88) / 96.0f; ReleaseDC(NULL, sdc);
     if (dpi < 1.0f) dpi = 1.0f;
     ULONG_PTR tok; GdiplusStartupInput gi = { 1, NULL, 0, 0 }; GdiplusStartup(&tok, &gi, NULL);
-    img_bg = res_image(101); img_logo = res_image(102);
-    f_tab = font(26, 400, L"Georgia"); f_btn = font(22, 700, L"Georgia"); f_head = font(18, 700, L"Georgia"); f_big = font(28, 400, L"Georgia");
+    img_bg = res_image(101); img_logo = res_image(102); img_ach_on = res_image(103); img_ach_off = res_image(104);
+    f_tab = font(26, 400, L"Georgia"); f_tab_s = font(21, 400, L"Georgia"); f_tab_xs = font(18, 400, L"Georgia"); f_btn = font(22, 700, L"Georgia"); f_head = font(18, 700, L"Georgia"); f_big = font(28, 400, L"Georgia");
     f_text = font(15, 400, L"Segoe UI"); f_small = font(13, 400, L"Segoe UI");
 
     WNDCLASSEXW wc; memset(&wc, 0, sizeof wc);

@@ -29,10 +29,10 @@ const JOBNAME = ['Archer','Longbow','Infantry','Spearmen','Heavy Infantry','Knig
   'Dark Elf Archer','Cavalry Archer','Dark Elf Fighter','Dark Knight','Dark Cavalry','Orc Infantry','Orc Rider','Orc Heavy Rider','Orc Axemen','Orc Heavy','Orc Sapper','Scorpion','Swamp Mammoth','Dirigible','Black Wyvern','Ghoul','Bone Dragon',
   'Wall Guards','Scout','Exploding Ghoul','Encablossa','Encablossa Flyer','Encablossa Spitter','Dark Wall Guards','Encablossa (2)',
   'Earth Golem','Ice Maiden','Thunder Rhino','Flame Wraith','Earth Golem (dark 1)','Ice Maiden (dark 1)','Thunder Rhino (dark 1)','Flame Wraith (dark 1)','Earth Golem (dark 2)','Ice Maiden (dark 2)','Thunder Rhino (dark 2)','Flame Wraith (dark 2)',
-  'Encablossa Infested','Dwarf','Elf Warrior','Dark Elf Guard','Lich','Ogre','Encablossa (E build)','Encablossa Spitter (E build)','Encablossa Infested (E build)','Encablossa Flyer (E build)'];
+  'Encablossa Infested','Dwarf','Elf Warrior','Dark Elf Guard','Lich','Ogre','Encablossa (E build)','Encablossa Spitter (E build)','Encablossa Infested (E build)','Encablossa Flyer (E build)','Elf Ranger','Sand-Stalkers','Heavy Maulers','Javelineers','Spellswords','Sergeant Spearmen','Arein High Knights','Dwarf Battle Tank','Dwarven Cannoneers','Scorpion Catapult'];
 /* colour per kind of troop, so a wave can be read at a glance */
-const JOBCAT = [['Bows', '#7bd389', [0, 1, 18, 19]], ['Foot', '#d7a35e', [2, 3, 4, 20, 23, 26, 27, 35, 41, 56, 57, 58]], ['Horse', '#5aa9e8', [5, 6, 7, 8, 21, 22, 24, 25]],
-  ['Air', '#9ad0d0', [9, 12, 31, 32, 34, 39, 64]], ['Siege & support', '#e8735a', [10, 11, 13, 14, 15, 16, 17, 28, 29, 30]], ['Monsters & elementals', '#d98ae0', []]];
+const JOBCAT = [['Bows', '#7bd389', [0, 1, 18, 19, 65, 66, 68]], ['Foot', '#d7a35e', [2, 3, 4, 20, 23, 26, 27, 35, 41, 56, 57, 58, 67, 69, 70, 71]], ['Horse', '#5aa9e8', [5, 6, 7, 8, 21, 22, 24, 25]],
+  ['Air', '#9ad0d0', [9, 12, 31, 32, 34, 39, 64]], ['Siege & support', '#e8735a', [10, 11, 13, 14, 15, 16, 17, 28, 29, 30, 72, 73, 74]], ['Monsters & elementals', '#d98ae0', []]];
 const jobCat = j => JOBCAT.find(c => c[2].includes(j)) || JOBCAT[5];
 const jobName = j => JOBNAME[j] || ('Job ' + j);
 const tLabel = t => jobName(t.job) + ' #' + t.id;
@@ -107,7 +107,7 @@ function buildWaves() {
   [['Groups. ', 'Each row under Wave groups is one group of enemy troops. A group attacks in every wave from its first wave to its last (1 – 1 means wave 1 only; 3 – 10 means waves 3 to 10), at the level you give it, with the AI orders you pick.'],
    ['Adding troops. ', 'Use + troop at the end of a row: pick an enemy troop that is not used yet, or "Make a new troop like…" to add a fresh copy of any kind. × removes a troop from that group (the troop stays in the map).'],
    ['Finding a troop. ', 'Every troop has a colour for its kind (see the key), its id after # and its number of soldiers. Click it to jump to it in Wave troops, where you can turn it into another kind of troop.'],
-   ['Where they arrive. ', 'Each wave comes out of one of the spawn areas in Settings, picked at random. Drag the blue boxes on the map (Back to the map) to move them.'],
+   ['Where they arrive. ', 'Normally each troop comes out of one of the six spawn areas in Settings, picked at random. To make a group always arrive in the same place (archers on a cliff top, cavalry on a flank), pick an area under its AI orders: "Arrives: Area 3". Any area works, also ones not in the six. Drag the blue boxes on the map (Back to the map) to move them. Fixed areas need Battle for Bersia MP v1.6 or later; older versions pick at random.'],
    ['Before you export, ', 'fix anything listed in the orange Check these box. The bar chart shows how many troops each wave has - red bars have more than can be out at once.']]
     .forEach(([b, t]) => ol.append(el('li', {}, el('b', { text: b }), t)));
   guide.append(el('summary', { text: 'How waves work (click to show or hide)' }), ol);
@@ -120,7 +120,7 @@ function buildWaves() {
   if (w.param) r1.append(el('label', { for: 'wvMax', text: 'Most enemy troops out at once', title: 'If a wave has more troops than this, the rest wait until some are beaten' }), numIn('wvMax', maxN, 1, 230, v => setPInt(w.param.params[6], v)));
   set.append(r1);
   if (w.param) {
-    const r2 = el('div', { class: 'row' }, el('span', { class: 'note', text: 'Spawn areas (each wave picks one of these at random; "none" = slot not used):' }));
+    const r2 = el('div', { class: 'row' }, el('span', { class: 'note', text: 'Spawn areas (each troop picks one of these at random, unless its group has a fixed area; "none" = slot not used):' }));
     for (let k = 0; k < 6; k++) {
       const sel = el('select', { id: 'wvArea' + k, 'aria-label': 'Spawn area ' + (k + 1) });
       sel.append(el('option', { value: '-1', text: 'none' }));
@@ -173,7 +173,7 @@ function buildWaves() {
   const lc = el('div', { class: 'wv-card' }, el('h3', { text: S.waveFilter ? `Groups in wave ${S.waveFilter}` : 'Wave groups' }),
     el('p', { class: 'note', text: 'One row = one group of troops that attacks in every wave from its first to its last, at its level and with its AI orders.' + (Object.keys(S.ai).length ? '' : ' AI orders: if unsure, keep the number the group already has. "Explain the AI numbers…" (top) shows what each number does.') }), legend());
   const tbl = el('div', { class: 'wv-table', role: 'table' });
-  tbl.append(el('div', { class: 'wv-row wv-th', role: 'row' }, ...['Waves (first – last)', 'Level', 'AI orders', 'Troops', ''].map(h => el('span', { role: 'columnheader', text: h }))));
+  tbl.append(el('div', { class: 'wv-row wv-th', role: 'row' }, ...['Waves (first – last)', 'Level', 'AI orders · arrives at', 'Troops', ''].map(h => el('span', { role: 'columnheader', text: h }))));
   lines.forEach((x, li) => {
     if (S.waveFilter && !(x.from <= S.waveFilter && S.waveFilter <= x.to)) return;
     const row = el('div', { class: 'wv-row', role: 'row' });
@@ -184,6 +184,20 @@ function buildWaves() {
     const ai = el('select', { id: 'wa' + li, 'aria-label': 'AI orders for group ' + (li + 1) });
     for (const id of aiIds) ai.append(el('option', { value: String(id), text: aiLabel(id) }));
     ai.value = String(x.ai); ai.onchange = () => { pushUndo(); lineSet(x.l, { ai: +ai.value }); buildWaves(); };
+    /* where this group's troops arrive: a fixed area, or a random one of the six (troop record +0xA0, 0xFF = random) */
+    const gTroops = x.troops.map(id => byId.get(id)).filter(Boolean), gAreas = new Set(gTroops.map(t => t.raw[0xA0]));
+    const gArea = gAreas.size === 1 ? [...gAreas][0] : (gAreas.size ? -2 : 0xFF);
+    const ar = el('select', { id: 'wr' + li, 'aria-label': 'Where group ' + (li + 1) + ' arrives', title: 'Where this group\'s troops come in. Random = one of the six spawn areas in Settings, picked for each troop.' });
+    ar.append(el('option', { value: '255', text: 'Arrives: random area' }));
+    for (const a of S.stg.rects) if (a.id >= 0 && a.id < 255) ar.append(el('option', { value: String(a.id), text: 'Arrives: Area ' + a.id }));
+    if (gArea === -2) ar.append(el('option', { value: '-2', text: 'Arrives: mixed', disabled: true }));
+    else if (gArea !== 0xFF && !S.stg.rects.some(a => a.id === gArea)) ar.append(el('option', { value: String(gArea), text: 'Arrives: Area ' + gArea + ' (missing)' }));
+    ar.value = String(gArea);
+    ar.onchange = () => {
+      pushUndo(); for (const t of gTroops) t.raw[0xA0] = +ar.value; buildWaves(); needDraw = true;
+      const also = lines.map((y, j) => j !== li && y.troops.some(id => x.troops.includes(id)) ? j + 1 : 0).filter(Boolean);   /* the area belongs to the troop, so it goes with it into its other groups */
+      if (also.length) toast(`Some of these troops are also in group${also.length > 1 ? 's' : ''} ${also.join(', ')}: they arrive there the same way. To keep the groups apart, give one of them new troops (+ troop → Make a new troop like…).`, 10000);
+    };
     const chips = el('span', { class: 'wv-chips' });
     x.troops.forEach((id, k) => {
       const t = byId.get(id), c = chipFor(t, id);
@@ -204,13 +218,14 @@ function buildWaves() {
         let id;
         if (v.startsWith('id:')) id = +v.slice(3);
         else { const key = v.slice(4), src = key[0] === 'i' ? S.importPool[+key.slice(1)] : S.stg.troops[+key]; id = newWaveTroop(src, w).id; }
+        { const nt = S.stg.troops.find(t => t.id === id); if (nt && gArea !== -2) nt.raw[0xA0] = gArea; }   /* joins the group's arrival area */
         lineSet(x.l, { troops: x.troops.concat([id]) }); buildWaves(); buildTroopList(); needDraw = true;
         toast('Added ' + tLabel(byId.get(id) || S.stg.troops.find(t => t.id === id)) + ' to group ' + (li + 1) + '.');
       };
       chips.append(add);
     } else chips.append(el('span', { class: 'note', text: 'full (10 troops)' }));
     const del = el('button', { type: 'button', class: 'btn wv-del', text: 'Delete', title: 'Delete this group (its troops stay in the map)', 'aria-label': 'Delete group ' + (li + 1), onclick: () => { pushUndo(); removeWaveLine(w, x.l); buildWaves(); toast(`Group ${li + 1} deleted. Ctrl+Z brings it back.`); } });
-    row.append(wv, lvl, el('span', { class: 'wv-cell' }, ai), chips, el('span', { class: 'wv-cell' }, del));
+    row.append(wv, lvl, el('span', { class: 'wv-cell', style: 'flex-direction:column;align-items:stretch;gap:4px' }, ai, ar), chips, el('span', { class: 'wv-cell' }, del));
     tbl.append(row);
   });
   lc.append(tbl);
@@ -240,6 +255,9 @@ function buildWaves() {
   box.append(tk);
 }
 function initWaves() {
+  { const real = buildWaves; buildWaves = function () {   /* never leave the page blank: show what went wrong */
+      try { real(); } catch (e) { console.error(e); const box = $('wavesBody'); box.innerHTML = ''; box.append(el('p', { class: 'note', text: 'The waves page could not be shown for this map (' + (e && e.message || e) + '). Please send a screenshot of this to the map editor thread, with the name of the map you opened.' })); }
+    }; }
   $('bWaves').onclick = () => { const p = $('waves'); p.hidden = !p.hidden; document.querySelector('.app').classList.toggle('wv-open', !p.hidden); $('bWaves').setAttribute('aria-pressed', p.hidden ? 'false' : 'true'); $('bWaves').textContent = p.hidden ? 'Waves' : 'Back to the map'; if (!p.hidden) buildWaves(); needDraw = true; };
   $('bAI').onclick = () => $('aiIn').click();
   $('aiIn').onchange = async e => {

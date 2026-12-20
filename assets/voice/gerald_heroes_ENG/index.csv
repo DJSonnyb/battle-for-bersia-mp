@@ -1,0 +1,114 @@
+voice_cue,from_file,seconds,status,line
+0010_2096,2096.mp3,4.83,ok,"Hate to admit this, but you did alright. Name's Gerald. You are?"
+0010_2099,2099.mp3,3.32,ok,"Hmmm... All troops, move out!"
+0010_2100,2100.mp3,4.6,ok (confirmed by USER 2026-12-10),"Soldier, you're just getting in our way. Why don't you go back to Ecclesia?"
+0010_2103,2103.mp3,3.71,ok,"Damn you Ecclesians... All troops, Move Out!"
+0010_2150,2150.mp3,7.97,ok,Aren't you a prime example of an Ecclesian Army Officer? Incompetent and over-zealous. Thought I already told you to return.
+0010_2151,2151.mp3,5.64,ok,"Make no mistake -- we appreciate the archers, but I've no use for an officer like you. "
+0010_2152,2152.mp3,4.52,ok,"Still, I suppose you've studied your strategy text. Not too bad."
+0010_2153,2153.mp3,6.43,ok,I thought only dumb brutes enlisted in the Ecclesian Army. But you're different. I suppose I owe you.
+0010_2154,2154.mp3,2.27,ok,"All troops, to the inner castle!"
+0010_2172,2172.mp3,7.47,ok,Ecclesian Officer! Place your archers behind that hill! There's a safe route around the hill near where your archers are standing now!
+0010_2190,2190.mp3,3.71,ok,Not bad for Ecclesians. Ok. Let's finish this up.
+0010_2200,2200.mp3,4.91,ok,I guess that's it. But why are you useless Ecclesians still standing about?
+0010_2202,2202.mp3,9.95,ok,"Ha, just in time! I suppose your Messenger has been hiding until we Hiroeidens cleaned up the road for him? Perhaps he'd like a red carpet as well?"
+0010_2205,2205.mp3,3.55,ok,That was too close... Why don't you go home now?
+0010_2207,2207.mp3,3.55,ok,"Hmm, hiding until it was safe to come out, were they?"
+0010_2210,2210.mp3,5.72,ok,"Looks like the threat is gone, for now... You're not too bad. For an Ecclesian. "
+0010_2212,2212.mp3,3.08,ok,Typical Ecclesian. Not even a thank you.
+0010_2215,2215.mp3,4.28,ok,Why don't you join us? Hironeiden can use an able officer like you.
+0010_2217,2217.mp3,4.28,ok,"Aaah, how dull. You Ecclesians are no fun."
+0060_2000,2000.mp3,5.8,ok,"Ellen, help Rupert tackle the enemy archers behind the line. Rupert, I'm depending on you."
+0060_2001,2001.mp3,6.53,ok,"All Forces, Charge! Concentrate mortars on Scorpions! Paladins, support them with spellcast!"
+0060_2020,2020.mp3,1.88,ok,"Ellen, where's Rupert!"
+0070_2010,2010.mp3,5.96,ok,I thought they'd be here. Hmmm... There's a lot of them. Move carefully!
+0070_2011,2011.mp3,2.27,ok,Now then. Let's move up the river.
+0070_2031,2031.mp3,7.89,ok,"Ellen, if you meet the enemy, lure them toward us. Don't engage them directly. The safety of your sappers comes first."
+0070_2033,2033.mp3,0.91,ok,Move out.
+0070_2035,2035.mp3,3.16,ok,"No, you'll fight and die beside me."
+0080_2109,2109.mp3,1.8,ok,Kkrrrraaaargh!!
+1000_2100,2100 (1).mp3,4.28,ok (confirmed by USER 2026-12-10),The pigs found out about the Northern Path? They've got patrols out already?
+1000_2114,2114.mp3,6.11,ok,"Rupert, That hammer is a masterpiece of Bohart. He forged it as a farewell gift to you!"
+1000_2126,2126.mp3,3.4,ok,"I'll take the lead. Rupert, follow me carefully."
+1000_2134,2134.mp3,3.47,ok,That sounds alright. Better than this way. Move.
+1000_2136,2136.mp3,1.49,ok,"Rupert, enemy!"
+1000_2138,2138.mp3,2.85,ok,We've come far enough. Let's head north now.
+1000_2140,2140.mp3,1.65,ok,"Let's keep moving, Rupert."
+1000_2160,2160.mp3,3.79,ok,It could mean Regnier withdrew his forces... This way.
+1000_2166,2166.mp3,3.32,ok,He must be planning his vacation. He can't hear you now.
+1000_2170,2170.mp3,3.16,ok,He volunteered. He said he likes hanging around you.
+1000_2200,2200 Rupert.mp3,5.41,ok,"Halt! Traps! The marked area is full of traps! Rupert, dispatch a scout."
+1000_2206,2206.mp3,5.64,ok,"Locate traps with a scout, then move your troops around them. Rupert, we'll follow your lead."
+1000_2214,2214.mp3,2.04,ok,"Alright, our turn to move."
+1000_2216,2216.mp3,3.97,ok,Almost there. I'll back you up. Rupert takes the lead from here.
+1000_2238,2238.mp3,4.75,ok,"Rupert, whenever your unit's ready, have them charge in. I'll be right behind you."
+1000_2240,2240 Rupert.mp3,4.21,ok (confirmed by USER 2026-12-10),"Rupert, strike their heads! The rest of their shells are too strong!"
+1000_2260,2260 Rupert.mp3,4.44,ok,Enough! Kill off the leaders first! They'll have reinforcements soon!
+1000_2282,2282.mp3,3.87,ok,Rupert! Can't go this way! The Dark Elves are entrenched!
+1000_2284,2284.mp3,3.08,ok,Take a detour to the north! I'll hold them here!
+1000_2302,2302.mp3,2.27,ok,Urgh... you fool...
+1000_2350,2350.mp3,2.59,ok,"Rupert, enemies! I need help!"
+1000_2356,2356.mp3,1.49,ok,"Help me, Rupert!"
+1000_2360,2360.mp3,2.27,ok,"Rupert, you're lagging behind!"
+1000_2364,2364.mp3,3.71,ok,"Rupert, I can't hold any longer! Hurry up to the north!"
+1000_2368,2368.mp3,2.27,ok,"Dammit, you're on your own, Rupert!"
+1060_2240,2240 Rupert (1).mp3,4.83,ok (confirmed by USER 2026-12-10),"Rupert, do whatever it takes to stop them! That must be the last of them!"
+1060_2242,2242 Rupert.mp3,7.71,ok,"We got by, somehow... Now that we've killed all these mammoths and lobsters, Arein should be a bit more vulnerable..."
+3060_2202,2202 Leinhart.mp3,4.28,ok,You must be Leinhart. The 'Wretched Tyrant of Arein.'
+3060_2203,2203 Leinhart.mp3,5.64,ok,"Just a filthy Vampire. Well, thanks for saving me the trouble of hunting you down!"
+3060_2205,2205 Leinhart.mp3,3.79,ok,"Anything more would be too good for you, heathen bastard!"
+3060_2208,2208 Leinhart.mp3,2.85,ok,"You don't know when to shut up, do you, leech?"
+3060_2304,2304 Leinhart.mp3,4.75,ok,You chatter like an old crone. A pity you can't fight with words. 
+3060_2308,2308 Leinhart.mp3,5.07,ok,"Why the hurry, Vampire? Stay a bit longer. In fact, I insist on it."
+3060_2312,2312 Leinhart.mp3,1.8,ok,Kkrrrraaaargh!!
+9000_2231,2231.mp3,6.61,ok,"Since when do spies move in such big numbers? As long as Ecclesia doesn't know, it's ok. Don't worry."
+9000_2233,2233.mp3,9.4,ok,"Well, you're into bearded Dwarf ladies. We'll think of them as civilians. They can join my unit at Esse. Now then, Rupert, shut up and disarm them."
+9000_2240,2240.mp3,3.97,ok,"Ellen, come to the main castle. We must go see General Hugh."
+9000_2242,2242.mp3,2.69,ok,The Castle. I'll be waiting for you. 
+9000_2251,2251.mp3,4.44,ok,"Yes, sir. Ellen, show your respect. This is General Hugh."
+9000_2255,2255.mp3,0.99,ok,"Thank you, sir."
+9000_2257,2257.mp3,6.53,ok,You've already proven yourself at Arein. Your role as an annoying guest must have been ordered by your superiors.
+9000_2259,2259.mp3,1.72,ok,"Yes, General Hugh."
+9000_2260,2260.mp3,6.19,ok,"Get some rest, You must be tired. We're going to push into Arein before long, but we'll talk later."
+9000_2285,2285.mp3,3.24,ok,"Ellen, have the men ready. We're leaving for Arein."
+9000_2301,2301.mp3,4.21,ok,"Yes, General Hugh. Ellen, Rupert, stand by at the quarters."
+9000_2312,2312.mp3,7.16,ok,"Rupert, Ellen, the Dark Legion has infiltrated the area, and I'm sending out scouts. We should lead out more troops."
+9000_2314,2314.mp3,2.04,ok,"Oh yeah? You can stay, then."
+9000_2316,2316.mp3,6.43,ok,"If you insult her bloodline one more time, and I'll ask General Hugh to transfer you to Walden's unit, Rupert."
+9000_2318,2318.mp3,2.12,ok,Just shut up and follow me.
+9000_2397,2397.mp3,0.91,ok,Walden.
+9000_2405,2405.mp3,4.91,ok,"Soldiers, well done. We'll camp near Arein and wait for the main forces."
+9000_2411,2411.mp3,0.99,ok,"Thank you, sir."
+9000_2413,2413.mp3,0.84,ok,"Yes, sir."
+9000_2430,2430.mp3,1.8,ok,"Ellen, it's Arein."
+9000_2436,2436.mp3,2.43,ok,"Arein must mean a lot to you, Ellen."
+9200_2060,2060.mp3,12.04,ok,"Our scout found sign of Dark Legion activity. And the woods have been chopped down. Possibly for fire wood. Given this, I think it's safe to conclude that there's a Dark Legion base or camp nearby."
+9200_2061,2061.mp3,2.77,ok,"Ellen, Rupert will search the area with me."
+0010_2001,0010_2001.mp3,2.93,"ok (cut-scene, confirmed by USER 2026-12-10)",Have Winters Battalion take on the Scorpions!
+0010_2003,0010_2003.mp3,3.32,"ok (cut-scene, confirmed by USER 2026-12-10)","Shut up, Rupert! We're not gonna die today!"
+0010_2040,0010_2040.mp3,2.51,"ok (cut-scene, confirmed by USER 2026-12-10)","Are you an Ecclesian Regular, soldier?"
+0010_2042,0010_2042.mp3,3.71,"ok (cut-scene, confirmed by USER 2026-12-10)","Well, thanks for your help, but you are no longer needed here."
+0010_2046,0010_2046.mp3,4.99,"ok (cut-scene, confirmed by USER 2026-12-10)","Rupert, we're heading toward the inner castle with the remaining forces. Farewell, Lady."
+0010_2160,0010_2160.mp3,0.84,"ok (cut-scene, confirmed by USER 2026-12-10)",Halt!
+0010_2161,0010_2161.mp3,2.51,"ok (cut-scene, confirmed by USER 2026-12-10)",Wait... Something's not righ...
+0050_2007,0050_2007.mp3,3.08,"ok (cut-scene, confirmed by USER 2026-12-10)",What business do you Ecclesian soldiers have here?
+0050_2008,0050_2008.mp3,4.83,"ok (cut-scene, confirmed by USER 2026-12-10)",Remove your arms and take off the helmet. Or we will consider you an enemy.
+0070_2000,0070_2000.mp3,1.41,"ok (cut-scene, confirmed by USER 2026-12-10)",The Glaucus River.
+0070_2003,0070_2003.mp3,4.91,"ok (cut-scene, confirmed by USER 2026-12-10)",The banks are still wet. Something's going on here. Let's scout upstream.
+0070_2020,0070_2020.mp3,1.57,"ok (cut-scene, confirmed by USER 2026-12-10)",Just what I thought...
+0070_2023,0070_2023.mp3,9.4,"ok (cut-scene, confirmed by USER 2026-12-10)","Even if we warned them, they'd still have to come through here to get to Arein. Let's take out the dam and let the river flood before our Dark Elf friends suspect anything. "
+0070_2024,0070_2024.mp3,6.27,"ok (cut-scene, confirmed by USER 2026-12-10)","Ellen, take some sappers. Detour south and open the watergate. Rupert and I will create a diversion."
+0080_2010,0080_2010.mp3,7.97,"ok (cut-scene, confirmed by USER 2026-12-10)",Protect the catapults so that they can bring down the walls! Don't get tangled with the enemy near the castle! Watch out for the archers on the wall!
+0090_2008,0090_2008.mp3,1.65,"ok (cut-scene, confirmed by USER 2026-12-10)",What should we name our boy?
+1000_2130,1000_2130.mp3,4.36,"ok (cut-scene, confirmed by USER 2026-12-10)",The pigs entrenched themselves in the open field. Can't go straight.
+1000_2230,1000_2230.mp3,1.31,"ok (cut-scene, confirmed by USER 2026-12-10)",Scorpions!
+1060_2210,1060_2210.mp3,7.97,"ok (cut-scene, confirmed by USER 2026-12-10)","Rupert, we're barely holding the inner wall. But the outer wall is a nightmare. Even with catapults, we're hardly slowing them down. "
+1060_2230,1060_2230.mp3,2.43,"ok (cut-scene, confirmed by USER 2026-12-10)",Swamp mammoths! Two of them!!
+9000_2395,9000_2395.mp3,4.75,"ok (cut-scene, confirmed by USER 2026-12-10)",Scouts found signs of Dark Legion troops. We're going to search the Glaucus River.
+9000_2429,9000_2429.mp3,4.36,"ok (cut-scene, confirmed by USER 2026-12-10)",We're going to attack Arein. Assemble the men at the gate as soon as they're ready.
+1000_2000,1000_2000.mp3,8.05,"ok (Rupert intro narrator, USER 2026-12-10)","The Greyhampton Massacre, committed by Dark Legion forces, compels Hironeiden to declare a Crusade to reclaim the Holy Ground."
+1000_2001,1000_2001.mp3,5.8,"ok (Rupert intro narrator, USER 2026-12-10)",But Regnier's intervention forces Hironeiden to retreat further back into its own territories.
+1000_2002,1000_2002.mp3,6.11,"ok (Rupert intro narrator, USER 2026-12-10)","In the end, 97 days into the war, Hironeiden forces are pushed back to their capital."
+1000_2003,1000_2003.mp3,6.11,"ok (Rupert intro narrator, USER 2026-12-10)","Cornered and desperate, Hironeiden sends out a messenger, begging support from Elves and Dwarves."
+1000_2004,1000_2004.mp3,2.85,"ok (Rupert intro narrator, USER 2026-12-10)",Rupert is chosen to escort the messenger party.
+1000_2005,1000_2005.mp3,5.41,"ok (Rupert intro narrator, USER 2026-12-10)",The following takes place between day 105 and day 140 of the war.

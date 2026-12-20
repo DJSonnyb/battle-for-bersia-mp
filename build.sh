@@ -5,9 +5,9 @@ set -e
 cd "$(dirname "$0")"
 : "${KUF_GAME:?set KUF_GAME to your KUF Heroes install folder}"
 : "${KUF_HEROES_EXE:?set KUF_HEROES_EXE to the original Steam Heroes.exe}"
-VER=1.5.01
-# build id of the released v1.5.01 (multiplayer fingerprint). v1.5 used " v1.5 release", v1.4 "Nov  8 202611:27:05".
-export KUF_BUILD_STAMP="${KUF_BUILD_STAMP- v1.5.01 release}"
+VER=1.6
+# build id of the released v1.6 (multiplayer fingerprint). v1.5.01 used " v1.5.01 release", v1.5 " v1.5 release", v1.4 "Nov  8 202611:27:05".
+export KUF_BUILD_STAMP="${KUF_BUILD_STAMP- v1.6 release}"
 mkdir -p dist
 echo "original Heroes.exe: $(sha256sum "$KUF_HEROES_EXE" | cut -d' ' -f1)"
 echo "expected           : 8b2702c1aac408f1ef687af18e6a9ff7d133ad0368c9c16ed48ac8f7c345aa1c"

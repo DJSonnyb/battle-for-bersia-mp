@@ -21,3 +21,4 @@ EXPORTS
   GdipDrawLineI
   GdipGetImageWidth
   GdipGetImageHeight
+  GdipDrawImageRectRectI

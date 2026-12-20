@@ -1,0 +1,89 @@
+bank (mission),line,text,my guess
+9000,2395,Scouts found signs of Dark Legion troops. We're going to search the Glaucus River.,"Gerald (castle, his portrait)"
+9000,2429,We're going to attack Arein. Assemble the men at the gate as soon as they're ready.,"Gerald (castle, his portrait)"
+0000,2031,"The Elves won't give up, even with Castle Arein in this condition... They sure are stubborn.",Maybe
+0000,2050,Orcs!,Probably not
+0000,2091,"Well, maybe they'll let us in after all, eh?",Maybe
+0000,2092,You go ahead. I'll take a look around first.,Probably not
+0000,2093,"Huh? Well, alright. Be careful.",Maybe
+0010,2000,The 6th wall is collapsing!,Probably not
+0010,2001,Have Winters Battalion take on the Scorpions!,Maybe
+0010,2002,"Five years of service, and this is where it ends? Dammit!!",Probably not
+0010,2003,"Shut up, Rupert! We're not gonna die today!",Likely Gerald
+0010,2004,Orcs coming in from West! Elves are moving to intercept them!,Probably not
+0010,2006,Catapult!!,Probably not
+0010,2007,Vanguard!,Probably not
+0010,2008,For the Glory of Ecclesia!!,Probably not
+0010,2040,"Are you an Ecclesian Regular, soldier?",Likely Gerald
+0010,2041,Correct.,Probably not
+0010,2042,"Well, thanks for your help, but you are no longer needed here.",Likely Gerald
+0010,2043,I'm just following my orders.,Probably not
+0010,2044,Dark Elves have entered the inner castle!,Probably not
+0010,2045,"Dammit. If these were Dark scums, I'd have shown them HELL.",Probably not
+0010,2046,"Rupert, we're heading toward the inner castle with the remaining forces. Farewell, Lady.",Likely Gerald
+0010,2081,"Scorpions ahead, Ellen.",Likely Gerald
+0010,2117,Wyverns incoming!,Probably not
+0010,2118,Where are the archers?,Maybe
+0010,2119,Just arrived!,Probably not
+0010,2160,Halt!,Maybe
+0010,2161,Wait... Something's not righ...,Maybe
+0010,2162,Enemy archers!!!!,Probably not
+0010,2163,Ambush! Behind us!,Probably not
+0020,2000,This is holy ground?,Maybe
+0020,2001,"Thousands of years ago, there was a castle here. One day, it lifted up into the sky.",Probably not
+0020,2002,I heard a giant meteor fell from the stars and struck it.,Probably not
+0020,2003,"Either way, sounds like a Magician did it.",Maybe
+0020,2004,"Aah, you magicians scare me, sometimes.",Maybe
+0020,2110,"That must be Snowstone, over there.",Maybe
+0030,2010,Archers. There should be more... what do we do?,Probably not
+0030,2011,Those bows have enough range to hit us if we try to run for it. We need to take them one by one.,Probably not
+0030,2012,"There's a Tower of Healing nearby, Captain. It might come in handy.",Probably not
+0030,2013,Let's see what happens.,Probably not
+0030,2015,Enemy!,Probably not
+0030,2016,"Infantry... Look around, there must be more.",Probably not
+0030,2020,There are enemy infantry all over the area. ,Probably not
+0030,2021,"Once we make contact, they'll call for reinforcement. We need to sneak by them. Quietly.",Probably not
+0030,2040,Isn't that Gwen?,Probably not
+0030,2041,Gwen?,Probably not
+0030,2042,A friend of mine from the spearmen corp. He wanted to join us.,Probably not
+0030,2043,Mmm... Let's go take a look,Probably not
+0030,2085,Just as it was 3 years ago... Shall we?,Probably not
+0030,2086,"Captain, enemy cavalry!",Probably not
+0030,2087,Get behind the spearmen!,Probably not
+0030,2088,There's more coming!,Probably not
+0040,2011,This path... used to be different... we're at a dead end...,Probably not
+0040,2012,The enemy is behind us!,Probably not
+0040,2023,Ebbard!,Probably not
+0040,2030,"I am sorry, Captain.",Probably not
+0040,2031,Don't worry about it. I couldn't hide the truth forever.,Probably not
+0040,2032,I didn't know the Army would hunt you. I swear.,Probably not
+0040,2033,"Well, i was ready to leave Ecclesia anyway. What about you, Ebbard?",Probably not
+0050,2007,What business do you Ecclesian soldiers have here?,Probably not
+0050,2008,Remove your arms and take off the helmet. Or we will consider you an enemy.,Probably not
+0050,2005,What?,Probably not
+0070,2000,The Glaucus River.,Maybe
+0070,2001,You call this a river? I made a more impressive river back behind those bushes a few minutes ago. ,Probably not
+0070,2002,Something's wrong. The river should be stronger here.,Maybe
+0070,2003,The banks are still wet. Something's going on here. Let's scout upstream.,Likely Gerald
+0070,2020,Just what I thought...,Likely Gerald
+0070,2021,How did they build this? Those Dark Elves work like bees.,Probably not
+0070,2022,Our main force is still coming. Shouldn't we warn them?,Maybe
+0070,2023,"Even if we warned them, they'd still have to come through here to get to Arein. Let's take out the dam and let the river flood before our Dark Elf friends suspect anything. ",Likely Gerald
+0070,2024,"Ellen, take some sappers. Detour south and open the watergate. Rupert and I will create a diversion.",Likely Gerald
+0080,2010,Protect the catapults so that they can bring down the walls! Don't get tangled with the enemy near the castle! Watch out for the archers on the wall!,Likely Gerald
+0090,2000,"Gerald, are you alright? ",Probably not
+0090,2001,The Dark Elves... Why did they withdraw?,Likely Gerald
+0090,2002,"Aren't you ever happy? We recovered Arein. Ellen, how about you? Happy now?",Maybe
+0090,2008,What should we name our boy?,Probably not
+0090,2009,How about Glen?,Maybe
+1000,2130,The pigs entrenched themselves in the open field. Can't go straight.,Likely Gerald
+1000,2230,Scorpions!,Maybe
+1060,2000,"Ghouls! Infantry, engage them! Paladins support infantry with the Holy Explosion spell!",Probably not
+1060,2150,It's a swamp mammoth!,Probably not
+1060,2090,Signal Gerald and the outer wall catapults to join us!,Probably not
+1060,2180,Gerald!,Probably not
+1060,2210,"Rupert, we're barely holding the inner wall. But the outer wall is a nightmare. Even with catapults, we're hardly slowing them down. ",Likely Gerald
+1060,2220,I have mortars and bomber wings. Leave the mammoth to me.,Likely Gerald
+1060,2225,Our vanguards at the outer wall are pulling back!,Probably not
+1060,2230,Swamp mammoths! Two of them!!,Probably not
+1060,2270,Slaughter everything that moves! The time of the humans ends here!,Probably not

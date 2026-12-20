@@ -25,8 +25,8 @@ h1 { font: 700 19px/1 var(--display); letter-spacing: .06em; margin: 0; color: v
 .btn.primary { background: var(--bronze); color: var(--bronze-ink); border-color: var(--bronze); font-weight: 600; }
 .btn:disabled { opacity: .45; cursor: default; }
 :focus-visible { outline: 2px solid var(--bronze); outline-offset: 2px; }
-.main { display: grid; grid-template-columns: 78px minmax(0, 1fr) 320px; min-height: 0; }
-.rail { display: flex; flex-direction: column; gap: 4px; padding: 8px 6px; border-right: 1px solid var(--line); background: var(--panel); overflow-y: auto; }
+.main { display: grid; grid-template-columns: auto minmax(0, 1fr) 320px; min-height: 0; }
+.rail { display: flex; flex-direction: column; gap: 4px; padding: 8px 6px; border-right: 1px solid var(--line); background: var(--panel); overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-gutter: stable; }
 .rail .sep { height: 1px; background: var(--line); margin: 4px 2px; }
 .tool { width: 64px; min-height: 46px; padding: 4px 2px 3px; border-radius: 6px; border: 1px solid transparent; background: none; cursor: pointer; display: grid; justify-items: center; align-content: center; gap: 2px; color: var(--dim); }
 .tool .tl { font-size: 10px; line-height: 1.15; text-align: center; }
@@ -35,16 +35,23 @@ h1 { font: 700 19px/1 var(--display); letter-spacing: .06em; margin: 0; color: v
 .tool:hover { color: var(--fg); background: var(--raised); }
 .tool[aria-pressed="true"] { color: var(--bronze); border-color: var(--bronze); background: var(--raised); }
 .stage { position: relative; min-width: 0; min-height: 0; background: #0b0908; overflow: hidden; }
-#view { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+#view, #view3 { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+#view3:focus { outline: none; }
 .hud { position: absolute; left: 10px; bottom: 10px; display: flex; gap: 8px; flex-wrap: wrap; pointer-events: none; }
 .chip { background: rgba(20,16,14,.82); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; font: 12px var(--mono); color: var(--dim); font-variant-numeric: tabular-nums; }
 .banner { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); max-width: min(560px, calc(100% - 24px)); background: rgba(29,24,21,.94); border: 1px solid var(--bronze); border-radius: 8px; padding: 8px 14px; font-size: 13px; text-align: center; }
 .drop { position: absolute; inset: 12px; pointer-events: none; border: 2px dashed var(--bronze); border-radius: 12px; display: grid; place-items: center; background: rgba(20,16,14,.75); font: 600 16px var(--ui); color: var(--bronze); }
 aside { border-left: 1px solid var(--line); background: var(--panel); overflow-y: auto; min-width: 0; }
-section { padding: 12px 14px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+section { padding: 12px 14px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+section > *, .row > * { min-width: 0; }
+aside { overflow-x: hidden; scrollbar-width: thin; }
+aside select { max-width: 100%; text-overflow: ellipsis; }
 h2 { margin: 0; font: 600 11px var(--ui); letter-spacing: .12em; text-transform: uppercase; color: var(--bronze); }
 .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .row label { color: var(--dim); font-size: 12px; min-width: 64px; }
+.row .lbl { color: var(--dim); font-size: 12px; min-width: 64px; }
+.row label.ck { min-width: 0; color: var(--fg); display: inline-flex; align-items: center; gap: 4px; }
+.row input[type=color] { width: 44px; height: 26px; padding: 0; border: 1px solid var(--line); background: none; }
 input[type="range"] { flex: 1 1 120px; accent-color: var(--bronze); }
 input[type="number"], input[type="text"], select { background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 4px 6px; min-width: 0; }
 input[type="text"] { flex: 1 1 140px; }
@@ -58,6 +65,9 @@ input[type="text"] { flex: 1 1 140px; }
 .tiles button { aspect-ratio: 1; max-width: 100%; border: 1px solid rgba(0,0,0,.4); border-radius: 2px; cursor: pointer; padding: 0; }
 .tiles button.unused { opacity: .3; }
 .tiles button[aria-pressed="true"] { outline: 2px solid var(--bronze); outline-offset: 0; opacity: 1; }
+.tiles.pics { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.tiles.pics button.unused { opacity: .55; }
+.tiles.pics button[aria-pressed="true"] { outline-width: 3px; }
 .list { display: grid; gap: 2px; max-height: 220px; overflow-y: auto; }
 .item { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 5px; cursor: pointer; font-size: 12px; border: 1px solid transparent; background: none; text-align: left; width: 100%; }
 .item:hover { background: var(--raised); }
@@ -91,7 +101,7 @@ dialog form { display: grid; gap: 10px; }
 .wv-table { display: grid; gap: 2px; overflow-x: auto; }
 .wv-row { display: grid; grid-template-columns: 170px 80px minmax(150px, 230px) minmax(260px, 1fr) 76px; gap: 8px; align-items: center; padding: 5px 6px; border-radius: 5px; min-width: 760px; }
 .wv-row:nth-child(even) { background: var(--raised); }
-.wv-row2 { grid-template-columns: minmax(150px, 1fr) 80px minmax(120px, 1fr) minmax(180px, 1fr); min-width: 560px; }
+.wv-row2 { grid-template-columns: minmax(150px, 1fr) 80px minmax(120px, 1fr) minmax(180px, 1fr) minmax(130px, 0.7fr); min-width: 700px; }
 .wv-th { color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; background: none !important; }
 .wv-cell { display: flex; gap: 4px; align-items: center; min-width: 0; }
 .wv-cell select { width: 100%; }
@@ -100,11 +110,56 @@ dialog form { display: grid; gap: 10px; }
 .wv-chip button { border: 0; background: none; cursor: pointer; color: var(--dim); padding: 0 4px; font-size: 14px; line-height: 1; }
 .wv-chip button:hover { color: var(--crimson); }
 .wv-add { font-size: 12px; max-width: 150px; }
+.wv-addbtn { padding: 2px 10px; font-size: 12px; border-style: dashed; color: var(--bronze); }
+.tp-pop { position: fixed; z-index: 60; display: flex; flex-direction: column; gap: 8px; padding: 10px; background: var(--panel); border: 1px solid var(--bronze); border-radius: 8px; box-shadow: 0 12px 40px rgba(0,0,0,.55); }
+.tp-find { width: 100%; padding: 6px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: inherit; }
+.tp-body { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 8px; min-height: 0; flex: 1; overflow: hidden; }
+.tp-cats { display: flex; flex-direction: column; gap: 2px; overflow-y: auto; }
+.tp-cat { display: grid; grid-template-columns: 10px 1fr auto; gap: 7px; align-items: center; text-align: left; padding: 6px 8px; border-radius: 5px; border: 1px solid transparent; background: none; color: var(--dim); cursor: pointer; font: 13px/1.2 var(--ui); }
+.tp-cat:hover { background: var(--raised); color: var(--fg); }
+.tp-cat[aria-selected="true"] { background: var(--raised); color: var(--fg); border-color: var(--line); }
+.tp-dot { width: 10px; height: 10px; border-radius: 50%; }
+.tp-n { font: 11px var(--mono); color: var(--dim); }
+.tp-list { overflow-y: auto; min-height: 0; padding-right: 2px; }
+.tp-h { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--bronze); margin: 8px 0 4px; }
+.tp-h:first-child { margin-top: 0; }
+.tp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; }
+.tp-item { display: grid; gap: 1px; text-align: left; padding: 6px 8px 6px 10px; border-radius: 5px; border: 1px solid var(--line); border-left: 3px solid var(--c); background: var(--bg); color: var(--fg); cursor: pointer; font: 13px/1.25 var(--ui); }
+.tp-item:hover, .tp-item:focus-visible { border-color: var(--bronze); border-left-color: var(--c); background: var(--raised); }
+.tp-sub { font-size: 11px; color: var(--dim); }
+@media (max-width: 560px) { .tp-body { grid-template-columns: 1fr; } .tp-cats { flex-direction: row; flex-wrap: wrap; } }
 .wv-del { padding: 3px 8px; font-size: 12px; }
 #bWaves[aria-pressed="true"] { border-color: var(--bronze); color: var(--bronze); }
 .app.wv-open .rail { visibility: hidden; }
 .app.wv-open #secTool { display: none; }
-.app:not(.wv-open) #secWvHelp { display: none; }
+.app:not(.wv-open) #secWvHelp, .app.tr-open #secWvHelp, .app:not(.tr-open) #secTrHelp { display: none; }
+#bTrig[aria-pressed="true"] { border-color: var(--bronze); color: var(--bronze); }
+.tr-card { border: 1px solid var(--line); border-radius: 7px; background: var(--bg); padding: 8px 10px; display: grid; gap: 6px; min-width: 0; }
+.tr-card > summary { cursor: pointer; list-style-position: inside; }
+.tr-card[open] > summary { margin-bottom: 4px; }
+.tr-locked { opacity: .85; border-style: dashed; }
+.tr-sum { color: var(--dim); font-size: 12px; }
+.tr-head { flex-wrap: wrap; gap: 6px; }
+.tr-chk { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--dim); white-space: nowrap; }
+.tr-h { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--bronze); margin-top: 4px; }
+.tr-row { display: grid; grid-template-columns: 22px minmax(160px, 230px) minmax(0, 1fr) auto; gap: 6px 8px; align-items: start; padding: 5px 6px; border-radius: 5px; background: var(--panel); }
+.tr-row .tr-warn { grid-column: 2; color: #f0b36a; font-size: 11px; }
+.tr-n { color: var(--dim); font: 12px var(--mono); padding-top: 6px; }
+.tr-kind { text-align: left; white-space: normal; font-size: 13px; padding: 5px 8px; }
+.tr-ps { display: flex; flex-wrap: wrap; gap: 6px 10px; min-width: 0; }
+.tr-p { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; min-width: 0; }
+.tr-p select { max-width: 260px; font-size: 12px; }
+.tr-pl { color: var(--dim); }
+.tr-unit { color: var(--dim); font-size: 12px; }
+.tr-tools { display: flex; gap: 3px; }
+.tr-sm { padding: 2px 8px; font-size: 12px; }
+.tr-add { justify-self: start; border-style: dashed; color: var(--bronze); padding: 4px 10px; font-size: 12px; }
+.tr-line { grid-column: 2 / 4; width: 100%; min-width: 0; resize: vertical; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 5px; padding: 5px 7px; font: 13px/1.35 var(--ui); }
+.tr-lrow { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.tr-lrow .tr-line { flex: 1 1 320px; }
+.tr-tpl { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; }
+.tr-built > summary { cursor: pointer; color: var(--dim); margin: 6px 0; }
+@media (max-width: 760px) { .tr-row { grid-template-columns: 22px minmax(0, 1fr); } .tr-row .tr-ps, .tr-row .tr-tools, .tr-line { grid-column: 2; } }
 .wv-guide ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 13px; }
 .wv-guide summary { cursor: pointer; font-weight: 600; }
 .wv-chip { cursor: pointer; }
@@ -121,6 +176,15 @@ dialog form { display: grid; gap: 10px; }
 #dlgHelp p, #dlgHelp li { font-size: 13px; margin: 0; }
 #dlgHelp ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
 .namehint { font-size: 12px; margin: 0; }
+/* Short screens (1080p with Windows scaling at 125 % or 150 %): the tool rail goes to two columns of slightly smaller
+   buttons, so every tool is reachable without a sideways scrollbar. */
+@media (min-width: 861px) and (max-height: 1000px) {
+  .rail { display: grid; grid-template-columns: repeat(2, 60px); align-content: start; gap: 3px; padding: 6px 5px; }
+  .rail .grp, .rail .sep { grid-column: 1 / -1; }
+  .tool { width: 60px; min-height: 42px; padding: 3px 1px 2px; }
+  .tool svg { width: 19px; height: 19px; }
+  .tool .tl { font-size: 9.5px; }
+}
 @media (max-width: 860px) {
   .app { height: auto; }
   .main { grid-template-columns: 1fr; }
@@ -143,11 +207,15 @@ dialog form { display: grid; gap: 10px; }
     <button class="btn help-btn" id="bHelp" type="button" title="How to make a map, step by step">Help</button>
     <button class="btn" id="bOpen" type="button" title="Pick a map's .map, .stg and .dds files (all three) from Data\Mission\Live in your game folder">Open map files…</button>
     <button class="btn" id="bNew" type="button" title="Replace the ground with a flat empty map (your troops and spawn areas are kept)">New flat map…</button>
+    <button class="btn" id="b3d" type="button" aria-pressed="false" title="Fly over the map in 3D and edit it there with the same tools">3D view</button>
+    <button class="btn" id="bLook" type="button" title="3D view: use the ground textures and prop models from your own game (pick your game's Data folder)">Game look…</button>
     <button class="btn" id="bWaves" type="button" aria-pressed="false" title="Invasion maps only: which enemy troops come in each wave">Waves</button>
+    <button class="btn" id="bTrig" type="button" aria-pressed="false" title="Story and triggers: what happens during the battle (dialogue, reinforcements, win and lose)">Triggers</button>
     <button class="btn" id="bUndo" type="button" title="Undo (Ctrl+Z)">Undo</button>
     <button class="btn" id="bRedo" type="button" title="Redo (Ctrl+Y)">Redo</button>
     <button class="btn" id="bProject" type="button" title="Save your work so you can carry on later (not playable - use Export for that)">Save project</button>
     <button class="btn primary" id="bExport" type="button" title="Make the playable map: a .zip to unzip into your game folder">Export for the game</button>
+    <input class="hidden-file" type="file" id="gameIn" webkitdirectory multiple>
     <input class="hidden-file" type="file" id="fileIn" multiple accept=".map,.stg,.dds,.json">
     <input class="hidden-file" type="file" id="aiIn" accept=".txt">
     <input class="hidden-file" type="file" id="impIn" accept=".stg">
@@ -156,13 +224,18 @@ dialog form { display: grid; gap: 10px; }
     <nav class="rail" id="rail" aria-label="Tools"></nav>
     <div class="stage" id="stage">
       <canvas id="view"></canvas>
+      <canvas id="view3" tabindex="0" hidden></canvas>
       <div class="banner" id="banner" hidden></div>
       <div class="waves" id="waves" hidden>
         <div class="wv-top"><h2>Invasion waves</h2><div class="grow"></div><button class="btn" id="bAI" type="button" title="Optional: Data\AI\AI2_Ruin.txt from your game folder names what each AI number does">Explain the AI numbers…</button><button class="btn" id="bImp" type="button" title="Pick any other .stg file (e.g. a campaign mission in Data\Mission) to use its kinds of troops in your waves">Borrow troop types from another map…</button></div>
         <div id="wavesBody" class="wv-body"></div>
       </div>
+      <div class="waves" id="trigs" hidden>
+        <div class="wv-top"><h2>Story and triggers</h2></div>
+        <div id="trigBody" class="wv-body"></div>
+      </div>
       <div class="drop" id="drop" hidden>Drop the .map, .stg and .dds files here</div>
-      <div class="hud"><span class="chip" id="hudPos">–</span><span class="chip" id="hudZoom">–</span></div>
+      <div class="hud"><span class="chip" id="hudPos">–</span><span class="chip" id="hudZoom">–</span><span class="chip" id="hud3d" hidden>Right-drag turn · Middle-drag move · Wheel zoom · WASD fly · Q/E turn · R/F tilt</span></div>
     </div>
     <aside>
       <section id="secWvHelp" class="wv-guide">
@@ -171,7 +244,17 @@ dialog form { display: grid; gap: 10px; }
         <ol>
           <li>Each <b>group</b> is a row: its troops attack in every wave from its first to its last.</li>
           <li>Add troops with <b>+ troop</b>. Click a troop to find it in <b>Wave troops</b>, where you can change what it is.</li>
-          <li>Each wave picks one of the <b>spawn areas</b> at random. Drag the blue boxes on the map to move them.</li>
+          <li>Troops arrive in one of the <b>spawn areas</b> at random, or always in the area you pick for their group (<b>Arrives:</b>). Drag the blue boxes on the map to move them.</li>
+          <li>Fix anything in the orange <b>Check these</b> box before you export.</li>
+        </ol>
+      </section>
+      <section id="secTrHelp" class="wv-guide">
+        <h2>Triggers - quick guide</h2>
+        <p class="note">The map tools are hidden while you edit triggers. Press <b>Back to the map</b> to use them again.</p>
+        <ol>
+          <li>A trigger waits until <b>all</b> its conditions are true, then runs its actions in order.</li>
+          <li>Start from a <b>template</b> (opening words, reinforcements, win when the boss falls...).</li>
+          <li>Type story lines right under "Character says a line".</li>
           <li>Fix anything in the orange <b>Check these</b> box before you export.</li>
         </ol>
       </section>
@@ -193,6 +276,8 @@ dialog form { display: grid; gap: 10px; }
         <h2>Map</h2>
         <dl class="kv" id="info"></dl>
         <div class="row"><label for="tileset">Ground type</label><select id="tileset"></select></div>
+        <div class="row"><label for="sky">Sky and light</label><select id="sky" disabled aria-describedby="skyHint"></select></div>
+        <p class="note" id="skyHint">Open the map's .stg to choose the sky. It also sets the light and fog. For a cave, pick "Dark, no sky (cave)".</p>
         <div class="row"><label for="expName">Map name</label><input type="text" id="expName" value="9_Custom" spellcheck="false" maxlength="27" aria-describedby="nameHint"></div>
         <p class="namehint note" id="nameHint"></p>
         <p class="note"><b>Export for the game</b> makes a .zip: unzip its <b>Data</b> folder into your Kingdom Under Fire: Heroes folder. The map shows in the lobby as <b>Custom: name</b>, and players who join without it get it from the host automatically.</p>
@@ -205,7 +290,8 @@ dialog form { display: grid; gap: 10px; }
   <form method="dialog" id="formNew">
     <h3>New flat map</h3>
     <p class="note">Builds a map from nothing, the way the mod builds Plains: one height, no trees, everything walkable. Your open stage file is kept, so start from an Invasion map's .stg (200 cells) or a Versus map's (320 cells).</p>
-    <div class="row"><label for="nSize">Size</label><select id="nSize"><option value="200">200 × 200 cells (Invasion, 250 m)</option><option value="320">320 × 320 cells (Versus, 400 m)</option></select></div>
+    <div class="row"><label for="nSize">Size</label><select id="nSize"><option value="200">200 × 200 cells (Invasion, 250 m)</option><option value="320">320 × 320 cells (Versus, 400 m)</option><option value="520">520 × 520 cells (650 m, the largest the original game allows)</option><optgroup label="Big maps (Battle for Bersia MP v1.6 or later)"><option value="640">640 × 640 cells (800 m)</option><option value="800">800 × 800 cells (1000 m)</option><option value="1000">1000 × 1000 cells (1250 m)</option></optgroup></select></div>
+    <p class="note" id="nBigNote" hidden>Maps bigger than 520 cells need Battle for Bersia MP v1.6 or later on every player's PC (the minimap is scaled to fit). Bigger maps take longer to load and to edit here.</p>
     <div class="row"><label for="nTile">Ground</label><select id="nTile"></select></div>
     <div class="row"><label for="nHeight">Height</label><input type="number" id="nHeight" value="300" min="0" max="6375" step="25"></div>
     <div class="row" style="justify-content:flex-end"><button class="btn" value="cancel" type="submit">Cancel</button><button class="btn primary" value="ok" type="submit">Create</button></div>
@@ -217,16 +303,21 @@ dialog form { display: grid; gap: 10px; }
     <ol>
       <li><b>Open a map to start from.</b> Press <b>Open map files…</b> and pick all three files of one map from your game folder, <b>Data\Mission\Live</b>: the <b>.map</b> (the ground), the <b>.stg</b> (troops, starts, spawn areas and waves) and the <b>.dds</b> (the minimap). Start from a map of the mode you want: the 4_ and 6_ maps are Versus, 8_Ruin and 9_IceStorm are Invasion. The map shown before you open anything is a made-up example for trying the tools.</li>
       <li><b>Change it with the tools on the left.</b> Click a tool, and the panel on the right says what it does and shows its settings. Mouse wheel zooms; drag with the right mouse button to move the view. <b>Ctrl+Z</b> undoes, <b>Ctrl+Y</b> redoes.</li>
-      <li><b>Place the troops.</b> With <b>Select</b> (the top tool), drag a player's troops or a blue spawn area. Q and E turn the selected troop. Versus maps: choose the number of players under <b>Sides and spawn areas</b>.</li>
+      <li><b>3D view</b> (top bar) shows the map in 3D, and every tool works there too: paint, raise hills, plant trees, place props and drag troops right on the ground. Right-drag turns the camera, middle-drag moves it, the wheel zooms, and W A S D fly around (Q / E turn, R / F tilt). With <b>Prop</b>, you see the prop under the pointer before you place it, and Q / E turn it. Press <b>Game look…</b> and pick your game's <b>Data</b> folder to see the real ground textures, trees, rocks and walls (read from your own game files, nothing is uploaded; the editor remembers the folder for next time).</li>
+      <li><b>Place the troops.</b> With <b>Select</b> (the top tool), drag a player's troops or a blue spawn area. Q and E turn the selected troop. Choose the number of <b>human players</b> (seats for real players; the rest are computer sides) under <b>Sides and spawn areas</b>.</li>
       <li><b>Invasion maps: set the waves.</b> Press <b>Waves</b> to choose which enemy troops come in each wave. The waves page has its own guide.</li>
-      <li><b>Save project</b> keeps your work so you can carry on another day. It only holds your changes, so to reopen it, open the same three original map files and the project file together.</li>
+      <li><b>Custom missions and events.</b> Press <b>Triggers</b> for dialogue, reinforcements, ambushes and your own win or lose rules. A map with triggers and no waves becomes a <b>custom mission</b>, listed under the game's Missions mode. Start from a template; the page has its own guide.</li>
+      <li><b>Save project</b> keeps your work so you can carry on another day. It only holds your changes, so to reopen it, open the original .map, .stg and .dds from your game folder together with the project file (the troops, spawn areas and waves need the original .stg). You can also carry on from an exported map: open the .map, .stg and .dds from its zip.</li>
       <li><b>Export for the game</b> makes the playable map, a .zip. Unzip its <b>Data</b> folder into your Kingdom Under Fire: Heroes folder (next to Heroes.exe). It shows in the lobby as <b>Custom: name</b>. Players who join without it get it from the host automatically.</li>
     </ol>
     <h4>Good to know</h4>
     <ul>
       <li><b>Map name:</b> up to 27 letters, numbers, - or _. It can't be the name of one of the game's own maps (such as 9_IceStorm), and the lobby shows up to 8 custom maps.</li>
       <li><b>Always export with the .stg open</b>, or the map has no troops and won't show in the lobby.</li>
-      <li><b>Block</b> paints red marks, but troops can still walk through them for now: the game needs a navigation (.nav) file for that, which the editor can't make yet.</li>
+      <li><b>Water</b> adds a river or lake: click along one shore (bank 1), then the other (bank 2), from the same end. Set the water height, then <b>Dig the bed</b> so the water shows. One water per map; deep water makes troops drift and slowly drown.</li>
+      <li><b>Sky and light</b> (right side, under Ground type) chooses the sky and its light and fog from the ones the game's own maps use. It needs the map's .stg open. For a cave map, pick <b>Dark, no sky (cave)</b>, as in the cave missions, and build the walls with cliffs and rock props.</li>
+      <li><b>Block</b> paints red marks that no troop can walk onto (cliffs, water, walls), yours included. When you export, the editor also turns them into a navigation (.nav) file, which goes into the zip with the map, so troops led by the computer plan their way round. Props such as tents, walls, ruins and big rocks only block the spot they stand on (the game's own maps leave tents walk-through): to make them solid, select them with <b>Select props</b> and press <b>Block round them</b>.</li>
+      <li><b>Colour</b> (Ground tools) paints a colour over the ground, the props or the vegetation without touching the tiles: a sun-baked patch, frosty ground, scorched earth, autumn trees. Grey is no change, and Erase puts back the game's own colours. Ground colour is smooth across the brush; a prop, tree or clump of grass takes the colour under its centre. Players see the colours with Battle for Bersia MP v1.6 or later; the original game shows the map without them.</li>
       <li><b>Layers</b> (right panel) only change what you see in the editor, never the map.</li>
       <li>A <b>cell</b> is 1.25 m. Heights are in centimetres.</li>
     </ul>
@@ -237,9 +328,13 @@ dialog form { display: grid; gap: 10px; }
 <div class="toast" id="toast" hidden></div>
 
 <script>
+%%DELAUNATOR%%
+</script>
+<script>
 %%CORE%%
 </script>
 <script>
 const PROPCAT = %%CAT%%;
 %%APP%%
+%%V3D%%
 </script>

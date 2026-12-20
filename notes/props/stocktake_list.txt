@@ -1,0 +1,60 @@
+kallishire_ca_01|Kallishire gate
+kallishire_ca_01_Mesh|Kallishire gate (alt, unused)
+kallishire_ca_02|Kallishire wall
+kallishire_ca_03|Kallishire wall broken
+kallishire_ca_04|Kallishire piece (unused)
+area1_castle_k_001|Kallishire wall piece
+area1_castle_k_002|Kallishire wall piece
+area1_castle_k_003|Kallishire wall broken piece
+hiro_a|Hironeiden gate
+hiro_b|Hironeiden wall
+hiro_b_break_00|Hironeiden wall broken
+hiro_b_break_00_1|Hironeiden rubble
+esse_a|Esse gate
+esse_b|Esse wall
+esse_b_break_0|Esse wall broken
+esse_b_break_1|Esse rubble
+ecclesia_ca_001|Ecclesia gate
+ecclesia_ca_002|Ecclesia wall
+cm_h_camp_001|Human camp 1
+cm_h_camp_002|Human camp 2
+cm_h_camp_003|Human camp 3
+cm_h_camp_004|Human camp 4
+cm_h_camp_005|Human camp 5
+cm_h_camp_006|Human camp 6
+cm_d_camp_001|Dark Legion camp 1
+cm_d_camp_002|Dark Legion camp 2
+cm_d_camp_003|Dark Legion camp 3
+cm_d_camp_004|Dark Legion camp 4
+cm_d_camp_005|Dark Legion camp 5
+cm_d_camp_006|Dark Legion camp 6
+cm_well|Well (unused)
+cm_d_bridge|Bridge (unused)
+cm_eney|cm_eney (unused)
+CM_Jungsburg|Jungsburg
+cm_rinfi|cm_rinfi
+altar01|Altar
+cm_remains_001|Ruin small
+cm_remains_002|Ruin medium
+cm_remains_003|Ruin large
+area1_remains_001|Desert ruin 1
+area1_remains_002|Desert ruin 2
+area1_remains_003|Desert ruin 3
+area3_prop_001|area3 prop 1
+area3_prop_002|area3 prop 2
+area3_prop_003|area3 prop 3
+area3_prop_004|area3 prop 4
+area3_prop_005|area3 prop 5
+area3_prop_006|area3 prop 6
+area4_prop_001|area4 prop 1
+area4_prop_002|area4 prop 2
+area2_prop_003|area2 stone
+area03_stone_001_ty_a|stone (unused) a
+area03_stone_001_ty_b|stone (unused) b
+area03_stone_001_ty_c|stone (unused) c
+area08_stone_001_ty_a|lava stone 1a
+area08_stone_002_ty_a|lava stone 2a
+area08_stone_003_ty_a|lava stone 3a
+area08_stala_001_ty_a|stalagmite
+area07_pilla_001_ty_a|pillar a
+area07_pilla_001_ty_c|pillar c

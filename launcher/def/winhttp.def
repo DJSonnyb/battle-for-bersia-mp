@@ -10,3 +10,4 @@ EXPORTS
   WinHttpReadData
   WinHttpCloseHandle
   WinHttpCrackUrl
+  WinHttpSetOption

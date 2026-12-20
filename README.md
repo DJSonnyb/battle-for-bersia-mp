@@ -4,8 +4,9 @@ Online multiplayer for the Steam PC version of **Kingdom Under Fire: Heroes**. T
 modes over Steam and adds Versus, Hero Battle, Invasion and Co-op campaign play for up to 6 players, plus new units,
 fixes and balance options.
 
-This repository holds the complete source of the mod and of its installers. **It contains no game files.**
-To build it you need your own copy of the game (see [BUILD.md](BUILD.md)).
+This repository holds the complete source of the mod and of its installers. **It does not contain the game:** to build
+it you need your own copy (see [BUILD.md](BUILD.md)). `assets/` holds the files the installer adds or replaces - the mod's
+models, animations, pictures, voices and extra maps, several of them edited from the game's own files.
 
 * Release, install instructions and feature list: Nexus Mods page.
 * How to build and verify a release: [BUILD.md](BUILD.md).

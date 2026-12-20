@@ -126,6 +126,25 @@ def icon():
     img.save(os.path.join(OUT, 'icon_preview.png'))
 
 
+# v1.0.5: achievement badges for the Achievements page - the same badges the game shows (scripts/ach_art.py), unlocked and locked
+def ach_badges():
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'scripts'))
+    import ach_art
+    from achievements import ACH
+    n = len(ACH)
+    on = Image.new('RGBA', (64 * n, 64), (0, 0, 0, 0)); off = Image.new('RGBA', (64 * n, 64), (0, 0, 0, 0))
+    for i, a in enumerate(ACH):
+        b = ach_art.badge(a[1], a[6])
+        on.alpha_composite(b, (64 * i, 0))
+        r, g, bl, al = b.split()
+        grey = Image.merge('RGB', (r, g, bl)).convert('L').point(lambda v: int(v * 0.55 + 18))
+        lk = Image.merge('RGBA', (grey, grey, grey, al.point(lambda v: v * 170 // 255)))
+        off.alpha_composite(lk, (64 * i, 0))
+    on.save(os.path.join(OUT, 'ach_on.png')); off.save(os.path.join(OUT, 'ach_off.png'))
+
+
 if __name__ == '__main__':
-    background(); logo(); icon()
+    background(); logo(); icon(); ach_badges()
     print('art written to', OUT)
+

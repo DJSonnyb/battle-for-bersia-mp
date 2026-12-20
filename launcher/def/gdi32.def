@@ -11,3 +11,4 @@ EXPORTS
   SetTextColor
   CreateSolidBrush
   GetDeviceCaps
+  GetTextExtentPoint32W

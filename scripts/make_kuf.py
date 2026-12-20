@@ -1,4 +1,6 @@
 import os as _os_; ROOT = _os_.path.dirname(_os_.path.dirname(_os_.path.abspath(__file__))) + '/'   # repository root
+HEROES = [32, 33, 36, 74, 43, 35, 38, 37, 68, 34, 44, 26, 39]   # MP hero picker order (USER 2026-12-16: + Thane 74 after Rupert)
+NHERO = len(HEROES)
 KUF_GAME = _os_.environ.get('KUF_GAME') or exit('set KUF_GAME to your KUF Heroes install folder (see BUILD.md)')
 _os_.chdir(ROOT)
 if not _os_.path.exists(_os_.path.join(KUF_GAME,'Data','Mission','0010.stg')): exit('KUF_GAME must be your KUF Heroes install folder (Data/Mission/0010.stg not found)')
@@ -9,6 +11,7 @@ _TK=' -DKUF_TESTKILL' if _os.environ.get('KUF_TESTKILL') else ''
 ENCA=bool(_os.environ.get('KUF_ENCA'))   # v1.2E: Encablossa faction build (USER: separate from the main build)
 if ENCA: _TK+=' -DKUF_ENCA'
 if _os.environ.get('KUF_BO'): _TK+=' -DKUF_BO'   # Battle Order prototype build (USER test exe only)
+# KUF_ALLYAI: no longer needed - the solo-Invasion ally AI (net/ally.c) is in every build since Test 59
 if _os.environ.get('KUF_BUILD_STAMP'): _TK+=" '-DKUF_BUILD_STAMP=\"%s\"'"%_os.environ['KUF_BUILD_STAMP']   # reproducible release build id
 if _os.environ.get('KUF_START_EXP'): _TK+=' -DKUF_START_EXP=%d'%int(_os.environ['KUF_START_EXP'])   # USER screenshot build: Encablossa army too
 KUF=0xAE1000
@@ -124,6 +127,9 @@ COOP=[
     ('Crusaders: Kendal 17','E1130',37,1),
 ]
 N=len(COOP)
+SN=12   # Test 59: + Lucretia, Kendal, Regnier (net.c CS_N)
+import re as _re_sn; assert int(_re_sn.search(r'#define CS_N (\d+)', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'net', 'net.c')).read()).group(1)) == SN, 'SN != net.c CS_N'
+# was: SN=9   # Co-op Story 48: story lobby entries after the co-op missions = net.c CS_N (7 heroes, Gerald (46), Continue); was 8 here, so 46's Gerald entry was never added on this side
 # v83: co-op army level per mission = linear through the campaign (first -> last mission), hero +2.
 #      (campaign name, missions in the full campaign, first level, last level)
 COOP_CURVE={'Ellen':(10,3,30),'Rupert':(7,3,30),'Urukubarr':(6,3,30),'Leinhart':(9,3,30),'Walter':(6,3,30),'Morene':(6,3,30),'Cirith':(6,3,30),
@@ -142,10 +148,12 @@ def coop_p1avg(f):
     lv=[max(d[588+i*548+0x5b],COOP_P1MIN.get(f,0)) for i in range(cnt) if d[588+i*548+0x24]==0]
     return int(round(sum(lv)/float(len(lv)))) if lv else 0
 COOP_LV=[min(60,max(coop_lv(r[0]),coop_p1avg(r[1]))) for r in COOP]
-open(_ND+'coops.inc','w').write('#define COOP_N %d\nstatic const char *coops[COOP_N] = {%s};\nstatic const unsigned char coop_lvtab[COOP_N] = {%s};\nstatic const char *coopf[COOP_N] = {%s};\nstatic const unsigned char coop_rt[COOP_N] = {%s};\n'%(len(COOP),','.join('"%s"'%r[0].replace('Crusaders: ','') for r in COOP),','.join(str(v) for v in COOP_LV),','.join('"%s"'%r[1] for r in COOP),','.join('0' if os.path.exists(os.path.join(KUF_GAME,'Data','Mission','%s.stg'%r[1])) else '1' for r in COOP)))
+open(_ND+'coops.inc','w').write('#define COOP_K16 %d\n'%[r[1] for r in COOP].index('E1120')+'#define COOP_N %d\nstatic const char *coops[COOP_N] = {%s};\nstatic const unsigned char coop_lvtab[COOP_N] = {%s};\nstatic const char *coopf[COOP_N] = {%s};\nstatic const unsigned char coop_rt[COOP_N] = {%s};\n'%(len(COOP),','.join('"%s"'%r[0].replace('Crusaders: ','') for r in COOP),','.join(str(v) for v in COOP_LV),','.join('"%s"'%r[1] for r in COOP),','.join('0' if os.path.exists(os.path.join(KUF_GAME,'Data','Mission','%s.stg'%r[1])) else '1' for r in COOP)))
+import sys as _sys; _sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)))); import achievements as _ach   # v1.5.1 test 14
+open(_ND+'achs.inc','w').write(_ach.c_include())
 sys.path.insert(0,ROOT+'scripts'); import jobs_gen as _jg; _jg.gen()   # v93: net/jobs.inc (custom jobs 56-60)
 print('coop levels',list(zip([r[0] for r in COOP],COOP_LV))[-20:])
-subprocess.run('clang'+_TK+' -target i686-unknown-elf -O2 -ffreestanding -fno-builtin -fno-pic -fno-stack-protector -mno-sse -fno-asynchronous-unwind-tables -c net.c -o net.o && ld.lld -T link.ld net.o -o net.elf 2>/dev/null && llvm-objcopy -O binary --only-section=.text net.elf net.bin && llvm-objcopy -O binary --only-section=.rodata --only-section=.data net.elf netdata.bin && llvm-objcopy -O binary --only-section=.ktext net.elf ktext.bin',shell=True,cwd=_ND,check=True)
+subprocess.run('clang'+_TK+' -target i686-unknown-elf -O2 -ffreestanding -fno-builtin -fno-pic -fno-stack-protector -mno-sse -fno-asynchronous-unwind-tables -c net.c -o net.o && ld.lld -T link.ld net.o -o net.elf 2>/dev/null && llvm-objcopy -O binary --only-section=.text net.elf net.bin && llvm-objcopy -O binary --only-section=.rodata --only-section=.data net.elf netdata.bin && llvm-objcopy -O binary --only-section=.ktext net.elf ktext.bin && llvm-objcopy -O binary --only-section=.kt2 net.elf kt2.bin',shell=True,cwd=_ND,check=True)
 NET={}
 for _l in subprocess.run(['nm',_ND+'net.elf'],capture_output=True,text=True).stdout.split('\n'):
     _p=_l.split()
@@ -153,7 +161,8 @@ for _l in subprocess.run(['nm',_ND+'net.elf'],capture_output=True,text=True).std
 import re as _re
 _bss=_re.search(r'\.bss\s+NOBITS\s+([0-9a-f]+)\s+[0-9a-f]+\s+([0-9a-f]+)',subprocess.run(['llvm-readelf','-S',_ND+'net.elf'],capture_output=True,text=True).stdout)
 _bss_end=int(_bss.group(1),16)+int(_bss.group(2),16)
-assert os.path.getsize(_ND+'ktext.bin')<0x27000 and os.path.getsize(_ND+'net.bin')<0xF000 and os.path.getsize(_ND+'netdata.bin')<0x4000 and 0xB1A000<=_bss_end<=0xB1C000, ('net module too big (code 0xAF1000-0xB00000, data .kjb 0xB16000-0xB1A000, bss -0xB23000)', hex(_bss_end))
+assert os.path.getsize(_ND+'kt2.bin')<0x40000, 'net module section .kt2 too big (0xB7B000-0xBBB000)'
+assert os.path.getsize(_ND+'ktext.bin')<0x3F000 and os.path.getsize(_ND+'net.bin')<0xF000 and os.path.getsize(_ND+'netdata.bin')<0x4000 and 0xB1A000<=_bss_end<=0xB1C000, ('net module too big (code 0xAF1000-0xB00000, data .kjb 0xB16000-0xB1A000, bss -0xB23000)', hex(_bss_end))
 def gen():
     s=[]
     a=s.append
@@ -401,12 +410,8 @@ def gen():
     a(' cmp dword [0x%X],6; je orig_pop'%NET['net_state'])
     a(' mov ecx,[ebx+0x388]; call phide')
     a(' jmp open_cg')
-    a('do_map:')
-    a(' mov eax,[0x%X]; cmp eax,100; jb m_pvp'%(KUF+0x808))
-    a(' inc eax; cmp eax,%d; jb m_ok; mov eax,100; jmp m_ok'%(100+N))
-    a('m_pvp:')
-    a(' pushad; call 0x%X; popad'%NET['cm_scan'])   # TEST37: custom maps from Data\\Mission\\Live
-    a(' inc eax; cmp eax,[0x%X]; jb m_ok; xor eax,eax'%NET['cm_total'])
+    a('do_map:')     # test 37: the mode's own maps (lb_map_next in C)
+    a(' pushad; push dword [0xAE1DDC]; push dword [0x%X]; call 0x%X; add esp,8; mov [0x%X],eax; popad; mov eax,[0x%X]'%(KUF+0x808,NET['lb_map_next'],KUF+0x808,KUF+0x808))
     a('m_ok:')
     a(' mov [0x%X],eax; call map_name'%(KUF+0x808))
     a(' mov eax,[0x%X]; call set_text; jmp orig_pop'%(KUF+TBLOFF+4*(755-709)))
@@ -541,7 +546,7 @@ def gen():
     a(' mov [0xAE1D98],ecx; call as_refresh; jmp orig_pop')
     a('asl_ne:')
     a(' cmp byte [0xAE1D85],0; je asl_set')
-    a(' mov eax,[0xAE1D88]; add eax,11; jmp as_hmod')
+    a(' mov eax,[0xAE1D88]; add eax,%d; jmp as_hmod'%(NHERO-1))
     a('asl_set:')      # TEST25 (USER): 6 armies on two pages of 3 - absolute army = page*3 + slot
     a(' movzx eax,byte [mp_page]; imul eax,eax,3; add eax,[0xAE1D7C]; add eax,5; jmp as_mod')
     a('as_right:')
@@ -555,7 +560,7 @@ def gen():
     a(' cmp byte [0xAE1D85],0; je asr_set')
     a(' mov eax,[0xAE1D88]; inc eax')
     a('as_hmod:')
-    a(' xor edx,edx; mov ecx,12; div ecx; mov [0xAE1D88],edx')
+    a(' xor edx,edx; mov ecx,%d; div ecx; mov [0xAE1D88],edx'%NHERO)
     a(' call as_refresh')
     a(' jmp orig_pop')
     a('asr_set:')
@@ -626,12 +631,10 @@ def gen():
     a(' call as_refresh')
     a(' jmp orig_pop')
     a('as_create:')
-    a(' mov eax,[0xAE1D88]; xor edx,edx; mov ecx,12; div ecx; mov eax,[edx*4+herotab]')
-    a(' cmp eax,39; jne asc_std')
-    a(' pushad; push dword [0xAE1D7C]; call 0x%X; add esp,4; popad; jmp asc_built'%NET['enca_build'])
-    a('asc_std:')
-    a(' push 0x%X; push eax; push dword [0xAE1D7C]'%int(os.environ.get('KUF_START_EXP','1000')))   # new army EXP (USER screenshot build: KUF_START_EXP)
-    a(' call 0x4372D0; mov ecx,eax; call 0x71A7C0')
+    a(' mov eax,[0xAE1D88]; xor edx,edx; mov ecx,%d; div ecx; mov eax,[edx*4+herotab]'%NHERO)
+    # USER 2026-12-16 (Thane): the new army is built in C (net/thane.c army_new: Encablossa 39 / Thane 74 / the game's builder) - the
+    # .kuf asm area is full
+    a(' pushad; push 0x%X; push eax; push dword [0xAE1D7C]; call 0x%X; add esp,12; popad'%(int(os.environ.get('KUF_START_EXP','1000')),NET['army_new']))   # new army EXP (USER screenshot build: KUF_START_EXP)
     a('asc_built:')
     a(' mov byte [0xAE1D85],0')
     a(' call mp_save')
@@ -696,13 +699,13 @@ def gen():
     a(' mov ecx,[0xA75BC8]; call 0x468B60; movzx eax,al; push eax')
     a(' mov ecx,[0xA75BC8]; call 0x468B10; movzx eax,al; add eax,eax; pop ecx; or eax,ecx')
     a(' movzx ecx,byte [0xAE1D80]; mov [0xAE1D80],al; not ecx; and eax,ecx')
-    a(' mov edx,11; test eax,1; jnz gm_hstep')
+    a(' mov edx,%d; test eax,1; jnz gm_hstep'%(NHERO-1))
     a(' mov edx,1; test eax,2; jnz gm_hstep')
     a(' cmp byte [0xAE1BF7],0; je gm_nh')
     a(' mov ecx,[0xA75BC8]; call 0x468980; test al,al; jz orig_pop')
     a(' jmp gm_back')
     a('gm_hstep:')
-    a(' mov eax,[%s]; add eax,edx; xor edx,edx; mov ecx,12; div ecx; mov [%s],edx'%(HBI,HBI))
+    a(' mov eax,[%s]; add eax,edx; xor edx,edx; mov ecx,%d; div ecx; mov [%s],edx'%(HBI,NHERO,HBI))
     a(' call as_refresh')
     a(' jmp orig_pop')
     a('gm_nh:')
@@ -788,7 +791,8 @@ def gen():
     a(' mov dword [0xAE1DE0],2')
     a('ocg_pok:')
     a(' cmp dword [0xAE1DD8],26; jbe ocg_ok')
-    a(' mov eax,[0xAE1DD8]; sub eax,100; cmp eax,%d; jb ocg_ok'%N)
+    a(' pushad; call 0x%X; popad; mov eax,[0xAE1DD8]; cmp eax,[0x%X]; jb ocg_ok'%(NET['cm_scan'],NET['cm_total']))   # test 8: a custom map stays chosen
+    a(' mov eax,[0xAE1DD8]; sub eax,100; cmp eax,%d; jb ocg_ok'%(N+SN))   # Co-op Story test 1
     a(' mov dword [0xAE1DDC],0; mov dword [0xAE1DD8],17; mov dword [0xAE1DE0],2')
     a('ocg_ok:')
     a(' mov ecx,[0xAE1DB8]; call pshow')
@@ -845,46 +849,19 @@ def gen():
     a(' mov [0x%X],eax; call cg_refresh; jmp orig_pop'%NET['net_dmg'])
     a('cg_map:')
     a(' cmp dword [0xAE1DDC],2; jne cgm_nc')
-    a(' mov eax,[0xAE1DD8]; sub eax,100; add eax,edx; cmp eax,0; jge cgmc1; mov eax,%d'%(N-1))
+    a(' mov eax,[0xAE1DD8]; sub eax,100; add eax,edx; cmp eax,0; jge cgmc1; mov eax,%d'%(N+SN-1))   # Co-op Story: N+SN entries
     a('cgmc1:')
-    a(' cmp eax,%d; jl cgmc2; xor eax,eax'%N)
+    a(' cmp eax,%d; jl cgmc2; xor eax,eax'%(N+SN))
     a('cgmc2:')
     a(' add eax,100; jmp cgm_set')
-    a('cgm_nc:')
-    a(' cmp dword [0xAE1DDC],0; jne cgm_inv')
-    a(' mov eax,[0xAE1DD8]; add eax,edx; cmp eax,0; jge cgm1; mov eax,23')
-    a('cgm1:')
-    a(' cmp eax,23; jle cgm_set; xor eax,eax')
-    a(' jmp cgm_set')
-    a('cgm_inv:')
-    a(' mov eax,[0xAE1DD8]; add eax,edx; cmp eax,24; jge cgmi1; mov eax,26')   # v1.2: Ruin, Ice Storm, Plains
-    a('cgmi1:')
-    a(' cmp eax,26; jle cgm_set; mov eax,24')
+    a('cgm_nc:')      # test 8 (Nokinsu): the mode's built-in maps (Versus 0-23, Invasion 24-26 Ruin / Ice Storm / Plains), then custom maps
+    a(' push dword [0xAE1DDC]; push edx; push dword [0xAE1DD8]; call 0x%X; add esp,12'%NET['cg_map_step'])
     a('cgm_set:')
     a(' mov [0xAE1DD8],eax')
     a(' call cg_clamp; call cg_refresh')
     a(' jmp orig_pop')
-    a('cg_type:')     # v1.1: Versus is offered at 100/75/50/25/1 % damage (USER), then Invasion, Co-op (the PC form has no spare row)
-    # v1.5 (USER test: Left and Right both went forward): one list 0-4 Versus 100..1 %, 5 Invasion, 6 Co-op, stepped by edx (+1 / -1)
-    # TEST25 (USER): 0-4 Versus 100..1 %, 5-8 Invasion normal / Randomiser / Insanity / both, 9 Co-op
-    a(' mov eax,[0xAE1DDC]; mov ecx,eax; test eax,eax; jnz cgt_a; mov eax,[0x%X]; jmp cgt_b'%NET['net_dmg'])
-    a('cgt_a: cmp eax,1; jne cgt_a2; mov eax,[0x%X]; and eax,7; add eax,5; jmp cgt_b'%NET['net_inv'])   # TEST36: 5-9 Invasion incl. Roguelike
-    a('cgt_a2: mov eax,11')
-    a('cgt_b: add eax,edx')
-    a(' mov edx,11; cmp byte [0xAE1BF6],0; je cgt_c; mov edx,4')     # v70: Hero Battle = Versus only (user)
-    a('cgt_c: cmp eax,0; jge cgt_d; mov eax,edx')
-    a('cgt_d: cmp eax,edx; jle cgt_e; xor eax,eax')
-    a('cgt_e: cmp eax,4; ja cgt_f')
-    a(' mov [0x%X],eax; xor eax,eax; jmp cgt_g'%NET['net_dmg'])
-    a('cgt_f: mov dword [0x%X],0; cmp eax,11; jae cgt_f2'%NET['net_dmg'])
-    a(' sub eax,5; mov [0x%X],eax; mov eax,1; jmp cgt_g'%NET['net_inv'])
-    a('cgt_f2: mov eax,2')
-    a('cgt_g: cmp eax,ecx; je cgt1')
-    a(' mov [0xAE1DDC],eax')
-    a(' mov dword [0xAE1DD8],17')
-    a(' cmp eax,2; jne cgt2; mov dword [0xAE1DD8],100; jmp cgt1')
-    a('cgt2:')
-    a(' cmp dword [0xAE1DDC],0; je cgt1; mov dword [0xAE1DD8],24')
+    a('cg_type:')     # test 37: in C (cg_type_c): 0-4 Versus 100..1 %, 5-10 Invasion variants, 11 Co-op, 12 Missions
+    a(' push edx; call 0x%X; add esp,4'%NET['cg_type_c'])
     a('cgt1:')
     a(' call cg_clamp; call cg_refresh')
     a(' jmp orig_pop')
@@ -956,11 +933,13 @@ def gen():
     # v44: map id (eax) -> name (edx): PvP 0..len-1, co-op 100..100+N-1, anything else "?" (keeps eax)
     a('map_name:')
     a(' cmp eax,%d; jae mn_x; mov edx,[eax*4+maptab]; ret'%len(MAPS))
-    a('mn_x: cmp eax,[0x%X]; jae mn_c; push eax; push ecx; push eax; call 0x%X; add esp,4; mov edx,eax; pop ecx; pop eax; ret'%(NET['cm_total'],NET['cm_name_ptr']))
+    a('mn_x: cmp eax,100; jae mn_c; push eax; push ecx; push eax; call 0x%X; add esp,4; mov edx,eax; pop ecx; pop eax; ret'%NET['cm_name_ptr'])   # test 37: 27-99 in C (99 = "No custom missions")
     a('cm_ft: cmp eax,%d; jae cft_x; mov eax,[eax*4+filetab]; ret'%len(MAPS))
     a('cft_x: cmp eax,[0x%X]; jae cft_0; push ecx; push edx; push eax; call 0x%X; add esp,4; pop edx; pop ecx; ret'%(NET['cm_total'],NET['cm_file_ptr']))
     a('cft_0: xor eax,eax; ret')
     a('mn_c:')
+    a(' cmp eax,%d; jb mn_cn; cmp eax,%d; jae mn_bad; mov edx,[eax*4+0x%X-%d]; ret'%(100+N,100+N+SN,NET['cs_names'],4*(100+N)))   # Co-op Story entries: net.c cs_names ("Story: X"; Test 59 merge: was the asm table cstab)
+    a('mn_cn:')
     a(' cmp eax,100; jb mn_bad; cmp eax,%d; jae mn_bad; mov edx,[eax*4+cotab-400]; ret'%(100+N))
     a('mn_bad:')
     a(' mov edx,mn_q; ret')
@@ -1100,12 +1079,12 @@ def gen():
     a(' ret')
     a('disp_hero:')
     a(' cmp byte [0xAE1BF6],0; je dh_nh')
-    a(' mov eax,[%s]; lea eax,[eax+esi+11]; xor edx,edx; mov ecx,12; div ecx'%HBI)
+    a(' mov eax,[%s]; lea eax,[eax+esi+%d]; xor edx,edx; mov ecx,%d; div ecx'%(HBI,NHERO-1,NHERO))
     a(' mov eax,[edx*4+herotab]')
     a(' ret')
     a('dh_nh:')
     a(' cmp byte [0xAE1D85],0; je dh_set')
-    a(' mov eax,[0xAE1D88]; lea eax,[eax+esi+11]; xor edx,edx; mov ecx,12; div ecx')
+    a(' mov eax,[0xAE1D88]; lea eax,[eax+esi+%d]; xor edx,edx; mov ecx,%d; div ecx'%(NHERO-1,NHERO))
     a(' mov eax,[edx*4+herotab]')
     a(' ret')
     a('dh_set:')       # TEST25: neighbours of all 6 armies from the hero cache (the other page is not loaded)
@@ -1128,12 +1107,8 @@ def gen():
     a('hb_prep:')
     a(' call mp_save')
     a(' call mp_delete')
-    a(' mov eax,[%s]; xor edx,edx; mov ecx,12; div ecx; mov eax,[edx*4+herotab]'%HBI)
-    a(' cmp eax,39; jne hbp_std')
-    a(' push dword [0xAE1D7C]; call 0x%X; add esp,4; jmp hbp_built'%NET['enca_build'])
-    a('hbp_std:')
-    a(' push 0x3E8; push eax; push dword [0xAE1D7C]')
-    a(' call 0x4372D0; mov ecx,eax; call 0x71A7C0')
+    a(' mov eax,[%s]; xor edx,edx; mov ecx,%d; div ecx; mov eax,[edx*4+herotab]'%(HBI,NHERO))
+    a(' push 0x3E8; push eax; push dword [0xAE1D7C]; call 0x%X; add esp,12'%NET['army_new'])   # (net/thane.c army_new)
     a('hbp_built:')
     a(' pushad; push dword [0xAE1D7C]; call 0x%X; add esp,4; popad'%NET['hb_level'])
     a(' call 0x4372D0; mov ecx,eax; push dword [0xAE1D7C]; call 0x71D010')
@@ -1195,7 +1170,8 @@ def gen():
     a(' mov ecx,0xA75198; call 0x6A8A20')
     a(' mov ecx,0xA75198; call 0x6A9070')
     a(' call 0x4372D0; mov ecx,eax; call 0x71A230')
-    a(' push 0; push 0x80; push 3; push 0; push 1; push 0x80000000; push dword [curfn]; call [0x988134]')
+    a(' push dword [curfn]; call 0x%X; add esp,4'%NET['mpf_load_pre'])   # test 20: the file, or its .bak
+    a(' push 0; push 0x80; push 3; push 0; push 1; push 0x80000000; push eax; call [0x988134]')
     a(' cmp eax,-1; je ml_done')
     a(' mov ebx,eax')
     a(' push 0; push ebx; call [0x988138]')
@@ -1244,7 +1220,9 @@ def gen():
     a(' ret')
     a('mp_save:')
     a(' push ebx; push esi; push edi')
-    a(' push 0; push 0x80; push 2; push 0; push 0; push 0x40000000; push dword [curfn]; call [0x988134]')
+    a(' push dword [curfn]; call 0x%X; add esp,4'%NET['mpf_save_pre'])   # test 20: write <file>.tmp (0 = don't save)
+    a(' test eax,eax; jz ms_done')
+    a(' push 0; push 0x80; push 2; push 0; push 0; push 0x40000000; push eax; call [0x988134]')
     a(' cmp eax,-1; je ms_done')
     a(' mov [0xAEF32C],eax')
     a(' mov edx,mp_magic; mov ecx,8; call wr')
@@ -1268,6 +1246,7 @@ def gen():
     a(' add ebx,0x3c')
     a(' dec dword [0xAEF33C]; jnz ms_set')
     a(' push dword [0xAEF32C]; call [0x988144]')
+    a(' push dword [curfn]; call 0x%X; add esp,4'%NET['mpf_save_post'])  # test 20: swap the .tmp in, previous file -> .bak
     a('ms_done:')
     a(' call hc_fill')
     a(' pop edi; pop esi; pop ebx')
@@ -1290,34 +1269,37 @@ def gen():
     a('align 4')
     a('campdir: db "Data\\Mission\\",0')
     a('align 4')
-    a('modetab: dd t_vs,t_inv,t_coop,t_vs')
+    a('modetab: dd t_vs,t_inv,t_coop,t_mis')
     a('t_coop: db "Co-op",0')
+    a('t_mis: db "Missions",0')   # test 37
     a('align 4')
     a('cotab: dd '+','.join('co%d'%i for i in range(N)))
     a('cofile: dd '+','.join('cf%d'%i for i in range(N)))
     for _i,(_n,_f,_h,_u) in enumerate(COOP):
         a('co%d: db "%s",0'%(_i,_n.replace('Crusaders: ',''))); a('cf%d: db "%s",0'%(_i,_f))   # v93: no "Crusaders:" prefix (lobby panel wrapped it)
     a('align 4')
-    a('herotab: dd 32,33,36,43,35,38,37,68,34,44,26,39')
+    a('herotab: dd '+','.join(str(h) for h in HEROES))   # USER 2026-12-16: + Thane (74) after Rupert
     a('align 4')
     # ---- v93: custom jobs 56-60 (scripts/jobs_gen.py; C side eq.c sox_fopen/tex_fix/sfont_reg/uv_setup) ----
     import sys as _s; _s.path.insert(0,ROOT); from pe import D as _D, off as _off
     a('align 4')
     a('jobsold:')     # job soldier table (was 0xA4A120, 56 rows of {char, look min, look max}) + new jobs
     for _i in range(56): a(' dd %d,%d,%d'%struct.unpack_from('<3i',_D,_off(0xA4A120)+_i*12))
-    for _j in _jg.NEWJOBS: a(' dd %d,0,0'%_j['ch'])
+    for _j in _jg.NEWJOBS: a(' dd %d,%d,%d'%((_j['ch'],)+tuple(_j.get('lk',(0,0)))))   # Test 53: + default look range ('lk')
     a('voicetab:')    # troop voice bank code per TroopInfo id (was 0xA4F790, 56 pointers): new jobs use their base job's voices
     for _i in range(56): a(' dd 0x%X'%struct.unpack_from('<I',_D,_off(0xA4F790)+_i*4))
-    for _j in _jg.NEWJOBS: a(' dd 0x%X'%struct.unpack_from('<I',_D,_off(0xA4F790)+_j['base']*4))
-    a('jbase: dd '+','.join(str(_j['base']) for _j in _jg.NEWJOBS))
+    for _j in _jg.NEWJOBS: a(' dd vt_dw' if _j['id'] in (56, 73) else ' dd vt_er' if _j['id'] == 65 else ' dd vt_ak' if _j['id'] == 71 else ' dd 0x%X'%struct.unpack_from('<I',_D,_off(0xA4F790)+_j['base']*4))   # Test 58: Arein High Knights -> "AK" (the USER's recordings)   # v1.5.1: Dwarf -> its own voices (S_<R>_DW.xsb, Iddy); Test 55g: Elf Ranger -> "ER" (the Dark Elf Archer's lines)
     a('jrace: dd '+','.join(str(_j['race']) for _j in _jg.NEWJOBS))
     a('jmap_eax:')    # eax = job -> its base job when it is a new job
-    a(' cmp eax,56; jb jm_r; cmp eax,%d; jae jm_r; mov eax,[jbase+eax*4-224]'%(56+len(_jg.NEWJOBS)))
+    a(' cmp eax,56; jb jm_r; cmp eax,%d; jae jm_r; mov eax,[eax*4+0x%X-224]'%(56+len(_jg.NEWJOBS),NET['njob_base']))   # USER 2026-12-19: table in net (jobs_gen njob_base) - kuf.bin full
     a('jm_r: ret')
+    a('jtmap_eax:')
+    a(' cmp eax,56; jb jt_r; cmp eax,%d; jae jt_r; mov eax,[eax*4+0x%X-224]'%(56+len(_jg.NEWJOBS),NET['njob_tbase']))   # Test 52: type base (Sand-Stalkers: orc race, archer type); USER 2026-12-19: in net (jobs_gen njob_tbase)
+    a('jt_r: ret')
     a('race_map:')    # 0x583500 job -> race group
     a(' push ebp; mov ebp,esp; push ecx; mov eax,[ebp+8]; call jmap_eax; jmp 0x583507')
     a('type_map:')    # 0x583F60 job -> T_TYPE (job change check)
-    a(' push ebp; mov ebp,esp; push ecx; mov eax,[ebp+8]; call jmap_eax; jmp 0x583F67')
+    a(' push ebp; mov ebp,esp; push ecx; mov eax,[ebp+8]; call jtmap_eax; jmp 0x583F67')
     a('uvid_map:')    # 0x6E19F0 job -> icon UV id
     a(' mov eax,[esp+4]; cmp eax,56; jb um_o; cmp eax,%d; jae um_o; mov eax,[eax*4+0x%X-224]; ret'%(56+len(_jg.NEWJOBS),NET['juv']))
     a('um_o: push ebp; mov ebp,esp; cmp dword [ebp+8],0x2b; jmp 0x6E19F7')
@@ -1388,7 +1370,9 @@ def gen():
     a('nv_n: mov dword [ebp-0x10],-1; jmp 0x6DFD38')
     a('tex_rd:')      # 0x87D6FA: whole-file read of a 2D texture (.dds first) -> Font2.dds gets the job icons
     a(' push dword [esp+8]; push dword [esp+8]; call 0x88FB50')
-    a(' pushad; mov edx,[esp+40]; push eax; push dword [edx]; push dword [esp+44]; call 0x%X; add esp,12; popad; ret 8'%NET['tex_fix'])
+    # Test 53: tex_fix(name, &buffer, size) may replace the buffer (Font2 made twice as tall) and returns the size; ebx/esi/edi/ebp
+    # are kept by the C code, eax/ecx/edx are free after the reader's call (0x87D6FF: mov edx,eax)
+    a(' push eax; push dword [esp+12]; push dword [esp+12]; call 0x%X; add esp,12; ret 8'%NET['tex_fix'])
     a('sfont_add:')   # 0x4509BA: K2UVSpecialFontTable.txt loader (thiscall, 2 args) -> then register the job tokens
     a(' mov [sf_this],ecx; push dword [esp+8]; push dword [esp+8]; call 0x74A390')
     a(' pushad; push dword [sf_this]; call 0x%X; add esp,4; popad; ret 8'%NET['sfont_reg'])
@@ -1437,6 +1421,20 @@ def gen():
     a(' pushad; push dword [ebp+0xc]; push dword [ebp+8]; call 0x%X; add esp,8; mov [ls_r],eax; popad; mov eax,[ls_r]; ret'%NET['lk_live_c'])
     a('lk_pre:')      # TEST13: 0x6BB246 Live test in the preload 0x6BB010 (this [ebp-0xd8], args from [ebp+8])
     a(' pushad; lea eax,[ebp+8]; push eax; push dword [ebp-0xd8]; call 0x%X; add esp,8; mov [ls_r],eax; popad; mov eax,[ls_r]; ret'%NET['lk_pre_c'])
+    a('vt_dw: db \'DW\',0')
+    a('dw_fmt: db \'%ssysvoice\\W_DWF_Report.xwb\',0')
+    a('vt_er: db \'ER\',0')   # Test 55g: Elf Rangers (scripts/tools/elfranger_voice.py)
+    a('er_fmt: db \'%ssysvoice\\W_ELR_Cmd.xwb\',0')
+    a('vt_ak: db \'AK\',0')   # Test 58 (USER 2026-12-17 recordings): Arein High Knights (scripts/tools/dwarf_voice.py ... W_AHK_Report AK)
+    a('ak_fmt: db \'%ssysvoice\\W_AHK_Report.xwb\',0')
+    a('th_fmt: db \'%ssysvoice\\W_THN_Voice.xwb\',0')   # Test 58: Thane's own hero lines (scripts/tools/thane_voice.py --own)
+    a('dw_load:')     # v1.5.1 (USER 2026-11-27, Iddy's dwarf lines): 0x6A1ED6, after the battle loader's reporter bank W_<R>_REPORT -> also
+    for _f in ('dw_fmt', 'er_fmt', 'ak_fmt', 'th_fmt'):   # the dwarf bank, Test 55g the Elf Rangers', Test 58 the High Knights' and Thane's
+        a(' mov eax,%s; call dwl_one' % _f)
+    a(' jmp 0x6A3FD0')
+    a('dwl_one:')     # one streaming voice bank: sprintf(buf, fmt eax, data root) + the loader's own call (caller's frame ebp); a missing
+    a(' pushad; mov edx,[ebp-0x10c]; add edx,0x9e; push edx; push eax; lea edx,[ebp-0x104]; push edx; call 0x4321A0; add esp,0xc')   # file
+    a(' push 0; push 1; lea edx,[ebp-0x104]; push edx; mov ecx,[0xA75104]; call 0x772A60; popad; ret')   # = no voices, nothing else
     a('ds_spr:')      # USER 2026-11-25: 0x55E5A7 damage-spread Live test (troop [ebp-0x4]) -> net.c ds_spread_c (co-op humans 0.95)
     a(' pushad; push dword [ebp-0x4]; call 0x%X; add esp,4; mov [ls_r],eax; popad; mov eax,[ls_r]; ret'%NET['ds_spread_c'])
     a('sk_live_a:')   # v1.5 co-op: 0x56B9C9 (troop [ebp-0x28]) / 0x55D495 (troop [ebp-0x10]) Live test -> net.c sk_live_c
@@ -1464,6 +1462,7 @@ def gen():
     a(' mov ecx,[esp]; push 1; push 1; push 1; call 0x8772D0')   # and also disables stage 1 (COLOROP / ALPHAOP = DISABLE).
     a(' mov ecx,[esp]; push 1; push 4; push 1; call 0x8772D0')   # The effects save/restore all states (state block) around the draw.
     a(' pop ecx; ret 12')
+    # UNUSED since Test 40 (Community Patch 1.0.3 port: her own AIFilterFix replaces this; labels kept so later offsets don't move)
     # TEST42 (Keaton): AI filter ids are stored in one byte (entry +0x1d / +0x1e) and the filter switch 0x575BC0 read them signed:
     # filters 128-255 never filtered and 305 / 323 became 49 / 67. The parser now keeps bit 8 of each in the spare byte +0x1f
     # (bit 0 = filter 1, bit 1 = filter 2), these four readers put it back, and the switch reads the full value.
@@ -1489,6 +1488,8 @@ def gen():
     a('hc_m: mov eax,[esp+0xc]; cmp eax,15; jl hc_o; cmp eax,17; jl hc_none; sub eax,2; mov [esp+0xc],eax; jmp hc_o')
     a('hc_none: ret 0xc')
     a('hc_o: push ebp; mov ebp,esp; sub esp,8; jmp 0x772C76')
+    a('hb_eng_s:')    # v1.5.1 test 25: 0x4D0F39 HUD HP-bar engagement check -> hb_eng (net.c)
+    a(' jmp 0x%X'%NET['hb_eng'])
     a('mm_guard:')    # TEST47 (Keaton crash, Urukubarr 2 co-op): 0x4D12A0 show/hide the battle minimap - its widget (+0x108) was NULL (ACT_FORCE_MINIMAP_ON)
     a(' test ecx,ecx; jz mmg_r; cmp dword [ecx+0x108],0; je mmg_r; push ebp; mov ebp,esp; sub esp,0xc; jmp 0x4D12A6')
     a('mmg_r: ret 4')
@@ -1522,7 +1523,8 @@ def gen():
         a('rn3_o: jmp 0x6AABD0')
         a('rn3_s: db "E.Regnier",0')
         a('rn_chap:')     # 0x6AA430 army hero -> chapter/nation: Encablossa (39) -> Regnier's chapter 10 / Hexter, so W_PLR_Regnier (his voices) loads
-        a(' cmp dword [esp+4],39; jne rc_o; mov dword [ecx+8],39; mov dword [ecx+4],10; mov dword [ecx],3; ret 4')
+        a(' cmp dword [esp+4],74; jne rc_e; mov dword [ecx+8],74; and dword [ecx+4],0; inc dword [ecx+4]; and dword [ecx],0; ret 4')   # USER 2026-12-16: Thane (74) -> Rupert's chapter 1 / nation 0
+        a('rc_e: cmp dword [esp+4],39; jne rc_o; mov dword [ecx+8],39; mov dword [ecx+4],10; mov dword [ecx],3; ret 4')
         a('rc_o: push ebp; mov ebp,esp; sub esp,8; jmp 0x6AA436')
         a('fh_job:')      # 0x583D80 troop flying height by job: the E build's own jobs -> their base job (eq.c fly_job)
         a(' push dword [esp+4]; call 0x%X; add esp,4; mov [esp+4],eax'%NET['fly_job'])
@@ -1539,9 +1541,11 @@ def gen():
     a('st_ptc_w:')    # TEST39 (Keaton, X08): 0x8678A0 empty unit-view status particle handler (thiscall kind, particle; ret 8) -> net.c
     a(' pushad; push dword [esp+40]; push dword [esp+40]; push ecx; call 0x%X; add esp,12; popad; ret 8'%NET['st_ptc'])
     # ---- Battle Order prototype (KUF_BO): campaign briefing troop menu (menu 10, K2MenuBattle) over the MP army screen
+    # Co-op Story's stubs cs_stgh (0x69B5D3), ldr_cs (0x6A238C), cs_k54 (0x69B4FF), cs_beb0 (0x69B6DC), res_loop (0x69EB16) and
+    # cs_pick_s (0x69E624 -> cs_pick) are in net.c (.kt2) since the Test 59 merge (2026-12-18): this asm area (< 0x8000) was full
     a('ldr_keep:')    # TEST27 (Keaton's fix): 0x6A2402 network load clears every non-hero mission leader (+0x58 = 0) - keep them in co-op
-    a(' pushad'); a(' call 0x%X'%NET['coop_net']); a(' test eax,eax'); a(' popad')
-    a(' jnz 0x6A23B0')                 # co-op: keep the mission's leader (story heroes, officers)
+    a(' pushad'); a(' push edx'); a(' call 0x%X'%NET['ldr_keep_c']); a(' add esp,4'); a(' test eax,eax'); a(' popad')   # test 15: eq.c ldr_keep_c
+    a(' jnz 0x6A23B0')                 # co-op: keep the mission's leader (story heroes, officers); Invasion: keep hero leaders
     a(' mov byte [edx+0x58],0')       # Versus / Invasion / Hero Battle: as before
     a(' jmp 0x6A23B0')
     a('elf_fix:')     # TEST33 (USER: Elvish speech shows as symbols): 0x750B86 Elvish glyph map - the PC font table has no ELF runes
@@ -1579,7 +1583,8 @@ def gen():
     else:
         a(' mov eax,[esp+4]; cmp eax,39; je ep_e; cmp eax,55; je ep_e; cmp eax,61; jb ep_go; cmp eax,63; ja ep_go')
         a('ep_e: mov dword [esp+4],39; mov dword [esp+8],1')
-    a('ep_go: push ebp; mov ebp,esp; sub esp,0x1c; jmp 0x81C686')
+    a('ep_go: pushad; lea eax,[esp+36]; push eax; call 0x%X; add esp,4; popad'%NET['bfb_pic'])   # Test 55c: portraits of the new troops' picture looks -> the source's (eq.c)
+    a(' push ebp; mov ebp,esp; sub esp,0x1c; jmp 0x81C686')
     a('gx_d3dc:')     # TEST27: 0x876118 Direct3DCreate9Ex call -> net.c gx_d3d_create (stdcall, same 2 args; D3D9On12 option)
     a(' jmp 0x%X'%NET['gx_d3d_create'])
     a('bo_rt:')       # 0x6F0CC0 menu manager result router entry (ecx = manager): open / close the overlay here, outside the form loop
@@ -1618,7 +1623,7 @@ def gen():
     a('ba_n: cmp dword [ebp-8],1; jne 0x70900E; mov dword [0x%X],1; jmp 0x70900E'%NET['bo_close'])
     a('ba_o: jmp 0x708F33')
     a('st_hk:')       # TEST22: unit status apply 0x499450 -> net.c st_log(self, type, dur, caller), then the moved prologue
-    a(' cmp dword [0x%X],0; je st_hk_n; pushad; lea eax,[esp+36]; push 4; push eax; push dword [ecx]; call 0x%X; add esp,12; test eax,eax; popad; jz st_hk_n'%(NET['fxh_on'],NET['fxh_hit']))
+    a(' pushad; lea eax,[esp+36]; push 4; push eax; push dword [ecx]; call 0x%X; add esp,12; test eax,eax; popad; jz st_hk_n'%(NET['fxh_hit']))
     a(' mov al,1; ret 0xc')        # TEST24: status inside an ability hit -> host-synced (fxh kind 4)
     a('st_hk_n:')
     a(' pushad; push ebp; mov eax,[esp+36]; push eax; push dword [esp+48]; push dword [esp+48]; push ecx; call 0x%X; add esp,20; popad'%NET['st_log'])
@@ -1626,23 +1631,38 @@ def gen():
     a('fxh_ev:')      # TEST23: ability hit dispatch 0x48B14F (event 9 / 2 -> vt[5]) runs with fxh_on set
     a(' inc dword [0x%X]; mov ecx,[ebp-4]; call [ebp-0xc]; dec dword [0x%X]; jmp 0x48B155'%(NET['fxh_on'],NET['fxh_on']))
     a('fxh_fa0:')     # TEST23: unit hit-with-status 0x586FA0 (5 args) inside an ability hit -> fxh_hit(unit, args, 1)
-    a(' cmp dword [0x%X],0; je fxh_fa0o; pushad; lea eax,[esp+36]; push 1; push eax; push ecx; call 0x%X; add esp,12; test eax,eax; popad; jz fxh_fa0o'%(NET['fxh_on'],NET['fxh_hit']))
+    a(' pushad; lea eax,[esp+36]; push 1; push eax; push ecx; call 0x%X; add esp,12; test eax,eax; popad; jz fxh_fa0o'%(NET['fxh_hit']))
     a(' mov al,1; ret 0x14')
     a('fxh_fa0o:')
     a(' push ebp; mov ebp,esp; sub esp,0x18; jmp 0x586FA6')
     a('fxh_hl:')      # TEST24: unit heal 0x4990E0 (1 arg) inside an ability hit -> fxh_hit(unit, args, 3)
-    a(' cmp dword [0x%X],0; je fxh_hlo; pushad; lea eax,[esp+36]; push 3; push eax; push ecx; call 0x%X; add esp,12; test eax,eax; popad; jz fxh_hlo'%(NET['fxh_on'],NET['fxh_hit']))
+    a(' pushad; lea eax,[esp+36]; push 3; push eax; push ecx; call 0x%X; add esp,12; test eax,eax; popad; jz fxh_hlo'%(NET['fxh_hit']))
     a(' ret 4')
     a('fxh_hlo:')
     a(' push ebp; mov ebp,esp; sub esp,8; jmp 0x4990E6')
+    # USER 2026-12-01 (KeatonKuF + codex props.md): prop kinds 6 ID_PROP_BRIDGE and 26 ID_PROP_BRIDGE_BLOCK have no case in the prop
+    # factory 0x4BE500 (jump table 0x4BEB88): object pointer 0, then a call through it - a crash. No shipped map uses them; a modded
+    # K2PropData that does (bridges) now gets an ordinary prop (19 ID_PROP_MISC), as Keaton advised. 0x4BE52B: mov eax,[ebp+0xc]; add eax,0x190
+    a('pr_kind:')
+    a(' cmp dword [ebp+8],6; je prk_m; cmp dword [ebp+8],26; jne prk_o')
+    a('prk_m: mov dword [ebp+8],19')
+    a('prk_o: mov eax,[ebp+0xc]; add eax,0x190; jmp 0x4BE533')
+    a('ab_lp_s:')     # test 7: 0x48B80F ability target search - the caster's player instead of this PC's (net.c ab_lp_c)
+    a(' push dword [ebp-4]; push ecx; call 0x%X; add esp,8; ret'%NET['ab_lp_c'])
     a('fxh_e0:')      # TEST23: unit damage 0x5866E0 (6 args) inside an ability hit -> fxh_hit(unit, args, 2)
-    a(' cmp dword [0x%X],0; je fxh_e0o; pushad; lea eax,[esp+36]; push 2; push eax; push ecx; call 0x%X; add esp,12; test eax,eax; popad; jz fxh_e0o'%(NET['fxh_on'],NET['fxh_hit']))
+    a(' pushad; lea eax,[esp+36]; push 2; push eax; push ecx; call 0x%X; add esp,12; test eax,eax; popad; jz fxh_e0o'%(NET['fxh_hit']))
     a(' mov al,1; ret 0x18')
     a('fxh_e0o:')
     a(' push ebp; mov ebp,esp; sub esp,0x18; jmp 0x5866E6')
     a('inv_lv:')      # TEST25: wave spawn 0x54A946 (level byte [ebp-0x88] -> the troop record) - Insanity spawns every troop at 99
     a(' mov dl,[ebp-0x88]; test dword [0x%X],2; jz inv_lv1; mov dl,99'%NET['inv_var'])
     a('inv_lv1: jmp 0x54A94C')
+    # v1.5.1 test 10 (USER 2026-12-02, SkullKing: "specific groups spawn in specific areas"): wave spawn 0x54A975 called
+    # 0x6AD1C0 (a random one of the six wave areas) for every troop. Troop record +0xA0 (32 reserve bytes, 0xFF in every shipped
+    # .stg, read by nothing) = a fixed area id set by Bersia Map Forge; 0xFF or an id with no area -> the random pick as before.
+    a('inv_area:')
+    a(' mov eax,[ebp-0x78]; movzx eax,byte [eax+0xA0]; cmp eax,0xFF; je 0x6AD1C0')
+    a(' push ecx; push eax; push eax; mov ecx,[0xA73540]; call 0x53B0C0; test eax,eax; pop eax; pop ecx; jz 0x6AD1C0; ret')
     a('tc_nm:')       # TEST25: 0x87D646 texture loader, file name [ebp-0x114] built -> new-colour team textures read <group>_1 (sync path)
     a(' pushad; lea eax,[ebp-0x114]; push eax; call 0x%X; add esp,4; test eax,eax; popad; jnz tc_nm_s'%NET['tc_name'])
     a(' cmp byte [edi+0x14ae8],0; jmp 0x87D64D')
@@ -1697,14 +1717,22 @@ def gen():
     a('ogre_var:')    # v100p: 0x55D354 troop build, soldier i = [ebp-0x14]: Ogre soldiers (char 26) get colour 1-3 each
     a(' movsx edx,word [ecx+0x196]')
     a(' cmp word [ecx+0x194],26; jne ov_r')
+    a(' push ecx')    # Test 55b (Swipes' crash 2026-12-15, Invasion on Nokinsu's map): the divide below used ecx = 3, and since Test 51
+                      # ov_r passes ecx to nj_look as the troop record -> it read [3+0x1C4] for every Ogre troop. Keep the record.
     a(' movsx eax,byte [ecx+0x52]; imul eax,eax,0x85EBCA6B')
     a(' add eax,[ebp-0x14]; imul eax,eax,0x9E3779B1')
     a(' xor eax,[0xA42000]; mov edx,eax; shr edx,15; xor eax,edx; imul eax,eax,0x2C1B3C6D; shr eax,16')
     a(' xor edx,edx; mov ecx,3; div ecx; inc edx')
-    a('ov_r:')
+    a(' pop ecx')
+    a('ov_r:')        # Test 51: then the Elf Archer / Elf Warrior soldier look (eq.c nj_look: record ecx, look edx -> edx)
+    a(' push ecx; push edx; push ecx; call 0x%X; add esp,8; pop ecx; mov edx,eax'%NET['nj_look'])
     a(' ret')
     a('rng2_hk:')    # v100o: 0x488B30 unit RNG -> counted (diagnostic), same LCG
     a(' push dword [esp+4]; push dword [esp+4]; call 0x%X; add esp,8; ret'%NET['rng2_c'])
+    a('lpu:')        # test 29: unit AI / troop AI 'the player' -> net.c lp_unit_c(return address, caller's ebp, ecx) in network battles
+    a(' push edx; push ebp; push dword [esp+8]; call 0x%X; add esp,8; pop edx; ret'%NET['lp_unit_c'])
+    a('rnd_n:')      # test 29: game RNG 0x437F90 at the cavalry charge / hero knock-down sites (own generator) and the camera / voice / danger meter sites (private one), network battles only
+    a(' jmp 0x%X'%NET['rnd_net_c'])
     a('rndv:')       # TEST20: unit-view calls of 0x488B30 -> own generator (cdecl n, caller cleans)
     a(' jmp 0x%X'%NET['rnd_view_c'])
     a('rng2_hook:')   # v100f: 0x6A0925 call 0x4B97B0(clock) -> shared seed in network battles
@@ -1714,7 +1742,7 @@ def gen():
     a('sox_open:')    # 0x7AE071 / 0x7AE143 fopen(path, mode) of the SOX openers
     a(' jmp 0x%X'%NET['sox_fopen'])
     a('herotab13:')
-    a(' dd 32,700,197124,33,704,262913,36,705,131589,43,701,262914,35,707,197123,38,706,328193,37,703,131844,68,710,197124,34,702,66053,44,709,131843,26,708,196869,46,431,131586,39,718,197379')
+    a(' dd 32,700,197124,33,704,262913,36,705,131589,43,701,262914,35,707,197123,38,706,328193,37,703,131844,68,710,197124,34,702,66053,44,709,131843,26,708,196869,46,431,131586,39,718,197379,74,59998,131589')   # USER 2026-12-16: + Thane = Rupert's bars, his own name text 59998 (eq.c tx_get -> thane.c th_name) (14 entries; scan count 0x58F8A6)
     a('align 4')
     a('jobtab: dd job0,job1,job2,job3,job4,job5,job6,job7,job8,job9,job10,job11,job12,job13,job14,job15,job16,job17,job18,job19,job20,job21,job22,job23,job24,job25,job26,job27,job28,job29,job30,job31,job32,job33,job34,job35,job36,job37,job38,job39,job40,job41,job42,job43,job44,job45,job46,job47,job48,job49,job50,job51,job52,job53,job54,job55,job56,job57,job58,job59,job60')
     a('job0: db "Archer",0')
@@ -1773,7 +1801,8 @@ def gen():
     a('job53: db "T.Rhino",0')
     a('job54: db "F.Wraith",0')
     a('job55: db "Enca.Infested",0')
-    for _j in _jg.NEWJOBS: a('job%d: db "%s",0'%(_j['id'],_j['name']))
+    for _j in _jg.NEWJOBS:   # Arein High Knights (kuf.bin hit 0x8000): only the names jobtab uses (ids < 61; ar_edit shows "Unit" for the rest)
+        if _j['id'] <= 60: a('job%d: db "%s",0'%(_j['id'],_j['name']))
     a('t_edit: db "Edit Army",0')
     a('t_barr: db "Barracks",0')
     a('t_order: db "Battle Order",0')
@@ -1802,6 +1831,8 @@ def gen():
     a('hcache: dd -1,-1,-1,-1,-1,-1')
     a('mp_page: db 0')
     a('mp_fname2: db "MultiplayerArmies2.sav",0')
+    # Test 59 merge (2026-12-18): Co-op Story's cs_p2f (switch to CoopStoryArmies.sav) dropped - net.c cs_p2_armyfile always
+    # answers 0 since Co-op Story 16 (story armies file switched off), so it never changed the file; the asm area was full
     a('align 4')
     # v36: Custom armies persist in CustomArmies.sav (same format as the MP save), alongside the game's own save path
     a('cs_save_hook:')
@@ -1852,8 +1883,8 @@ def gen():
     a(' push edx; push eax; call 0x%X; add esp,8'%NET['learn_list_c'])
     a('ll_out:')
     a(' pop esi; ret')
-    a('job_pal:')
-    a(' cmp dword [ebp-0x158],6; je 0x70480C; mov edx,[ebp-0x158]; jmp 0x7047B2')
+    a('job_pal:')     # USER 2026-12-16 14:52: + Thane's own troop -> Dwarves (net/thane.c th_jobpal: Paladin 6 as before)
+    a(' jmp 0x%X'%NET['th_jobpal'])
     # v58: Custom hero select - Random slot (index 11) becomes Encablossa (char 39); its army comes from enca_build
     a('cust_build:')
     a(' cmp dword [esp+8],39; jne 0x71A7C0')
@@ -2106,22 +2137,8 @@ def gen():
     a('t_army4: db "Army 4 of 6",0')
     a('t_army5: db "Army 5 of 6",0')
     a('t_army6: db "Army 6 of 6",0')
-    a('cg_max:')
-    a(' mov eax,[0xAE1DD8]')
-    a(' cmp eax,100; jb cmx_n; mov eax,2; ret')
-    a('cmx_n:')
-    a(' cmp eax,4; jb cmx4')
-    a(' cmp eax,24; jb cmx6')
-    a(' je cmx3')                    # v100 (USER): Ruin 3 players (was 2), IceStorm 4 (was 3) - extra stage slot in stg_fopen
-    a(' mov eax,6; ret')             # v100i (USER): IceStorm 6 players (3 extra in free stage slots 5-7)
-    a('cmx3:')
-    a(' mov eax,3; ret')
-    a('cmx2:')
-    a(' mov eax,2; ret')
-    a('cmx4:')
-    a(' mov eax,4; ret')
-    a('cmx6:')
-    a(' mov eax,6; ret')
+    a('cg_max:')     # test 37: in C (cg_max_c) - a custom mission's player count comes from its human slots
+    a(' push ecx; push edx; call 0x%X; pop edx; pop ecx; ret'%NET['cg_max_c'])
     a('cg_clamp:')
     a(' call cg_max; cmp [0xAE1DE0],eax; jle ccl; mov [0xAE1DE0],eax')
     a('ccl:')
@@ -2211,10 +2228,7 @@ def gen():
     a('t_p6: db "6 Players",0,0,0')
     a('lobby_rows:')
     a(' push esi')
-    a(' cmp dword [0xAE1DD8],26; jbe lrw0')
-    a(' mov eax,[0xAE1DD8]; sub eax,100; cmp eax,%d; jb lrw0'%N)
-    a(' mov dword [0xAE1DE0],2; mov dword [0xAE1DDC],0')
-    a('lrw0:')
+    a(' pushad; call 0x%X; popad'%NET['lr_fix'])   # test 37: custom maps keep their mode (was: reset to Versus, 2 players)
     a(' call 0x4372D0; mov ecx,eax; push dword [0xAE1D7C]; call 0x71CFD0')
     a(' mov ecx,[0xae1c04]; test ecx,ecx; jz lr1')
     a(' cmp eax,-1; je lr0')
@@ -2472,12 +2486,13 @@ def gen():
     a('ss_call:')
     a(' jmp 0x6B2680')
     a('inv_reset:')
-    a(' mov dword [inv_n],0')
+    a(' mov dword [0x%X],0'%NET['inv_tab_n']); a(' mov dword [0x%X],0'%NET['inv_cpdone'])
+    a(' mov dword [0x%X],0'%NET['inv_last'])   # test 34: last wave any line reaches (net eq.c iv_wait)
     a(' mov dword [inv_sn],0')
     a(' mov dword [inv_sw],-1')
     a(' ret')
     a('inv_set:')
-    a(' mov eax,[inv_n]')
+    a(' mov eax,[0x%X]'%NET['inv_tab_n'])
     a(' cmp eax,1024')
     a(' jae is_done')
     a(' imul edx,eax,20')
@@ -2491,10 +2506,14 @@ def gen():
     a(' mov [edx+8],esi')
     a(' mov esi,[esp+20]')
     a(' mov [edx+12],esi')
+    a(' cmp esi,[0x%X]'%NET['inv_last'])
+    a(' jle is_nl')
+    a(' mov [0x%X],esi'%NET['inv_last'])
+    a('is_nl:')
     a(' mov esi,[esp+24]')
     a(' mov [edx+16],esi')
     a(' pop esi')
-    a(' inc dword [inv_n]')
+    a(' inc dword [0x%X]'%NET['inv_tab_n'])
     a('is_done:')
     a(' ret 0x14')
     a('inv_get:')
@@ -2505,7 +2524,7 @@ def gen():
     a(' mov edi,[esp+20]')
     a(' xor esi,esi')
     a('ig_l:')
-    a(' cmp esi,[inv_n]')
+    a(' cmp esi,[0x%X]'%NET['inv_tab_n'])
     a(' jae ig_no')
     a(' imul edx,esi,20')
     a(' add edx,0xAE9000')
@@ -2826,6 +2845,8 @@ def gen():
     a(' pop edi; pop esi')
     a(' ret')
     a('mp_wb:')
+    a(' pushad; call 0x%X; popad'%NET['cs_wb'])    # Co-op Story: the host ends its story battle first (clears the network flags)
+    a(' pushad; push eax; call 0x%X; add esp,4; popad'%NET['ach_battle'])   # v1.5.1 test 14: achievements, before ls_end clears the network state
     a(' pushad; call 0x%X; popad'%NET['ls_end'])   # v74
     a(' mov dword [0x%X],1'%NET['vic_newbattle'])   # v70e
     a(' mov [wb_res],eax')   # v70i: battle result (8 win / 0xF loss) for the EXP add
@@ -2833,7 +2854,7 @@ def gen():
     a(' mov byte [0xAE1BFE],0')
     a(' mov byte [0xAE1BF4],1; mov byte [0xAEF461],1')
     a(' pushad')
-    a(' call 0x%X'%NET['net_leave'])
+    a(' call 0x%X'%NET['net_wb_leave'])   # Co-op Story: player 2 keeps the story lobby
     a(' call 0x426310; test eax,eax; jz wb_nf')
     a(' cmp dword [eax+0x84],0xAEF480; jne wb_nf')
     a(' mov dword [eax+0x84],0; mov byte [eax+0x52],0')
@@ -2855,6 +2876,35 @@ def gen():
     a('wb_r:')
     a(' ret')
     a('wb_res: dd 0')
+    a('nav_rp:')      # v1.5.1 test 16: 0x566750 K2Troop::StepMovement entry -> net.c nav_repath(troop) (route planned again once a second)
+    a(' pushad; push ecx; call 0x%X; add esp,4; popad'%NET['nav_repath'])
+    a(' push ebp; mov ebp,esp; sub esp,0xf4; jmp 0x566759')
+    a('nav_cp:')      # v1.5.1 test 18: 0x566410 K2Troop::ComputeNavPathTo entry -> net.c nav_cnp(troop): plan even near the last goal when no route is in progress
+    a(' pushad; push ecx; call 0x%X; add esp,4; popad'%NET['nav_cnp'])
+    a(' push ebp; mov ebp,esp; sub esp,0x54; mov [ebp-4],ecx; jmp 0x566419')
+    a('nav_st:')      # v1.5.1 test 19: 0x575BB7 end of AI_ComputeApproachStepTarget -> net.c nav_step(troop, followed spot, out): go round walls
+    a(' pushad; push dword [ebp+0x14]; lea eax,[ebp-0x10]; push eax; push dword [ebp+8]; call 0x%X; add esp,12; popad'%NET['nav_step'])
+    a(' mov al,[ebp-1]; mov esp,ebp; pop ebp; ret')
+    a('nav_en:')      # v1.5.1 test 19: 0x572EE0 ExecuteTroopAIChaseOrEngageAction move order -> net.c nav_engage(troop, dest, enemy)
+    a(' pushad; push dword [ebp-0xc]; lea eax,[ebp-0x4c]; push eax; push dword [ebp+8]; call 0x%X; add esp,12; popad'%NET['nav_engage'])
+    a(' mov ecx,[ebp+8]; mov edx,[ecx]; jmp 0x572EE5')
+    a('nav_ch:')      # v1.5.1 test 19: 0x5723A9 MissionScript_CmdOrderCoordsNearTarget (cavalry charge) move order -> nav_engage(troop, dest, enemy)
+    a(' pushad; push dword [ebp-4]; lea eax,[ebp-0x10]; push eax; push dword [ebp+8]; call 0x%X; add esp,12; popad'%NET['nav_engage'])
+    a(' mov edx,[ebp+8]; mov eax,[edx]; jmp 0x5723AE')
+    a('nav_ca:')      # v1.5.1 test 19: 0x5733BD AI_EngageNearbyEnemyCluster (cavalry archer engage) move order -> nav_engage(troop, dest, enemy)
+    a(' pushad; push dword [ebp-8]; lea eax,[ebp-0x14]; push eax; push dword [ebp+8]; call 0x%X; add esp,12; popad'%NET['nav_engage'])
+    a(' mov eax,[ebp+8]; mov ecx,[eax]; jmp 0x5733C2')
+    a('tac_guard:')   # v1.5.1 test 22 (dumps 2026-12-02 2:49 / 10-14..10-26): K2TacticsInterface::UpdateCursorAndViews 0x478B54 uses the
+                      # player's troop (+0x30) without a null check - skip the troop part when there is none (0x478C06 goes on)
+    a(' mov ecx,[ebp-0x20]; cmp dword [ecx+0x30],0; je 0x478C06')
+    a(' mov edx,[ecx+0x18]; jmp 0x478B5A')
+    a('sm_del:')      # v1.5.1 test 21 (Nokinsu dump, crash on quitting): 0x69AF30 GameMain::ReleaseSubsystems deletes CGame+0x84 (troop slot
+                      # manager); after a network battle it can still be our static stand-in 0xAEF480 -> never delete that one
+    a(' mov ecx,[eax+0x84]; cmp ecx,0xAEF480; jne smd_r; xor ecx,ecx')
+    a('smd_r: ret')
+    a('ach_pr:')      # v1.5.1 test 14: 0x6A4C30 (present wrapper, every screen's frame end): count frames for the achievement pop-up
+    a(' inc dword [0x%X]'%NET['ach_pc'])
+    a(' push ebp; mov ebp,esp; push ecx; mov [ebp-4],ecx; jmp 0x6A4C37')
     a('music_chk:')
     a(' cmp byte [0xAEF462],0; je mu_r')
     a(' mov byte [0xAEF462],0')
@@ -2887,6 +2937,8 @@ def gen():
     a(' call 0x69BC40')
     a(' test eax,eax; jz bl_r')
     a(' call mp_wb')
+    a(' cmp dword [0x%X],0; je bl_r'%NET['cs_exit7'])   # Co-op Story 25: story mission left from the pause menu -> world map (7)
+    a(' mov dword [0x%X],0; mov eax,0x10'%NET['cs_exit7'])   # test 28: the Live loop's state switch has no case 7 (froze); 0x10 -> state 0x23, which routes by the battle's end code 7 (world map)
     a('bl_r:')
     a(' ret')
     a('bloopB:')

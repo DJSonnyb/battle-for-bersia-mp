@@ -11,7 +11,7 @@ const L = '/home/claude/game/Data/Mission/Live/';
   await pg.fill('#wl0', '8'); await pg.dispatchEvent('#wl0', 'change');
   await pg.click('.wv-row:nth-child(2) .wv-chip button');
   const opt = await pg.$$eval('#wn0 option', os => os.map(o => [o.value, o.textContent]).find(x => x[1].startsWith('Swamp Mammoth') && x[0].startsWith('new:')));
-  await pg.selectOption('#wn0', opt[0]);
+  await pg.evaluate(([q, v]) => { const s = document.querySelector(q); s.value = v; s.onchange(); }, ['#wn0', opt[0]]);
   await pg.fill('#wvMax', '40'); await pg.dispatchEvent('#wvMax', 'change');
   await pg.click('.wv-bar >> nth=4');
   await pg.click('text=Add a group for wave 5');

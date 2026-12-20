@@ -39,3 +39,5 @@ EXPORTS
   FindClose
   GetEnvironmentVariableW
   Sleep
+  GetLastError
+  GetSystemTimeAsFileTime

@@ -1,0 +1,405 @@
+//----------------------------------------------------
+// Special Ani Char
+//----------------------------------------------------
+
+//Analog Pad without animation
+"(APad0)"				 514  172  570  216		//����
+
+
+//Analog Pad Left
+"(APad)"					 514  172  570  216		//����
+APPEND_FRAME				 572  172  628  216		//��
+APPEND_FRAME				 514  172  570  216		//����
+APPEND_FRAME				 630  172  686  216		//��
+SET_ANI_SPEED				  28
+
+
+//Analog Pad Right
+"(APad_R)"					 496  320  552  364		//����
+APPEND_FRAME				 554  320  610  364		//��
+APPEND_FRAME				 496  320  552  364		//����
+APPEND_FRAME				 612  320  668  364		//��
+SET_ANI_SPEED				  28
+
+
+// disital pad
+"(DPad)"					 496  366  540  410
+APPEND_FRAME				 542  366  586  410
+APPEND_FRAME				 496  366  540  410
+APPEND_FRAME				 588  366  632  410
+SET_ANI_SPEED				  28
+
+
+// fast move for analog pad
+"(APadFast)"				 514  172  570  216		//����
+APPEND_FRAME				 572  172  628  216		//��
+APPEND_FRAME				 514  172  570  216		//����
+APPEND_FRAME				 630  172  686  216		//��
+SET_ANI_SPEED				  20
+
+
+// analog pad push Left
+"(APadPush)"				 496  412  554  452
+APPEND_FRAME				 556  412  614  452
+SET_ANI_SPEED				  28
+
+
+// analog pad push Right
+"(APadPush_R)"				 616  412  674  452
+APPEND_FRAME				 676  412  734  452
+SET_ANI_SPEED				  28
+
+
+// Officer �δ�����ٲٱ�
+"(ChangeOfficer)" 			 496  276  538  318
+APPEND_FRAME				   0    0    0    0
+SET_ANI_SPEED				  45
+
+
+// �¶���ǥ��
+"(LiveConnect)"				 286  424  314  452
+APPEND_FRAME				 316  424  344  452
+APPEND_FRAME				 346  424  374  452
+APPEND_FRAME				 376  424  404  452
+SET_ANI_SPEED				 15
+		
+		
+//----------------------------------------------------
+// Special Char
+//----------------------------------------------------
+
+//----------------------------------------------------
+//basic button
+"(A)"						 328  396  354  422
+"(X)"						 356  396  382  422
+"(B)"						 384  396  410  422
+"(Y)"						 412  396  438  422
+//"(L)"						 440  396  466  422
+//"(R)"						 468  396  494  422
+"(L)"                        804 418 829 443            // XBOX One S Controller
+"(R)"                        854 418 881 444            // XBOX One S Controller
+// "(Start)"				 272  396  298  422         // Original XBOX Controller
+// "(Back)"					 300  396  326  422         // Original XBOX Controller
+"(Start)"                    774 419 798 443            // XBOX One S Controller
+"(Back)"                     746 419 770 443            // XBOX One S Controller
+ // "(White)"					 216  396  242  422     // Original XBOX Controller
+ // "(Black)"					 244  396  270  422     // Original XBOX Controller
+
+ "(White)"					 901  417  923  442         // XBOX One S Controller
+ "(Black)"					 932  417  953  442         // XBOX One S Controller
+
+"(APad_L_Small)"			 524  476  550  502		//�Ƴ��α� �е� ����L ���� ������
+"(APad_R_Small)"			 496  476  522  502		//�Ƴ��α� �е� ����R ���� ������
+
+"(DPad_Small)"				 552  476  578  502		//����Ż�е�
+
+
+"(Starbucks)"					185 94  203 112		// ����� ��Ÿ���� ��
+
+
+//----------------------------------------------------
+// ���򸻿� ������
+"(warning)"					 230  358  266  394
+"(Move)"					 268  358  304  394
+"(Scouting)"				 306  358  342  394
+"(Fire_Arrow)"				 344  358  380  394
+"(Help)"					 382  358  418  394
+"(Offense)"					 420  358  456  394
+"(defeat)"					 420  358  456  394
+"(defense)"					 458  358  494  394
+
+
+//----------------------------------------------------
+"(Lock)"					 370  264  398  292			// skill ����
+"(SkillUp)"					 388  236  404  260
+"(LvUpSkill)"				 304  240  324  260			// Lv Upgrade
+
+"(Dir)"						 184  197  216  230
+"(MELEE)"					 157  209  181  233			// �δ� Icon....."(??????)"
+
+"(Power)"					 164  216  197  243			// ������ parameter�� icon
+"(Speed)"					 448  189  481  216
+"(Control)"					 701  478  734  505
+
+
+//----------------------------------------------------
+// Item Type
+"(Sword)"					 274  264  302  292
+"(Shield)"					 306  264  334  292
+"(Armor)"					 338  264  366  292
+
+
+//----------------------------------------------------
+// Abilitbase
+"(LdrAbltBase)" 			 474  222  512  260			 //Troop Ability base
+"(TrpAbltBase)" 			 282  223   66  260			 //Leader Ability Base
+"(ListSelAbt)" 				 474  222  512  260			 //���� ����Ƽ���̽�
+							 
+//etc						 
+"(Warning)" 				 287  410  338  461			//Job-tree���� ���̴� ��������
+"(Game_Scout)"				 434  264  462  292			//���������� (Game)
+"(Battle)"					 712  320  736  344			//battle������(�Ϲݰ���)
+"(RangeAttack)"				 738  320  762  344			//(�ú� ����)
+"(SapperWorking)"			 764  320  788  344			//(���� ��ġ)
+"(RiderCharging)"			 790  320  814  344			//(�⺴ ����)
+
+
+
+//----------------------------------------------------
+// skill
+// Normal Skill
+"(S_Melee)" 				 274  296  302  324			 //meele
+"(S_Range)" 				 306  296  334  324			 //range
+"(S_RangedMelee)" 			 338  296  366  324			 //riding
+"(S_Riding)" 				 370  296  398  324			 //teamwork
+"(S_Teamwork)" 				 402  296  430  324			 //scouting
+"(S_Scouting)" 				 434  296  462  324			 //frontal
+"(S_Gunpowder)" 			 466  296  494  324			 //beast mastery
+"(S_BeastMastery)" 			 274  328  302  356			 //gunpower
+
+// Elmental Skill
+"(S_S_None)"				 370  264  398  292			 //none "(elemental)"
+"(S_S_Fire)" 				 306  328  334  356			 //fire "(elemental)" //ability�� �̸��� �ߺ��Ǵ� �����...(ability�� help�� �ٸ� ���� ���� �ٲ� �� ����.. ��.��)
+"(S_Light)" 				 338  328  366  356			 //lightning "(elemental)"
+"(S_Ice)" 					 370  328  398  356			 //ice "(elemental)"
+"(S_Holy)" 					 402  328  430  356			 //holy "(elemental)"
+"(S_Curse)" 				 434  328  462  356			 //curse "(elemental)"
+"(S_Poison)" 				 466  328  494  356			 //poison "(elemental)"
+
+//----------------------------------------------------
+// Resist
+"(R_Melee)" 				 542  258  570  286
+"(R_Range)" 	 			 574  258  602  286
+"(R_Unblock)" 				 606  258  634  286
+"(R_Frontal)" 				 638  258  666  286
+"(R_Fire)" 	 				 670  258  698  286
+"(R_Light)" 	 			 542  290  570  318
+"(R_Ice)" 	 				 574  290  602  318
+"(R_Holy)" 	 				 606  290  634  318
+"(R_Curse)" 	 			 638  290  666  318
+"(R_Poison)" 				 670  290  698  318
+
+
+//----------------------------------------------------
+// Ability ( K2MenuUVList.txt�� UV�� �����Ѵ�. ������ ���� �Ұ�.)"
+"(Scout)" 					 254    0  290   36			// _UVID_ABILITY_SCOUT
+"(L_Trap)" 					 291    0  327   36			// _UVID_ABILITY_LAY_TRAP 
+"(S_Fire)" 					 328    0  364   36 		// _UVID_ABILITY_SET_FIRE
+"(L_Mine)" 					 365    0  401   36 		// _UVID_ABILITY_LAY_MINE 
+"(Remove)" 					 402    0  438   36 		// _UVID_ABILITY_REMOVE 
+"(Open_Dam)"				 439    0  475   36 		// _UVID_ABILITY_DAM_OPEN 
+"(Tree_Heal)"				 476    0  512   36 		// _UVID_ABILITY_TREE_HEAL (o)
+
+"(Enrage_Heal)"				 254   37  290   73 		// _UVID_ABILITY_ENRAGE_HEAL (o)
+"(FireArrow)" 				 291   37  327   73 		// _UVID_ABILITY_FIRE_ARROW 
+"(Drt_Arrow)" 				 328   37  364   73 		// _UVID_ABILITY_DIRECT_ARROW 
+"(Bless_Heal)"				 365   37  401   73 		// _UVID_ABILITY_BLESS_HEAL 
+"(Wrath_Of_God)"			 402   37  438   73 		// _UVID_ABILITY_WORSHIP_EXPLOSION
+"(FirePot)"		 			 439   37  475   73 		// _UVID_ABILITY_FIREPOT 
+"(Shockwave)"  				 476   37  512   73 		// _UVID_ABILITY_SHOCKWAVE
+
+"(ElementalBoost)"			 254   74  290  110 		// _UVID_ABILITY_ELEMENTAL_BOOST
+"(SelfDestruction)"			 291   74  327  110 		// _UVID_ABILITY_SELF_DESTRUCTION
+"(Heal)"	 				 328   74  364  110 		// _UVID_ABILITY_H_HEAL
+"(Curatio)" 				 365   74  401  110 		// _UVID_ABILITY_H_CURATIO
+"(Curse)"					 439   74  475  110 		// _UVID_ABILITY_C_CURSE
+"(Silence)"					 476   74  512  110 		// _UVID_ABILITY_C_SILENCE
+
+"(DarkMist)"				 254  111  290  147 		// _UVID_ABILITY_C_DARK_MIST
+"(Fire_Ball)"				 291  111  327  147 		// _UVID_ABILITY_F_FIRE_BALL
+"(Kaleidoflamma)"			 328  111  364  147 		// _UVID_ABILITY_F_KALEIDOFLAMMA
+"(Meteor)"					 365  111  401  147 		// _UVID_ABILITY_F_METEOR
+"(Electric_Shock)"			 402  111  438  147 		// _UVID_ABILITY_L_ELECTRIC_SHOCK
+"(Lightning_Bolt)"			 439  111  475  147 		// _UVID_ABILITY_L_LIGHTNING_BOLT
+"(Changing_Weather)"		 476  111  512  147 		// _UVID_ABILITY_L_CHANGING_WEATHER
+
+"(Chilling_Attack)"			 254  148  290  184 		// _UVID_ABILITY_I_CHILLING_ATTACK
+"(Ice_Spear)" 				 291  148  327  184 		// _UVID_ABILITY_I_ICE_SPEAR
+"(Blizzard)" 				 328  148  364  184 		// _UVID_ABILITY_I_BLIZZARD
+"(Poison_Needle)" 			 365  148  401  184 		// _UVID_ABILITY_P_POISON_NEEDLE
+"(Poison_Gas)" 				 402  148  438  184 		// _UVID_ABILITY_P_POISON_GAS
+"(Violet_Rain)" 			 439  148  475  184 		// _UVID_ABILITY_P_VINE
+
+"(SupportTroop)"			 291  148  327  184 		// �����δ�
+"(AbilityOfficer)" 			 328  185  364  221			// Officer �δ�����ٲٱ�
+"(Aiming_Mode)" 			 365  148  401  184 		// Aiming mode
+
+//----------------------------------------------------
+// job Icon ( K2MenuUVList.txt�� UV�� �����Ѵ�. ������ ���� �Ұ�.)"
+// Human
+"(J_HArcher)" 	 			 728    1  770   42
+"(J_HLongbow)" 	 			 771    1  813   42
+"(J_HInfantry)" 	 		 513    1  555   42
+"(J_HSpearman)" 	 		 599    1  641   42
+"(J_HHInfantry)" 			 556    1  598   42
+"(J_HKnight)" 	 			 814    1  856   42
+"(J_HPaladin)" 	 			 857    1  899   42
+"(J_HCavalry)" 	 			 642    1  684   42
+"(J_HHCavalry)" 	 		 685    1  727   42
+"(J_HRider)" 				 771   43  813   85
+"(J_HSapper)" 	 			 513   43  555   85
+"(J_HTachnicion)" 			 556   43  598   85
+"(J_HWing)" 		 		 814   43  856   85
+"(J_HMortar)" 	 			 728   43  770   85
+"(J_HBallista)" 	 		 599   43  641   85
+"(J_HHarpoon)" 	 			 685   43  727   85
+"(J_HCatapult)" 	 		 642   43  684   85
+"(J_HBattaloon)" 			 857   43  899   85
+"(J_HEarthGolem)"			 944	1  984	 42
+"(J_HIceMaiden)"			 944   43  984   85
+"(J_HThunderRhino)"			 944   86  984  128
+"(J_HFireWraith)"			 944  129  984  171
+
+// Devil
+"(J_DArcher)" 	 			 513   86  555  128
+"(J_DCArcher)" 	 			 685   86  727  128
+"(J_DFighter)" 	 			 556   86  598  128
+"(J_DKnight)" 	 			 599   86  641  128
+"(J_DLCavalry)" 	 		 642   86  684  128
+"(J_DInfantry)" 	 		 814   86  856  128
+"(J_DRider)" 				 556  129  598  171
+"(J_DARider)" 	 			 599  129  641  171
+"(J_DAxeMan)" 	 			 857   86  899  128
+"(J_DAInfantry)" 			 513  129  555  171
+"(J_DSapper)" 	 			 642  129  684  171
+"(J_DScorpion)" 	 		 685  129  727  171
+"(J_DMammoth)" 	 			 728  129  770  171
+"(J_DDirigible)" 			 771  129  813  171
+"(J_DWyvern)" 	 			 814  129  856  171
+"(J_Ghoul)" 		 		 728   86  770  128
+"(J_Dragon)" 				 771   86  813  128
+"(J_Officer)" 	 			 900    0  942   42
+"(J_DEarthGolem)"			 944	1  984	 42
+"(J_DIceMaiden)"			 944   43  984   85
+"(J_DThunderRhino)"			 944   86  984  128
+"(J_DFireWraith)"			 944  129  984  171
+
+// ����ǥ �δ�(�Ϲ�/����)"
+"(J_QstnNrmlTroop)" 		 857  129  899  171
+"(J_QstnSpprtTroop)" 		 900  129  942  171
+"(TrapandMine)"				 900   43  942   86			//Screen�� ǥ��(����, ���� ǥ��)
+
+"(Sprt_Rider)"				 687  172  723  208			//�����δ����Ƽ������(storm rider)
+"(Sprt_Wing)"				 724  172  760  208			//(bomber wing)
+"(Sprt_Loon)"				 761  172  797  208			//(battaloon)
+"(Sprt_Mammoth)"			 798  172  834  208			//(swamp mammoth)
+"(Sprt_Dirigble)"			 835  172  871  208			//(dirigible)
+"(Sprt_Wybern)"				 872  172  908  208			//(black wyvern)
+"(Sprt_Dragon)"				 909  172  945  208			//(Bone dragon)
+
+"(SkillforJob)"			 	 496  454  522  474 		//���� ������ ���� skill
+"(SkillofNormal)"		 	 524  454  550  474			//���� ������ ������� skill
+"(PointforSkill)"		 	 562  454  582  474			//�� ��ų�� �����ϴ� ĭ ��
+
+//���
+"(Len_Korean)"				754  224  818  254			//(�ѱ�)
+"(Len_English)"				754  258  818  288			//(����)
+"(Len_Deutsch)"				822  224  886  254			//(���Ͼ�)
+"(Len_Franch)"				822  258  886  288			//(��������)
+"(Len_Espanol)"				890  224  954  254			//(�����ξ�)
+"(Len_Japanese)"			890  258  954  288			//(�Ϻ���)
+"(Len_Italian)"				890  292  954  322			//(��Ż���ƾ�)
+"(Len_Portuguese)"			822  292  886  322			//(����������)
+
+
+//---------------------------------------------------------------------------
+// Live
+"(RankingTop)"				584  454  604  474		// (live) ��ŷž
+"(HeadlineDeco)"			606  454  766  472		// �������׵θ��� ���� ���
+"(LiveMySlot)"				672  380  694  410 		// (live) �÷��̾�(��) ǥ��
+
+"(Briefingfix)"				670  320  710  360 		// �δ��ġ�� ������ư
+"(BriefingSelTroop)"		712  320  752  360 		// �δ��ġ�� ���ù�ư
+"(BriefingSlot)"			754  320  794  360 		// �δ��ġ�� ���ư
+
+"(Circle2)"					542  218  568  244 		// 2�ο�
+"(Circle3)"					570  218  596  244 		// 3�ο�
+"(Circle4)"					598  218  624  244 		// 4�ο�
+"(Circle5)"					700  290  726  316		// 5�ο�
+"(Circle6)"					728  290  754  316		// 6�ο�
+
+"(VoiceOn_Speaking)"		436  424  464  452 		// �Ҹ���	(Speaking)
+"(VoiceOn_Default)"			226  424  254  452 		// �Ҹ��� default
+"(VoiceOff)"				466  424  494  452 		// �Ҹ���(���Ұ�)
+
+"(PlayerColorYellow)"		376  454  404  482 		// �÷��̾�Color(Yellow)
+"(PlayerColorRed)"			406  454  434  482 		// (Red)
+"(PlayerColorGreen)"		436  454  464  482 		// (Green)
+"(PlayerColorBlue)"			466  454  494  482 		// (Blue)
+"(PlayerColorWhite)"		256  484  284  512		// (White)
+"(PlayerColorBrown)"		286  484  314  512		// (Brown)
+"(TeamObserver)"		316  484  344  512		// (Observer)
+"(LiveChangeTroop)"			238  224  302  250		// (live) �δ뱳ü�ϱ� �غκп� ���� ��ɾ��� ������
+
+"(TeamIndex1)"				712  346  740  374		// Team Index 1
+"(TeamIndex2)"				742  346  770  374		// Team Index 2
+"(TeamIndex3)"				772  346  800  374		// Team Index 3
+"(TeamIndex4)"				712  376  740  404		// Team Index 4
+"(TeamIndex5)"				742  376  770  404		// Team Index 5
+"(TeamIndex6)"				772  376  800  404		// Team Index 6
+
+"(VoiceSpeaker)"			256  424  284  452		// �Ҹ��� TV����Ŀ�� ���� �� ����
+"(FriendOnline)"			226  454  254  482		// 	��ģ�� �¶���(�÷�����)
+"(FriendSentRqst)"			256  454  284  482		// 	ģ����û-����
+"(FriendReceivedRqst)"		286  454  314  482		// 	ģ����û-����
+"(GameSentRqst)"			346  454  374  482		// 	ģ������ ���ӿ�û-����
+"(GameReceivedRqst)"		316  454  344  482		// 	ģ������ ���ӿ�û-����
+
+"(LiveOffline)"				406  424  434  452		// (offline)
+
+"(MSG_GameSentRqst)"		346  484  374  512		// 	ģ����û-����
+"(MSG_FriendSentRqst)"		376  484  404  512		// 	ģ������ ���ӿ�û-����
+
+//voice mail
+"(Record)"					406  484  434  512		//�������� (����)
+"(Stop)"					436  484  464  512		//(����)
+"(Play)"					466  484  494  512		//(���)
+
+//ping state(%)
+"(Ping_20)"					580  476  592  496
+"(Ping_40)"					594  476  606  496
+"(Ping_60)"					608  476  620  496
+"(Ping_80)"					622  476  634  496
+"(Ping_100)"				636  476  648  496
+
+// bar
+"(Bar_ON)"					626   218   650   240
+"(Bar_OFF)"					654   218   678   240
+
+// Restore the Elf Symbols that the Port removed.
+ELF                             822  453   831  478    // 0
+ELF                             840  453   848  478    // 1
+ELF                             861  453   870  478    // 2
+ELF                             891  453   906  478    // 3
+ELF                             921  453   938  478    // 4
+ELF                             955  453   978  478    // 5
+ELF                             826  484   835  509    // 6
+ELF                             848  484   863  509    // 7
+ELF                             872  484   889  509    // 8
+ELF                             900  484   923  509    // 9
+ELF                             811  318   832  343    // a
+ELF                             835  318   850  343    // b
+ELF                             853  318   868  343    // c
+ELF                             871  318   886  343    // d
+ELF                             889  318   902  343    // e
+ELF                             905  318   918  343    // f
+ELF                             921  318   936  343    // g
+ELF                             939  318   955  343    // h
+ELF                             958  318   979  343    // i
+ELF                             982  318  1005  343    // j
+ELF                             811  347   833  372    // k
+ELF                             836  347   857  372    // l
+ELF                             860  347   881  372    // m
+ELF                             884  347   905  372    // n
+ELF                             908  347   923  372    // o
+ELF                             926  347   947  372    // p
+ELF                             950  347   965  372    // q
+ELF                             968  347   988  372    // r
+ELF                             991  347  1004  372    // s
+ELF                             811  376   824  401    // t
+ELF                             827  376   844  401    // u
+ELF                             847  376   863  401    // v
+ELF                             866  376   891  401    // w
+ELF                             894  376   915  401    // x
+ELF                             918  376   939  401    // y
+ELF                             942  376   959  401    // z
