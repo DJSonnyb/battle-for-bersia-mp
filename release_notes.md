@@ -1,10 +1,17 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 6** (Test 6 players can only play online with other Test 6 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 7** (Test 7 players can only play online with other Test 7 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 6 (just run the new installer over Test 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge has the new troop in its troop list; the Crusaders installer and launcher 1.0.9 are unchanged:
+New in v1.6.1 Test 7 (just run the new installer over Test 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.9 are unchanged:
+- **Invisible Broodmother fix** (thanks ArchNeo for the report): in Test 6 the Broodmother could be invisible in battle - it could be hit and took damage, but its body was not drawn. If the battle's loading misses its model, the game now loads the model itself when the Broodmother appears. The game's log (KUF_netlog.txt) also records what it finds each time a Broodmother is put on the field, so if it still happens we can see why.
+
+Tests for Test 7:
+T7-1. Take a Broodmother troop into battle (solo and online, a couple of battles in a row): can you see it now? If it is still invisible, please send the KUF_netlog.txt from that game (the lines starting "Broodmother:").
+T7-2. Everything in the Test 6 list below.
+
+From Test 6:
 - **Broodmother** (thanks Shadow for the model): a new orc troop - the giant scorpion from Kingdom Under Fire 2, with its own Kingdom Under Fire 2 animations: walking, turning, claw strikes, a tail sting, a tail slam (its special), a sweep of the tail when enemies get behind it, a roar, and two deaths. One giant scorpion per troop. In the orc job tree it branches off the Scorpion Catapult (it needs Melee 15 and Taming 15). Its glowing spikes and eyes take your team colour.
 - Broodmother numbers to try out: 3500 HP (+175 a level), slower than the Scorpion, melee 450; like the Scorpion, arrows can't hurt it, but fire and explosives hurt it a lot.
 - It is in the Randomiser's troop list, and in Map Forge as troop kind 75.
