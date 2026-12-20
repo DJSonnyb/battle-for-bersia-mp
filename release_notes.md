@@ -1,20 +1,32 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 3** (Test 3 players can only play online with other Test 3 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 4** (Test 4 players can only play online with other Test 4 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 3 (just run the new installer over Test 2, Test 1 or v1.6 - nothing to uninstall first). Get the new **Bersia_Map_Forge.html** from this page too. The Crusaders installer and launcher 1.0.9 are unchanged:
+New in v1.6.1 Test 4 (just run the new installer over Test 3, 2, 1 or v1.6 - nothing to uninstall first). Get the new **Bersia_Map_Forge.html** from this page too. The Crusaders installer and launcher 1.0.9 are unchanged:
+- **Village buildings**: a thatched cottage, a two-storey house and a market stall, in the game's own stone, timber and canvas.
+- **Spikes**: a row of stakes, a cheval de frise (crossed spikes) and a cluster of stakes, from the game's trap wood.
+- **Boulders and rocks**: five boulders (grey, brown, sandstone, mossy, snow) to match the different lands, and two rock clusters (grey, brown).
+- All thirteen are in Map Forge's Prop tool, marked "new": the buildings and spikes under "Buildings, walls, camps, spikes", the boulders and rocks under the rocks. They are solid - placing one blocks the ground under it straight away - and cannot be broken. Players need Test 4 or later to see them.
+- **Kallishire corner wall fix**: part of its new round tower was facing inwards, so some of it could show see-through in game. Fixed.
+
+Tests for Test 4:
+T4-1. Place each new building, spike piece, boulder and rock cluster: does each show with the right texture, standing on the ground (also on slopes)? Turn them with Facing.
+T4-2. Can troops walk through any of them (they should not)? Do troops walk round them properly?
+T4-3. Look at the Kallishire corner wall's tower from all sides: is any of it see-through?
+T4-4. Everything in the Test 3, Test 2 and Test 1 lists below.
+
+From Test 3:
 - **Corner walls** (thanks Nokinsu): a corner wall for each castle - Kallishire, Hironeiden, Esse and Ecclesia - two wall arms at a right angle with one tower at the corner. Hironeiden, Esse and Ecclesia use the tower their own wall already has; Kallishire gets a new round tower in its wall stone. Four turned corners make a whole castle.
 - **Straight walls without a tower** for Hironeiden, Esse and Ecclesia (the game's own pieces end in a tower), so long walls don't repeat towers.
-- All seven are in Map Forge's Prop tool (Walls, ruins, camps and bridges, marked "new"). They are solid: placing one blocks the ground under it straight away. They cannot be broken (unlike the game's own walls). Players need Test 3 or later to see them.
+- All seven are in Map Forge's Prop tool (Buildings, walls, camps, spikes, marked "new"). They are solid: placing one blocks the ground under it straight away. They cannot be broken (unlike the game's own walls). Players need Test 3 or later to see them.
 - **Map Forge fixes** (thanks Nokinsu): your own triggers show again when you open a map you exported before (they were hidden inside the folded "Invasion wave script"), and troops can be named right in the **Waves** page ("Name in battle" column).
 
 Tests for Test 3:
 T3-1. Place each corner wall and straight wall: do they show with the right stone, standing on the ground (also on slopes)? Turn them with Facing and join them into a castle - do the pieces meet cleanly?
 T3-2. Can troops walk through them anywhere (they should not)? Do troops walk round them properly?
 T3-3. Open a map you exported before: are your own triggers listed? Name a wave troop in the Waves page and check the name in battle.
-T3-4. Everything in the Test 2 and Test 1 lists below.
 
 From Test 2:
 - **Troop names in battle** (thanks Nokinsu): in Map Forge, select a computer troop (Select tool) and type a **Name in battle** - for example "Black Scorpions". In the game that name shows over the troop instead of its type ("Scorpion"). Only the name changes: the troop's id, type, leader and stats stay as they are, so triggers and waves keep working. Up to 30 letters, numbers and simple punctuation. Human players' troops keep their own army's names. Named troops show their name in Map Forge's troop lists and triggers too. Older versions just show the troop type's name.
