@@ -1,10 +1,17 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 10** (Test 10 players can only play online with other Test 10 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 11** (Test 11 players can only play online with other Test 11 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 10 (just run the new installer over Test 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.9 are unchanged:
+New in v1.6.1 Test 11 (just run the new installer over Test 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.9 are unchanged:
+- **Sergeant Spearmen stuck on the loading screen - fixed**: the cause was the Sergeants' second spear look, not Walter's shields. Its battle model used a model number the game keeps for the sky, so when the spear loaded first the sky couldn't, and the battle never started. The spear now has a number of its own. Armies you already made are fine - nothing to redo.
+
+Tests for Test 11:
+T11-1. Sergeant Spearmen with each spear look and each shield (Walter's too), solo and online: does the battle load, and do the spear, the shield and the sky all show?
+T11-2. Everything in the Test 10 list below.
+
+From Test 10:
 - **Battle that closes the game after the loading screen** (Sergeant Spearmen with a spear look and Walter's Dragon Shield): while loading the troops, the game asked for a model file with no name, the battle failed to load, and the game then kept trying to go back to the title screen until it closed (on some builds it crashed instead). A model the game can't name is now left out, so the battle should load - and either way the game's log (KUF_netlog.txt) now writes down exactly which model or file it was ("load guard:" lines), so we can fix the cause.
 - If a battle still fails to load, the game now closes straight away (as it does without the mod) instead of looping on the title screen or crashing.
 
