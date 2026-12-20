@@ -1,10 +1,18 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 9** (Test 9 players can only play online with other Test 9 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 10** (Test 10 players can only play online with other Test 10 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 9 (just run the new installer over Test 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.9 are unchanged:
+New in v1.6.1 Test 10 (just run the new installer over Test 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.9 are unchanged:
+- **Battle that closes the game after the loading screen** (Sergeant Spearmen with a spear look and Walter's Dragon Shield): while loading the troops, the game asked for a model file with no name, the battle failed to load, and the game then kept trying to go back to the title screen until it closed (on some builds it crashed instead). A model the game can't name is now left out, so the battle should load - and either way the game's log (KUF_netlog.txt) now writes down exactly which model or file it was ("load guard:" lines), so we can fix the cause.
+- If a battle still fails to load, the game now closes straight away (as it does without the mod) instead of looping on the title screen or crashing.
+
+Tests for Test 10:
+T10-1. Sergeant Spearmen with Walter's shields (all four) and the spear looks, in different armour looks (Sallet Helm too) - solo and online. Does the battle load? Do the shields and spears show? Please send the KUF_netlog.txt from these games even if all goes well, and tell us if any shield or spear is missing in battle.
+T10-2. Everything in the Test 9 list below.
+
+From Test 9:
 - **Invisible Broodmother - real fix** (thanks ArchNeo): the game's Scorpion class always built its soldiers as the ordinary Scorpion, whatever troop they belonged to - so the Broodmother was secretly a plain Scorpion whose model the battle never loaded, which left it invisible. It is now built as the Broodmother, with its own model, animations and size.
 - **Spellswords' Elemental Assault fixed**: the game's targeting check did not know the ability and always answered "not allowed", so the order was never given. It is now treated like Elemental Boost - pick it and it fires.
 
