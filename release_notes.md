@@ -1,10 +1,46 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 64f** (Test 64f players can only play online with other Test 64f players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 64g** (Test 64g players can only play online with other Test 64g players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 64f (just run the new installer over Test 64d or earlier - nothing to uninstall first). The Crusaders installer, launcher 1.0.9 and the Map Forge are unchanged:
+New in v1.5.1 Test 64g (just run the new installer over Test 64f or earlier - nothing to uninstall first). The Crusaders installer and launcher 1.0.9 are unchanged; the Map Forge is updated:
+- **New troop - Scorpion Catapult** (orc side): a giant scorpion with an orc catapult lashed to its back and an orc working the winch.
+  - 2 scorpions per troop. It throws the Catapult's boulders from long range (1500 - 10000), bursting over a wide area. The boulders are thrown low so they pass under the scorpion's tail.
+  - Up close it fights with the Scorpion's own claws and sting, and it has the Scorpion's movement, sounds and voices.
+  - Arrows barely scratch it (25% damage) and it takes half damage in melee, but fire (250%), ice (180%) and explosives (270%) hurt it badly.
+  - Abilities: Shock Wave (like the Scorpion) and Fire at Will.
+  - Job change: Melee 6, Teamwork 9 and Taming 6. Scorpions can become Scorpion Catapults and back.
+  - Its own icon, job picture and Barracks picture (showing both scorpions). Its banners and shields take your team colour.
+- **Scorpion's new look:** a smoother, more detailed body and a new, more detailed texture in its usual colours. The Scorpion Catapult has a black-and-gold version.
+- **Orc job tree:** the Orc Sapper moves up between the Orc Infantry and the Ghoul, the Scorpion takes the Sapper's old place, and the Scorpion Catapult sits in the Scorpion's old place, between the Scorpion and the Swamp Mammoth.
+- **Job tree navigation (all trees):** lines to the newer troops were dead keys - for example Down from the Elf Warriors did nothing, so you had to go round through the elementals to reach the Arein High Knights. Those lines now work both ways, and where there is no line the cursor goes to the nearest job in the direction you press.
+- **Spellswords:** Elemental Assault can now be used (it showed an X even with an element learned).
+- **Fire at Will** for the Dwarf Battle Tank and the Dwarven Cannoneers.
+- **Tank shells:** both shells of a volley now land on the same spot (each picked its own random spot in the enemy troop, so they split apart in flight).
+- **Kendal's Templar Plate:** his weapons are back in his hands (they floated away from him or went through him, whatever the weapon combination).
+- **Dwarven Cannoneers in the Barracks:** the platform under their preview is back in the right place (it was in the top-left corner).
+- **Crash fix - solo Invasion after an online Randomiser game** (thanks CrimsonSpark for the log and crash file): the solo game kept the online game's Randomiser wave copies and crashed when a wave called a troop its map doesn't have. Every battle now starts clean, and a wave that names a missing troop skips it instead of crashing.
+- **Randomiser:** now includes all the newer troops - Elf Ranger, Sand-Stalkers, Heavy Maulers, Javelineers, Spellswords, Sergeant Spearmen, Arein High Knights, Dwarf Battle Tank, Dwarven Cannoneers and Scorpion Catapult. Roguelike Hero's reserve troops can be any of them too.
+- **Map Forge:** the newer troops (Elf Ranger onwards, including the Scorpion Catapult) can now be added to Invasion waves. They were in the lists but could not be added.
+- Everything else is as in Test 64f.
+
+Tests for Test 64g:
+T64g-1. Scorpion Catapult in the Barracks: train Scorpions to Melee 6, Teamwork 9 and Taming 6 - can they become Scorpion Catapults, and change back? Do the icon, job picture and Barracks picture (two scorpions) look right?
+T64g-2. Scorpion Catapult in battle (solo and online): does it set up (the orc winds the arm back), throw, reload and keep throwing? Do the boulders clear the tail and hit? Does the damage feel right? Does it pack up and move when ordered?
+T64g-3. Charge it with infantry: does it fight with claws and sting, with the Scorpion's sounds? Does the tail ever pass through the catapult or the banners?
+T64g-4. Shock Wave: do both scorpions turn to the target, stomp, and does the shock wave hit?
+T64g-5. Play it in a few team colours: do the banners and shields take your colour?
+T64g-6. Normal Scorpions (multiplayer and campaign) in the new look: any odd shading, holes or stretched parts while walking, attacking or dying?
+T64g-7. Job trees (human, dark elf, orc): can you reach every job with the arrow keys, and does each press go where you expect? Is the new orc layout right?
+T64g-8. Spellswords: can you use Elemental Assault with an element learned? If it still shows an X, please send KUF_netlog.txt.
+T64g-9. Tank and Cannoneers: does Fire at Will work? Do the tank's two shells land together?
+T64g-10. Kendal in his Templar Plate with each weapon combination: are the weapons in his hands?
+T64g-11. Play a solo Invasion straight after an online Randomiser game: no crash? Randomiser games with the newer troops in the waves: anything odd? Please send KUF_netlog.txt.
+T64g-12. Map Forge: add some of the newer troops to a wave, export the map and play it.
+T64g-13. Everything in the Test 64f list below.
+
+From Test 64f:
 - **Tank shells:** the tank now fires the Bomber Wing's cannonball (smoke trail and fiery burst) instead of mortar shells, and both barrels fire on the same arc (before, each shell got its own random angle, so the two flew off differently). Blast size and damage are unchanged.
 - **Tank in melee:** heroes' blows no longer turn the tank round or shove it across the field. It still takes the damage. It still turns to face what it is attacking.
 - **Elf Rangers in the Barracks / troop screens** now show as Elf Rangers, not as Dark Elf Archers.
@@ -20,7 +56,7 @@ T64f-3. Cannoneers: do they aim and fire (several volleys)? We have not seen the
 T64f-4. Open an Elf Ranger troop in the Barracks: do the soldiers in the preview look like Elf Rangers?
 T64f-5. Make a leader troop Paladins, then change it back to Knights: is it allowed, and are its level and skills kept?
 T64f-6. Javelineers: no abilities listed?
-T64f-7. Kendal with his War Hammer: if the hammer goes through him or is not in his hands, note when (standing, walking, attacking, which move) and which armour - a screenshot or short clip helps.
+T64f-7. Kendal with his War Hammer: fixed in Test 64g (see T64g-10).
 T64f-8. Everything in the Test 64d list below.
 
 From Test 64d:
