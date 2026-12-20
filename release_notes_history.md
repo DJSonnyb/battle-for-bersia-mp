@@ -6,10 +6,12 @@ The official version is **v1.6** - use that for normal games. This test build is
 
 New in v1.6.1 Test 7 (just run the new installer over Test 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.9 are unchanged:
 - **Invisible Broodmother fix** (thanks ArchNeo for the report): in Test 6 the Broodmother could be invisible in battle - it could be hit and took damage, but its body was not drawn. If the battle's loading misses its model, the game now loads the model itself when the Broodmother appears. The game's log (KUF_netlog.txt) also records what it finds each time a Broodmother is put on the field, so if it still happens we can see why.
+- **Smoother joints on the dwarf looks**: the Slayer, Thane's and Worn Battle Harness looks had the same bone mix-up the Test 6 fix cleared from Kendal, Regnier and the Scorpion - parts bending with the wrong bone (mostly round the armour, beards and hair). They now move with the part they belong to. (If you downloaded Test 7 before this was added, download it again - you can still play online with players on the earlier download, only these looks differ.)
 
 Tests for Test 7:
 T7-1. Take a Broodmother troop into battle (solo and online, a couple of battles in a row): can you see it now? If it is still invisible, please send the KUF_netlog.txt from that game (the lines starting "Broodmother:").
-T7-2. Everything in the Test 6 list below.
+T7-2. Dwarves in the Slayer, Thane's and Worn Battle Harness looks (and Thane himself): do their armour, beards and hair move with the body in battle - nothing stretching or coming loose?
+T7-3. Everything in the Test 6 list below.
 
 From Test 6:
 - **Broodmother** (thanks Shadow for the model): a new orc troop - the giant scorpion from Kingdom Under Fire 2, with its own Kingdom Under Fire 2 animations: walking, turning, claw strikes, a tail sting, a tail slam (its special), a sweep of the tail when enemies get behind it, a roar, and two deaths. One giant scorpion per troop. In the orc job tree it branches off the Scorpion Catapult (it needs Melee 15 and Taming 15). Its glowing spikes and eyes take your team colour.
