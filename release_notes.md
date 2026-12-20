@@ -1,3 +1,22 @@
-**No test build right now.** The official version is **v1.6** - everyone should use it (the launcher updates you).
+**REQUIRED TESTS FOR v1.6.1 TEST 1** (Test 1 players can only play online with other Test 1 players - everyone needs to update)
 
-The v1.5.1 test builds are finished: everything from Tests 1 to 64j is in v1.6. The next test builds will be v1.6.1 Test 1, 2, 3 and so on.
+The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
+
+**Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
+
+New in v1.6.1 Test 1 (just run the new installer over v1.6 - nothing to uninstall first). Get the new **Bersia_Map_Forge.html** from this page too. The Crusaders installer and launcher 1.0.9 are unchanged:
+- **Map Forge - props list** (thanks Nokinsu): a new "Props on this map" section lists every prop placed on the map (trees and grass only if you tick them). Type in Find to search by name, kind or #number; click one to select it and jump to it.
+- **Map Forge - prop names** (thanks Nokinsu): select one prop and give it a name (e.g. "North gate"). Named props come first in the list, show their name on the map, and show it in the triggers' prop lists ("Open a gate", "Prop (wall, gate) HP %", "Remove a prop"...). The names are only for Map Forge - the game never sees them. They are saved in a small `<map>.names.json` file next to the map in the export (open it together with the .map and .stg to get them back) and in project files.
+- **Map Forge - spawn areas resize in the 3D view** (thanks Nokinsu): dragging an area's corner in the 3D view did nothing. The corners now have squares there too.
+- **Castle gates** (Kallishire, Hironeiden, Esse, Ecclesia) can now be placed in Map Forge. A gate starts closed - nothing walks through - and opens with the trigger action "Open a gate" ("Close a gate" shuts it again); there is a "Gate opens" trigger template too. Or tick **"Open at the start"** on a selected gate for an open archway. Gates cannot be broken. These work on v1.6 as well.
+- **Camp pieces have proper names** in Map Forge (watchtowers, palisades, tents, barrels, brazier and so on) instead of "Camp piece".
+- **New props** from the game's own unused models: a camp well, a wooden bridge (decoration only - not walkable), Kallishire wall rubble and three standing stones. They are marked "new" in the Prop tool. Players need Test 1 or later to see them (older versions leave them out of the map).
+- The Map Forge's notes now say "v1.6 or later" where they named old test builds.
+
+Tests for Test 1:
+T1-1. Map Forge: open a map with props - does the props list show them? Does Find work? Does clicking jump to the prop (2D and 3D view)?
+T1-2. Name a few props, use them in triggers, export, then open the .map, .stg and .names.json again - are the names back?
+T1-3. Resize a spawn area in the 3D view by dragging a corner square.
+T1-4. Place each castle gate. One closed and opened by a trigger (e.g. the "Gate opens" template), one with "Open at the start". Online with 2+ players: does each gate open for everyone at the same time, and can troops walk through once it is open (and not before)? Any desync? Please send KUF_netlog.txt from every PC if anything goes wrong.
+T1-5. Place the new props (well, bridge, rubble, standing stones): do they show in the game with their textures, at the right size and height? Do they look right from far away?
+T1-6. Everything else should be as in v1.6.

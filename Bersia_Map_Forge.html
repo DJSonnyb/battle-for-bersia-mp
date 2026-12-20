@@ -276,6 +276,11 @@ dialog form { display: grid; gap: 10px; }
         <p class="note" id="troopNote">Open the map's .stg file to see player starts, enemy troops and spawn areas.</p>
         <div class="list" id="troopList"></div>
       </section>
+      <section id="secProps">
+        <h2>Props on this map</h2>
+        <p class="note" id="propNote">Open a map to see the props placed on it.</p>
+        <div id="propList" style="display:grid;gap:6px"></div>
+      </section>
       <section>
         <h2>Map</h2>
         <dl class="kv" id="info"></dl>
@@ -1302,6 +1307,8 @@ const GA = (() => {
     if (!i.has('area02_maptile.dds') && !i.has('area01_maptile.dds')) throw new Error(d2.name + ' does not hold the map textures - pick Data\\data2.dat.');
     data2 = d2; idx = i; cache.clear(); propFile = pf || null; propModel = null;
     if (pf) propModel = parseProps(new TextDecoder('latin1').decode(await pf.arrayBuffer()));
+    /* 2026-12-20: the props Battle for Bersia adds to the game's table (app.js BFB_PROPS) - their models are in data2.dat */
+    if (propModel && typeof BFB_PROPS === 'object') for (const [id, v] of Object.entries(BFB_PROPS)) if (!propModel.has(+id)) propModel.set(+id, v[0].toLowerCase().replace(/\.smf$/, '.smfx'));
     ready = true; name = d2.name;
     if (!quiet) await remember();
     return { textures: true, props: propModel ? propModel.size : 0 };
@@ -1429,7 +1436,7 @@ const S = {
   zoom: 3, ox: 0, oy: 0,
   tool: 'select', brush: 8, strength: 40, pstrength: 100, density: 35, level: 300,
   tileSel: new Set([0, 1, 2, 3]), randFlip: true,
-  propSel: null, treeSel: new Set(), grassSel: new Set(), grassDensity: 40, grassErase: false, propLift: 0, propStack: false, facing: 0, eraseTreesOnly: true, propGroup: 'build', propFind: '',
+  propSel: null, propNames: new Map(), propListAll: false, propListFind: '', treeSel: new Set(), grassSel: new Set(), grassDensity: 40, grassErase: false, propLift: 0, propStack: false, facing: 0, eraseTreesOnly: true, propGroup: 'build', propFind: '',
   moveSide: false, sel: null, psel: new Set(), clip: null,
   layers: { tint: true, shade: true, blocked: true, obstacle: false, forest: true, slow: false, props: true, edge: true, troops: true, later: true, areas: true, water: true },
   bank: 'A', digDepth: 250,
@@ -1441,22 +1448,36 @@ let downloadsNS = null;
 
 /* ---------- prop catalogue ---------- */
 /* names from the prop table (K2PropData): walls, ruins, camps and other buildings */
-const PROPNAME = { 1: 'Cliff', 7: 'Ruin piece', 8: 'Ruin piece', 9: 'Kallishire wall piece', 10: 'Kallishire wall piece', 11: 'Kallishire wall piece', 12: 'Kallishire wall piece', 13: 'Bones', 14: 'Bones',
+const PROPNAME = { 403: 'Kallishire castle gate', 424: 'Hironeiden castle gate', 429: 'Esse castle gate', 433: 'Ecclesia castle gate', 1: 'Cliff', 7: 'Ruin piece', 8: 'Ruin piece', 9: 'Kallishire wall piece', 10: 'Kallishire wall piece', 11: 'Kallishire wall piece', 12: 'Kallishire wall piece', 13: 'Bones', 14: 'Bones',
   16: 'Tombstone', 167: 'Tombstone', 213: 'Tombstone', 401: 'Kallishire castle wall', 402: 'Kallishire wall, broken', 421: 'Ruin (small)', 422: 'Ruin (medium)', 423: 'Ruin (large)',
   425: 'Hironeiden castle wall', 426: 'Hironeiden wall, broken', 427: 'Hironeiden wall rubble', 430: 'Esse castle wall', 431: 'Esse wall, broken', 432: 'Esse wall rubble', 434: 'Ecclesia castle wall',
-  480: 'Bridge', 484: 'Bridge', 458: 'Camp piece', 459: 'Camp piece', 460: 'Camp piece', 461: 'Camp piece', 462: 'Camp piece', 463: 'Camp piece', 464: 'Camp piece', 465: 'Camp piece', 466: 'Camp piece', 467: 'Camp piece', 468: 'Camp piece', 469: 'Camp piece' };
-/* gates and the dam need scripts, a river or the campaign's path data: not offered */
+  480: 'Bridge', 484: 'Bridge', /* 2026-12-20 (props stage 1): the camp pieces by what they are (they all said "Camp piece"); "Camp" keeps them in the build group */
+  458: 'Camp watchtower (human)', 459: 'Camp wooden palisade', 460: 'Camp tent (human)', 461: 'Camp cooking pot', 462: 'Camp brazier', 463: 'Camp barrels',
+  464: 'Camp hut (Dark Legion)', 465: 'Camp spear stack', 466: 'Camp sacks', 467: 'Camp drum and posts', 468: 'Camp watchtower (Dark Legion)', 469: 'Camp spiked palisade' };
+/* the dam needs a river and the campaign's path data: not offered.
+   2026-12-20 (props stage 1, USER: gates "both" ways): the four castle gates are offered. A gate starts closed (the game cuts its
+   footprint and the navigation mesh round it) and opens / closes only by script: trigger actions "Open a gate" (38) / "Close a gate"
+   (39). "Open at the start" adds them to one Map Forge trigger (Always -> Open a gate), which gives an open archway. Gate
+   updates run in the model's per-turn update (view slot +0xC is called by the model, not by drawing), so online every PC opens
+   it on the same turn. Gates cannot be damaged (codex: K2CastleGate has no HP). */
+const GATES = new Set([403, 424, 429, 433]), GATE_TRIG = 'Map Forge: gates open at start';
+/* 2026-12-20 (props stage 1): models the game ships but its prop table never named. Battle for Bersia MP v1.6.1 test 1 adds them
+   as these ids (net/propextra.c px_load); an older game skips them (no row: the map loader leaves them out). */
+const BFB_PROPS = { 435: ['cm_well.smf', 'Camp well'], 436: ['cm_d_bridge.smf', 'Camp wooden bridge (decoration)'], 437: ['kallishire_ca_04.smf', 'Kallishire wall rubble'],
+  438: ['area03_stone_001_ty_a.smf', 'Standing stone (low)'], 439: ['area03_stone_001_ty_b.smf', 'Standing stone (tall)'], 440: ['area03_stone_001_ty_c.smf', 'Standing stone (pillar)'] };
+const BFB_PROPS_VER = 'Battle for Bersia MP v1.6.1 test 1';
 /* 480 / 484 bridges: their prop class loads the bridge code and crashes the game (KeatonKuF) - hidden until the class is handled */
-const PROP_HIDDEN = new Set([403, 424, 428, 429, 433, 480, 484]);
+const PROP_HIDDEN = new Set([428, 480, 484]);
 function propGroup(id) {
   const k = propKind(id);
   if (k === 'Tree' || k === 'Undergrowth' || k === 'Small plant or prop') return k === 'Small plant or prop' ? 'other' : 'plants';
-  if (/wall|Ruin|Camp|Tombstone|Bridge/.test(k)) return 'build';
-  if (k === 'Rock or cliff' || k === 'Cliff' || k === 'Bones') return 'rocks';
+  if (/wall|gate|Ruin|Camp|Tombstone|Bridge/.test(k)) return 'build';
+  if (k === 'Rock or cliff' || k === 'Cliff' || k === 'Bones' || /^Standing stone/.test(k)) return 'rocks';
   return 'other';
 }
 function propKind(id) {
   if (id === 420) return 'Healing tombstone';
+  if (BFB_PROPS[id]) return BFB_PROPS[id][1];
   if (PROPNAME[id]) return PROPNAME[id];
   const c = PROPCAT[id];
   if (!c) return 'Prop';
@@ -1596,6 +1617,15 @@ function draw() {
   if (S.psel.size && L.props) {
     vctx.strokeStyle = '#ffd36b'; vctx.lineWidth = 1.6;
     for (const q of S.psel) { const [sx, sy] = toScreen(...worldToCell(q.x, q.y)); vctx.beginPath(); vctx.arc(sx, sy, Math.max(5, Z * 0.6), 0, 6.283); vctx.stroke(); }
+  }
+  if (S.propNames.size && L.props) {   /* 2026-12-20: named props carry their name on the 2D map */
+    vctx.font = '600 11px system-ui, sans-serif'; vctx.textBaseline = 'middle'; vctx.lineWidth = 3; vctx.strokeStyle = 'rgba(0,0,0,.75)'; vctx.fillStyle = '#ffe7a8';
+    const W = view.clientWidth, H = view.clientHeight;
+    for (const q of m.props) {
+      const nm = q.inst >= 0 && S.propNames.get(q.inst); if (!nm) continue;
+      const [sx, sy] = toScreen(...worldToCell(q.x, q.y)); if (sx < -200 || sy < -20 || sx > W + 20 || sy > H + 20) continue;
+      vctx.strokeText(nm, sx + 7, sy - 7); vctx.fillText(nm, sx + 7, sy - 7);
+    }
   }
   if (drag && drag.box) {
     const [x1, y1] = toScreen(...drag.c0), [x2, y2] = toScreen(...drag.c1);
@@ -1747,6 +1777,7 @@ function tileThumbs() {
   return null;
 }
 function buildToolOpts() {
+  if (S.m && $('propItems')) fillPropItems();
   const box = $('toolOpts'); box.innerHTML = '';
   const id = S.tool;
   if (brushTools.has(id)) box.append(slider('Brush', 'brush', 1, 40, 1, v => v + ' cells'));
@@ -1835,6 +1866,24 @@ function buildToolOpts() {
     const info = document.createElement('span'); info.className = 'val'; info.style.flex = '1';
     info.textContent = n ? n + ' prop' + (n === 1 ? '' : 's') + ' selected' : 'Nothing selected';
     r.append(info); box.append(r);
+    /* 2026-12-20 (Nokinsu: "name props so they can easily be assigned with triggers, purely for the map editor"): a name kept
+       only by Map Forge (in the export's .names.json and in project files), never written into the game's files */
+    if (n === 1) {
+      const q = [...S.psel][0];
+      if (q.inst >= 0) {
+        const rn = document.createElement('div'); rn.className = 'row';
+        rn.innerHTML = '<label for="o_pname">Name</label><input type="text" id="o_pname" maxlength="40" spellcheck="false" placeholder="e.g. North gate" style="flex:1;min-width:0">';
+        const inp = rn.querySelector('input'); inp.value = S.propNames.get(q.inst) || '';
+        inp.onchange = () => { setPropName(q.inst, inp.value); };
+        box.append(rn, el('p', { class: 'note', text: `${propKind(q.id)} #${q.inst}. The name is only for Map Forge: it shows in the prop list and in the triggers (e.g. "Prop (wall, gate) HP %"), and the game never sees it.` }));
+        if (GATES.has(q.id)) {
+          const g = el('div', { class: 'layers' }, el('label', {}, el('input', { type: 'checkbox', id: 'o_gopen' }), ' Open at the start (an open archway)'));
+          const cb = g.querySelector('input'); cb.checked = gateOpensAtStart(q.inst); cb.disabled = !S.stg;
+          cb.onchange = () => { setGateOpen(q.inst, cb.checked); buildToolOpts(); };
+          box.append(g, el('p', { class: 'note', text: S.stg ? 'A gate starts closed: nothing walks through it until a trigger opens it ("Open a gate", and "Close a gate" to shut it again - see Triggers). Ticked, the gate swings open as the battle starts and stays open unless a trigger closes it. Gates cannot be broken.' : 'Open the map\'s .stg as well to open the gate at the start or with a trigger.' }));
+        }
+      }
+    }
     const r2 = document.createElement('div'); r2.className = 'row';
     const b = (t, fn, dis) => { const x = document.createElement('button'); x.type = 'button'; x.className = 'btn'; x.textContent = t; x.onclick = fn; x.disabled = !!dis; r2.append(x); };
     b('Copy', copyProps, !n); b('Paste', () => pasteProps(), !S.clip); b('Delete', deleteProps, !n); b('Clear', () => { S.psel.clear(); buildToolOpts(); needDraw = true; }, !n);
@@ -1901,7 +1950,7 @@ function propPicker(trees) {
   if (m) for (const p of m.props) inMap.set(p.id, (inMap.get(p.id) || 0) + 1);
   let ids = Object.keys(PROPCAT).map(Number);
   if (!ids.includes(420)) ids.push(420);
-  for (const b of [480, 484]) if (!ids.includes(b)) ids.push(b);   /* bridges (Keaton): in the game's prop table, used in no shipped map */
+  for (const b of [480, 484, ...GATES, ...Object.keys(BFB_PROPS).map(Number)]) if (!ids.includes(b)) ids.push(b);   /* bridges (Keaton): in the game's prop table, used in no shipped map */
   ids = ids.filter(id => !PROP_HIDDEN.has(id) && (trees ? isTreeLike(id) : (S.propGroup === 'all' || propGroup(id) === S.propGroup)));
   if (!trees && S.propFind) { const q = S.propFind.toLowerCase(); ids = ids.filter(id => String(id) === q || propKind(id).toLowerCase().includes(q)); }
   ids.sort((a, b) => ((inMap.has(b) ? 2 : 0) + (propTileset(b) === ts ? 1 : 0)) - ((inMap.has(a) ? 2 : 0) + (propTileset(a) === ts ? 1 : 0)) || a - b);
@@ -1925,7 +1974,8 @@ function propPicker(trees) {
     const on = trees ? S.treeSel.has(id) : S.propSel === id;
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
     const pts = propTileset(id), tsName = pts >= 0 ? TILESET_NAMES[pts] : '';
-    b.innerHTML = `<span class="n">${id}</span><span class="t">${propKind(id)}${tsName ? ' · ' + tsName : ''}</span><span class="n">${inMap.has(id) ? inMap.get(id) + ' here' : ''}</span>`;
+    if (BFB_PROPS[id]) b.title = 'New prop: the game shows it from ' + BFB_PROPS_VER + ' on (older versions leave it out of the map).';
+    b.innerHTML = `<span class="n">${id}</span><span class="t">${propKind(id)}${tsName ? ' · ' + tsName : ''}${BFB_PROPS[id] ? ' · <b>new</b>' : ''}</span><span class="n">${inMap.has(id) ? inMap.get(id) + ' here' : ''}</span>`;
     b.onclick = () => { if (trees) { if (S.treeSel.has(id)) S.treeSel.delete(id); else S.treeSel.add(id); } else S.propSel = id; buildToolOpts(); };
     list.append(b);
   }
@@ -1983,6 +2033,7 @@ function buildLayers() {
 /* ---------- info, troops ---------- */
 const BIG_MAP = 520, TROOPS_OLD = 70, TROOPS_MAX = 255;   /* original game limits / Test 40 (Keaton's 1.0.3 MapSizeExpansion + TroopExpansion) */
 function refreshInfo() {
+  buildPropList();
   const m = S.m, info = $('info');
   syncSky();
   if (!m) { info.innerHTML = ''; return; }
@@ -2044,6 +2095,76 @@ function buildTroopList() {
   }
 }
 function selectObj(s) { S.sel = s; if (S.tool !== 'select') setTool('select'); else buildToolOpts(); buildTroopList(); needDraw = true; }
+function setPropName(inst, v) {
+  v = String(v || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 40);
+  if (v) S.propNames.set(inst, v); else S.propNames.delete(inst);
+  needDraw = true;
+  buildPropList(); if (!$('trigs').hidden) buildTriggers();
+}
+function gateTrig(s, make) {
+  let t = trigList(s).find(x => decName(x.name) === GATE_TRIG);
+  if (!t && make) { t = newTrigger(s, GATE_TRIG); t.conds.push(newCall(TC_BY.get(27), [])); }
+  return t;
+}
+function gateOpensAtStart(inst) { const t = S.stg && gateTrig(S.stg, false); return !!t && t.acts.some(a => a.code === 38 && a.params[0] && pVal(a.params[0]) === inst); }
+function setGateOpen(inst, on) {
+  const s = S.stg; if (!s) return;
+  pushUndo();
+  const t = gateTrig(s, on); if (!t) return;
+  t.acts = t.acts.filter(a => !(a.code === 38 && a.params[0] && pVal(a.params[0]) === inst));
+  if (on) t.acts.push(newCall(TA_BY.get(38), [inst]));
+  if (!t.acts.length) { const l = trigList(s); l.splice(l.indexOf(t), 1); }
+  if (!$('trigs').hidden) buildTriggers();
+  needDraw = true;
+}
+/* 2026-12-20 (Nokinsu: "a section showing all the props placed in the map for easier selection and navigation") */
+const propLabel = q => { const n = q.inst >= 0 && S.propNames.get(q.inst); return n ? `${n} (${propKind(q.id)} #${q.inst})` : `${propKind(q.id)} #${q.inst}`; };
+const isPlantProp = q => isTreeLike(q.id) || (typeof GRASS_SET !== 'undefined' && GRASS_SET.has(q.id));
+const PROPLIST_MAX = 250;
+function buildPropList() {
+  const list = $('propList'); if (!list) return;
+  list.innerHTML = '';
+  if (!S.m) { $('propNote').hidden = false; return; }
+  $('propNote').hidden = true;
+  const head = el('div', { class: 'row' });
+  const find = el('input', { type: 'search', id: 'propFind', placeholder: 'Find: name, kind or #number', spellcheck: 'false', 'aria-label': 'Find a prop', style: 'flex:1;min-width:0' });
+  find.value = S.propListFind; head.append(find);
+  const all = el('label', {}, el('input', { type: 'checkbox', id: 'propAll' }), ' Trees and grass too');
+  const lay = el('div', { class: 'layers' }, all);
+  all.querySelector('input').checked = S.propListAll;
+  all.querySelector('input').onchange = e => { S.propListAll = e.target.checked; buildPropList(); };
+  find.oninput = () => { S.propListFind = find.value; fillPropItems(); };
+  const box = el('div', { id: 'propItems', class: 'list', style: 'max-height:340px;overflow-y:auto;overscroll-behavior:contain' });
+  list.append(head, lay, box);
+  fillPropItems();
+}
+function fillPropItems() {
+  const box = $('propItems'); if (!box || !S.m) return;
+  box.innerHTML = '';
+  const f = S.propListFind.trim().toLowerCase(), num = /^#?\d+$/.test(f) ? +f.replace('#', '') : null;
+  const pool = S.m.props.filter(q => S.propListAll || !isPlantProp(q));
+  const hits = pool.filter(q => !f || (num != null ? q.inst === num : propLabel(q).toLowerCase().includes(f)));
+  hits.sort((a, b) => (S.propNames.has(b.inst) - S.propNames.has(a.inst)) || propKind(a.id).localeCompare(propKind(b.id)) || a.inst - b.inst);
+  const named = pool.filter(q => S.propNames.has(q.inst)).length;
+  box.append(el('p', { class: 'note', text: `${pool.length} prop${pool.length === 1 ? '' : 's'}${S.propListAll ? '' : ' (not counting trees and grass)'}${named ? ', ' + named + ' named' : ''}. Click one to select it and go to it; name it in the tool panel.` }));
+  for (const q of hits.slice(0, PROPLIST_MAX)) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'item';
+    b.setAttribute('aria-pressed', S.psel.has(q) ? 'true' : 'false');
+    const nm = q.inst >= 0 && S.propNames.get(q.inst);
+    b.innerHTML = `<span class="dot" style="background:${nm ? 'var(--accent, #d6a35e)' : '#8a7a68'};border-radius:2px"></span><span class="t">${nm ? esc(nm) + ' <span style="color:var(--dim)">· ' + esc(propKind(q.id)) + '</span>' : esc(propKind(q.id))}</span><span class="n">#${q.inst}</span>`;
+    b.title = (nm ? nm + ' - ' : '') + propKind(q.id) + ' #' + q.inst;
+    b.onclick = () => selectPropFromList(q);
+    box.append(b);
+  }
+  if (hits.length > PROPLIST_MAX) box.append(el('p', { class: 'note', text: `${hits.length - PROPLIST_MAX} more: type in Find to narrow the list.` }));
+  if (!hits.length) box.append(el('p', { class: 'note', text: f ? 'No prop matches.' : 'No props yet.' }));
+}
+function selectPropFromList(q) {
+  if (!S.layers.props) { S.layers.props = true; const cb = document.querySelector('#layers input[data-k="props"]'); if (cb) cb.checked = true; needBase = true; }
+  if (S.tool !== 'selprop') setTool('selprop');
+  S.psel.clear(); S.psel.add(q); buildToolOpts(); centerOn(q.x, q.y); needDraw = true;
+  fillPropItems();
+}
 function centerOn(x, y) { if (S.v3) { V3.focus(x, y); return; } const [cx, cy] = worldToCell(x, y); S.ox = view.clientWidth / 2 - cx * S.zoom; S.oy = view.clientHeight / 2 - cy * S.zoom; needDraw = true; }
 
 /* ---------- human player slots (2026-12-07: any map without waves; computer slots are left alone) ---------- */
@@ -2710,18 +2831,36 @@ window.addEventListener('resize', () => { needDraw = true; });
 
 /* ---------- files ---------- */
 function toast(msg, ms) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, ms || 4200); }
+/* 2026-12-20: editor-only prop names travel in <map>.names.json beside the map (export) and in project files; the game never
+   reads them (it scans Live\\*.stg and sends only .stg/.map/.nav/.dds). Keyed by the prop's instance number, which the .map keeps. */
+const NAMES_FORMAT = 'bersia-map-forge-names';
+const isNamesFile = f => /\.names\.json$/i.test(f.name);
+function propNamesObj() {
+  const live = new Set(S.m ? S.m.props.map(q => q.inst) : []), o = {};
+  for (const [k, v] of S.propNames) if (live.has(k)) o[k] = v;
+  return o;
+}
+function setPropNamesFrom(o) {
+  S.propNames.clear();
+  for (const [k, v] of Object.entries(o || {})) { const n = String(v || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 40); if (n && /^\d+$/.test(k)) S.propNames.set(+k, n); }
+}
+async function readNamesFile(f) {
+  const j = JSON.parse(await f.text());
+  if (j.format !== NAMES_FORMAT) throw new Error(f.name + ' is not a Map Forge prop names file.');
+  setPropNamesFrom(j.props); return Object.keys(j.props || {}).length;
+}
 async function openFiles(files) {
   $('drop').hidden = true;
   const arr = [...files]; if (!arr.length) return;
   const by = ext => arr.find(f => f.name.toLowerCase().endsWith(ext));
   if (arr.some(f => /^(data2\.dat|k2propdata\.txt)$/i.test(f.name))) { await useGameFiles(arr); if (!arr.some(f => /\.(map|stg|json)$/i.test(f.name))) return; }
-  const fm = by('.map'), fs = by('.stg'), fd = by('.dds'), fj = by('.json');
+  const fn = arr.find(isNamesFile), fm = by('.map'), fs = by('.stg'), fd = by('.dds'), fj = arr.find(f => /\.json$/i.test(f.name) && !isNamesFile(f));
   let stageNote = '';
   try {
     if (fm) {
       const buf = new Uint8Array(await fm.arrayBuffer());
       const m = parseMap(buf);
-      S.m = m; S.origTiles = m.tiles.slice(); S.tplBytes = buf; S.tplCrc = crc32(buf); S.tplName = fm.name; S.example = false; S.mini = null; S.undo = []; S.redo = []; S.sel = null; S.treeSel.clear(); S.dirtyForest = false;
+      S.m = m; S.origTiles = m.tiles.slice(); S.tplBytes = buf; S.tplCrc = crc32(buf); S.tplName = fm.name; S.example = false; S.mini = null; S.undo = []; S.redo = []; S.sel = null; S.treeSel.clear(); S.dirtyForest = false; S.propNames.clear(); S.psel.clear();
       if (!fs) { S.stg = null; S.stgOrig = null; }
       if (!fj) S.pendStage = null;
       const base = fm.name.replace(/\.map$/i, '');
@@ -2746,11 +2885,13 @@ async function openFiles(files) {
     if (fd) { try { S.mini = decodeDDS(await fd.arrayBuffer()); } catch (e) { toast('Minimap not used: ' + e.message); } }
     if (S.m) { computeTileColours(); fitView(); redrawAll(); refreshInfo(); buildTroopList(); buildToolOpts(); updUndo(); if (fm) S.v3fitted = false; if (S.v3 && fm) V3.fit(); }
     if (fj) await loadProject(fj);
+    let namesNote = '';
+    if (fn) { if (!S.m) throw new Error('Open the map together with its .names.json file.'); const n = await readNamesFile(fn); namesNote = ` ${n} prop name${n === 1 ? '' : 's'} loaded.`; buildPropList(); if (!$('trigs').hidden) buildTriggers(); }
     if (fj && S.pendStage) stageNote = 'The troops, spawn areas and waves are NOT loaded yet: open the original ' + (S.pendStage.file || '.stg') + ' (from your game\'s Data\\Mission\\Live folder, not the exported one) and they come back. The project file keeps only your changes, so it needs the original.';
     if (!$('waves').hidden) buildWaves();
-    const got = [fm && 'map', fs && 'stage', fd && 'minimap', fj && 'project'].filter(Boolean);
-    if (stageNote) toast('Opened ' + got.join(', ') + '. ' + stageNote, 14000);
-    else if (got.length) toast('Opened ' + got.join(', ') + '.' + (fm && !fs ? ' Add the .stg to edit troops and spawn areas.' : '') + (fm && !fd ? ' Add the .dds for true ground colours.' : ''), 6000);
+    const got = [fm && 'map', fs && 'stage', fd && 'minimap', fj && 'project', fn && 'prop names'].filter(Boolean);
+    if (stageNote) toast('Opened ' + got.join(', ') + '. ' + stageNote + namesNote, 14000);
+    else if (got.length) toast('Opened ' + got.join(', ') + '.' + namesNote + (fm && !fs ? ' Add the .stg to edit troops and spawn areas.' : '') + (fm && !fd ? ' Add the .dds for true ground colours.' : ''), 6000);
   } catch (e) { toast(e.message, 8000); }
 }
 $('bOpen').onclick = () => $('fileIn').click();
@@ -2824,6 +2965,7 @@ $('bExport').onclick = async () => {
   if (S.dirtyForest) rebuildForestGrids(m);
   { let n = 0; for (let i = 0; i < m.attr.length; i++) if ((m.attr[i] & 0x60) === 0x20) { m.attr[i] = (m.attr[i] & ~0x20) | 0x10; n++; } if (n) needOver = true; }   /* lone 0x20 (older Map Forge prop marks) -> soft obstacle, see markProp */
   const mapBytes = buildMap(m), dds = encodeDDS(minimapRGBA(), 512, 512);
+  { const nb = m.props.filter(q => BFB_PROPS[q.id]).length; if (nb) toast(`${nb} of the new props (well, bridge, rubble, standing stones) are on this map: players need ${BFB_PROPS_VER} or later to see them (older versions leave them out).`, 9000); }
   if (mapBytes.length > 6 * 1048576) toast('This .map is ' + (mapBytes.length / 1048576).toFixed(1) + ' MB: the game only sends custom maps up to 6 MB to players who don\'t have it, so every player needs these files installed by hand.' + (m.tint && m.tint.some(L => tintUsed(L)) ? ' Colours add to the size - removing a layer you hardly use helps.' : ''), 12000);
   const files = [{ name: 'Data/Mission/Live/' + name + '.map', data: mapBytes }, { name: 'Data/Mission/Live/' + name + '.dds', data: dds }];
   if (S.stg) files.push({ name: 'Data/Mission/Live/' + name + '.stg', data: buildStg(S.stg, name + '.map', name + '.bmp') });
@@ -2834,7 +2976,9 @@ $('bExport').onclick = async () => {
   if (nav) files.push({ name: 'Data/Mission/Live/' + name + '.nav', data: nav });
   if (nav && S.stg) { const cw = m.W * CELL / m.aw, ch = m.H * CELL / m.ah, onB = S.stg.troops.filter(t => { const c = Math.floor(t.x / cw), r = Math.floor(t.y / ch); return c >= 0 && r >= 0 && c < m.aw && r < m.ah && (m.attr[r * m.aw + c] & 0x40); }).length; if (onB) toast(`Note: ${onB} troop${onB > 1 ? 's start' : ' starts'} on Block marks. Move them onto open ground, or they may get stuck.`, 9000); }
   const readme = `${name} - made with Bersia Map Forge\r\n\r\nHow to install: copy the Data folder from this zip into your Kingdom Under Fire: Heroes game folder (the folder with Heroes.exe).\r\nThe files go into Data\\Mission\\Live (the .nav file, if there is one, is what makes Block marks stop troops). In the multiplayer lobby the map is listed as "Custom: ${name}".\r\nOnly the host needs it: players who join without it get it from the host automatically (Battle for Bersia MP 1.5 and later).\r\n` + (S.stg ? '' : '\r\nThis export has no .stg stage file: open one in the editor to include player starts and spawn areas.\r\n');
-  files.push({ name: 'README.txt', data: new TextEncoder().encode(readme) });
+  const pn = propNamesObj(), npn = Object.keys(pn).length;
+  if (npn) files.push({ name: 'Data/Mission/Live/' + name + '.names.json', data: new TextEncoder().encode(JSON.stringify({ format: NAMES_FORMAT, version: 1, map: name, props: pn }, null, 1)) });
+  files.push({ name: 'README.txt', data: new TextEncoder().encode(readme + (npn ? `\r\n${name}.names.json holds the names you gave props in Map Forge (${npn}). Only Map Forge reads it: open it together with the .map and .stg to get the names back. The game ignores it.\r\n` : '')) });
   await saveFile(name + '.zip', makeZip(files));
 };
 
@@ -2860,6 +3004,7 @@ $('bProject').onclick = async () => {
   const proj = { format: 'bersia-map-forge', version: 1, base: fromTpl ? { file: S.tplName, crc: S.tplCrc, W, H } : { file: null, W, H }, tileset: m.tileset,
     grids: { z: z.z, data: b64(z.b) }, tint: tz || undefined, keepProps: orig ? keep : null, addProps: added,
     stage: S.stg && S.stgOrig ? { file: S.stgName, crc: S.stgCrc, ops: diffBytes(S.stgOrig, buildStg(S.stg)) } : null, name: exportName(),
+    propNames: S.propNames.size ? propNamesObj() : undefined,
     water: m.riverEdited ? (m.river ? { water: m.river.water, flood: m.river.flood, A: m.river.A.map(q => [Math.round(q.x), Math.round(q.y)]), B: m.river.B.map(q => [Math.round(q.x), Math.round(q.y)]) } : 'none') : undefined };
   await saveFile(exportName() + '.mapforge.json', JSON.stringify(proj));
 };
@@ -2893,6 +3038,7 @@ async function loadProject(file) {
   if (p.stage && p.stage.ops && S.stgOrig && S.stgCrc === p.stage.crc) { S.stg = parseStg(patchBytes(S.stgOrig, p.stage.ops)); }
   else if (p.stage) { S.pendStage = p.stage; S.stg = null; }   /* applied as soon as the original .stg is opened (applyPendStage) */
   if (p.name) { $('expName').value = p.name; showNameHint(); }
+  setPropNamesFrom(p.propNames); S.psel.clear();
   S.undo = []; S.redo = []; updUndo();
   computeTileColours(); fitView(); redrawAll(); refreshInfo(); buildTroopList(); buildToolOpts();
 }
@@ -3556,8 +3702,10 @@ function trParam(s, call, i, p, def) {
       ctl = sel(ids.map(id => [id, src[id] ? `${id} · ${src[id].sum}` : 'AI ' + id]), cur); ctl.onchange = () => set(+ctl.value); break;
     }
     case 'PropID': {
-      const props = (S.m ? S.m.props : []).filter(q => !isTreeLike(q.id) && !(typeof GRASS_SET !== 'undefined' && GRASS_SET.has(q.id)) && q.inst >= 0).slice(0, 400);
-      ctl = sel(props.map(q => [q.inst, `#${q.inst} ${propKind(q.id)}`]), cur); ctl.onchange = () => set(+ctl.value); break;
+      /* 2026-12-20: named props first (Map Forge names, editor only); the prop already chosen always stays in the list */
+      const props = (S.m ? S.m.props : []).filter(q => !isTreeLike(q.id) && !(typeof GRASS_SET !== 'undefined' && GRASS_SET.has(q.id)) && q.inst >= 0)
+        .sort((a, b) => (S.propNames.has(b.inst) - S.propNames.has(a.inst)) || a.inst - b.inst).filter((q, i) => i < 400 || q.inst === +cur);
+      ctl = sel(props.map(q => [q.inst, S.propNames.has(q.inst) ? `${S.propNames.get(q.inst)} · #${q.inst} ${propKind(q.id)}` : `#${q.inst} ${propKind(q.id)}`]), cur); ctl.onchange = () => set(+ctl.value); break;
     }
     case 'seconds': wrap.append(...num(cur, 1, 's')); return wrap;
     case 'ticks': wrap.append(...num(cur, 1, 'ticks (30 = 1 s)')); return wrap;
@@ -3665,6 +3813,11 @@ function trTemplates(s) {
     ['Win: beat every enemy', 'The players win when every troop of player ' + (E + 1) + ' is beaten.', () => { mk('All enemies beaten', [[20, [E, 0]]], [[49, []]]); }],
     ['Win: hold out', 'The players win after 10 minutes.', () => { mk('Held out', [[0, [600, 3]]], [[54, [line('We held them off!')]], [49, []]]); }],
     ['Lose: protect a troop', 'The players lose if one of their troops is beaten.', () => { const own = s.troops.find(t => t.player === H); mk('Protected troop lost', [[13, [tid(own), 0, 5]]], [[50, []]]); }],
+    ['Gate opens', 'When a troop of player ' + (H + 1) + ' reaches an area, a castle gate opens (place a gate first: Prop tool, "Walls, ruins, camps and bridges").', () => {
+      const g = (S.m ? S.m.props : []).find(q => GATES.has(q.id) && q.inst >= 0);
+      if (!g) { toast('Place a castle gate on the map first (Prop tool), then add this template.', 7000); return; }
+      mk('Gate opens', [[26, [A0, H]]], [[38, [g.inst]], [6, [0, line('Open the gate!')]]]);
+    }],
     ['Reach the goal', 'The players win when a troop of theirs reaches an area.', () => { mk('Goal reached', [[26, [A0, H]]], [[97, [A0]], [49, []]]); }],
     ['Capture the objective (Versus)', 'The first side to get a troop into an area wins (only the first one counts): one trigger for each human player.', () => {
       s.playerType.forEach((pt, p) => { if (pt !== 1 && pt !== 2) return; const win = trWinCall(s, p), wv = pVal(win.params[0]); const t = newTrigger(s, 'Player ' + (p + 1) + ' takes the objective'); t.conds.push(newCall(TC_BY.get(26), [A0, p]), newCall(TC_BY.get(19), [wv, 0, 1])); t.acts.push(win, newCall(TA_BY.get(99), [line('Player ' + (p + 1) + '\'s side has taken the objective!'), 5, 0])); TR.open.add(t.id); });
@@ -3679,6 +3832,7 @@ function trTemplates(s) {
 
 function trCheck(s) {
   const w = [];
+  const props = new Set((S.m ? S.m.props : []).map(q => q.inst)), gates = new Set((S.m ? S.m.props : []).filter(q => GATES.has(q.id)).map(q => q.inst));
   const troops = new Set(s.troops.map(t => t.id)), areas = new Set(s.rects.map(a => a.id)), vars = new Set((s.varList || []).map(v => v.id)), trigs = new Set(trigList(s).map(t => t.id));
   const nl = (s.texts || []).length;
   for (const t of trigList(s)) for (const [isC, list] of [[true, t.conds], [false, t.acts]]) list.forEach((c, k) => {
@@ -3687,6 +3841,8 @@ function trCheck(s) {
       if (!c.params[i]) return; const v = pVal(c.params[i]), where = `"${trName(t)}", ${isC ? 'condition' : 'action'} ${k + 1} (${def.title})`;
       if (p.k === 'TroopID' && v >= 0 && !troops.has(v)) w.push(`${where}: troop #${v} is not in this map.`);
       if (p.k === 'AreaID' && v >= 0 && !areas.has(v)) w.push(`${where}: area A${v} is not in this map.`);
+      if (p.k === 'PropID' && S.m && v >= 0 && !props.has(v)) w.push(`${where}: prop #${v} is not in this map (deleted?).`);
+      else if (p.k === 'PropID' && S.m && (def.code === 38 || def.code === 39) && !gates.has(v)) w.push(`${where}: prop #${v} is not a castle gate.`);
       if (p.k === 'VarID' && v < 1000 && !vars.has(v)) w.push(`${where}: variable #${v} does not exist.`);
       if (p.k === 'TriggerID' && !trigs.has(v)) w.push(`${where}: trigger #${v} does not exist.`);
       if ((p.k === 'TextID' || p.k === 'TextID-as-string') && +v >= TEXT_BASE && +v >= TEXT_BASE + nl) w.push(`${where}: story line ${+v - TEXT_BASE + 1} does not exist.`);
