@@ -1,10 +1,18 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 1** (Test 1 players can only play online with other Test 1 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 2** (Test 2 players can only play online with other Test 2 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 1 (just run the new installer over v1.6 - nothing to uninstall first). Get the new **Bersia_Map_Forge.html** from this page too. The Crusaders installer and launcher 1.0.9 are unchanged:
+New in v1.6.1 Test 2 (just run the new installer over Test 1 or v1.6 - nothing to uninstall first). Get the new **Bersia_Map_Forge.html** from this page too. The Crusaders installer and launcher 1.0.9 are unchanged:
+- **Troop names in battle** (thanks Nokinsu): in Map Forge, select a computer troop (Select tool) and type a **Name in battle** - for example "Black Scorpions". In the game that name shows over the troop instead of its type ("Scorpion"). Only the name changes: the troop's id, type, leader and stats stay as they are, so triggers and waves keep working. Up to 30 letters, numbers and simple punctuation. Human players' troops keep their own army's names. Named troops show their name in Map Forge's troop lists and triggers too. Older versions just show the troop type's name.
+- Everything else is as in Test 1 (below).
+
+Tests for Test 2:
+T2-1. Name a few enemy troops in Map Forge (one led by a hero too), export, play the map solo and online: does each name show over its troop? Waves that bring a named troop back - does it keep its name?
+T2-2. Everything in the Test 1 list below.
+
+From Test 1:
 - **Map Forge - props list** (thanks Nokinsu): a new "Props on this map" section lists every prop placed on the map (trees and grass only if you tick them). Type in Find to search by name, kind or #number; click one to select it and jump to it.
 - **Map Forge - prop names** (thanks Nokinsu): select one prop and give it a name (e.g. "North gate"). Named props come first in the list, show their name on the map, and show it in the triggers' prop lists ("Open a gate", "Prop (wall, gate) HP %", "Remove a prop"...). The names are only for Map Forge - the game never sees them. They are saved in a small `<map>.names.json` file next to the map in the export (open it together with the .map and .stg to get them back) and in project files.
 - **Map Forge - spawn areas resize in the 3D view** (thanks Nokinsu): dragging an area's corner in the 3D view did nothing. The corners now have squares there too.

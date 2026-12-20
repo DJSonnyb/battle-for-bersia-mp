@@ -1914,6 +1914,7 @@ function buildToolOpts() {
     r.innerHTML = '<label><input type="checkbox" id="o_side"> Move a troop\'s whole side together</label>';
     const cb = r.querySelector('input'); cb.checked = S.moveSide; cb.onchange = () => S.moveSide = cb.checked; box.append(r);
     if (S.sel) box.append(selInfo());
+    if (S.sel && S.sel.type === 'troop' && S.stg) box.append(...troopNameCtl(S.sel.obj));
     if (S.stg) {
       const r2 = document.createElement('div'); r2.className = 'row';
       const add = document.createElement('button'); add.type = 'button'; add.className = 'btn'; add.textContent = 'Add an area'; add.onclick = addArea;
@@ -2008,7 +2009,7 @@ function selInfo() {
   const s = S.sel, d = document.createElement('dl'); d.className = 'kv';
   if (s.type === 'troop') {
     const t = s.obj, pt = S.stg.playerType[t.player] || 0;
-    d.innerHTML = `<dt>Troop</dt><dd>${esc(t.name) || '#' + t.idx}</dd><dt>Side</dt><dd>Player ${t.player + 1} (${sideLabel(t.player, pt)})</dd><dt>At start</dt><dd>${t.start ? 'yes' : 'no, arrives later'}</dd><dt>Position</dt><dd>${(t.x / 100).toFixed(1)} m, ${(t.y / 100).toFixed(1)} m</dd><dt>Facing</dt><dd>${['east','north-east','north','north-west','west','south-west','south','south-east'][t.dir & 7]}</dd>`;
+    d.innerHTML = `<dt>Troop</dt><dd>${esc(battleName(t) ? battleName(t) + ' (' + jobName(t.job) + ')' : (t.name || '#' + t.idx))}</dd><dt>Side</dt><dd>Player ${t.player + 1} (${sideLabel(t.player, pt)})</dd><dt>At start</dt><dd>${t.start ? 'yes' : 'no, arrives later'}</dd><dt>Position</dt><dd>${(t.x / 100).toFixed(1)} m, ${(t.y / 100).toFixed(1)} m</dd><dt>Facing</dt><dd>${['east','north-east','north','north-west','west','south-west','south','south-east'][t.dir & 7]}</dd>`;
   } else {
     const a = s.obj;
     d.innerHTML = `<dt>Area</dt><dd>A${a.id} ${esc(a.name)}</dd><dt>West–east</dt><dd>${(Math.min(a.l, a.r) / 100).toFixed(1)}–${(Math.max(a.l, a.r) / 100).toFixed(1)} m</dd><dt>South–north</dt><dd>${(Math.min(a.t, a.b) / 100).toFixed(1)}–${(Math.max(a.t, a.b) / 100).toFixed(1)} m</dd>`;
@@ -3164,7 +3165,31 @@ const jobName = j => JOBNAME[j] || ('Job ' + j);
 const HEROES = [[33, 'Ellen'], [36, 'Rupert'], [44, 'Leinhart'], [35, 'Morene'], [26, 'Urukubarr'], [38, 'Cirith'], [68, 'Walter'], [32, 'Gerald'], [34, 'Regnier'], [37, 'Kendal'], [43, 'Lucretia']];
 const heroOf = t => { const h = HEROES.find(h => h[0] === t.raw[0x58]); return h ? h[1] : ''; };
 const heroFoot = j => (j >= 2 && j <= 6) || j === 20 || j === 21 || j === 23 || j === 26 || j === 27;
-const tLabel = t => jobName(t.job) + (heroOf(t) ? ' led by ' + heroOf(t) : '') + ' #' + t.id;
+/* 2026-12-20 (Nokinsu: "name troops ... the name would display instead of 'scorpion'"; USER: "just troop names in battle"): a
+   computer troop's name in battle. The stage record's 32-byte name (+0x00) is a designer label the game only uses for its
+   SpecialNames look-up (names starting with '-'); Map Forge stores "=" + the name there, and Battle for Bersia MP v1.6.1 test 2
+   or later (net/troopname.c, at 0x6AABD0) shows the part after "=" as the troop's name in battle. Its id, job and everything
+   else stay as they are; older versions show the troop type's name as before. */
+const TNAME_VER = 'Battle for Bersia MP v1.6.1 Test 2';
+const battleName = t => t && t.raw[0] === 0x3D ? decName(t.raw.subarray(1, 32)) : '';
+function setBattleName(t, v) {
+  v = String(v || '').replace(/[^\x20-\x7e]/g, '').trim().slice(0, 30);
+  if (!v && t.raw[0] !== 0x3D) return;
+  t.raw.fill(0, 0, 32);
+  if (v) { t.raw[0] = 0x3D; for (let i = 0; i < v.length; i++) t.raw[1 + i] = v.charCodeAt(i); }
+  refreshTroop(t);
+}
+function troopNameCtl(t) {
+  const pt = S.stg.playerType[t.player] || 0;
+  if (pt === 1 || pt === 2) return [el('p', { class: 'note', text: 'Human players\' troops come from their own armies, so they keep their own names in battle.' })];
+  const r = el('div', { class: 'row' }, el('label', { for: 'o_tname', text: 'Name in battle' }));
+  const i = el('input', { type: 'text', id: 'o_tname', maxlength: '30', spellcheck: 'false', placeholder: jobName(t.job), style: 'flex:1;min-width:0' });
+  i.value = battleName(t);
+  i.onchange = () => { pushUndo(); setBattleName(t, i.value); i.value = battleName(t); buildTroopList(); if (!$('trigs').hidden) buildTriggers(); if (!$('waves').hidden) buildWaves(); needDraw = true; };
+  r.append(i);
+  return [r, el('p', { class: 'note', text: `Shown instead of "${jobName(t.job)}" over this troop in battle (letters, numbers and simple punctuation, 30 at most). Only the name changes: the troop, its job and its id stay as they are. Needs ${TNAME_VER} or later on every PC; older versions show "${jobName(t.job)}".` })];
+}
+const tLabel = t => (battleName(t) ? '"' + battleName(t) + '" (' + jobName(t.job) + ')' : jobName(t.job)) + (heroOf(t) ? ' led by ' + heroOf(t) : '') + ' #' + t.id;
 S.ai = {}; S.waveFilter = 0; S.importPool = []; S.importName = '';
 /* built-in troop kinds (troopkinds.js, made from the game's own missions by make_troopkinds.py): any kind can be added to a wave
    or a troop turned into it without borrowing from another map. Walls, the scout, the Encablossa column and the player-side
