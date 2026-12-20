@@ -105,7 +105,8 @@ dialog form { display: grid; gap: 10px; }
 .wv-table { display: grid; gap: 2px; overflow-x: auto; }
 .wv-row { display: grid; grid-template-columns: 170px 80px minmax(150px, 230px) minmax(260px, 1fr) 76px; gap: 8px; align-items: center; padding: 5px 6px; border-radius: 5px; min-width: 760px; }
 .wv-row:nth-child(even) { background: var(--raised); }
-.wv-row2 { grid-template-columns: minmax(150px, 1fr) 80px minmax(120px, 1fr) minmax(180px, 1fr) minmax(130px, 0.7fr); min-width: 700px; }
+.wv-row2 { grid-template-columns: minmax(150px, 1fr) minmax(130px, 0.8fr) 70px minmax(110px, 0.9fr) minmax(170px, 1fr) minmax(120px, 0.7fr); min-width: 830px; }
+.wv-row2 input.wv-name { width: 100%; min-width: 0; box-sizing: border-box; }
 .wv-th { color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; background: none !important; }
 .wv-cell { display: flex; gap: 4px; align-items: center; min-width: 0; }
 .wv-cell select { width: 100%; }
@@ -3519,9 +3520,9 @@ function buildWaves() {
   box.append(lc);
 
   /* troop kinds */
-  const tk = el('div', { class: 'wv-card' }, el('h3', { text: 'Wave troops' }), el('p', { class: 'note', text: 'Every enemy troop that can come in a wave. To change what a troop is, pick any kind under "Turn it into…": the troop takes that kind\'s job, look, soldiers and leader, and keeps its place in the groups and where it arrives. "Led by" puts one of the 11 heroes at the head of a foot troop: the computer fights with that hero, as in the campaign (needs v1.5.1 Test 15 or later). "Borrow troop types from another map…" (top) is only needed for a troop set up in a special way in another map, such as a campaign mission.' }), legend());
+  const tk = el('div', { class: 'wv-card' }, el('h3', { text: 'Wave troops' }), el('p', { class: 'note', text: 'Every enemy troop that can come in a wave. Type a name under "Name in battle" to show it over that troop in the game instead of its kind (' + TNAME_VER + ' or later; only the name changes). To change what a troop is, pick any kind under "Turn it into…": the troop takes that kind\'s job, look, soldiers and leader, and keeps its place in the groups and where it arrives. "Led by" puts one of the 11 heroes at the head of a foot troop: the computer fights with that hero, as in the campaign (needs v1.5.1 Test 15 or later). "Borrow troop types from another map…" (top) is only needed for a troop set up in a special way in another map, such as a campaign mission.' }), legend());
   const list = el('div', { class: 'wv-table' });
-  list.append(el('div', { class: 'wv-row wv-row2 wv-th' }, ...['Troop', 'Soldiers', 'In waves', 'Turn it into…', 'Led by'].map(h => el('span', { text: h }))));
+  list.append(el('div', { class: 'wv-row wv-row2 wv-th' }, ...['Troop', 'Name in battle', 'Soldiers', 'In waves', 'Turn it into…', 'Led by'].map(h => el('span', { text: h }))));
   const inWaves = id => lines.filter(x => x.troops.includes(id)).map(x => x.from === x.to ? String(x.from) : x.from + '–' + x.to).join(', ');
   const srcKinds = new Map(); for (const t of S.stg.troops.concat(S.importPool)) { const k = t.job + ':' + t.unit + ':' + t.w * t.d; if (!srcKinds.has(k) && t.job >= 0 && t.unit >= 0) srcKinds.set(k, t); }
   const kindsSorted = [...srcKinds].sort((a, b) => jobName(a[1].job).localeCompare(jobName(b[1].job)));
@@ -3548,7 +3549,13 @@ function buildWaves() {
         toast(led.value ? `Troop #${t.id} is now led by ${heroOf(t)} (Invasion, Battle for Bersia MP v1.5.1 Test 15 and later). A knocked-out hero leaves the field after 10 seconds.` : `Troop #${t.id} has its own leader again.`, 8000);
       };
     } else led = el('span', { class: 'note', text: '—', title: 'Heroes can lead foot troops only' });
-    list.append(el('div', { class: 'wv-row wv-row2' }, name, el('span', { text: String(t.w * t.d) }), el('span', { class: 'note', text: inWaves(t.id) || 'not in any group' }), sel, led));
+    /* 2026-12-20 (Nokinsu: "I have to name them at the map editor and not at the troops in the wave editor"): the troop's name in
+       battle right in its wave row (the same "=" name as the Select tool's field) */
+    const nmIn = el('input', { type: 'text', class: 'wv-name', maxlength: '30', spellcheck: 'false', placeholder: jobName(t.job), 'aria-label': 'Name in battle of ' + tLabel(t), id: 'wnm' + t.idx,
+      title: 'Shown over this troop in battle instead of "' + jobName(t.job) + '" (' + TNAME_VER + ' or later). Only the name changes.' });
+    nmIn.value = battleName(t);
+    nmIn.onchange = () => { pushUndo(); setBattleName(t, nmIn.value); buildWaves(); buildTroopList(); if (S.sel && S.sel.obj === t) buildToolOpts(); };
+    list.append(el('div', { class: 'wv-row wv-row2' }, name, nmIn, el('span', { text: String(t.w * t.d) }), el('span', { class: 'note', text: inWaves(t.id) || 'not in any group' }), sel, led));
   }
   tk.append(list);
   box.append(tk);
@@ -3889,7 +3896,11 @@ function buildTriggers() {
   const s = S.stg;
   if (!s) { box.append(el('p', { class: 'note', text: 'Open a map first: press Open map files… and pick its .map, .stg and .dds files.' })); return; }
   const inv = trIsInvasion(s), orig = trOrigIds(), list = trigList(s);
-  const builtIn = t => inv && orig.has(t.id) && !t.acts.some(a => a.code === 6);
+  /* 2026-12-20 (Nokinsu: "triggers won't appear in the map editor anymore from my existing maps"): the fold held every trigger of the
+     opened .stg without a story line - so in a map exported from Map Forge the user's own triggers (e.g. Wall Maria's "Gate
+     Breach") vanished into "Invasion wave script" when it was opened again. Built in = the game's own Invasion script only:
+     every trigger of it is named "Invasion: ..." or "Game: ..." (8_Ruin, 9_IceStorm and the maps made from them). */
+  const builtIn = t => inv && orig.has(t.id) && /^(Invasion|Game):/.test(trName(t)) && !t.acts.some(a => a.code === 6);
 
   /* guide */
   const guide = el('details', { class: 'wv-card wv-guide' });

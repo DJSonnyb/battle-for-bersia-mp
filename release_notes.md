@@ -6,6 +6,7 @@ The official version is **v1.6** - use that for normal games. This test build is
 
 New in v1.6.1 Test 2 (just run the new installer over Test 1 or v1.6 - nothing to uninstall first). Get the new **Bersia_Map_Forge.html** from this page too. The Crusaders installer and launcher 1.0.9 are unchanged:
 - **Troop names in battle** (thanks Nokinsu): in Map Forge, select a computer troop (Select tool) and type a **Name in battle** - for example "Black Scorpions". In the game that name shows over the troop instead of its type ("Scorpion"). Only the name changes: the troop's id, type, leader and stats stay as they are, so triggers and waves keep working. Up to 30 letters, numbers and simple punctuation. Human players' troops keep their own army's names. Named troops show their name in Map Forge's troop lists and triggers too. Older versions just show the troop type's name.
+- **Map Forge update** (new Bersia_Map_Forge.html on this page, thanks Nokinsu): your own triggers show again when you open a map you exported before - they were hidden inside the folded "Invasion wave script" list. And troops can now be named right in the **Waves** page: a new "Name in battle" column in the Wave troops list.
 - Everything else is as in Test 1 (below).
 
 Tests for Test 2:
