@@ -1,10 +1,20 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 64g** (Test 64g players can only play online with other Test 64g players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 64h** (Test 64h players can only play online with other Test 64h players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 64g (just run the new installer over Test 64f or earlier - nothing to uninstall first). The Crusaders installer and launcher 1.0.9 are unchanged; the Map Forge is updated:
+New in v1.5.1 Test 64h (just run the new installer over Test 64g or earlier - nothing to uninstall first). The Crusaders installer, launcher 1.0.9 and the Map Forge are unchanged:
+- **Crash fix - removing walls with a trigger** (thanks Nokinsu for the map and crash files): a trigger that removes a castle wall or gate ("Delete the prop") crashed the game on the next frame, because the game kept drawing the removed piece. Removed walls and gates are now gone for good.
+- **The gap left behind can be walked through:** walls and gates block the ground round themselves, and that block stayed after a wall was removed. A removed wall now clears its ground the way a collapsed wall does, and a removed gate the way an open gate does.
+- Everything else is as in Test 64g.
+
+Tests for Test 64h:
+T64h-1. Play Nokinsu's Wall Maria map (or any map with a trigger that removes walls or gates): when the trigger fires, do the walls disappear with no crash? Can troops walk through the gap?
+T64h-2. Maps where walls are knocked down (siege) or gates open and close: anything different from before?
+T64h-3. Everything in the Test 64g list below.
+
+From Test 64g:
 - **New troop - Scorpion Catapult** (orc side): a giant scorpion with an orc catapult lashed to its back and an orc working the winch.
   - 2 scorpions per troop. It throws the Catapult's boulders from long range (1500 - 10000), bursting over a wide area. The boulders are thrown low so they pass under the scorpion's tail.
   - Up close it fights with the Scorpion's own claws and sting, and it has the Scorpion's movement, sounds and voices.
