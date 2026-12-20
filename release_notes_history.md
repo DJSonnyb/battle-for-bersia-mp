@@ -13,7 +13,7 @@ T11-2. Everything in the Test 10 list below.
 
 From Test 10:
 - **Battle that closes the game after the loading screen** (Sergeant Spearmen with a spear look and Walter's Dragon Shield): while loading the troops, the game asked for a model file with no name, the battle failed to load, and the game then kept trying to go back to the title screen until it closed (on some builds it crashed instead). A model the game can't name is now left out, so the battle should load - and either way the game's log (KUF_netlog.txt) now writes down exactly which model or file it was ("load guard:" lines), so we can fix the cause.
-- If a battle still fails to load, the game now closes straight away (as it does without the mod) instead of looping on the title screen or crashing.
+- If a battle still fails to load, the game now stops there (it stays on the loading screen, as it does without the mod) instead of looping on the title screen or crashing - close it and send the KUF_netlog.txt.
 
 Tests for Test 10:
 T10-1. Sergeant Spearmen with Walter's shields (all four) and the spear looks, in different armour looks (Sallet Helm too) - solo and online. Does the battle load? Do the shields and spears show? Please send the KUF_netlog.txt from these games even if all goes well, and tell us if any shield or spear is missing in battle.
