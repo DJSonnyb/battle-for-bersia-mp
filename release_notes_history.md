@@ -1,10 +1,19 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 4** (Test 4 players can only play online with other Test 4 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 5** (Test 5 players can only play online with other Test 5 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 4 (just run the new installer over Test 3, 2, 1 or v1.6 - nothing to uninstall first). Get the new **Bersia_Map_Forge.html** from this page too. The Crusaders installer and launcher 1.0.9 are unchanged:
+New in v1.6.1 Test 5 (just run the new installer over Test 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.9 are unchanged:
+- **Regnier's Demon Plate** (thanks Shadow for the model): Regnier's look from Kingdom Under Fire 2 - spiked demon armour, horns and a hood in your team colour - as an armour item on Regnier's armour page in the Barracks. Equip it and he wears the new look; take it off for his classic one. It is only a look: his moves, attacks and stats are the same. E.Regnier keeps his own look.
+
+Tests for Test 5:
+T5-1. Equip "Regnier's Demon Plate" on Regnier in the Barracks: do the item picture, his Barracks picture and portrait show? Does he wear it in battle (solo and online, and does the other player see it)?
+T5-2. Play a few battles with him: anything stretching, see-through or floating in his moves (attacks, specials, getting hit, victory)? Is his sword in his hand?
+T5-3. Try several team colours: does the hood take the colour?
+T5-4. Everything in the Test 4, Test 3, Test 2 and Test 1 lists below.
+
+From Test 4:
 - **Village buildings**: a thatched cottage, a two-storey house and a market stall, in the game's own stone, timber and canvas.
 - **Spikes**: a row of stakes, a cheval de frise (crossed spikes) and a cluster of stakes, from the game's trap wood.
 - **Boulders and rocks**: five boulders (grey, brown, sandstone, mossy, snow) to match the different lands, and two rock clusters (grey, brown).
@@ -18,7 +27,6 @@ Tests for Test 4:
 T4-1. Place each new house, tower, wooden wall, spike piece, boulder and rock cluster: does each show with the right texture, standing on the ground (also on slopes)? Turn them with Facing.
 T4-2. Can troops walk through any of them (they should not)? Do troops walk round them properly?
 T4-3. Look at the Kallishire corner wall's tower from all sides: is any of it see-through?
-T4-4. Everything in the Test 3, Test 2 and Test 1 lists below.
 
 From Test 3:
 - **Corner walls** (thanks Nokinsu): a corner wall for each castle - Kallishire, Hironeiden, Esse and Ecclesia - two wall arms at a right angle with one tower at the corner. Hironeiden, Esse and Ecclesia use the tower their own wall already has; Kallishire gets a new round tower in its wall stone. Four turned corners make a whole castle.
