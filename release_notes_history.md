@@ -1,10 +1,19 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 64h** (Test 64h players can only play online with other Test 64h players - everyone needs to update)
+**REQUIRED TESTS FOR v1.5.1 TEST 64i** (Test 64i players can only play online with other Test 64i players - everyone needs to update)
 
 The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
 
-New in v1.5.1 Test 64h (just run the new installer over Test 64g or earlier - nothing to uninstall first). The Crusaders installer, launcher 1.0.9 and the Map Forge are unchanged:
+New in v1.5.1 Test 64i (just run the new installer over Test 64h, 64g or 64f - nothing to uninstall first). The Crusaders installer, launcher 1.0.9 and the Map Forge are unchanged:
+- **Crash fix - Troop Battle / Hero Battle** (thanks Nokinsu for running the crash-hunt builds): in Tests 64g and 64h the game closed with no crash file the moment Troop Battle or Hero Battle was clicked. Those menus reload the troop tables, and the Scorpion Catapult's description was a few letters longer than the game has room for, which damaged the game's memory. The description is shorter now, and every troop text is now kept within the game's limits.
+- Everything else is as in Test 64h (the Scorpion Catapult and everything else from Test 64g is still in).
+
+Tests for Test 64i:
+T64i-1. Click Troop Battle and Hero Battle: do the menus open without a crash? Can you host, join and play?
+T64i-2. Look at the Scorpion Catapult's description (job change / troop info): does it read properly?
+T64i-3. Everything in the Test 64h list below.
+
+From Test 64h:
 - **Crash fix - removing walls with a trigger** (thanks Nokinsu for the map and crash files): a trigger that removes a castle wall or gate ("Delete the prop") crashed the game on the next frame, because the game kept drawing the removed piece. Removed walls and gates are now gone for good.
 - **The gap left behind can be walked through:** walls and gates block the ground round themselves, and that block stayed after a wall was removed. A removed wall now clears its ground the way a collapsed wall does, and a removed gate the way an open gate does.
 - Everything else is as in Test 64g.
