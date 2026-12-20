@@ -9,6 +9,7 @@ New in v1.6.1 Test 6 (just run the new installer over Test 4, 3, 2, 1 or v1.6 - 
 - Broodmother numbers to try out: 3500 HP (+175 a level), slower than the Scorpion, melee 450; like the Scorpion, arrows can't hurt it, but fire and explosives hurt it a lot.
 - It is in the Randomiser's troop list, and in Map Forge as troop kind 75.
 - **Regnier's Demon Plate** (thanks Shadow for the model): Regnier's look from Kingdom Under Fire 2 - spiked demon armour, horns and a hood in your team colour - as an armour item on Regnier's armour page in the Barracks. Equip it and he wears the new look; take it off for his classic one. It is only a look: his moves, attacks and stats are the same. E.Regnier keeps his own look.
+- **Smoother joints** on Kendal's Kingdom Under Fire 2 look, Regnier's Demon Plate, the Scorpion and the Scorpion Catapult: some parts bent with the wrong bone (most visible on Kendal's tabard panels, which could come loose below his feet). They now move with the part they belong to.
 
 Tests for Test 6:
 T6-1. Change a Scorpion Catapult troop into a Broodmother in the Barracks: do its job tree icon, the line from the Scorpion Catapult, its description picture and its Barracks picture show?
@@ -18,6 +19,7 @@ T6-4. Try several team colours: do its spikes and eyes take the colour?
 T6-5. Randomiser games and Map Forge maps with Broodmothers in them: any crash?
 T6-6. Equip "Regnier's Demon Plate" on Regnier in the Barracks: do the item picture, his Barracks picture and portrait show? Does he wear it in battle (solo and online, and does the other player see it)?
 T6-7. Play a few battles with Regnier in it: anything stretching, see-through or floating in his moves? Is his sword in his hand? Does the hood take your team colour?
+T6-7b. Kendal in his Kingdom Under Fire 2 look, the Scorpion and the Scorpion Catapult: do their joints and Kendal's tabard look right in battle?
 T6-8. Everything in the Test 4, Test 3, Test 2 and Test 1 lists below.
 
 From Test 4:
