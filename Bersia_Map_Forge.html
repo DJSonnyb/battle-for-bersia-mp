@@ -294,8 +294,8 @@ dialog form { display: grid; gap: 10px; }
   <form method="dialog" id="formNew">
     <h3>New flat map</h3>
     <p class="note">Builds a map from nothing, the way the mod builds Plains: one height, no trees, everything walkable. Your open stage file is kept, so start from an Invasion map's .stg (200 cells) or a Versus map's (320 cells).</p>
-    <div class="row"><label for="nSize">Size</label><select id="nSize"><option value="200">200 × 200 cells (Invasion, 250 m)</option><option value="320">320 × 320 cells (Versus, 400 m)</option><option value="520">520 × 520 cells (650 m, the largest the original game allows)</option><optgroup label="Big maps (Battle for Bersia v1.5.1 test 40 or later)"><option value="640">640 × 640 cells (800 m)</option><option value="800">800 × 800 cells (1000 m)</option><option value="1000">1000 × 1000 cells (1250 m)</option></optgroup></select></div>
-    <p class="note" id="nBigNote" hidden>Maps bigger than 520 cells need Battle for Bersia v1.5.1 test 40 or later on every player's PC (the minimap is scaled to fit). Bigger maps take longer to load and to edit here.</p>
+    <div class="row"><label for="nSize">Size</label><select id="nSize"><option value="200">200 × 200 cells (Invasion, 250 m)</option><option value="320">320 × 320 cells (Versus, 400 m)</option><option value="520">520 × 520 cells (650 m, the largest the original game allows)</option><optgroup label="Big maps (Battle for Bersia MP v1.6 or later)"><option value="640">640 × 640 cells (800 m)</option><option value="800">800 × 800 cells (1000 m)</option><option value="1000">1000 × 1000 cells (1250 m)</option></optgroup></select></div>
+    <p class="note" id="nBigNote" hidden>Maps bigger than 520 cells need Battle for Bersia MP v1.6 or later on every player's PC (the minimap is scaled to fit). Bigger maps take longer to load and to edit here.</p>
     <div class="row"><label for="nTile">Ground</label><select id="nTile"></select></div>
     <div class="row"><label for="nHeight">Height</label><input type="number" id="nHeight" value="300" min="0" max="6375" step="25"></div>
     <div class="row" style="justify-content:flex-end"><button class="btn" value="cancel" type="submit">Cancel</button><button class="btn primary" value="ok" type="submit">Create</button></div>
@@ -321,7 +321,7 @@ dialog form { display: grid; gap: 10px; }
       <li><b>Water</b> adds a river or lake: click along one shore (bank 1), then the other (bank 2), from the same end. Set the water height, then <b>Dig the bed</b> so the water shows. One water per map; deep water makes troops drift and slowly drown.</li>
       <li><b>Sky and light</b> (right side, under Ground type) chooses the sky and its light and fog from the ones the game's own maps use. It needs the map's .stg open. For a cave map, pick <b>Dark, no sky (cave)</b>, as in the cave missions, and build the walls with cliffs and rock props.</li>
       <li><b>Block</b> paints red marks that no troop can walk onto (cliffs, water, walls), yours included. When you export, the editor also turns them into a navigation (.nav) file, which goes into the zip with the map, so troops led by the computer plan their way round. Props such as tents, walls, ruins and big rocks only block the spot they stand on (the game's own maps leave tents walk-through): to make them solid, select them with <b>Select props</b> and press <b>Block round them</b>.</li>
-      <li><b>Colour</b> (Ground tools) paints a colour over the ground, the props or the vegetation without touching the tiles: a sun-baked patch, frosty ground, scorched earth, autumn trees. Grey is no change, and Erase puts back the game's own colours. Ground colour is smooth across the brush; a prop, tree or clump of grass takes the colour under its centre. Players see the colours with Battle for Bersia v1.5.1 test 46 or later; the original game shows the map without them.</li>
+      <li><b>Colour</b> (Ground tools) paints a colour over the ground, the props or the vegetation without touching the tiles: a sun-baked patch, frosty ground, scorched earth, autumn trees. Grey is no change, and Erase puts back the game's own colours. Ground colour is smooth across the brush; a prop, tree or clump of grass takes the colour under its centre. Players see the colours with Battle for Bersia MP v1.6 or later; the original game shows the map without them.</li>
       <li><b>Layers</b> (right panel) only change what you see in the editor, never the map.</li>
       <li>A <b>cell</b> is 1.25 m. Heights are in centimetres.</li>
     </ul>
@@ -1679,7 +1679,7 @@ const TOOLS = [
   '-',
   ['paint', 'Paint ground', 'Paints the chosen ground tiles. Tiles are the game\'s own pieces of the ground picture for this ground type.'],
   ['pick', 'Pick ground', 'Click or drag over ground you like: the tiles under the brush become the paint selection.'],
-  ['tint', 'Colour', 'Paints a colour over the ground, the props or the vegetation without changing the tiles. Grey means no change: lighter colours brighten, darker ones darken, and a colour shifts things towards it. Erase puts back the game\'s own colours. Players see the colours with Battle for Bersia v1.5.1 test 46 or later; the original game shows the map without them.'],
+  ['tint', 'Colour', 'Paints a colour over the ground, the props or the vegetation without changing the tiles. Grey means no change: lighter colours brighten, darker ones darken, and a colour shifts things towards it. Erase puts back the game\'s own colours. Players see the colours with Battle for Bersia MP v1.6 or later; the original game shows the map without them.'],
   '-',
   ['block', 'Block', 'Marks cliffs, water edges and walls (red hatching), the same way the game\'s own maps do. No troop can walk onto it, whether you lead it or the computer does: the marks are solid ground for every soldier, and when you export, the editor also makes a navigation file (.nav) from them so troops led by the computer plan their way round. A part of the map closed in all round by Block can only be reached by troops that start there.'],
   ['unblock', 'Open ground', 'Removes blocking and obstacle marks.'],
@@ -1989,7 +1989,7 @@ function refreshInfo() {
   let hmin = 1e9, hmax = -1e9; for (const v of m.heights) { hmin = Math.min(hmin, v); hmax = Math.max(hmax, v); }
   let blocked = 0, forest = 0; for (const a of m.attr) { if (a & 0x40) blocked++; if (a & 0x80) forest++; }
   const trees = m.props.filter(p => propKind(p.id) === 'Tree').length;
-  info.innerHTML = `<dt>Source</dt><dd>${esc(S.tplName || 'new map')}</dd><dt>Size</dt><dd>${m.W} × ${m.H} cells (${m.W * 1.25} m)${Math.max(m.W, m.H) > BIG_MAP ? '<br><span class="warn">Big map: needs Battle for Bersia v1.5.1 test 40 or later on every PC</span>' : ''}${mapSizeOk(m.W) ? '' : `<br><span class="warn">The game cannot play this size (it plays 200, 320, 520 and, with Battle for Bersia, 640 to 1000): removing a prop crashes it and the minimap stays empty.</span><br><button type="button" class="btn" id="bFixSize">Resize to ${goodMapSize(m.W)} × ${goodMapSize(m.W)}</button>`}</dd><dt>Heights</dt><dd>${hmin}–${hmax} cm</dd><dt>Trees</dt><dd>${trees}</dd><dt>Other props</dt><dd>${m.props.length - trees}</dd><dt>Blocked</dt><dd>${(100 * blocked / m.attr.length).toFixed(1)}%</dd><dt>Forest</dt><dd>${(100 * forest / m.attr.length).toFixed(1)}%</dd>` + (m.river ? `<dt>Water</dt><dd>${riverReady(m.river) ? 'at ' + Math.round(m.river.water) + ' cm' : 'unfinished (needs 2 points on each bank)'}</dd>` : '') + (S.stg ? `<dt>Stage file</dt><dd>${S.stg.troops.length} troops, ${S.stg.rects.length} areas</dd>` : '');
+  info.innerHTML = `<dt>Source</dt><dd>${esc(S.tplName || 'new map')}</dd><dt>Size</dt><dd>${m.W} × ${m.H} cells (${m.W * 1.25} m)${Math.max(m.W, m.H) > BIG_MAP ? '<br><span class="warn">Big map: needs Battle for Bersia MP v1.6 or later on every PC</span>' : ''}${mapSizeOk(m.W) ? '' : `<br><span class="warn">The game cannot play this size (it plays 200, 320, 520 and, with Battle for Bersia, 640 to 1000): removing a prop crashes it and the minimap stays empty.</span><br><button type="button" class="btn" id="bFixSize">Resize to ${goodMapSize(m.W)} × ${goodMapSize(m.W)}</button>`}</dd><dt>Heights</dt><dd>${hmin}–${hmax} cm</dd><dt>Trees</dt><dd>${trees}</dd><dt>Other props</dt><dd>${m.props.length - trees}</dd><dt>Blocked</dt><dd>${(100 * blocked / m.attr.length).toFixed(1)}%</dd><dt>Forest</dt><dd>${(100 * forest / m.attr.length).toFixed(1)}%</dd>` + (m.river ? `<dt>Water</dt><dd>${riverReady(m.river) ? 'at ' + Math.round(m.river.water) + ' cm' : 'unfinished (needs 2 points on each bank)'}</dd>` : '') + (S.stg ? `<dt>Stage file</dt><dd>${S.stg.troops.length} troops, ${S.stg.rects.length} areas</dd>` : '');
   const sel = $('tileset'); sel.value = String(Math.max(0, tilesetIndex(m.tileset)));
   const fx = $('bFixSize'); if (fx) fx.onclick = () => {
     const W2 = goodMapSize(S.m.W);
@@ -2025,7 +2025,7 @@ function buildTroopList() {
      the original game kept a list of 70 and broke past it */
   { const atStart = s.troops.filter(t => t.start).length;
     if (atStart > TROOPS_MAX) list.append(el('p', { class: 'note warn', text: `${atStart} troops start on the field: the game can hold ${TROOPS_MAX} at most. Set some to arrive later or remove them.` }));
-    else if (atStart > TROOPS_OLD) list.append(el('p', { class: 'note warn', text: `${atStart} troops start on the field: more than ${TROOPS_OLD} needs Battle for Bersia v1.5.1 test 40 or later on every PC (up to ${TROOPS_MAX}). Waves and reinforcements add to this while they are out.` })); }
+    else if (atStart > TROOPS_OLD) list.append(el('p', { class: 'note warn', text: `${atStart} troops start on the field: more than ${TROOPS_OLD} needs Battle for Bersia MP v1.6 or later on every PC (up to ${TROOPS_MAX}). Waves and reinforcements add to this while they are out.` })); }
   for (const t of s.troops) { if (!byP.has(t.player)) byP.set(t.player, []); byP.get(t.player).push(t); }
   for (const [p, ts] of [...byP.entries()].sort((a, b) => a[0] - b[0])) {
     const now = ts.filter(t => t.start).length, pt = s.playerType[p] || 0;
@@ -2909,7 +2909,7 @@ $('dlgNew').addEventListener('close', () => {
   if (S.stg && !keepStg) { S.stg = null; toast('The open stage file belongs to a bigger map, so it was closed.'); }
   S.undo = []; S.redo = []; updUndo();
   $('banner').hidden = true; $('subtitle').textContent = 'New ' + TILESET_NAMES[ts].toLowerCase() + ' map';
-  if (W > BIG_MAP) toast(`A ${W} × ${W} map needs Battle for Bersia v1.5.1 test 40 or later on every player's PC.`, 7000);
+  if (W > BIG_MAP) toast(`A ${W} × ${W} map needs Battle for Bersia MP v1.6 or later on every player's PC.`, 7000);
   computeTileColours(); fitView(); redrawAll(); refreshInfo(); buildTroopList(); buildToolOpts();
 });
 $('tileset').onchange = () => {
@@ -3184,7 +3184,7 @@ function buildWaves() {
    ['Adding troops. ', 'Use + troop at the end of a row and pick any kind under "New troop": every troop kind of the game is there (Bows, Foot, Horse, Air, Siege & support, Monsters & elementals), nothing to borrow. You can also copy a troop of this map or reuse an enemy troop that is not used yet. × removes a troop from that group (the troop stays in the map).'],
    ['Starting fresh. ', '"Start the waves from scratch" (under the groups) removes every group and the troops in them, and leaves one empty group for wave 1 to fill. Enemy troops that are in no group are left as they are: ones marked "At start: yes" (click a troop on the map) are on the field from the beginning, the others never come.'],
    ['Finding a troop. ', 'Every troop has a colour for its kind (see the key), its id after # and its number of soldiers. Click it to jump to it in Wave troops, where you can turn it into another kind of troop.'],
-   ['Where they arrive. ', 'Normally each troop comes out of one of the six spawn areas in Settings, picked at random. To make a group always arrive in the same place (archers on a cliff top, cavalry on a flank), pick an area under its AI orders: "Arrives: Area 3". Any area works, also ones not in the six. Drag the blue boxes on the map (Back to the map) to move them. Fixed areas need Battle for Bersia MP v1.5.1 test 10 or later; older versions pick at random.'],
+   ['Where they arrive. ', 'Normally each troop comes out of one of the six spawn areas in Settings, picked at random. To make a group always arrive in the same place (archers on a cliff top, cavalry on a flank), pick an area under its AI orders: "Arrives: Area 3". Any area works, also ones not in the six. Drag the blue boxes on the map (Back to the map) to move them. Fixed areas need Battle for Bersia MP v1.6 or later; older versions pick at random.'],
    ['Before you export, ', 'fix anything listed in the orange Check these box. The bar chart shows how many troops each wave has - red bars have more than can be out at once.']]
     .forEach(([b, t]) => ol.append(el('li', {}, el('b', { text: b }), t)));
   guide.append(el('summary', { text: 'How waves work (click to show or hide)' }), ol);
@@ -4262,7 +4262,15 @@ const V3 = (() => {
     }
     if (S.layers.areas) {
       const [wx, wy] = cellToWorld(p.cx, p.cy), tol = Math.max(160, cam.dist * 0.012);
-      for (const a of S.stg.rects) if (Math.abs(wx - Math.max(a.l, a.r)) < tol && Math.abs(wy - Math.min(a.t, a.b)) < tol) return { type: 'rect', obj: a, corner: true };
+      /* USER 2026-12-20 (Nokinsu: "the resize box for spawn areas is not working"): the 3D view returned corner: true, but the shared
+         drag (app.js toolMove) moves the edges named by corner.xk / corner.yk - a 3D corner drag changed nothing (and wrote
+         a[undefined]). Now the same corner records as the 2D view, all four corners, the selected area first. */
+      const order = S.sel && S.sel.type === 'rect' && S.stg.rects.includes(S.sel.obj) ? [S.sel.obj, ...S.stg.rects.filter(r => r !== S.sel.obj)] : S.stg.rects;
+      for (const a of order) {
+        const xmax = a.r >= a.l ? 'r' : 'l', xmin = xmax === 'r' ? 'l' : 'r', ymax = a.b >= a.t ? 'b' : 't', ymin = ymax === 'b' ? 't' : 'b';
+        for (const [xk, yk] of [[xmax, ymin], [xmin, ymax], [xmax, ymax], [xmin, ymin]])
+          if (Math.abs(wx - a[xk]) < tol && Math.abs(wy - a[yk]) < tol) return { type: 'rect', obj: a, corner: { xk, yk, cur: 'move' } };
+      }
       for (const a of S.stg.rects.slice().reverse()) if (wx >= Math.min(a.l, a.r) && wx <= Math.max(a.l, a.r) && wy >= Math.min(a.t, a.b) && wy <= Math.max(a.t, a.b)) return { type: 'rect', obj: a };
     }
     return null;
@@ -4350,7 +4358,13 @@ const V3 = (() => {
       }
       for (const k of ['A', 'B']) { const P = m.river[k]; if (P.length > 1) drawLine(P.flatMap(q => [q.x, Math.max(groundHeight(m, q.x, q.y), wl) + 25, Z(q.y)]), S.tool === 'water' && S.bank === k ? [0.85, 0.95, 1, 1] : [0.55, 0.78, 0.94, 0.9]); }
     }
-    if (S.stg && S.layers.areas) for (const a of S.stg.rects) { const sel = S.sel && S.sel.type === 'rect' && S.sel.obj === a; drawLine(rectLine(a), sel ? [0.84, 0.64, 0.37, 1] : [0.42, 0.65, 0.78, 1]); }
+    if (S.stg && S.layers.areas) for (const a of S.stg.rects) {
+      const sel = S.sel && S.sel.type === 'rect' && S.sel.obj === a, col = sel ? [0.84, 0.64, 0.37, 1] : [0.42, 0.65, 0.78, 1];
+      drawLine(rectLine(a), col);
+      /* 2026-12-20: a small square on each corner (the 3D view had none) - grab one to resize, as on the 2D map */
+      const hs = Math.max(60, cam.dist * (sel ? 0.007 : 0.005)), hc = sel ? [1, 0.83, 0.42, 1] : col;
+      for (const [cx, cy] of [[a.l, a.t], [a.r, a.t], [a.l, a.b], [a.r, a.b]]) drawLine(rectLine({ l: cx - hs, r: cx + hs, t: cy - hs, b: cy + hs }), hc);
+    }
     if (S.psel.size && S.layers.props) for (const q of S.psel) drawLine(ringAt(q.x / CELL, S.m.H - q.y / CELL, 0.9), [1, 0.83, 0.42, 1]);
     if (drag && drag.box) { const [ax, ay] = cellToWorld(...drag.c0), [bx, by] = cellToWorld(...drag.c1); drawLine(rectLine({ l: ax, r: bx, t: ay, b: by }), [1, 0.83, 0.42, 1]); }
     if (mouse3 && mouse3.cx != null && brushTools.has(S.tool)) drawLine(ringAt(mouse3.cx, mouse3.cy, S.brush), [1, 1, 1, 0.9]);
@@ -4420,7 +4434,7 @@ const V3 = (() => {
     cam.tx = x; cam.tz = Z(y); cam.ty = groundHeight(S.m, x, y);
     if (dist) cam.dist = dist; if (pitch) cam.pitch = pitch; needDraw = true;
   }
-  return { set, draw, get on() { return on; }, fit, resetGame, focus };
+  return { set, draw, get on() { return on; }, fit, resetGame, focus, _t: { project: (x, y, z) => project(x, y, z), Z: y => Z(y) } };   /* _t: for the e2e tests */
 })();
 
 </script>

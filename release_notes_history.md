@@ -1,10 +1,11 @@
-**REQUIRED TESTS FOR v1.5.1 TEST 64i** (Test 64i players can only play online with other Test 64i players - everyone needs to update)
+**v1.5.1 TEST BUILDS - FINISHED: everything below is in the official v1.6 release.**
 
-The official version is **v1.5.01** - use that for normal games. This test build is v1.5.01 plus:
+Test 64j was not released on its own - it became v1.6:
+- **Scorpion Catapult in close combat:** when enemies get close it now fights with its claws and sting (it kept trying to work the catapult before), and goes back to throwing boulders once it is free.
+- **Scorpion Catapult spacing:** the two scorpions of a troop stand further apart, so they no longer crowd each other.
+- **Map Forge:** spawn areas can be resized in the 3D view too (dragging a corner there did nothing).
 
-**Before installing, back up your saves** (the Documents\KUF2 Heroes folder). Test 40 brought in Keaton's new save fixes, and they are in this build too.
-
-New in v1.5.1 Test 64i (just run the new installer over Test 64h, 64g or 64f - nothing to uninstall first). The Crusaders installer, launcher 1.0.9 and the Map Forge are unchanged:
+From Test 64i (just run the new installer over Test 64h, 64g or 64f - nothing to uninstall first). The Crusaders installer, launcher 1.0.9 and the Map Forge are unchanged:
 - **Crash fix - Troop Battle / Hero Battle** (thanks Nokinsu for running the crash-hunt builds): in Tests 64g and 64h the game closed with no crash file the moment Troop Battle or Hero Battle was clicked. Those menus reload the troop tables, and the Scorpion Catapult's description was a few letters longer than the game has room for, which damaged the game's memory. The description is shorter now, and every troop text is now kept within the game's limits.
 - Everything else is as in Test 64h (the Scorpion Catapult and everything else from Test 64g is still in).
 
