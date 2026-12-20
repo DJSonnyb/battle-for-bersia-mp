@@ -1,17 +1,21 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 8** (Test 8 players can only play online with other Test 8 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 9** (Test 9 players can only play online with other Test 9 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 8 (just run the new installer over Test 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.9 are unchanged:
+New in v1.6.1 Test 9 (just run the new installer over Test 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.9 are unchanged:
+- **Invisible Broodmother - real fix** (thanks ArchNeo): the game's Scorpion class always built its soldiers as the ordinary Scorpion, whatever troop they belonged to - so the Broodmother was secretly a plain Scorpion whose model the battle never loaded, which left it invisible. It is now built as the Broodmother, with its own model, animations and size.
+- **Spellswords' Elemental Assault fixed**: the game's targeting check did not know the ability and always answered "not allowed", so the order was never given. It is now treated like Elemental Boost - pick it and it fires.
+
+Tests for Test 9:
+T9-1. Broodmother in battle (solo and online): can you see it - one giant scorpion with its own animations? Does it fight and die properly, and is its size right next to other troops?
+T9-2. Spellswords: use Elemental Assault (solo and online). Does it fire, spend 200 SP, and make their attacks hit harder with their element?
+T9-3. Everything in the Test 8 list below.
+
+From Test 8:
 - **Broodmother troop size fix** (thanks ArchNeo): a Broodmother troop was built with 25 giant scorpions plus its leader instead of one, which is why its army size and health were huge. It is now one Broodmother per troop, as intended. Troops already in your armies are corrected when the game loads.
 - The game's log (KUF_netlog.txt) now lists the abilities of each new-job troop at the start of an online battle, and Elemental Assault's settings for Spellswords - so if Elemental Assault still won't work for you, please send the log from that game and say what you saw (an X on the button, or it fires with no effect).
-
-Tests for Test 8:
-T8-1. A Broodmother troop in battle: one giant scorpion, normal health for its level? Can you see it (if not, send KUF_netlog.txt - lines starting "Broodmother:")?
-T8-2. Spellswords: try Elemental Assault in battle (solo and online) and send KUF_netlog.txt from that game with what happened.
-T8-3. Everything in the Test 7 list below.
 
 From Test 7:
 - **Invisible Broodmother fix** (thanks ArchNeo for the report): in Test 6 the Broodmother could be invisible in battle - it could be hit and took damage, but its body was not drawn. If the battle's loading misses its model, the game now loads the model itself when the Broodmother appears. The game's log (KUF_netlog.txt) also records what it finds each time a Broodmother is put on the field, so if it still happens we can see why.
