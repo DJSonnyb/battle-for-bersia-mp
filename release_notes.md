@@ -1,10 +1,23 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 18** (Test 18 players can only play online with other Test 18 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 19** (Test 19 players can only play online with other Test 19 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 18 (just run the new installer over Test 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.10 are unchanged:
+New in v1.6.1 Test 19 (just run the new installer over Test 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). The Crusaders installer and launcher 1.0.10 are unchanged:
+- **Armies of 8 on custom maps**: on custom maps (the "Custom:" maps made with Map Forge), each player brings their hero plus up to 7 troops of any kind - 8 units in all. Your Battle Order troops come first, then the rest of your army in army order. The Battle Order screen is unchanged.
+- **Start spots**: if a custom map has fewer than 8 start spots for a player, the game adds the missing ones beside that player's last spot - so existing custom maps get the full 8 too.
+- **Map Forge (21 Dec)**: each human player now shows "N of 8 start spots", with **+ start spot** and **- start spot** buttons, so you can place all 8 yourself.
+- Invasion's own maps and the game's built-in maps are unchanged (hero + 3 troops + 1 support).
+
+Tests for Test 19:
+T19-1. Play a custom map online with a big army (more than 4 troops besides your hero): do you get your hero + up to 7 troops, Battle Order troops first? Do they all start on the map and take orders normally?
+T19-2. The troop list and tactics controls with 8 units: can you select and command every troop? Anything cut off or wrong?
+T19-3. Map Forge: add start spots for a player, export the map and play it - does each troop start on the spot you placed? On an older custom map with fewer spots, do the extra troops start beside the player's others?
+T19-4. A built-in map and a normal Invasion map: still hero + 3 + 1 support, as before?
+T19-5. Everything in the Test 18 list below (Glenn).
+
+Test 18 changes:
 - **Glenn - his full Gunslinger moveset**: every attack is now one of his complete Kingdom Under Fire 2 combos, played whole at his own speed, with his own footwork carrying him forward - no more cut-short combos.
   - **X combo**: X1 lunge, cuts and thrust; X2 rising cuts into overhead slashes; X3 Dual Shot (two pistol shots); X4 Low Slash finisher (leap, low slide, rising cut). Each extra X press adds his next strike.
   - **Strong attacks**: Weakness Stab (a lunging thrust), then a pistol shot; also a leaping attack that plants the blade, a Forward Slash charge, a spin and shot, and Stormy Blade (whirling cuts).

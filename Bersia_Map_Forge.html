@@ -2099,7 +2099,7 @@ function buildTroopList() {
     row.append(sel);
     list.append(row);
   }
-  list.append(el('p', { class: 'note', text: 'Human player = a seat for a real player: the lobby\'s players take the human slots in order (1st player the first human slot, and so on) and bring their own armies; the troops placed here only mark where they start. Computer = played by the game with the troops placed here.' + (inv ? ' Invasion maps: the game adds extra players itself (up to 6).' : ' A new human player starts with 5 troops in the middle of the map: drag them into place (the whole side moves together).') }));
+  list.append(el('p', { class: 'note', text: 'Human player = a seat for a real player: the lobby\'s players take the human slots in order (1st player the first human slot, and so on) and bring their own armies; the troops placed here only mark where they start. Computer = played by the game with the troops placed here.' + (inv ? ' Invasion maps: the game adds extra players itself (up to 6).' : ' A new human player starts with 5 troops in the middle of the map: drag them into place (the whole side moves together).') + ' On custom maps each player brings the hero + up to 7 troops: give a player up to 8 start spots with + start spot (the game adds any you leave out, beside the player\'s last spot).' }));
   /* Test 40 (Keaton's Community Patch 1.0.3 TroopExpansion, per player in our exe): up to 255 troops on the field at once;
      the original game kept a list of 70 and broke past it */
   { const atStart = s.troops.filter(t => t.start).length;
@@ -2113,6 +2113,7 @@ function buildTroopList() {
     b.innerHTML = `<span class="dot" style="background:${PLAYER_COL[p] || '#fff'}"></span><span class="t">Player ${p + 1} · ${seat ? '<b>human</b>, lobby seat ' + seat : sideLabel(p, pt)}</span><span class="n">${ts.length - now ? now + ' + ' + (ts.length - now) + ' later' : now + ' troops'}</span>`;
     b.onclick = () => { const t = ts.find(x => x.start) || ts[0]; selectObj({ type: 'troop', obj: t }); centerOn(t.x, t.y); };
     list.append(b);
+    if (seat) list.append(spotRow(p, ts));
   }
   for (const a of s.rects) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'item';
@@ -2121,6 +2122,51 @@ function buildTroopList() {
     b.onclick = () => { selectObj({ type: 'rect', obj: a }); centerOn((a.l + a.r) / 2, (a.t + a.b) / 2); };
     list.append(b);
   }
+}
+/* Test 19 (USER 2026-12-21 19:00: custom maps take armies of 8 - the hero + 7 troops of the player's choice; "for invasion ... you can
+   only put 3 spawn points down for each player"): each human player gets up to UNITS_MAX start spots here. A spot is a copy of the
+   player's last non-hero spot, put beside it; on a custom map the game adds any spots a player still lacks (beside the last one), so
+   these are only needed to place them yourself. New spots take free ids from 199 down (ids 200+ are not counted by "all of a
+   player's troops are beaten"; 255 = no troop), avoiding ids the waves name. */
+const UNITS_MAX = 8;
+function freeSpotId(s) {
+  const used = new Set(s.troops.map(t => t.id));
+  for (const l of waveModel(s).lines) for (const id of lineGet(l).troops) used.add(id);
+  for (let i = 199; i > 0; i--) if (!used.has(i)) return i;
+  return freeTroopId(s);
+}
+function addSpot(p) {
+  const s = S.stg, ts = s.troops.filter(t => t.player === p);
+  const src = [...ts].reverse().find(t => !t.control) || ts[ts.length - 1];
+  if (!src || ts.length >= UNITS_MAX) return;
+  pushUndo();
+  const t = addTroop(s, src, null);
+  new DataView(t.raw.buffer, t.raw.byteOffset).setInt32(0x20, freeSpotId(s), true);
+  t.raw[0x25] = 0; t.raw[0x5a] = 0xff; refreshTroop(t);
+  t.x = src.x + 160; t.y = src.y; t.dir = src.dir;            /* a row to the right of the last spot */
+  s.troops.forEach((x, i) => x.idx = i);
+  selectObj({ type: 'troop', obj: t }); refreshInfo(); needDraw = true;
+  toast(`Player ${p + 1} now has ${ts.length + 1} start spots. Drag the new one into place.`);
+}
+function removeSpot(p) {
+  const s = S.stg, ts = s.troops.filter(t => t.player === p), last = [...ts].reverse().find(t => !t.control);
+  if (!last || ts.length <= 2) return;
+  pushUndo();
+  s.troops.splice(s.troops.indexOf(last), 1); s.troops.forEach((x, i) => x.idx = i);
+  if (S.sel && S.sel.obj === last) S.sel = null;
+  buildTroopList(); refreshInfo(); needDraw = true;
+  toast(`Player ${p + 1} now has ${ts.length - 1} start spots.`);
+}
+function spotRow(p, ts) {
+  const n = ts.length;
+  const row = el('div', { class: 'row', style: 'margin:2px 0 8px 22px;gap:6px;align-items:center' });
+  row.append(el('span', { class: 'note', id: 'spots' + p, text: `${n} of ${UNITS_MAX} start spots`, title: 'On a custom map each player brings the hero + up to 7 troops of their army (the Battle Order\'s first). Each needs a start spot: spots you do not place are added by the game beside this player\'s last one.' }));
+  const add = el('button', { type: 'button', class: 'btn', id: 'spotAdd' + p, text: '+ start spot', title: 'Add a start spot for this player (a copy of its last troop spot, beside it)' });
+  add.disabled = n >= UNITS_MAX; add.onclick = () => addSpot(p);
+  const rem = el('button', { type: 'button', class: 'btn', id: 'spotDel' + p, text: '− start spot', title: 'Remove this player\'s last start spot (the hero\'s spot stays)' });
+  rem.disabled = n <= 2; rem.onclick = () => removeSpot(p);
+  row.append(add, rem);
+  return row;
 }
 function selectObj(s) { S.sel = s; if (S.tool !== 'select') setTool('select'); else buildToolOpts(); buildTroopList(); needDraw = true; }
 function setPropName(inst, v) {
