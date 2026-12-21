@@ -1,10 +1,19 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 20** (Test 20 players can only play online with other Test 20 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 21** (Test 21 players can only play online with other Test 21 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 20 (just run the new installer over Test 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.10 are unchanged:
+New in v1.6.1 Test 21 (just run the new installer over Test 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.10 are unchanged:
+- **Scorpion Catapults - crash fixed**: any battle with a Scorpion Catapult troop in it crashed as it started, solo or online, in Tests 14 to 20. Thanks to Iddy for the crash file.
+- **Scorpion Catapults - formation**: the two scorpions now stand side by side from the moment the battle starts.
+
+Tests for Test 21:
+T21-1. Take Scorpion Catapults into a battle, solo and online. Does it start and play through normally?
+T21-2. Do the two scorpions stand side by side, and do they throw, use Shock Wave and fight up close properly?
+T21-3. Everything in the Test 20 list below (Glenn and Isabella).
+
+Test 20 changes:
 - **Glenn and Isabella - animation tidy-up**: same moves, speeds and buttons, but cleaner.
   - Their feet no longer sink into the floor when they attack, get hit, get knocked down or get up.
   - Each swing in a combo now finishes before the next one starts.
