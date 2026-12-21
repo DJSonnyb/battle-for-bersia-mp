@@ -1,10 +1,19 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 11** (Test 11 players can only play online with other Test 11 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 12** (Test 12 players can only play online with other Test 12 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 11 (just run the new installer over Test 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.9 are unchanged:
+New in v1.6.1 Test 12 (just run the new installer over Test 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.9 are unchanged:
+- **Regnier's Berserker Blade** (thanks Shadow for the model): a sword from Kingdom Under Fire 2 on Regnier's weapon page in the Barracks, after his own swords. It is only a look - his moves, attacks and stats are the same. E.Regnier keeps his own sword.
+- **Thornback Scorpion** (thanks Shadow for the model): the Scorpion from Kingdom Under Fire 2 as a new look for the Scorpion troop - a weathered, thorny shell on the same body, moves and size. Scorpions now have an armour page in the Barracks with two choices: "Classic Scorpion" (the look you know) and "Thornback Scorpion". Only a look - no stats change.
+
+Tests for Test 12:
+T12-1. Give Regnier the Berserker Blade (both his looks): does it show in his hand in the Barracks picture and in battle, and swing properly with his attacks?
+T12-2. Give a Scorpion troop "Thornback Scorpion" (solo and online): does it show in battle, walk, attack and die without parts stretching or floating? Switch back to "Classic Scorpion" - does the old look come back? Do the Scorpion Catapult and the Broodmother still look right next to it?
+T12-3. Everything in the Test 11 list below.
+
+From Test 11:
 - **Sergeant Spearmen stuck on the loading screen - fixed**: the cause was the Sergeants' second spear look, not Walter's shields. Its battle model used a model number the game keeps for the sky, so when the spear loaded first the sky couldn't, and the battle never started. The spear now has a number of its own. Armies you already made are fine - nothing to redo.
 
 Tests for Test 11:
