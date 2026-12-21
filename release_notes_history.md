@@ -1,10 +1,19 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 15** (Test 15 players can only play online with other Test 15 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 16** (Test 16 players can only play online with other Test 16 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 15 (just run the new installer over Test 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). The Crusaders installer is unchanged. **Map Forge** (21 Dec): the minimap it saves now looks like the base game's - real ground textures (with Game look on), woods drawn as tree tops, hills shaded, and the water shown (untick "Show the water on the minimap" to leave it out). "Preview minimap..." in the Map panel shows it before you export. **Launcher 1.0.10** (21 Dec): a **KUF Community Discord** button on the home page, under the news box - click it to join the community Discord. The launcher offers the update itself the next time it opens.
+New in v1.6.1 Test 16 (just run the new installer over Test 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.10 are unchanged:
+- **Broodmother - tail sweep hits everything in its path**: her tail sweep (her answer to enemies behind her) only hit at five spots where the tail tip passed, so most soldiers inside the arc - between her body and the tip, and in the gaps - were never touched. It now hits along the tail's whole path, each soldier once, and still knocks them into the air.
+- **Broodmother vs Swamp Mammoth**: the Broodmother can now engage a Swamp Mammoth in melee and hurt it - she deals half her normal melee damage to it. No other troop's melee changes: the Mammoth still can't be engaged in melee by anything else.
+
+Tests for Test 16:
+T16-1. Broodmother: let enemy infantry get behind her. Does the tail sweep knock down the soldiers inside its arc (close to her body as well as out at the tip)?
+T16-2. Broodmother vs Swamp Mammoth (solo and online): order her to attack a Mammoth. Does she walk up and fight it in melee, and does the Mammoth's health go down? Other melee troops should still not engage it.
+T16-3. Anything else that looks wrong in battle with a Broodmother or a Mammoth - please send your KUF_netlog.txt.
+
+v1.6.1 Test 15 (21 Dec): The Crusaders installer is unchanged. **Map Forge** (21 Dec): the minimap it saves now looks like the base game's - real ground textures (with Game look on), woods drawn as tree tops, hills shaded, and the water shown (untick "Show the water on the minimap" to leave it out). "Preview minimap..." in the Map panel shows it before you export. **Launcher 1.0.10** (21 Dec): a **KUF Community Discord** button on the home page, under the news box - click it to join the community Discord. The launcher offers the update itself the next time it opens.
 
 Test 15 changes:
 - **Glenn - momentum**: his attacks used to swing on the spot. Now his sword swings, shoulder charge and dash carry him forward with his own footwork (about 4 metres over the full X combo), with no sudden jumps. Getting staggered or knocked back pushes him back as it does Gerald.
