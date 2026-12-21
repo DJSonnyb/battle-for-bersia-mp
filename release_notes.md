@@ -1,10 +1,33 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 13** (Test 13 players can only play online with other Test 13 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 14** (Test 14 players can only play online with other Test 14 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 13 (just run the new installer over Test 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.9 are unchanged:
+New in v1.6.1 Test 14 (just run the new installer over Test 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.9 are unchanged:
+- **Scorpion Catapults stand side by side**: the two Scorpions stood one behind the other, so close that the back one's head was inside the front one. They now stand next to each other with room between them, when firing and in melee.
+- **Scorpion Catapult idle while firing - smoother**: between throws the Scorpions twitched each time their idle animation started over. It now loops smoothly.
+- **Scorpion Catapult - Fire at Will**: it was in their ability list but never showed up, because it needed the Ranged skill, which Scorpions didn't have. Fire at Will no longer needs any skill (every troop that has it is a ranged troop anyway).
+- **Scorpion Catapult needs Ranged**: its requirements are now Melee 6, Ranged 6 and Taming 6 (Ranged replaces Teamwork). Orc troops can learn Ranged.
+- **Co-op Story pays gold again**: every co-op story mission paid 0 gold, so you couldn't hire mercenaries or buy equipment (thanks Beedle). The host now gets the mission's gold as in a single-player campaign, and player 2 gets the same amount.
+- **Glenn - first fixes after testing**:
+  - **X combo**: one press of X is now a whole sword strike (lunge, rising slash and thrust) instead of just the lunge; keep pressing for his four-slash flurry.
+  - **Getting hit**: his flinch and stagger are much smaller - no more throwing his arms and sword up every time he's hit.
+  - **Pistol**: his pistol shots now hit enemies up to about 4 metres ahead, with a muzzle flash, a gunshot and a small blast where the shot lands.
+  - **Pistol grip**: the pistol now sits properly in his hand - barrel along his arm, grip in his palm (all his pistols).
+  - **Barracks picture**: the troop screen showed only a bit of his sword; it now shows Glenn.
+  - **Colour**: richer colours, closer to Kingdom Under Fire 2.
+
+Tests for Test 14:
+T14-1. Scorpion Catapults (solo and online): do the two stand side by side when they set up and fire, without overlapping? Do they still fight properly in melee and walk normally?
+T14-2. Watch them between throws: is the twitching gone?
+T14-3. Is Fire at Will in the Scorpion Catapult's ability list now, and does it make them throw at enemies in range on their own? Do archers, Longbow, Mortars, the tank and the Cannoneers still have it?
+T14-4. Job tree: does the Scorpion Catapult now ask for Melee 6, Ranged 6, Taming 6, and can an orc troop with those become one?
+T14-5. Glenn (solo and online): press X once - a full sword strike? Keep pressing - the flurry? Use his pistol moves on enemies a few steps away - do they get hit, with a flash and a blast? Does the pistol sit right in his hand? Do his hit reactions look calmer? Is he shown properly in the Barracks troop screen?
+T14-6. Co-op Story: finish a mission - do both players get gold (check before and after), and can you hire mercenaries / buy equipment with it?
+T14-7. Everything in the Test 13 list below.
+
+From Test 13:
 - **Glenn - a new hero** (thanks Shadow for the model, animations and weapons): Glenn from Kingdom Under Fire 2, playable in the multiplayer hero picker (right after Gerald). He has his own body, coat in team colours and his own KUF2 moves at their own speed - sword combos, pistol shots, dash and leap attacks. Under the hood he is built on Gerald: Gerald's stats, skills, hits and damage, Gerald's army when you make a new one, and Gerald's voice for now.
 - **Glenn's weapons in the Barracks**: his sword page has his own sword plus 9 more KUF2 swords; his second page has his own pistol plus 9 more KUF2 pistols (after Gerald's accessories). Only looks - no stats change.
 - **Invasion crash with the Scorpion Catapult - fixed**: ordering the Scorpion Catapult's Shock Wave on a target that was out of range closed the game on every PC once the troop walked into range. It now stomps as it should.
