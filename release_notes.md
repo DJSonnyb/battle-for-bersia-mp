@@ -1,10 +1,21 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 12** (Test 12 players can only play online with other Test 12 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 13** (Test 13 players can only play online with other Test 13 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 12 (just run the new installer over Test 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.9 are unchanged:
+New in v1.6.1 Test 13 (just run the new installer over Test 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.9 are unchanged:
+- **Glenn - a new hero** (thanks Shadow for the model, animations and weapons): Glenn from Kingdom Under Fire 2, playable in the multiplayer hero picker (right after Gerald). He has his own body, coat in team colours and his own KUF2 moves at their own speed - sword combos, pistol shots, dash and leap attacks. Under the hood he is built on Gerald: Gerald's stats, skills, hits and damage, Gerald's army when you make a new one, and Gerald's voice for now.
+- **Glenn's weapons in the Barracks**: his sword page has his own sword plus 9 more KUF2 swords; his second page has his own pistol plus 9 more KUF2 pistols (after Gerald's accessories). Only looks - no stats change.
+- **Invasion crash with the Scorpion Catapult - fixed**: ordering the Scorpion Catapult's Shock Wave on a target that was out of range closed the game on every PC once the troop walked into range. It now stomps as it should.
+
+Tests for Test 13:
+T13-1. Pick Glenn (solo and online): does he show in the picker, the Barracks picture and portrait, and in battle? Do his moves, sword trail, pistol shots, hits, getting knocked down / getting up and death look right? Does his coat take your team colour?
+T13-2. Try a few of Glenn's swords and pistols from the Barracks: does each show in his hand in battle (sword right hand, pistol left hand)? Is the picture in the item list right? Does Gerald still look and play the same as before?
+T13-3. Scorpion Catapult in Invasion (and versus): order Shock Wave on enemies far away - does it walk up and stomp without crashing?
+T13-4. Everything in the Test 12 list below.
+
+From Test 12:
 - **Regnier's Berserker Blade** (thanks Shadow for the model): a sword from Kingdom Under Fire 2 on Regnier's weapon page in the Barracks, after his own swords. It is only a look - his moves, attacks and stats are the same. E.Regnier keeps his own sword.
 - **Thornback Scorpion** (thanks Shadow for the model): the Scorpion from Kingdom Under Fire 2 as a new look for the Scorpion troop - a weathered, thorny shell on the same body, moves and size. Scorpions now have an armour page in the Barracks with two choices: "Classic Scorpion" (the look you know) and "Thornback Scorpion". Only a look - no stats change.
 
