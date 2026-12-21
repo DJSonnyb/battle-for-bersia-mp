@@ -1,10 +1,24 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 17** (Test 17 players can only play online with other Test 17 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 18** (Test 18 players can only play online with other Test 18 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 17 (just run the new installer over Test 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.10 are unchanged:
+New in v1.6.1 Test 18 (just run the new installer over Test 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.10 are unchanged:
+- **Glenn - his full Gunslinger moveset**: every attack is now one of his complete Kingdom Under Fire 2 combos, played whole at his own speed, with his own footwork carrying him forward - no more cut-short combos.
+  - **X combo**: X1 lunge, cuts and thrust; X2 rising cuts into overhead slashes; X3 Dual Shot (two pistol shots); X4 Low Slash finisher (leap, low slide, rising cut). Each extra X press adds his next strike.
+  - **Strong attacks**: Weakness Stab (a lunging thrust), then a pistol shot; also a leaping attack that plants the blade, a Forward Slash charge, a spin and shot, and Stormy Blade (whirling cuts).
+  - **Special - Aimed Shot**: he raises his pistol, steadies his aim and fires three shots.
+  - Every pistol shot fires with the bang, muzzle flash and blast and hits enemies a few metres ahead; his sword hits land on his real strikes, with the same total damage as before.
+  - His walking, running, hit reactions, block and knock-downs are unchanged.
+
+Tests for Test 18:
+T18-1. Glenn (solo and online): play through his X combo, pressing X again each time - does each press add his next strike, and do the combos carry him forward smoothly with no sudden jumps?
+T18-2. His pistol moves (X3 Dual Shot, the strong follow-up, the spin and shot, the Aimed Shot special): does every shot fire with the flash, bang and blast, and hit enemies ahead of him? Is the pistol held and aimed properly?
+T18-3. His strong attacks, leap, charge and Stormy Blade: do the hits land when his sword does, and does the damage feel right compared with Test 17?
+T18-4. Everything in the Test 17 list below (Isabella).
+
+Test 17 changes:
 - **New hero - Isabella, the Dark Elf Spellsword**: a new hero for the Dark Elf side, with her own model, moves and combos from Kingdom Under Fire 2. She fights with a curved sword in one hand and a spell rod in the other, and moves with her own footwork - lunges, leaping strikes, an aerial attack and a forward dash. Her battle stats, army and class are Lucretia's (HP, defence, speed), and she can learn Fire, Lightning and Ice spells. Some of her combos end in a spell: Electric Shock, Ice Spear, Chilling Ice or Lightning Bolt.
 - **Isabella's looks**: her default outfit is black leather with red trim lines - in battle the trim lines take your team colour (all 12 lobby colours). A second look, **Isabella's Steel Plate**, is in the Barracks: the same outfit in polished steel plate, with the shoulder plates in your team colour. Equipment is cosmetic in multiplayer, as for the other heroes.
 
