@@ -1,10 +1,21 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 16** (Test 16 players can only play online with other Test 16 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 17** (Test 17 players can only play online with other Test 17 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 16 (just run the new installer over Test 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.10 are unchanged:
+New in v1.6.1 Test 17 (just run the new installer over Test 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.10 are unchanged:
+- **New hero - Isabella, the Dark Elf Spellsword**: a new hero for the Dark Elf side, with her own model, moves and combos from Kingdom Under Fire 2. She fights with a curved sword in one hand and a spell rod in the other, and moves with her own footwork - lunges, leaping strikes, an aerial attack and a forward dash. Her battle stats, army and class are Lucretia's (HP, defence, speed), and she can learn Fire, Lightning and Ice spells. Some of her combos end in a spell: Electric Shock, Ice Spear, Chilling Ice or Lightning Bolt.
+- **Isabella's looks**: her default outfit is black leather with red trim lines - in battle the trim lines take your team colour (all 12 lobby colours). A second look, **Isabella's Steel Plate**, is in the Barracks: the same outfit in polished steel plate, with the shoulder plates in your team colour. Equipment is cosmetic in multiplayer, as for the other heroes.
+
+Tests for Test 17:
+T17-1. Isabella (solo and online): pick her, and play through her combos, leaps, aerial attack and dash. Do her moves carry her forward smoothly, with no sudden jumps, and does she hold the sword and rod properly?
+T17-2. Do her combos hit enemies where her blade lands, and do the spell finishers (Electric Shock, Ice Spear, Chilling Ice, Lightning Bolt) fire and do damage?
+T17-3. Team colours: play her with several lobby colours (including black, white, turquoise, orange, pink and grey). Do her trim lines (and the steel look's shoulder plates) show the right colour?
+T17-4. Barracks: buy/equip Isabella's Steel Plate. Does her look change in the Barracks preview and in battle, and back again when you take it off? Are her portrait, Barracks picture and item picture right?
+T17-5. Anything that looks wrong with her (getting hit, being knocked down, dying, her voice) - please send your KUF_netlog.txt.
+
+Test 16 changes:
 - **Broodmother - tail sweep hits everything in its path**: her tail sweep (her answer to enemies behind her) only hit at five spots where the tail tip passed, so most soldiers inside the arc - between her body and the tip, and in the gaps - were never touched. It now hits along the tail's whole path, each soldier once, and still knocks them into the air.
 - **Broodmother vs Swamp Mammoth**: the Broodmother can now engage a Swamp Mammoth in melee and hurt it - she deals half her normal melee damage to it. No other troop's melee changes: the Mammoth still can't be engaged in melee by anything else.
 
