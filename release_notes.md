@@ -1,10 +1,24 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 19** (Test 19 players can only play online with other Test 19 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 20** (Test 20 players can only play online with other Test 20 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 19 (just run the new installer over Test 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). The Crusaders installer and launcher 1.0.10 are unchanged:
+New in v1.6.1 Test 20 (just run the new installer over Test 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.10 are unchanged:
+- **Glenn and Isabella - animation tidy-up**: same moves, speeds and buttons, but cleaner.
+  - Their feet no longer sink into the floor when they attack, get hit, get knocked down or get up.
+  - Each swing in a combo now finishes before the next one starts.
+  - Hits land on their real swings and shots only - some used to land while they were winding up or recovering.
+- **Isabella - knocked into the air**: she no longer pops several metres up when she is knocked up; she goes up about as high as Lucretia, lands and gets up.
+- **Damage**: with the extra hits gone, some of their combos do less than in Test 19 (Glenn's X2 and X4, most of Isabella's combos; Isabella's slash and rising cut does a little more). Nothing does less than Gerald's or Lucretia's version of the same attack. Glenn's X1 does the same damage, but its first hit lands about half a second later, on his first cut.
+
+Tests for Test 20:
+T20-1. Glenn and Isabella (solo and online): play through their combos. Do the hits land when the weapon does, and do they still carry them forward smoothly?
+T20-2. Let an enemy hit them, stagger them, knock them into the air and knock them out. Do they stay on the ground properly, with no popping up or sinking in?
+T20-3. Does their damage feel right next to the other heroes - too weak, too strong or about right? Does Glenn's X1 feel too slow to hit?
+T20-4. Everything in the Test 19 list below (armies of 8 on custom maps).
+
+Test 19 changes:
 - **Armies of 8 on custom maps**: on custom maps (the "Custom:" maps made with Map Forge), each player brings their hero plus up to 7 troops of any kind - 8 units in all. Your Battle Order troops come first, then the rest of your army in army order. The Battle Order screen is unchanged.
 - **Start spots**: if a custom map has fewer than 8 start spots for a player, the game adds the missing ones beside that player's last spot - so existing custom maps get the full 8 too.
 - **Map Forge (21 Dec)**: each human player now shows "N of 8 start spots", with **+ start spot** and **- start spot** buttons, so you can place all 8 yourself.
