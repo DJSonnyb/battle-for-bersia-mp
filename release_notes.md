@@ -4,7 +4,9 @@ The official version is **v1.6** - use that for normal games. This test build is
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 15 (just run the new installer over Test 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.9 are unchanged:
+New in v1.6.1 Test 15 (just run the new installer over Test 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge and the Crusaders installer are unchanged. **Launcher 1.0.10** (21 Dec): a **KUF Community Discord** button on the home page, under the news box - click it to join the community Discord. The launcher offers the update itself the next time it opens.
+
+Test 15 changes:
 - **Glenn - momentum**: his attacks used to swing on the spot. Now his sword swings, shoulder charge and dash carry him forward with his own footwork (about 4 metres over the full X combo), with no sudden jumps. Getting staggered or knocked back pushes him back as it does Gerald.
 - **Glenn - strong combo pistol shot fires**: the pistol shot at the end of his strong combo did nothing (only the X+A shot fired). It now fires a real shot with the muzzle flash, gunshot and blast, and hits enemies up to about 4 metres ahead.
 - **Glenn - swords sit in his hand**: his 9 extra swords from the Barracks now sit in his hand exactly like his own sword - handle through his fist, guard clear of his knuckles - in every move. Before, their handles sat beside his fingers.
