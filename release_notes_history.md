@@ -1,10 +1,22 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 14** (Test 14 players can only play online with other Test 14 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 15** (Test 15 players can only play online with other Test 15 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 14 (just run the new installer over Test 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.9 are unchanged:
+New in v1.6.1 Test 15 (just run the new installer over Test 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.9 are unchanged:
+- **Glenn - momentum**: his attacks used to swing on the spot. Now his sword swings, shoulder charge and dash carry him forward with his own footwork (about 4 metres over the full X combo), with no sudden jumps. Getting staggered or knocked back pushes him back as it does Gerald.
+- **Glenn - strong combo pistol shot fires**: the pistol shot at the end of his strong combo did nothing (only the X+A shot fired). It now fires a real shot with the muzzle flash, gunshot and blast, and hits enemies up to about 4 metres ahead.
+- **Glenn - swords sit in his hand**: his 9 extra swords from the Barracks now sit in his hand exactly like his own sword - handle through his fist, guard clear of his knuckles - in every move. Before, their handles sat beside his fingers.
+- **Glenn - pistols held properly**: all 10 of his pistols are now held the way the KUF2 Gunslinger holds them - his fingers wrapped high round the grip under the hammer, the butt under his little finger, the barrel along his forearm (on some pistols a slight upward angle). Before, the grip went sideways through his hand.
+
+Tests for Test 15:
+T15-1. Glenn (solo and online): do his sword combos, shoulder charge and dash attacks carry him forward smoothly, without him jumping forward in a single frame? Do his feet look planted while he moves?
+T15-2. Glenn's strong combo: does the pistol shot at the end now fire, with the flash and blast, and hit enemies a few steps away? Does the X+A shot still work?
+T15-3. Try several of Glenn's swords and pistols from the Barracks: does each sit right in his hand when standing, attacking and shooting? Does the muzzle flash come from the end of the barrel? Are the item pictures still right?
+T15-4. Everything in the Test 14 list below.
+
+From Test 14:
 - **Scorpion Catapults stand side by side**: the two Scorpions stood one behind the other, so close that the back one's head was inside the front one. They now stand next to each other with room between them, when firing and in melee.
 - **Scorpion Catapult idle while firing - smoother**: between throws the Scorpions twitched each time their idle animation started over. It now loops smoothly.
 - **Scorpion Catapult - Fire at Will**: it was in their ability list but never showed up, because it needed the Ranged skill, which Scorpions didn't have. Fire at Will no longer needs any skill (every troop that has it is a ranged troop anyway).
