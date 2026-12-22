@@ -1,10 +1,26 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 22** (Test 22 players can only play online with other Test 22 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 23** (Test 23 players can only play online with other Test 23 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 22 (just run the new installer over Test 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.10 are unchanged:
+New in v1.6.1 Test 23 (just run the new installer over Test 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). **Map Forge is new too (22 Dec)** - download it again. The Crusaders installer and launcher 1.0.10 are unchanged:
+- **Co-op story - "Unknown" battles fixed**: when the host went into one of the "Unknown" battles on the campaign map, player 2 stayed behind on the map. Now both players go into the same battle, against the same enemies, in all seven Heroes campaigns. Thanks to Beedle for the logs.
+- **Twelve new map props**, for maps made with Map Forge:
+  - Village: windmill, chapel, haystacks, wooden fence
+  - War camp: lookout tower, siege tower, covered battering ram, supply wagon, army supplies, archery range
+  - Orc and wild: orc war totem, giant beast bones
+  - They are scenery: solid, they cannot be broken, and nothing on them moves or attacks.
+- **Map Forge - prop previews fixed**: with Game look on, the Battle for Bersia props (walls, towers, houses, spikes, boulders...) showed as simple shapes instead of their models. Thanks to Nokinsu for the report. To get them: install Test 23, open the new Map Forge and pick your Heroes Data folder once more. If a folder has no models for them, Map Forge now tells you.
+
+Tests for Test 23:
+T23-1. Co-op story, "Unknown" battles: go into a few of them on the campaign map. Do both players load into the same battle, see the same enemies and get back to the map together afterwards?
+T23-2. After an "Unknown" battle, play the next normal story mission in co-op. Does it start and finish normally for both players?
+T23-3. New props: put some on a map in Map Forge and play it. Do all twelve show with their proper textures (not white or black), sit on the ground and block troops? Does the game still run smoothly near them?
+T23-4. Map Forge: after picking the Data folder again, do all the Battle for Bersia props show their models in the 3D view, and still do the next time you open it?
+T23-5. Everything in the Test 22 list below.
+
+Test 22 changes:
 - **Scorpion Catapults - real catapult shots**: they now throw the game's own catapult boulder, with its dust trail. You see it loaded into the cup, thrown and replaced on the reload. Before, the shot was invisible with mortar smoke.
 - **Scorpion Catapults - longer arm**: the throwing arm is twice as long, and the tail lifts out of its way while they are set up. New Barracks and job pictures to match.
 - **Scorpion Catapults - toned down**: the blast now gets weaker the further you are from the middle of it (it did full damage right to the edge), and they fire about a third fewer shots. Damage at the centre and the size of the blast are the same.
