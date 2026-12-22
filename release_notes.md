@@ -1,10 +1,29 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 25** (Test 25 players can only play online with other Test 25 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 26** (Test 26 players can only play online with other Test 26 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 25 (just run the new installer over Test 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). **Map Forge is updated** (it has the new troop) - download it again. Maps that use Dark Royal Knights need Test 25 to play. The Crusaders installer and launcher 1.0.10 are unchanged. Thanks to Shadow for the Kingdom Under Fire 2 models and animations used below:
+New in v1.6.1 Test 26 (just run the new installer over Test 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.10 are unchanged. Thanks to Shadow for the Kingdom Under Fire 2 model, animations and weapons used below:
+- **New hero - B.Regnier**: Regnier as he is in Kingdom Under Fire 2, with his own body, his own moves and combos and a hood in your team colour. His stats, skills, army and voice are the same as the present Regnier, who is still there and unchanged. His power-up is the head-back roar from Heroes.
+- **Six greatswords for B.Regnier**: Berserker's Greatsword, Demonclaw, Emberfang, Wyrmjaw, Kingsbane and Nightthorn. They only change how he looks.
+- **60 fps in battle (experimental, off by default)**: press **F11** in a battle to turn it on, again to also show the frame rate, and again to turn it off. It is remembered for next time. It only changes what your own PC draws, so players with it on and off can play together. If your PC cannot keep up it drops back to 30 by itself. Sparks, weapon trails, health bars and the rest of the screen display still move at 30.
+- **Sergeant Spearmen cleaned up**: they carry the spear upright on the march and level past the shield when they fight (it pointed backwards when they advanced). New overhand thrust, new shield shove and stab, and new blocks. The spear no longer goes through the shield when they stand, move, attack or block.
+- **Javelineers cleaned up**: the javelin now sits in the hand (it floated just outside it). New throw with a proper wind-up, reaching over the shoulder for the next javelin, and new blocks and carrying.
+- **Heavy Maulers cleaned up**: they carry the hammer on the shoulder when standing and marching. Their attacks are the same.
+- Damage, reach and attack speed of all three troops are the same as before. Thanks to Iddy for asking for these.
+- **Regnier's Demon Plate - team colours fixed**: red and brown both looked like the orange player. They are now properly red and brown.
+
+Tests for Test 26:
+T26-1. B.Regnier: pick him in the hero picker and play him solo and online. Do all his combos, his special and his power-up work? Does the sword sit right in his hands and stay out of the ground? Is he too strong or too weak next to the present Regnier?
+T26-2. B.Regnier's six swords and his team colours: do other players see the same sword and the right colour?
+T26-3. 60 fps, solo: press F11 in a battle. Is it smoother? Does anything flicker, jump, double up or run at the wrong speed? Please say what graphics card you have and what frame rate it shows.
+T26-4. 60 fps, online: play a full match with it on for some players and off for others. Any lag, desync or crash? If something goes wrong, press F11 to turn it off and send your logs.
+T26-5. Sergeant Spearmen, Javelineers and Heavy Maulers: watch them stand, march, run and fight in a full troop. Does anything still look off? Do the javelins leave the hand properly?
+T26-6. Old saves: load an army that already had Regnier or any of these three troops. Is everything still there?
+T26-7. Everything in the Test 25 list below.
+
+Test 25 changes (**Map Forge updated** for Dark Royal Knights - download it again if you have not):
 - **New troop - Dark Royal Knights** (D. Royal Knight): the next step up from the D.Knight on the job tree (Melee 15). Fast sword-and-shield Dark Elf infantry with their own moves, 4 x 4. They raise their crescent shield to block. Three extra looks: Royal Captain Plate, Black Crown Regalia and Jackal Guard Scale.
 - **Elf Rangers reworked**: new bodies, a new longbow whose string really pulls back with the arrow on it, and new sword moves for close up. They no longer block with an empty arm. Four new looks: Ranger Leathers, Plumed Archer Garb, Frozen Veil Garb and Thunderbolt Plate. Their old looks are still there, now with the new bow. Damage, range and stats are the same.
 - **Arein High Knights - three new looks**: Warden, Warden Veteran and Warden Captain Armor.
