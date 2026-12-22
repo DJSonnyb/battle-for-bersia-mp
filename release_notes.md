@@ -1,10 +1,22 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 23** (Test 23 players can only play online with other Test 23 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 24** (Test 24 players can only play online with other Test 24 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 23 (just run the new installer over Test 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). **Map Forge is new too (22 Dec)** - download it again. The Crusaders installer and launcher 1.0.10 are unchanged:
+New in v1.6.1 Test 24 (just run the new installer over Test 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.10 are unchanged:
+- **Isabella - her ice now shows**: her Ice Spear (when she lands from her leap) was invisible but still hit everyone around her, so it looked like her attacks had huge hit boxes. The ice is now drawn, along with the opening burst of her Chilling Ice and the glow of her lightning. Damage and reach are the same. Thanks to Beedle for the report.
+- **Dwarf Battle Tank - wheels**: the back wheels no longer poke through the hull, driving or in melee.
+- **Dwarf Battle Tank - flag**: it now waves in the breeze, streams back when the tank drives, snaps when it fires and hangs limp on the wreck.
+- **Dwarf Battle Tank - movement sound**: the tank was silent when it moved; it now has the Catapult's rolling sound.
+
+Tests for Test 24:
+T24-1. Isabella: do her leap landing, her aerial combo and her special. Do you see the ice and the lightning each time? Does what gets hit now match what you see?
+T24-2. Dwarf Battle Tank: do you hear it when it moves, and does the sound stop when it stops? Is it too loud or too quiet next to other troops?
+T24-3. Dwarf Battle Tank: watch it from behind when it drives, turns, fights up close and gets destroyed. Any wheel coming through the hull? Does the flag wave, and is it in your team colour?
+T24-4. Everything in the Test 23 list below (co-op "Unknown" battles, the twelve new props, Map Forge previews).
+
+Test 23 changes (**Map Forge updated 22 Dec** - download it again if you have not):
 - **Co-op story - "Unknown" battles fixed**: when the host went into one of the "Unknown" battles on the campaign map, player 2 stayed behind on the map. Now both players go into the same battle, against the same enemies, in all seven Heroes campaigns. Thanks to Beedle for the logs.
 - **Twelve new map props**, for maps made with Map Forge:
   - Village: windmill, chapel, haystacks, wooden fence
