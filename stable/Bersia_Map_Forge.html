@@ -3,7 +3,6 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head>
 <body>
 <title>Bersia Map Forge</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -1437,7 +1436,7 @@ const S = {
   undo: [], redo: [], dirtyForest: false,
 };
 let downloadsNS = null;
-(async () => { try { if (window.claude && window.claude.use) downloadsNS = await window.claude.use('downloads'); } catch (_) {} })();
+(async () => { try { if (window.bfbHost && window.bfbHost.use) downloadsNS = await window.bfbHost.use('downloads'); } catch (_) {} })();
 
 /* ---------- prop catalogue ---------- */
 /* names from the prop table (K2PropData): walls, ruins, camps and other buildings */
@@ -2762,8 +2761,8 @@ stage.addEventListener('pointerdown', () => { $('drop').hidden = true; }, true);
 stage.addEventListener('drop', e => { e.preventDefault(); $('drop').hidden = true; openFiles(e.dataTransfer.files); });
 
 async function saveFile(name, data) {
-  if (!downloadsNS && window.claude && window.claude.use) {   /* inside the artifact viewer: wait for the save capability once */
-    try { downloadsNS = await Promise.race([window.claude.use('downloads'), new Promise(r => setTimeout(() => r(null), 3000))]); } catch (_) { downloadsNS = null; }
+  if (!downloadsNS && window.bfbHost && window.bfbHost.use) {   /* wait for the save capability once */
+    try { downloadsNS = await Promise.race([window.bfbHost.use('downloads'), new Promise(r => setTimeout(() => r(null), 3000))]); } catch (_) { downloadsNS = null; }
     if (!downloadsNS) { showNoSave(); return; }
   }
   if (downloadsNS) {
