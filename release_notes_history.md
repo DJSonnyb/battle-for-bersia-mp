@@ -1,10 +1,26 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 21** (Test 21 players can only play online with other Test 21 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 22** (Test 22 players can only play online with other Test 22 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 21 (just run the new installer over Test 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.10 are unchanged:
+New in v1.6.1 Test 22 (just run the new installer over Test 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.10 are unchanged:
+- **Scorpion Catapults - real catapult shots**: they now throw the game's own catapult boulder, with its dust trail. You see it loaded into the cup, thrown and replaced on the reload. Before, the shot was invisible with mortar smoke.
+- **Scorpion Catapults - longer arm**: the throwing arm is twice as long, and the tail lifts out of its way while they are set up. New Barracks and job pictures to match.
+- **Scorpion Catapults - toned down**: the blast now gets weaker the further you are from the middle of it (it did full damage right to the edge), and they fire about a third fewer shots. Damage at the centre and the size of the blast are the same.
+- **Dwarf looks reworked**: the Slayer, Thane, Battle Harness and Worn Battle Harness looks have new beards and hair, armour plates and skirts with real thickness that move with the body, and tidier shoulders. The Slayer also has a new chest and tattoo.
+- **Glenn - pistol grip**: his left hand now holds the pistol properly, with his fingers round the grip, for all ten pistols.
+- **Isabella - pictures**: her Barracks picture and her portrait were missing; both now show.
+
+Tests for Test 22:
+T22-1. Scorpion Catapults: set up, fire and reload. Do you see the boulder in the cup, in the air and landing, with a dust trail? Does it look right for the other players online too?
+T22-2. Scorpion Catapult balance: do the damage and firing speed feel fair now against a strong hero (Iddy's level 40 Regnier lasted 8-10 seconds before)? When a boulder bounces, does it hurt anyone a second time?
+T22-3. Dwarf looks: put on each of the four and fight with an axe, a hammer and two-handed weapons. Anything stretched, floating or poking through?
+T22-4. Glenn: does the pistol sit right in his hand when he stands, runs, shoots and spins, with different pistols on?
+T22-5. Isabella: do her Barracks picture and portrait show in the Barracks and in army selection?
+T22-6. Everything in the Test 21 list below.
+
+Test 21 changes:
 - **Scorpion Catapults - crash fixed**: any battle with a Scorpion Catapult troop in it crashed as it started, solo or online, in Tests 14 to 20. Thanks to Iddy for the crash file.
 - **Scorpion Catapults - formation**: the two scorpions now stand side by side from the moment the battle starts.
 
