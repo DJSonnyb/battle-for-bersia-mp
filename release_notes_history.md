@@ -1,10 +1,18 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 27** (Test 27 players can only play online with other Test 27 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 28** (Test 28 players can only play online with other Test 28 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 27 (just run the new installer over Test 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.10 are unchanged:
+New in v1.6.1 Test 28 (just run the new installer over Test 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.10 are unchanged:
+- **New hero portraits**: Glenn, Isabella and B.Regnier have new portraits that fill the frame and face right like the other heroes. Glenn's and B.Regnier's come from the Kingdom Under Fire 2 artwork. Thanks to Swipez for the idea. Nothing else has changed since Test 27.
+
+Tests for Test 28:
+T28-1. Hero selection: do the portraits of Glenn, Isabella and B.Regnier sit well in the frame and face right?
+T28-2. Do the same portraits look right in the lobby, the army screens and in battle?
+T28-3. Everything in the Test 27 list below.
+
+Test 27 changes:
 - **Freeze on loading fixed**: a battle could freeze on the loading screen when Sergeant Spearmen carried the Crested Heater Shield. That shield and the others like it now load properly. Thanks to Iddy for the log.
 - **Longbowmen - English longbow**: a plain yew longbow a little taller than the man, with horn tips and a leather grip. Looks only: damage, range and speed are the same, and Archers keep their short bow. Thanks to Iddy for the idea.
 - **Bowstrings move**: the strings of the Archers, Longbowmen and Sand-Stalkers now pull back with the arrow instead of staying stiff.
