@@ -1,10 +1,25 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 30** (Test 30 players can only play online with other Test 30 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 31** (Test 31 players can only play online with other Test 31 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 30 (just run the new installer over Test 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). There is also a new Map Forge; the Crusaders installer and launcher 1.0.10 are unchanged:
+New in v1.6.1 Test 31 (just run the new installer over Test 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.10 are unchanged:
+- **Crash fixed**: the game could crash when Dark Elf Archers or Elf Rangers were fighting hand to hand and their troop was told to shoot. It could happen in the campaign, solo and online, in Tests 27 to 30.
+- **Dead soldiers stay dead**: dead Dwarves could still be hit by arrows, traps and blades, and played their death again each time. Their bodies also set off traps. The same could happen to Elf Warriors, Dark Elf Guards, Liches, Ogres, Encablossa and Arein High Knights when they were thrown, burnt or killed while moving.
+- Dwarven Cannoneers can no longer be hit again while they fall, and a Dwarf Battle Tank that is blowing up no longer starts over when it is hit.
+
+Thanks to Iddy for the crash report. Nothing else has changed since Test 30.
+
+Tests for Test 31:
+T31-1. Let Dark Elf Archers and Elf Rangers get caught in melee while they still have enemies to shoot at: does the battle carry on without a crash?
+T31-2. Walter in Rupert's campaign mission where you rescue Snowstone: can you finish it now?
+T31-3. Kill Dwarves with arrows, traps and a hero's attacks: do they fall once and stay down?
+T31-4. Traps next to dead Dwarves: do they stay set until a living enemy walks in?
+T31-5. The same with Ogres, Liches, Elf Warriors, Dark Elf Guards and Arein High Knights.
+T31-6. Everything in the Test 30 and Test 29 lists below.
+
+Test 30 changes:
 - **Whole minimap on custom maps**: map makers can now turn the minimap's fog of war off. In Map Forge, tick **Show the whole minimap** (right side, under Sky and light) and export the map again. Every enemy on the field then shows on the minimap for all players. Traps and mines stay hidden, and troops that have not arrived yet do not show.
 - It can also be switched during a battle with a trigger: **Minimap fog of war on or off**.
 - Only custom maps can do this. The game's own maps, Invasion on Ruin and IceStorm, and co-op story are the same as before.
