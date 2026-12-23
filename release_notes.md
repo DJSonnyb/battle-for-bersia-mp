@@ -1,10 +1,25 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 29** (Test 29 players can only play online with other Test 29 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 30** (Test 30 players can only play online with other Test 30 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 29 (just run the new installer over Test 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). There is also a new Map Forge; the Crusaders installer and launcher 1.0.10 are unchanged:
+New in v1.6.1 Test 30 (just run the new installer over Test 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). There is also a new Map Forge; the Crusaders installer and launcher 1.0.10 are unchanged:
+- **Whole minimap on custom maps**: map makers can now turn the minimap's fog of war off. In Map Forge, tick **Show the whole minimap** (right side, under Sky and light) and export the map again. Every enemy on the field then shows on the minimap for all players. Traps and mines stay hidden, and troops that have not arrived yet do not show.
+- It can also be switched during a battle with a trigger: **Minimap fog of war on or off**.
+- Only custom maps can do this. The game's own maps, Invasion on Ruin and IceStorm, and co-op story are the same as before.
+
+Thanks to CrimsonSpark for the idea. Nothing else has changed since Test 29.
+
+Tests for Test 30:
+T30-1. Tick "Show the whole minimap" on a custom map, export it and play it: is the dark fog gone, and do all enemies on the field show from the start?
+T30-2. The same online: does every player see it, including one who got the map from the host?
+T30-3. Can you pick an enemy on the minimap that is far away and send a troop to attack it?
+T30-4. A custom map without the tick, and one of the game's own maps: is the fog there as usual?
+T30-5. If you use triggers: does "Minimap fog of war on or off" switch it during the battle?
+T30-6. Everything in the Test 29 list below.
+
+Test 29 changes:
 - **Enhanced Graphics (off by default)**: press **F8** in a battle to switch between off, **Natural** and **Dark Fantasy**. It adds soft shadows where things meet, smoother edges, glow and richer colours. It only changes what your own PC draws, so players with it on and off can play together. It is remembered for next time.
 - **Houses rebuilt**: all seven houses (cottage, large house, Kallishire, Hironeiden, Esse, Ecclesia, orc hut) have new walls, roofs, doors, windows and chimneys, without the repeating textures.
 - **Walls and towers fixed**: the Hironeiden and Esse corner walls join their towers, the lone Hironeiden and Esse towers no longer have a piece of wall stuck to them, the large wooden corner wall faces the right way, and the ends of the wall pieces are closed.
