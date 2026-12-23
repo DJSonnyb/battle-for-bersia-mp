@@ -1,10 +1,30 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 26** (Test 26 players can only play online with other Test 26 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 27** (Test 27 players can only play online with other Test 27 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 26 (just run the new installer over Test 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.10 are unchanged. Thanks to Shadow for the Kingdom Under Fire 2 model, animations and weapons used below:
+New in v1.6.1 Test 27 (just run the new installer over Test 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.10 are unchanged:
+- **Freeze on loading fixed**: a battle could freeze on the loading screen when Sergeant Spearmen carried the Crested Heater Shield. That shield and the others like it now load properly. Thanks to Iddy for the log.
+- **Longbowmen - English longbow**: a plain yew longbow a little taller than the man, with horn tips and a leather grip. Looks only: damage, range and speed are the same, and Archers keep their short bow. Thanks to Iddy for the idea.
+- **Bowstrings move**: the strings of the Archers, Longbowmen and Sand-Stalkers now pull back with the arrow instead of staying stiff.
+- **Javelineers**: Fire at Will is back, and they have a new ability, **Piercing Throw** - they form one line and throw flat and hard, hitting every enemy troop in front of them. It only reaches half as far as the archers' Direct Arrow and costs 400 SP.
+- **Dwarf Battle Tank toned down**: it now fires one shot about every 5.5 seconds (it was about every 2.5), and each shot does around a third or less of the damage it did. The army screen still shows the old, higher attack number.
+- **Sand-Stalkers - new animations**: they stand, walk and run like proper orcs, and have new moves for fetching, drawing, aiming and shooting.
+- **Isabella cleaned up**: proper walk and run, she no longer throws her staff out when she is hit and recovers from hits a little faster, and her lightning, ice and weapon trails show better.
+
+Tests for Test 27:
+T27-1. Sergeant Spearmen: take them into battle with each shield, above all the Crested Heater Shield, solo and online. Does the battle load every time?
+T27-2. Longbowmen: does the longbow show, bend and sit right in the hand? Do Archers still have the short bow? Can other players see it too?
+T27-3. Archers, Longbowmen and Sand-Stalkers: does the string pull back with the arrow and spring back after the shot?
+T27-4. Javelineers: does the ability menu (d-pad) open? Turn Fire at Will on and off. Use Piercing Throw near and far, solo and online. Is it too strong or too weak?
+T27-5. Dwarf Battle Tank: does it fire about every 5 to 6 seconds? Is it still too strong, about right, or too weak now?
+T27-6. Sand-Stalkers: watch them stand, march, run and shoot (high and level). Does anything still look off or go through the body?
+T27-7. Isabella: walk, run, fight and get hit, in and out of battle. Do her moves and effects look right?
+T27-8. Missing arrows: if you see a troop fire fewer arrows than it should, say which troop and send your log from that battle. The log now counts them.
+T27-9. Everything in the Test 26 list below.
+
+Test 26 changes (thanks to Shadow for the Kingdom Under Fire 2 model, animations and weapons used below):
 - **New hero - B.Regnier**: Regnier as he is in Kingdom Under Fire 2, with his own body, his own moves and combos and a hood in your team colour. His stats, skills, army and voice are the same as the present Regnier, who is still there and unchanged. His power-up is the head-back roar from Heroes.
 - **Six greatswords for B.Regnier**: Berserker's Greatsword, Demonclaw, Emberfang, Wyrmjaw, Kingsbane and Nightthorn. They only change how he looks.
 - **60 fps in battle (experimental, off by default)**: press **F11** in a battle to turn it on, again to also show the frame rate, and again to turn it off. It is remembered for next time. It only changes what your own PC draws, so players with it on and off can play together. If your PC cannot keep up it drops back to 30 by itself. Sparks, weapon trails, health bars and the rest of the screen display still move at 30.
