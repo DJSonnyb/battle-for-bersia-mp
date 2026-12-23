@@ -1,10 +1,38 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 28** (Test 28 players can only play online with other Test 28 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 29** (Test 29 players can only play online with other Test 29 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 28 (just run the new installer over Test 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.10 are unchanged:
+New in v1.6.1 Test 29 (just run the new installer over Test 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). There is also a new Map Forge; the Crusaders installer and launcher 1.0.10 are unchanged:
+- **Enhanced Graphics (off by default)**: press **F8** in a battle to switch between off, **Natural** and **Dark Fantasy**. It adds soft shadows where things meet, smoother edges, glow and richer colours. It only changes what your own PC draws, so players with it on and off can play together. It is remembered for next time.
+- **Houses rebuilt**: all seven houses (cottage, large house, Kallishire, Hironeiden, Esse, Ecclesia, orc hut) have new walls, roofs, doors, windows and chimneys, without the repeating textures.
+- **Walls and towers fixed**: the Hironeiden and Esse corner walls join their towers, the lone Hironeiden and Esse towers no longer have a piece of wall stuck to them, the large wooden corner wall faces the right way, and the ends of the wall pieces are closed.
+- **No more flickering props**: siege tower, archery range, supplies, wagon, battering ram, windmill, chapel and lookout tower had surfaces lying on each other.
+- **Lobby colours**: the brown square was a little out of line, and the squares of the new team colours had a thicker frame than the others.
+- **Regnier**: the portrait for his Demon Plate look is now the Kingdom Under Fire 2 artwork.
+- Maps you have already made keep working: every prop has the same number, place and size as before.
+
+New in Map Forge (download Bersia_Map_Forge.html again):
+- **Check paths**: a new tool that shows where troops can walk: green is fine, purple is cut off, yellow is too close to Block. Click a start and a goal to test a route. It also lists troops, areas and tombstones nobody can reach. Tick "Where troops can walk" under Layers to keep the colours on while you work.
+- **Size guides**: in the Prop tool, choose "Size guides" for a soldier, a foot troop, archers, cavalry, siege engines or a mammoth at true size. Green means they fit, red means they stand on Block. They are never part of the exported map.
+- **Set height** now gives the ground the exact height at the first click. Shift-click takes a height from the map.
+- **Prop search** finds words anywhere in the name and looks through all prop types at once.
+- The prop lists stay where they are when you click a prop.
+
+Thanks to Nokinsu for the whole prop list and the map editor ideas.
+
+Tests for Test 29:
+T29-1. Enhanced Graphics: press F8 in a battle and try both looks, on bright, dark and snow maps. Does anything look wrong, and how much does your frame rate drop? Please say which graphics card you have, and whether you use DX12 or any graphics wrapper.
+T29-2. Houses, walls and towers: place them on a map and walk round them in the game. Are there any gaps, holes or flickering left?
+T29-3. The other props from the list above: does anything still flicker, near or far away?
+T29-4. Map Forge, Check paths: do the troops in the game walk where the editor says they can? If not, please send the map.
+T29-5. Map Forge, size guides: do they match the size of the troops in the game?
+T29-6. Map Forge, Set height, prop search and prop lists: do they work as you expect?
+T29-7. Lobby: are all the team colour squares in line?
+T29-8. Everything in the Test 28 list below.
+
+Test 28 changes:
 - **New hero portraits**: Glenn, Isabella and B.Regnier have new portraits that fill the frame and face right like the other heroes. Glenn's and B.Regnier's come from the Kingdom Under Fire 2 artwork. Thanks to Swipez for the idea. Nothing else has changed since Test 27.
 
 Tests for Test 28:
