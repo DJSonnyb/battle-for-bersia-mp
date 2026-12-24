@@ -1,10 +1,47 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 32** (Test 32 players can only play online with other Test 32 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 33** (Test 33 players can only play online with other Test 33 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 32 (just run the new installer over Test 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). **Map Forge has changed, download Bersia_Map_Forge.html again.** The Crusaders installer and launcher 1.0.10 are unchanged:
+New in v1.6.1 Test 33 (just run the new installer over Test 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.10 are unchanged:
+
+New look: Cinematic (press F8 in a battle)
+- F8 now goes through four settings: off, Natural, Dark Fantasy and the new **Cinematic**. It is off until you turn it on.
+- Cinematic gives soldiers, trees and buildings real shadows, and adds haze, sun rays, shine on metal and calmer colours.
+- **F7 changes the weather**: as the battlefield is, Rain, Storm, Snow or Mist. The ground gets wet with puddles, or turns white.
+- **F6 changes the time of day**: as the battlefield is, Evening or Night.
+- **Fire, explosions and magic now light up the ground and soldiers around them.**
+- Weather and time of day only work with Cinematic. They only change the picture: sight, fire and all the rules stay the same, and each player chooses their own.
+- **You do not need DirectX 12.** All of these looks work on DirectX 9, which is the normal setting.
+- Cinematic needs Anti-Aliasing turned off on the Graphics page (it smooths the edges itself) and a graphics card with shader model 3. If your PC cannot show it, F8 tells you so.
+- It asks more of your graphics card. If your frame rate drops, use Natural or Dark Fantasy, or turn it off.
+
+Co-op Story:
+- **Player 2's officers now join the battle.** Officers set as sidekicks in the Barracks were left at home before.
+- **Men hired in the Pub can lead troops straight away.** A man hired just before a mission could be left behind.
+- The heroes' officers have health to match their hero's level, for both players.
+
+DirectX 12 (optional, off unless you turn it on in the Graphics page):
+- Fire, smoke, blood and spells no longer flicker or vanish early.
+- It should use less memory while a battle loads, which may be why it sometimes crashed. Please try it and tell us.
+
+Other:
+- The netlog now shows how much memory the game has left, to help with crash reports.
+
+Thanks to Beedle for the co-op story report and logs.
+
+Tests for Test 33:
+T33-1. Press F8 until it says Cinematic. Does it look right on different maps, and is your frame rate still good? Please tell us your graphics card.
+T33-2. With Cinematic on, try every weather (F7) and time of day (F6). Can you still see your troops well enough at night?
+T33-3. Fire, explosions and spells: do they light up the ground around them, and is it too strong or too weak?
+T33-4. Co-op Story, player 2: set two officers as sidekicks in the Barracks. Are both with your hero in the next battle, and do their attacks work?
+T33-5. Co-op Story, player 2: hire someone in the Pub, put his troop on a briefing slot and start the mission. Does he fight?
+T33-6. Turn on DirectX 12 in the Graphics page, restart, and play a few battles. Do effects look right, and does it stay stable? Please send your netlog either way.
+T33-7. Online with one player using Cinematic and one without: does the battle stay in sync?
+T33-8. Everything in the Test 32, Test 31 and Test 30 lists below.
+
+Test 32 changes:
 
 New mounted troops:
 - **Raptor Riders** (dark elf tree, under the Dark Elf Cavalry; needs Melee 10, Frontal 6, Riding 8). Their charge is lighter than the cavalry's, but they are much stronger once in the melee. The armoured raptor is a second look in the Barracks.
