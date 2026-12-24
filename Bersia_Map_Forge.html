@@ -330,6 +330,7 @@ dialog form { display: grid; gap: 10px; }
       <li><b>Water</b> adds a river or lake: click along one shore (bank 1), then the other (bank 2), from the same end. Set the water height, then <b>Dig the bed</b> so the water shows. One water per map; deep water makes troops drift and slowly drown.</li>
       <li><b>Sky and light</b> (right side, under Ground type) chooses the sky and its light and fog from the ones the game's own maps use. It needs the map's .stg open. For a cave map, pick <b>Dark, no sky (cave)</b>, as in the cave missions, and build the walls with cliffs and rock props.</li>
       <li><b>Show the whole minimap</b> (right side, under Sky and light) turns the minimap's fog of war off on your map: every enemy on the field shows for all players, traps and mines stay hidden. A trigger can also switch it during the battle (<b>Minimap fog of war on or off</b>). Players need Battle for Bersia MP v1.6.1 Test 30 or later. How far troops see otherwise depends on the sky: clear skies let them spot enemies from much further away than foggy ones.</li>
+      <li><b>Hidden areas</b> (last group of tools) are places where troops stay hidden until somebody goes in: paint over a forest, a valley or a town, or press <b>Fill from forest cover</b>. From outside, a troop in there is only found from about 25 metres, or while it shoots or casts, and one of your troops in the same area finds it at once. There can be up to 8 separate areas. Hidden troops have no minimap mark and no badge, and the computer has to find them too, but their soldiers can still be seen by eye. Players need Battle for Bersia MP v1.6.1 Test 32 or later.</li>
       <li><b>Block</b> paints red marks that no troop can walk onto (cliffs, water, walls), yours included. When you export, the editor also turns them into a navigation (.nav) file, which goes into the zip with the map, so troops led by the computer plan their way round. Props such as tents, walls, ruins and big rocks only block the spot they stand on (the game's own maps leave tents walk-through): to make them solid, select them with <b>Select props</b> and press <b>Block round them</b>.</li>
       <li><b>Check paths</b> (last group of tools) shows where troops can walk, before you try it in the game: green is fine, purple is open ground that is cut off, yellow is open but too close to Block for a troop. Click a start and a goal to test a route; it also lists troops, areas and tombstones nobody can reach.</li>
       <li><b>Size guides</b> (Prop tool, type <b>Size guides</b>) stand on the map at the true size of a soldier, a foot troop, archers, cavalry, siege engines or a mammoth, so you can see what fits through a gate or between two houses. They are never part of the exported map.</li>
@@ -396,7 +397,7 @@ function parseMap(buf) {
      stored height (about 1 in 10 shipped props is off the ground), so props can float or stand on other props */
   for (const p of props) { const d = Math.round(p.h - groundHeight({ W, H, heights }, p.x, p.y)); p.lift = Math.abs(d) > 10 ? d : 0; }
   const tint = raw[TINT_ID] ? parseTint(raw[TINT_ID], W, H) : null;
-  return { order: dir.map(d => d.id), raw, tileset: name, W, H, tiles, heights, props, attr, aw, ah, open: grid(3), fuel: grid(5), river: parseRiver(raw[14]), tint };
+  return { order: dir.map(d => d.id), raw, tileset: name, W, H, tiles, heights, props, attr, aw, ah, open: grid(3), fuel: grid(5), river: parseRiver(raw[14]), tint, hide: parseHide(raw[HIDE_ID]) };
 }
 
 /* ---- water (chunk 14 river + chunk 4 river cells; docs: formats/map.md "Chunk 4", "Chunk 14").
@@ -580,16 +581,40 @@ function tintAt(m, k, x, y) {
 }
 const tintLayerOf = id => VEG_IDS.has(id) ? 2 : 1;
 
+/* ---- hidden areas (USER 2026-12-23): the game's own sight zones, map part 15 = u32 64, u32 64, 64 x 64 bytes over the whole map, rows south -> north, one bit per area (8 areas, a block is in one of them).
+   Parts 6-13 are the picture each area was painted from (25-byte header: 1, u32 256, u32 256, 16 zeros; 256 x 256 bytes, rows south -> north): the game never reads them, other map editors do.
+   In the game a zone only lets troops in it see each other; that troops in it are hidden from outside is Battle for Bersia MP's rule (Test 32, net/reveal.c), switched on by bit 2 of the flags at the end of the .stg. */
+const HIDE_ID = 15, HIDE_N = 64;
+function parseHide(c) {
+  if (!c || c.length < 8 + HIDE_N * HIDE_N) return null;
+  const v = new DataView(c.buffer, c.byteOffset, c.byteLength); if (v.getUint32(0, true) !== HIDE_N || v.getUint32(4, true) !== HIDE_N) return null;
+  const o = c.slice(8, 8 + HIDE_N * HIDE_N); for (let i = 0; i < o.length; i++) o[i] &= -o[i];   /* the lowest bit, as the game keeps it */
+  return o;
+}
+const hideBits = h => { let b = 0; if (h) for (const v of h) b |= v; return b; };
+const hideBlock = (m, r, c) => Math.min(HIDE_N - 1, Math.floor((m.H - 1 - r + 0.5) * HIDE_N / m.H)) * HIDE_N + Math.min(HIDE_N - 1, Math.floor((c + 0.5) * HIDE_N / m.W));   /* cell (rows from the north) -> block */
+function buildHide(h) { const o = new Uint8Array(8 + HIDE_N * HIDE_N), v = new DataView(o.buffer); v.setUint32(0, HIDE_N, true); v.setUint32(4, HIDE_N, true); o.set(h, 8); return o; }
+function buildHideMask(h, k) {
+  const o = new Uint8Array(25 + 65536), v = new DataView(o.buffer); o[0] = 1; v.setUint32(1, 256, true); v.setUint32(5, 256, true);
+  for (let r = 0; r < 256; r++) for (let c = 0; c < 256; c++) if (h[(r >> 2) * HIDE_N + (c >> 2)] >> k & 1) o[25 + r * 256 + c] = 255;
+  return o;
+}
+
 function buildMap(m) {
   const W = m.W, H = m.H;
   const chunks = {};
   /* water: chunk 14 (river) + chunk 4 (river cells); kept byte for byte unless the river was edited */
   const rv = m.river && riverReady(m.river) ? m.river : null;
   let order = m.order.filter(id => (rv || (id !== 4 && id !== 14)) && id !== TINT_ID);
-  const tc = buildTint(m);
+  const tc = buildTint(m), hbits = m.hideEdited ? hideBits(m.hide) : 0, own = {};
+  if (m.hideEdited) {   /* painted here: the areas and their pictures anew; a map whose areas were not touched keeps its own bytes */
+    order = order.filter(id => id !== HIDE_ID && !(id >= 6 && id <= 13));
+    if (hbits) { own[HIDE_ID] = buildHide(m.hide); for (let k = 0; k < 8; k++) if (hbits >> k & 1) own[6 + k] = buildHideMask(m.hide, k); order.push(...Object.keys(own).map(Number)); }
+  }
   if (rv) for (const id of [4, 14]) if (!order.includes(id)) order.push(id);
   order.sort((a, b) => a - b);
-  for (const id of order) chunks[id] = m.raw[id];
+  for (const id of order) chunks[id] = own[id] || m.raw[id];
+  while (order.length > 16) { const z = order.findIndex(id => id >= 6 && id <= 13); if (z < 0) break; order.splice(z, 1); }
   if (tc) {   /* the game reads at most 16 chunks: the unused zone masks (6-13, editor data) make room if needed */
     while (order.length + 1 > 16) { const z = order.findIndex(id => id >= 6 && id <= 13); if (z < 0) break; order.splice(z, 1); }
     if (order.length < 16) { order.push(TINT_ID); chunks[TINT_ID] = tc; }
@@ -660,10 +685,12 @@ function resizeMap(m, W2) {
   if (m.tint) tint = m.tint.map(L => { if (!L) return null; const o = new Uint8Array(3 * W2 * H2).fill(128);
     for (let r = 0; r < H2; r++) for (let c = 0; c < W2; c++) { const i = 3 * (r * W2 + c), j = 3 * (cl(r, H) * W + cl(c, W)); o[i] = L[j]; o[i + 1] = L[j + 1]; o[i + 2] = L[j + 2]; }
     return o; });
+  let hide = null;   /* the 64 x 64 blocks cover the whole map: each new block takes the area that was at its middle */
+  if (m.hide) { hide = new Uint8Array(HIDE_N * HIDE_N); for (let r = 0; r < HIDE_N; r++) for (let c = 0; c < HIDE_N; c++) { const x = Math.floor((c + 0.5) * W2 / W), y = Math.floor((r + 0.5) * H2 / H); if (x < HIDE_N && y < HIDE_N) hide[r * HIDE_N + c] = m.hide[y * HIDE_N + x]; } }
   const raw = {}; for (const k of [0, 1, 2, 3, 5]) if (m.raw[k]) raw[k] = m.raw[k];   /* the chunks sized by the map are rebuilt */
   const order = m.order.filter(id => id <= 5 && id !== 4 || (id === 4 || id === 14) && m.river);
   if (m.river) for (const k of [4, 14]) if (m.raw[k]) raw[k] = m.raw[k];
-  return Object.assign({}, m, { W: W2, H: H2, tiles, heights, attr, aw: aw2, ah: ah2, tint, raw, order, riverEdited: !!m.river || m.riverEdited });
+  return Object.assign({}, m, { W: W2, H: H2, tiles, heights, attr, aw: aw2, ah: ah2, tint, hide, hideEdited: !!m.hide, raw, order, riverEdited: !!m.river || m.riverEdited });
 }
 function rng(s) { let x = s >>> 0; return () => { x = (Math.imul(x, 1103515245) + 12345) >>> 0; return x >>> 16; }; }
 
@@ -903,10 +930,10 @@ function parseStg(buf) {
     }
     groups.push({ id: gid, triggers });
   }
-  let tail = u8.slice(p), texts = [], mission, reveal = false;
+  let tail = u8.slice(p), texts = [], mission, reveal = false, hide = false;
   /* test 37: "custom mission" mark (the game lists the map under Missions): u32 flags (bit 0) + "BFBM", the very last bytes */
   if (tail.length >= 8 && String.fromCharCode(...tail.subarray(tail.length - 4)) === 'BFBM') {
-    const fl = new DataView(tail.buffer, tail.byteOffset, tail.length).getUint32(tail.length - 8, true); if (fl & 1) mission = true; reveal = !!(fl & 2);   /* bit 1 (2026-12-23): the whole minimap is shown */
+    const fl = new DataView(tail.buffer, tail.byteOffset, tail.length).getUint32(tail.length - 8, true); if (fl & 1) mission = true; reveal = !!(fl & 2); hide = !!(fl & 4);   /* bit 1 (2026-12-23): the whole minimap is shown; bit 2: troops are hidden in the painted areas */
     tail = tail.slice(0, tail.length - 8);
   }
   /* 2026-12-07: the map's own story lines, kept after the end of the stage data (the game's loader reads the sections in order
@@ -924,7 +951,7 @@ function parseStg(buf) {
   /* sky and lighting (stage header = the game's StageConfig after the 4-byte version: LIGHTSETNAME at +0x11C, SKYBOXNAME at +0x15C,
      64 bytes each; StageConfig_InitDefaults 0x516460). The sky model sits round the battlefield; the .set file holds the light, fog
      and colour of the scene. Both files are in every game install (Data), so a map only names them. */
-  return { head, troops, rects, vars, varList, texts, mission, reveal, groups, tail, mapName: str(0x20), miniName: str(0x60), playerType: Array.from(u8.subarray(8, 16)), light: str(0x120), sky: str(0x160) };
+  return { head, troops, rects, vars, varList, texts, mission, reveal, hide, groups, tail, mapName: str(0x20), miniName: str(0x60), playerType: Array.from(u8.subarray(8, 16)), light: str(0x120), sky: str(0x160) };
 }
 const pInt = v => new DataView(v.b.buffer, v.b.byteOffset, 4).getInt32(0, true);
 const mkInt = n => { const b = new Uint8Array(4); new DataView(b.buffer).setInt32(0, n, true); return { t: 0, b }; };
@@ -964,7 +991,7 @@ function buildStg(s, mapName, miniName) {
     const bytes = []; for (const t of s.texts) { for (let i = 0; i < t.length && i < 300; i++) { const c = t.charCodeAt(i); bytes.push(c < 256 ? c : 63); } bytes.push(0); }
     parts.push(new Uint8Array(bytes), u32(s.texts.length), u32(bytes.length), new Uint8Array([66, 70, 66, 84]));
   }
-  if (s.mission || s.reveal) parts.push(u32((s.mission ? 1 : 0) | (s.reveal ? 2 : 0)), new Uint8Array([66, 70, 66, 77]));
+  if (s.mission || s.reveal || s.hide) parts.push(u32((s.mission ? 1 : 0) | (s.reveal ? 2 : 0) | (s.hide ? 4 : 0)), new Uint8Array([66, 70, 66, 77]));
   const out = new Uint8Array(parts.reduce((n, x) => n + x.length, 0)); let o = 0;
   for (const x of parts) { out.set(x, o); o += x.length; }
   return out;
@@ -1430,6 +1457,9 @@ const TROOPKINDS = {
   74: 'U2NvcnBpb24gQ2F0YXB1bHQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////8AAIC/AACAvwAAAD//////AAAAAABQw0cAAIC/AAAAAAAAAAAABgAA/////wD//wH/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAAAP8A/wH//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wD/Af////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9PAAAAAgAAAAEAAAD///////////////////////////////////////////////9KAAAACQAAAAAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8=',
   75: 'QnJvb2Rtb3RoZXIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////8AAIC/AACAvwAAAD//////AAAAAABQw0cAAIC/AAAAAAAAAAAABgAA/////wD//wH/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAAAP8A/wH//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wD/Af////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9RAAAAAQAAAAEAAAD///////////////////////////////////////////////9LAAAADwAAAAAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8=',
   76: 'RC4gUm95YWwgS25pZ2h0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////8AAIC/AACAvwAAAD//////AAAAAAAAgL8AAIC/AAAAAAAAAAAAAv8A/////wD//wH/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAAAP8A/wH//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wD/Af////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9WAAAABAAAAAQAAAD///////////////////////////////////////////////9MAAAAAAAAAAAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8=',
+  77: 'UmFwdG9yIFJpZGVycwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////8AAIC/AACAvwAAAD//////AAAAAAAAgL8AAIC/AAAAAAAAAAAAAv8A/////wD//wH///////////////////////////////////////////////8IAAAACAAAAAkAAAAIAAAACgAAAAgAAAANAAAACAAAAP//////////////////////////////////////////AAAAAP8A/wH//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wD/Af////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9YAAAADAAAAAEAAAD///////////////////////////////////////////////9NAAAAAwAAAAAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAAEAAACBAAAAgQAAAIEAAAABAAAAAQAAAAEAAAIC/AACAvwAAgL8=',
+  78: 'VW5pY29ybiBLbmlnaHRzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////8AAIC/AACAvwAAAD//////AAAAAAAAgL8AAIC/AAAAAAAAAAAAAAAAAQAAAAD//wH/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAAAP8A/wH//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wD/Af////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9ZAAAADAAAAAEAAAD///////////////////////////////////////////////9OAAAAAwAAAAAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8=',
+  79: 'VW5pY29ybiBBcmNoZXJzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////8AAIC/AACAvwAAAD//////AAAAAAAAgL8AAIC/AAAAAAAAAAAAAAAAAQAAAAD//wH/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAAAP8A/wH//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wD/Af////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9aAAAADAAAAAEAAAD///////////////////////////////////////////////9PAAAACgAAAAAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8=',
 };
 
 /* made by scripts/tools/props/foot_gen.py: ground outlines (x,z triangle pairs) of the Battle for Bersia prop models */
@@ -1633,7 +1663,7 @@ const S = {
   tileSel: new Set([0, 1, 2, 3]), randFlip: true,
   propSel: null, propNames: new Map(), propListAll: false, propListFind: '', treeSel: new Set(), grassSel: new Set(), grassDensity: 40, grassErase: false, propLift: 0, propStack: false, facing: 0, eraseTreesOnly: true, propGroup: 'build', propFind: '',
   moveSide: false, sel: null, psel: new Set(), clip: null,
-  layers: { tint: true, shade: true, blocked: true, obstacle: false, forest: true, slow: false, props: true, edge: true, troops: true, later: true, areas: true, water: true, walk: false },
+  layers: { tint: true, shade: true, blocked: true, obstacle: false, forest: true, slow: false, props: true, edge: true, troops: true, later: true, areas: true, water: true, walk: false, hide: true },
   bank: 'A', digDepth: 250,
   tint: { col: '#d89060', str: 60, soft: 70, g: true, p: false, v: false, mode: 'paint' },   /* Colour tool (test 46) */
   undo: [], redo: [], dirtyForest: false,
@@ -1767,6 +1797,7 @@ function renderOver() {
   const ctx = overCv.getContext('2d'), img = ctx.createImageData(m.W, m.H), d = img.data, L = S.layers;
   /* with the Colour tool, the ticked props / vegetation layers show as an overlay (their colour where it is not grey) */
   const tov = S.tool === 'tint' && L.tint && m.tint ? [S.tint.p ? 1 : -1, S.tint.v ? 2 : -1].filter(k => k > 0 && m.tint[k]) : [];
+  const hd = L.hide || S.tool === 'hide' ? m.hide : null;
   if (!WK.quiet) walkSoon(); WK.quiet = false; const wk = walkShown() && WK.res && WK.map === m && WK.res.aw === m.aw;
   for (let r = 0; r < m.H; r++) for (let c = 0; c < m.W; c++) {
     const ar = Math.min(m.ah - 1, Math.floor((m.H - 1 - r) * m.ah / m.H)), ac = Math.min(m.aw - 1, Math.floor(c * m.aw / m.W));
@@ -1779,6 +1810,7 @@ function renderOver() {
     if (wk) { const w = walkCol(ar, ac, a); if (w) { [R, G, B, A] = w; } }
     if (tov.length) for (const k of tov) { const t = tintCell(m, k, r, c), dv = Math.max(Math.abs(t[0] - 128), Math.abs(t[1] - 128), Math.abs(t[2] - 128));
       if (dv) { R = Math.min(255, t[0] * 1.25); G = Math.min(255, t[1] * 1.25); B = Math.min(255, t[2] * 1.25); A = Math.max(A, Math.min(170, 40 + dv * 2)); } }
+    if (hd) { const v = hd[hideBlock(m, r, c)]; if (v) { [R, G, B] = HIDE_COL[Math.log2(v)]; A = ((r + c) % 3) ? 105 : 150; } }
     d[q] = R; d[q + 1] = G; d[q + 2] = B; d[q + 3] = A;
   }
   ctx.putImageData(img, 0, 0);
@@ -1905,6 +1937,7 @@ const ICON = {
   pick: '<path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/>',
   tint: '<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/><path d="M9 15a3 3 0 0 0 3 3"/>',
   block: '<rect x="4" y="4" width="16" height="16"/><path d="M4 4l16 16M20 4L4 20"/>', unblock: '<rect x="4" y="4" width="16" height="16" stroke-dasharray="3 3"/>',
+  hide: '<path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.5"/><path d="M4 20L20 4"/>',
   forest: '<path d="M12 3l5 8h-3l4 6H6l4-6H7z"/><path d="M12 17v4"/>', clearforest: '<path d="M12 3l5 8h-3l4 6H6l4-6H7z" stroke-dasharray="2 2"/><path d="M4 20L20 4"/>',
   grass: '<path d="M4 20c1-5 2-8 4-11M9 20c0-5 1-9 3-14M14 20c0-4 1-7 4-10M19 20c-1-3-1-6 1-9"/>',
   prop: '<circle cx="12" cy="10" r="5"/><path d="M12 15v6M8 21h8"/>', eraseprop: '<path d="M7 17l-3-3 9-9 7 7-6 6H8z"/><path d="M11 21h9"/>',
@@ -1912,7 +1945,7 @@ const ICON = {
   walk: '<circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h7a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h7" stroke-dasharray="3 2"/>',
   selprop: '<rect x="3.5" y="3.5" width="17" height="17" rx="1" stroke-dasharray="3 2.5"/><circle cx="12" cy="12" r="3.5"/>',
 };
-const SHORT = { select: 'Select', pan: 'Move view', raise: 'Raise', lower: 'Lower', flatten: 'Flatten', smooth: 'Smooth', level: 'Set height', paint: 'Paint', pick: 'Pick', tint: 'Colour', block: 'Block', unblock: 'Unblock', forest: 'Trees', clearforest: 'Clear trees', grass: 'Grass', prop: 'Prop', selprop: 'Select props', eraseprop: 'Erase prop', walk: 'Check paths', water: 'Water' };
+const SHORT = { select: 'Select', pan: 'Move view', raise: 'Raise', lower: 'Lower', flatten: 'Flatten', smooth: 'Smooth', level: 'Set height', paint: 'Paint', pick: 'Pick', tint: 'Colour', block: 'Block', unblock: 'Unblock', hide: 'Hidden areas', forest: 'Trees', clearforest: 'Clear trees', grass: 'Grass', prop: 'Prop', selprop: 'Select props', eraseprop: 'Erase prop', walk: 'Check paths', water: 'Water' };
 const GROUPS = ['Troops', 'Height', 'Ground', 'Marks, trees & water'];
 const TOOLS = [
   ['select', 'Select: troops and areas', 'Drag a troop or a spawn area to move it. Drag any corner square of an area to resize it. With a troop selected, press Q or E to turn it.'],
@@ -1930,7 +1963,8 @@ const TOOLS = [
   '-',
   ['block', 'Block', 'Marks cliffs, water edges and walls (red hatching), the same way the game\'s own maps do. No troop can walk onto it, whether you lead it or the computer does: the marks are solid ground for every soldier, and when you export, the editor also makes a navigation file (.nav) from them so troops led by the computer plan their way round. A part of the map closed in all round by Block can only be reached by troops that start there.'],
   ['unblock', 'Open ground', 'Removes blocking and obstacle marks.'],
-  ['forest', 'Plant forest', 'Plants trees and marks forest cover (troops hide, arrows hit less, fire spreads).'],
+  ['hide', 'Hidden areas', 'Paint an area, such as a forest, a valley or a ruined town, where troops stay hidden until somebody goes in. From outside, a troop in the area is only found from about 25 metres, or while it shoots or casts. Two sides in the same area always see each other. You can have up to 8 separate areas.'],
+  ['forest', 'Plant forest', 'Plants trees and marks forest cover (arrows hit less, fire spreads). To hide troops in it, use Hidden areas.'],
   ['clearforest', 'Clear forest', 'Removes trees and forest cover.'],
   ['grass', 'Plant grass', 'Scatters grass, reeds and small bushes. They don\'t hide troops or block them, but fire spreads through them. Tick "Remove grass instead" to paint it away.'],
   ['prop', 'Place a prop', 'Click to place the chosen prop: rocks, ruins, the healing tombstone and more. "Above ground" places it in the air; "Stack" puts it on top of the prop already on that spot.'],
@@ -1939,7 +1973,7 @@ const TOOLS = [
   ['walk', 'Check paths', 'Shows where troops can walk, with the same path data the export makes for the game. Click a start and then a goal to see the way a troop takes. "Where troops can walk" under Layers keeps the colours on while you paint Block or place walls.'],
   ['water', 'Water', 'A river or lake: click along one shore for bank 1, then along the other shore for bank 2, both from the same end. The water fills the space between them at one height. Drag a point to move it, Alt-click a point to remove it. The game has one water per map.'],
 ];
-const brushTools = new Set(['raise', 'lower', 'flatten', 'smooth', 'level', 'paint', 'pick', 'tint', 'block', 'unblock', 'forest', 'clearforest', 'grass', 'eraseprop']);
+const brushTools = new Set(['raise', 'lower', 'flatten', 'smooth', 'level', 'paint', 'pick', 'tint', 'block', 'unblock', 'hide', 'forest', 'clearforest', 'grass', 'eraseprop']);
 function buildRail() {
   const rail = $('rail'); rail.innerHTML = ''; let g = 0;
   const head = () => { const h = document.createElement('div'); h.className = 'grp'; h.textContent = GROUPS[g++] || ''; rail.append(h); };
@@ -2009,6 +2043,7 @@ function toolOptsFill(box) {
   if (['raise', 'lower', 'flatten', 'smooth', 'forest'].includes(id)) box.append(slider('Strength', 'strength', 1, 100, 1, v => v + '%'));
   if (id === 'paint') box.append(slider('Cover', 'pstrength', 1, 100, 1, v => v + '%'));
   if (id === 'tint') tintOpts(box);
+  if (id === 'hide') hideOpts(box);
   if (id === 'level') {
     const r = document.createElement('div'); r.className = 'row';
     r.innerHTML = '<label for="o_lv">Height</label><input type="number" id="o_lv" min="0" max="6375" step="25" style="width:110px"><span class="note">cm</span>';
@@ -2250,7 +2285,7 @@ function selInfo() {
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 /* ---------- layers panel ---------- */
-const LAYERS = [['tint', 'Colours', '#c07040'], ['shade', 'Hill shading', '#8a7a68'], ['blocked', 'Blocked', '#cd2823'], ['walk', 'Where troops can walk', '#3cc85a'], ['forest', 'Forest cover', '#147828'], ['obstacle', 'Obstacles', '#f09628'], ['slow', 'Slow ground', '#96641e'], ['props', 'Trees and props', '#0a3416'], ['edge', 'Map edge (no entry)', '#000'], ['water', 'Water', '#3c82c8'], ['areas', 'Spawn areas', '#6aa6c8'], ['troops', 'Troops', '#e8c35a'], ['later', 'Troops that arrive later', '#7a6a3a']];
+const LAYERS = [['tint', 'Colours', '#c07040'], ['shade', 'Hill shading', '#8a7a68'], ['blocked', 'Blocked', '#cd2823'], ['walk', 'Where troops can walk', '#3cc85a'], ['forest', 'Forest cover', '#147828'], ['hide', 'Hidden areas', '#9a6bff'], ['obstacle', 'Obstacles', '#f09628'], ['slow', 'Slow ground', '#96641e'], ['props', 'Trees and props', '#0a3416'], ['edge', 'Map edge (no entry)', '#000'], ['water', 'Water', '#3c82c8'], ['areas', 'Spawn areas', '#6aa6c8'], ['troops', 'Troops', '#e8c35a'], ['later', 'Troops that arrive later', '#7a6a3a']];
 function buildLayers() {
   const box = $('layers'); box.innerHTML = '';
   for (const [k, label, col] of LAYERS) {
@@ -2490,14 +2525,14 @@ function snapshot() {
   return { tiles: m.tiles.slice(), heights: m.heights.slice(), attr: m.attr.slice(), props: m.props.map(p => ({ ...p })), tileset: m.tileset, tsc: m.tilesetChanged,
     open: m.open ? m.open.data.slice() : null, fuel: m.fuel ? m.fuel.data.slice() : null,
     stg: S.stg ? buildStg(S.stg) : null, river: m.river ? JSON.stringify(m.river) : null, rEd: !!m.riverEdited,
-    tint: m.tint ? m.tint.map(L => L ? L.slice() : null) : null };
+    tint: m.tint ? m.tint.map(L => L ? L.slice() : null) : null, hide: m.hide ? m.hide.slice() : null, hEd: !!m.hideEdited };
 }
 function restore(s) {
   const m = S.m;
   S.psel.clear();
   m.tiles = s.tiles; m.heights = s.heights; m.attr = s.attr; m.props = s.props; m.tileset = s.tileset; m.tilesetChanged = s.tsc;
   if (s.open) m.open.data = s.open; if (s.fuel) m.fuel.data = s.fuel;
-  m.river = s.river ? JSON.parse(s.river) : null; m.riverEdited = s.rEd; m.tint = s.tint;
+  m.river = s.river ? JSON.parse(s.river) : null; m.riverEdited = s.rEd; m.tint = s.tint; m.hide = s.hide; m.hideEdited = s.hEd;
   if (s.stg) { S.stg = parseStg(s.stg); S.sel = null; buildTroopList(); if (!$('waves').hidden) buildWaves(); if (!$('trigs').hidden) buildTriggers(); }
   computeTileColours(); redrawAll(); refreshInfo(); buildToolOpts();
 }
@@ -2505,6 +2540,39 @@ function pushUndo() { if (!S.m) return; S.undo.push(snapshot()); if (S.undo.leng
 function doUndo() { if (!S.undo.length) return; S.redo.push(snapshot()); restore(S.undo.pop()); updUndo(); }
 function doRedo() { if (!S.redo.length) return; S.undo.push(snapshot()); restore(S.redo.pop()); updUndo(); }
 function updUndo() { $('bUndo').disabled = !S.undo.length; $('bRedo').disabled = !S.redo.length; }
+$('bUndo').onclick = () => doUndo(); $('bRedo').onclick = () => doRedo();   /* 2026-12-23: the two buttons never had an action, only Ctrl+Z / Ctrl+Y worked */
+
+/* ---------- Hidden areas (2026-12-23): 8 areas on the map's 64 x 64 blocks (core.js), and the stage's switch ---------- */
+const HIDE_COL = [[154, 107, 255], [46, 196, 214], [255, 122, 182], [255, 196, 64], [120, 220, 120], [255, 128, 72], [110, 150, 255], [220, 220, 220]];
+S.hide = { mode: 'paint', k: 0 };
+function hideOpts(box) {
+  const T = S.hide, m = S.m, bits = m ? hideBits(m.hide) : 0, row = (html) => { const r = document.createElement('div'); r.className = 'row'; r.innerHTML = html; box.append(r); return r; };
+  row('<span class="lbl">Mode</span><label class="ck"><input type="radio" name="hm" value="paint"> Paint</label><label class="ck"><input type="radio" name="hm" value="erase"> Erase</label>')
+    .querySelectorAll('input').forEach(i => { i.checked = i.value === T.mode; i.onchange = () => { T.mode = i.value; buildToolOpts(); }; });
+  if (T.mode === 'paint') {
+    const ar = row('<span class="lbl" id="hideAreaL">Area</span>'); ar.setAttribute('role', 'group'); ar.setAttribute('aria-labelledby', 'hideAreaL');
+    HIDE_COL.forEach((c, k) => { const b = el('button', { class: 'btn', type: 'button', text: String(k + 1) + (bits >> k & 1 ? ' ●' : ''), title: `Area ${k + 1}` + (bits >> k & 1 ? ' (in use)' : ''), onclick: () => { T.k = k; buildToolOpts(); } }); b.setAttribute('aria-pressed', T.k === k ? 'true' : 'false');
+      b.style.cssText = `min-width:38px;padding:4px 8px;border-color:rgb(${c});` + (T.k === k ? `background:rgb(${c});color:#14100c;` : ''); b.dataset.area = k; ar.append(b); });
+    box.append(el('p', { class: 'note', text: 'Use a different number for every place that should be on its own: troops in the same number see each other, however far apart the patches are.' }));
+  }
+  const act = row('');
+  act.append(el('button', { class: 'btn', type: 'button', id: 'hideForest', text: 'Fill from forest cover', title: 'Adds every cell marked as forest cover to the chosen area', onclick: () => {
+    if (!m) return; pushUndo(); hideBegin(); let n = 0; for (let r = 0; r < m.H; r++) for (let c = 0; c < m.W; c++) if (m.attr[attrIndex(r, c)] & 0x80) { const i = hideBlock(m, r, c); if (m.hide[i] !== 1 << T.k) { m.hide[i] = 1 << T.k; n++; } }
+    hideDone(); toast(n ? `The forest cover is now hidden area ${T.k + 1}.` : 'There is no forest cover on this map (plant some with Trees first), or it is in this area already.'); } }),
+  el('button', { class: 'btn', type: 'button', id: 'hideClear', text: 'Remove area ' + (T.k + 1), onclick: () => { if (!m || !(bits >> T.k & 1)) { toast(`Area ${T.k + 1} is empty.`); return; } pushUndo(); hideBegin(); for (let i = 0; i < m.hide.length; i++) if (m.hide[i] === 1 << T.k) m.hide[i] = 0; hideDone(); } }));
+  const sw = row('<label class="ck" style="flex-wrap:nowrap;align-items:center"><input type="checkbox" id="hideOn"> Troops are hidden in these areas</label>').querySelector('input');
+  sw.disabled = !S.stg; sw.checked = !!S.stg && !!S.stg.hide; sw.onchange = () => { pushUndo(); S.stg.hide = sw.checked; buildToolOpts(); };
+  box.append(el('p', { class: 'note', id: 'hideNote', text: !S.stg ? 'Open the map\'s .stg as well: the switch is saved in it.' : !bits ? 'Nothing painted yet.'
+    : S.stg.hide ? 'Hidden means: no mark on the minimap, no badge over the troop, heroes can\'t pick it as a target, and the computer doesn\'t go for it until its side has found it. The soldiers themselves can still be seen on the field by eye. Needs Battle for Bersia MP v1.6.1 Test 32 or later.' + (S.stg.reveal ? ' "Show the whole minimap" is ticked on this map, so the minimap shows them anyway.' : '')
+    : 'Switched off: the areas then work as in the game\'s own maps. They hide nobody; they only let troops of both sides in the same area see each other from any distance.' }));
+}
+function hideBegin() { const m = S.m; stroke0 = !hideBits(m.hide); if (!m.hide) m.hide = new Uint8Array(HIDE_N * HIDE_N); m.hideEdited = true; }
+let stroke0 = false;
+function hideDone() { if (stroke0 && hideBits(S.m.hide) && S.stg && !S.stg.hide) S.stg.hide = true; stroke0 = false; needOver = true; needDraw = true; buildToolOpts(); }   /* the first area painted on a map turns the hiding on; a map that came with areas keeps the game's rule until the box is ticked */
+function hideDab(cx, cy) {
+  const m = S.m, v = S.hide.mode === 'erase' ? 0 : 1 << S.hide.k; if (!stroke.hide) { hideBegin(); stroke.hide = true; }
+  cellsInBrush(cx, cy, S.brush, (r, c) => { m.hide[hideBlock(m, r, c)] = v; }); needOver = true;
+}
 
 /* ---------- Colour tool (test 46): three colour layers, saved in the map's 'TINT' chunk (core.js) ---------- */
 const hexRGB = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
@@ -2620,6 +2688,8 @@ function dab(cx, cy) {
       m.tiles[i] = (t & 0x3fff) | (fl << 14);
     });
     needBase = true;
+  } else if (tool === 'hide') {
+    hideDab(cx, cy);
   } else if (tool === 'tint') {
     tintDab(cx, cy);
   } else if (tool === 'pick') {
@@ -2684,6 +2754,7 @@ function endStroke() {
   if (!stroke) return; walkSoon();
   const m = S.m;
   if (stroke.heights) for (const p of m.props) p.h = propHeight(m, p);
+  if (stroke.hide) hideDone();
   if (S.tool === 'tint' && stroke.picked) { buildToolOpts(); toast('Colour picked: ' + hexRGB(S.tint.col).join(' / ') + '. Choose Paint to use it.'); }
   if (S.tool === 'pick') { buildToolOpts(); toast('Picked ' + S.tileSel.size + ' tile' + (S.tileSel.size === 1 ? '' : 's') + '. Switch to Paint ground to use them.'); }
   stroke = null; refreshInfoSoon();
@@ -3357,6 +3428,7 @@ $('bExport').onclick = async () => {
   await groundAtlas();   /* the minimap uses the real ground texture when Game look is on */
   const mapBytes = withoutGuides(() => buildMap(m)), dds = encodeDDS(withoutGuides(() => minimapRGBA()), 512, 512);
   { const nb = m.props.filter(q => BFB_PROPS[q.id]), vmax = nb.reduce((a, q) => Math.max(a, BFB_VER[q.id] || 1), 1); if (nb.length) toast(`${nb.length} of the new props (well, standing stones, walls, houses, spikes, boulders...) are on this map: players need Battle for Bersia MP v1.6.1 test ${vmax} or later to see them (older versions leave them out).`, 9000); }
+  if (S.stg && S.stg.hide && hideBits(m.hide)) toast('This map has hidden areas: they need Battle for Bersia MP v1.6.1 Test 32 or later. Older versions show the troops as usual.', 8000);
   if (mapBytes.length > 6 * 1048576) toast('This .map is ' + (mapBytes.length / 1048576).toFixed(1) + ' MB: the game only sends custom maps up to 6 MB to players who don\'t have it, so every player needs these files installed by hand.' + (m.tint && m.tint.some(L => tintUsed(L)) ? ' Colours add to the size - removing a layer you hardly use helps.' : ''), 12000);
   const files = [{ name: 'Data/Mission/Live/' + name + '.map', data: mapBytes }, { name: 'Data/Mission/Live/' + name + '.dds', data: dds }];
   if (S.stg) files.push({ name: 'Data/Mission/Live/' + name + '.stg', data: buildStg(S.stg, name + '.map', name + '.bmp') });
@@ -3390,10 +3462,11 @@ $('bProject').onclick = async () => {
   const z = await gz(blob);
   /* test 46: colour layers, whole (flags + layers in order) */
   let tz = null; if (m.tint && m.tint.some(L => tintUsed(L))) { const fl = m.tint.map(L => tintUsed(L)), n = fl.filter(x => x).length, tb = new Uint8Array(1 + n * nT * 3); tb[0] = fl.reduce((a, x, k) => a | (x ? 1 << k : 0), 0); let o = 1; for (let k = 0; k < 3; k++) if (fl[k]) { tb.set(m.tint[k], o); o += nT * 3; } const g = await gz(tb); tz = { z: g.z, data: b64(g.b) }; }
+  let hj = m.hideEdited ? 'none' : undefined; if (m.hideEdited && hideBits(m.hide)) { const g = await gz(m.hide); hj = { z: g.z, data: b64(g.b) }; }
   const keep = [], added = [];
   for (const p of m.props) { if (orig && p.orig != null) keep.push(p.orig); else added.push(p.lift ? [p.id, p.inst, +p.x.toFixed(2), +p.y.toFixed(2), p.rot >>> 0, Math.round(p.lift)] : [p.id, p.inst, +p.x.toFixed(2), +p.y.toFixed(2), p.rot >>> 0]); }
   const proj = { format: 'bersia-map-forge', version: 1, base: fromTpl ? { file: S.tplName, crc: S.tplCrc, W, H } : { file: null, W, H }, tileset: m.tileset,
-    grids: { z: z.z, data: b64(z.b) }, tint: tz || undefined, keepProps: orig ? keep : null, addProps: added,
+    grids: { z: z.z, data: b64(z.b) }, tint: tz || undefined, hide: hj, keepProps: orig ? keep : null, addProps: added,
     stage: S.stg && S.stgOrig ? { file: S.stgName, crc: S.stgCrc, ops: diffBytes(S.stgOrig, buildStg(S.stg)) } : null, name: exportName(),
     propNames: S.propNames.size ? propNamesObj() : undefined,
     water: m.riverEdited ? (m.river ? { water: m.river.water, flood: m.river.flood, A: m.river.A.map(q => [Math.round(q.x), Math.round(q.y)]), B: m.river.B.map(q => [Math.round(q.x), Math.round(q.y)]) } : 'none') : undefined };
@@ -3424,6 +3497,7 @@ async function loadProject(file) {
   let fz = false; for (let i = 0; i < m.attr.length; i++) if (blob[nT * 2 + nH * 2 + i] & 0x90) { fz = true; break; }
   m.tint = null;
   if (p.tint) { const tb = await ungz(unb64(p.tint.data), p.tint.z); m.tint = [null, null, null]; let o = 1; for (let k = 0; k < 3; k++) if (tb[0] >> k & 1) { m.tint[k] = tb.slice(o, o + nT * 3); o += nT * 3; } }
+  if (p.hide) { m.hide = p.hide === 'none' ? null : (await ungz(unb64(p.hide.data), p.hide.z)).slice(0, HIDE_N * HIDE_N); m.hideEdited = true; }
   S.m = m; S.dirtyForest = fz || (p.addProps && p.addProps.length > 0);
   S.pendStage = null;
   if (p.stage && p.stage.ops && S.stgOrig && S.stgCrc === p.stage.crc) { S.stg = parseStg(patchBytes(S.stgOrig, p.stage.ops)); }
@@ -3546,7 +3620,7 @@ const JOBNAME = ['Archer','Longbow','Infantry','Spearmen','Heavy Infantry','Knig
   'Dark Elf Archer','Cavalry Archer','Dark Elf Fighter','Dark Knight','Dark Cavalry','Orc Infantry','Orc Rider','Orc Heavy Rider','Orc Axemen','Orc Heavy','Orc Sapper','Scorpion','Swamp Mammoth','Dirigible','Black Wyvern','Ghoul','Bone Dragon',
   'Wall Guards','Scout','Exploding Ghoul','Encablossa','Encablossa Flyer','Encablossa Spitter','Dark Wall Guards','Encablossa (2)',
   'Earth Golem','Ice Maiden','Thunder Rhino','Flame Wraith','Earth Golem (dark 1)','Ice Maiden (dark 1)','Thunder Rhino (dark 1)','Flame Wraith (dark 1)','Earth Golem (dark 2)','Ice Maiden (dark 2)','Thunder Rhino (dark 2)','Flame Wraith (dark 2)',
-  'Encablossa Infested','Dwarf','Elf Warrior','Dark Elf Guard','Lich','Ogre','Encablossa (E build)','Encablossa Spitter (E build)','Encablossa Infested (E build)','Encablossa Flyer (E build)','Elf Ranger','Sand-Stalkers','Heavy Maulers','Javelineers','Spellswords','Sergeant Spearmen','Arein High Knights','Dwarf Battle Tank','Dwarven Cannoneers','Scorpion Catapult','Broodmother','D. Royal Knight'];
+  'Encablossa Infested','Dwarf','Elf Warrior','Dark Elf Guard','Lich','Ogre','Encablossa (E build)','Encablossa Spitter (E build)','Encablossa Infested (E build)','Encablossa Flyer (E build)','Elf Ranger','Sand-Stalkers','Heavy Maulers','Javelineers','Spellswords','Sergeant Spearmen','Arein High Knights','Dwarf Battle Tank','Dwarven Cannoneers','Scorpion Catapult','Broodmother','D. Royal Knight','Raptor Riders','Unicorn Knights','Unicorn Archers'];
 /* colour per kind of troop, so a wave can be read at a glance */
 const JOBCAT = [['Bows', '#7bd389', [0, 1, 18, 19, 65, 66, 68]], ['Foot', '#d7a35e', [2, 3, 4, 20, 23, 26, 27, 35, 41, 56, 57, 58, 67, 69, 70, 71]], ['Horse', '#5aa9e8', [5, 6, 7, 8, 21, 22, 24, 25]],
   ['Air', '#9ad0d0', [9, 12, 31, 32, 34, 39, 64]], ['Siege & support', '#e8735a', [10, 11, 13, 14, 15, 16, 17, 28, 29, 30, 72, 73, 74]], ['Monsters & elementals', '#d98ae0', []]];

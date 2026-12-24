@@ -1,10 +1,54 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 31** (Test 31 players can only play online with other Test 31 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 32** (Test 32 players can only play online with other Test 32 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 31 (just run the new installer over Test 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.10 are unchanged:
+New in v1.6.1 Test 32 (just run the new installer over Test 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). **Map Forge has changed, download Bersia_Map_Forge.html again.** The Crusaders installer and launcher 1.0.10 are unchanged:
+
+New mounted troops:
+- **Raptor Riders** (dark elf tree, under the Dark Elf Cavalry; needs Melee 10, Frontal 6, Riding 8). Their charge is lighter than the cavalry's, but they are much stronger once in the melee. The armoured raptor is a second look in the Barracks.
+- **Unicorn Knights** (human tree, under the Heavy Cavalry; needs Melee 10, Frontal 10, Riding 10). Fast light elf lancers with a very strong charge. Arrows hurt them.
+- **Unicorn Archers** (under the Unicorn Knights; needs Ranged 12, Riding 10). They shoot from the saddle at full gallop and lower their lances when caught in melee.
+- The **Storm Rider** has moved on the human tree, next to the Bomber Wing.
+
+New voices:
+- **Own voice lines** for Elf Warriors, Dark Elf Guards, Sand-Stalkers, Heavy Maulers, Javelineers, Spellswords, Sergeant Spearmen, Dwarf Battle Tank, Dark Royal Knights, Raptor Riders, Unicorn Knights and Unicorn Archers. They no longer call themselves Knights or Infantry.
+- **Glenn and Isabella** have their own lines for orders. Their combat grunts and shouts are still Gerald's and Lucretia's.
+- Sand-Stalkers, Javelineers, Unicorn Archers and the Battle Tank now talk about the target area instead of a formation.
+
+Isabella:
+- **Her Y slam is now an area attack**: lightning falls from the sky and hits every enemy around her. It still costs 140 SP.
+- **Ice Spear is easier to do**: B, Y, X now works as well as B, A, Y, X. B, Y is still Chilling Ice.
+
+Dwarf Battle Tank:
+- It can no longer be pushed around by troops. Lightning and explosives now do the heavy damage they were meant to, and it should have an engine sound when it drives.
+
+Menus:
+- **Twelve saved armies** instead of six.
+- The Barracks pictures of the Battle Tank, Scorpion Catapult and Broodmother are no longer cut off.
+- "Any Element" in the skill requirements shows the right name and icon.
+
+New in Map Forge:
+- **Hidden areas**: paint up to eight areas where troops cannot be seen from outside. They show again when an enemy comes close, or when they shoot or cast. The computer cannot see them either. You can also fill them in from the forest cover.
+- The new troops can be placed on maps. Maps that use them, or hidden areas, need Test 32 to play.
+- The **Undo and Redo buttons** now work (before, only Ctrl+Z and Ctrl+Y did).
+
+Thanks to Keaton for the map file details, and to everyone who reported these.
+
+Tests for Test 32:
+T32-1. Raptor Riders, Unicorn Knights and Unicorn Archers: can you pick them on the job tree, do they look right in the Barracks, and do they ride, charge, fight and fall properly in battle?
+T32-2. Unicorn Archers: do they shoot while moving, and use the lance when enemies reach them?
+T32-3. The new voices: do they play when you select, move and attack, and are they as loud as the other troops?
+T32-4. Shooting troops: do the wider and narrower buttons play the target area lines?
+T32-5. Isabella: does the Y slam hit everyone around her, and can you see it clearly? Does B, Y, X do the Ice Spear?
+T32-6. Battle Tank: does it hold its ground, do lightning and bombs hurt it, and can you hear it drive? If it is silent, please send your netlog.
+T32-7. Save an army in slots 7 to 12, restart the game and load it again. Are your old six armies still there?
+T32-8. Map Forge: paint a hidden area, export the map and play it. Are troops inside hidden until you get close or they attack?
+T32-9. Online with two or more players: does a battle with the new troops stay in sync?
+T32-10. Everything in the Test 31, Test 30 and Test 29 lists below.
+
+Test 31 changes:
 - **Crash fixed**: the game could crash when Dark Elf Archers or Elf Rangers were fighting hand to hand and their troop was told to shoot. It could happen in the campaign, solo and online, in Tests 27 to 30.
 - **Dead soldiers stay dead**: dead Dwarves could still be hit by arrows, traps and blades, and played their death again each time. Their bodies also set off traps. The same could happen to Elf Warriors, Dark Elf Guards, Liches, Ogres, Encablossa and Arein High Knights when they were thrown, burnt or killed while moving.
 - Dwarven Cannoneers can no longer be hit again while they fall, and a Dwarf Battle Tank that is blowing up no longer starts over when it is hit.
