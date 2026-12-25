@@ -1,10 +1,37 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 35** (Test 35 players can only play online with other Test 35 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 36** (Test 36 players can only play online with other Test 36 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 35 (just run the new installer over Test 34, any older test or v1.6 - nothing to uninstall first). Map Forge and the Crusaders installer are unchanged; there is a new launcher, 1.0.12:
+New in v1.6.1 Test 36 (just run the new installer over Test 35, any older test or v1.6 - nothing to uninstall first). Map Forge and the Crusaders installer are unchanged; there is a new launcher, 1.1.0:
+
+**Which file do I need?**
+- **You have Test 35 or Test 34: BattleForBersiaMP_v1.6.2-test36_Update.bat (11 MB).** It now only holds what is new.
+- Anything older: BattleForBersiaMP_v1.6.2-test36_Install.bat (575 MB), once.
+- The launcher picks the right one for you (1.0.11 or later).
+
+**Players online**
+- **In the game**: the title menu shows how many players are online and how many are in battle, in a lobby, in the Barracks or playing solo.
+- **Join Game** also lists battles in progress, in grey below the open games. You can't join those.
+- **In the launcher**: the window is wider and shows the players, the open games and the battles in progress, with map, mode, weather and how long the battle has been going. Press Refresh for the latest list.
+- Private games show no map or mode.
+- **You can hide yourself**: launcher > Settings > "Show me in Players online".
+- Only players with Test 36 or later are listed. Open lobbies of older versions still show as games in the launcher.
+- While the launcher asks for the list, Steam shows you in the game for a few seconds. That is normal.
+
+Repair in the launcher now always downloads the full installer and puts every file back.
+
+Tests for Test 36:
+T36-1. Update from Test 35 or Test 34 with the small file or the launcher. Did it finish without problems?
+T36-2. Look at the title menu with friends online. Is the number right, and is the text easy to read at your screen size? A screenshot helps.
+T36-3. While a battle is running, open Join Game on another PC. Is the battle listed in grey, and gone (or open again) after it has ended?
+T36-4. Host a private game. Does it show without map and mode?
+T36-5. Open the launcher. Does the list appear, and does it match what everyone is doing? Does LAUNCH GAME still work right after opening it?
+T36-6. Turn "Show me in Players online" off and restart the game. Are you gone from the lists of the others?
+T36-7. Everything in the Test 35, Test 34 and Test 33 lists below.
+
+Test 35 changes:
 
 **Which file do I need?**
 - **You have Test 34: BattleForBersiaMP_v1.6.2-test35_Update.bat (185 MB).** The large pictures of Test 34 have not changed.
