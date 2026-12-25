@@ -1,10 +1,57 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 33** (Test 33 players can only play online with other Test 33 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 34** (Test 34 players can only play online with other Test 34 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 33 (just run the new installer over Test 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 4, 3, 2, 1 or v1.6 - nothing to uninstall first). Map Forge, the Crusaders installer and launcher 1.0.10 are unchanged:
+New in v1.6.1 Test 34 (just run the new installer over Test 33, 32, any older test or v1.6 - nothing to uninstall first). Map Forge and the Crusaders installer are unchanged; there is a new launcher, 1.0.11:
+
+**Which file do I need?**
+- **BattleForBersiaMP_v1.6.2-test34_Install.bat (567 MB): everyone needs this one the first time.** It is large because it holds all the new pictures.
+- BattleForBersiaMP_v1.6.2-test34_Update.bat (178 MB): only for PCs that already have the Test 34 pictures. From the next test on, this small file is all you need. If you run it too early it says so and changes nothing.
+- The launcher picks the right one for you (launcher 1.0.11; older launchers always take the large one).
+
+**The whole Cinematic look has been finished (press F8 in a battle until it says Cinematic)**
+- **Water**: rivers and lakes flow, mirror the banks, soldiers and sky, show their bed where they are shallow, and get rings in the rain.
+- **Ground**: sharp grass, soil, sand, cobbles and snow close to the camera, with no more hard squares.
+- **Grass**: real blades that move in the wind and bend under soldiers.
+- **Trees, reeds and bushes**: new ones, of the same kind and size, swaying in the wind.
+- **Sky**: moving clouds in the colours of each battlefield.
+- **Walls, cliffs, ruins, camps and castles**: finer stone with real depth.
+- **Soldiers, heroes and mounts**: rounder shapes, real eyes (Gerald and others had none), finer faces, hair, skin and muscles, and armour and weapons that shine like metal. All 12 team colours still work.
+- **Effects**: softer smoke and dust, better flames and spells, and blood that stays red.
+- **Battle display, menus, portraits, cards, world map and story book**: all sharper.
+- It only changes the picture. Fights, sight and hits are the same, and players with and without it can play together.
+- With F8 on any other setting the game looks as it did before.
+- It asks more of your graphics card than Test 33 did. If your frame rate drops, use Natural or Dark Fantasy, or turn it off. It still needs Anti-Aliasing turned off on the Graphics page.
+
+**New lobby settings (Create Game page)**
+- **Weather** and **Time of Day** are now chosen by the host, and everyone sees them in the lobby. Only what suits the map is offered: no rain on a snow map, only mist in the desert. They show in the Cinematic look. In solo games F7 and F6 still change them.
+- **Draw Distance** is also set by the host for everyone, from 100% to 300%. In solo games your own setting on the Multiplayer Options page counts.
+- **A higher draw distance now really shows more**: land, trees and bushes further away. Before, online battles always used 100%.
+- The lobby shows whether the host runs DirectX 9 or 12, and marks players who use the other one.
+
+Fixes:
+- **DirectX 12: a crash during battles with spells and other effects** should be fixed. If you went back to DirectX 9 because of it, please try 12 again.
+- Heroes keep the weapon and armour they were wearing after a visit to the Barracks (Cirith's went back to a sabre and scaled mail).
+- If the game freezes in a battle, the netlog now writes down where it got stuck. We are still looking for the freeze with raptor riders, so please send that file if it happens.
+- The installer needs much less memory, and checks everything before it changes your game. A damaged download changes nothing.
+
+Thanks to Swipes and CrimsonSpark for the crash reports and logs.
+
+Tests for Test 34:
+T34-1. Install it with the large file or the launcher. Did it finish without problems, and how long did it take?
+T34-2. Turn on Cinematic (F8) and play on a few maps, one with a river. Does everything look right, and is your frame rate still good? Please tell us your graphics card.
+T34-3. Move the camera close to your hero and troops. Do any faces, hair, armour or weapons look wrong? A screenshot helps.
+T34-4. Look at the menus, portraits, unit cards and battle display with Cinematic on. Is anything blurred, cut off or in the wrong place?
+T34-5. Host a game with Weather, Time of Day and Draw Distance set. Does everyone see the same settings in the lobby and in the battle?
+T34-6. Play online at 200% or 300% draw distance. Can you see further, and does the battle stay in sync?
+T34-7. DirectX 12: play a few battles with lots of spells. Does it stay stable? Please send your netlog either way.
+T34-8. Raptor riders: play a battle with them. If the game freezes, wait ten seconds before closing it, then send your netlog.
+T34-9. Take a hero to the Barracks, change something, and play a battle. Does he or she still have the right weapon?
+T34-10. Everything in the Test 33, Test 32 and Test 31 lists below.
+
+Test 33 changes:
 
 New look: Cinematic (press F8 in a battle)
 - F8 now goes through four settings: off, Natural, Dark Fantasy and the new **Cinematic**. It is off until you turn it on.

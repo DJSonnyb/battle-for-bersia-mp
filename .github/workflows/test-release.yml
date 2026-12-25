@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join the installer parts (the installer is stored in parts under GitHub's 100 MB file limit)
         run: |
-          for f in *_Install.bat.part1 stable/*_Install.bat.part1; do
+          for f in *_Install.bat.part1 *_Update.bat.part1 stable/*_Install.bat.part1; do
             [ -e "$f" ] || continue
             b="${f%.part1}"; cat $(ls "$b".part* | sort -V) > "$b"
             sha256sum -c "$b.sha256"   # stops here (no release touched) if the joined file is not the built one
@@ -23,10 +23,10 @@ jobs:
           TAG="$(tr -d ' \r\n' < tag.txt)"
           # no test build between releases: tag.txt names the official release itself (v1.6, 2026-12-20) - never make it a pre-release
           if [ -f stable/tag.txt ] && [ "$TAG" = "$(tr -d ' \r\n' < stable/tag.txt)" ]; then echo "no test build ($TAG is the official release)"; exit 0; fi
-          FILES=$(ls *_Install.bat *Crusaders*.bat BattleForBersiaLauncher-*.exe Bersia_Map_Forge.html 2>/dev/null | sort -u)
+          FILES=$(ls *_Install.bat *_Update.bat *Crusaders*.bat BattleForBersiaLauncher-*.exe Bersia_Map_Forge.html 2>/dev/null | sort -u)
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             for a in $(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name'); do
-              case "$a" in *_Install.bat) continue ;; esac   # never remove an installer here (a failed join must not take a download offline)
+              case "$a" in *_Install.bat|*_Update.bat) continue ;; esac   # never remove an installer here (a failed join must not take a download offline)
               case " $FILES " in *" $a "*) ;; *) gh release delete-asset "$TAG" "$a" --yes --repo "$GITHUB_REPOSITORY" ;; esac
             done
             gh release upload "$TAG" $FILES --clobber --repo "$GITHUB_REPOSITORY"
