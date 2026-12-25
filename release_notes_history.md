@@ -1,10 +1,41 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 34** (Test 34 players can only play online with other Test 34 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 35** (Test 35 players can only play online with other Test 35 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 34 (just run the new installer over Test 33, 32, any older test or v1.6 - nothing to uninstall first). Map Forge and the Crusaders installer are unchanged; there is a new launcher, 1.0.11:
+New in v1.6.1 Test 35 (just run the new installer over Test 34, any older test or v1.6 - nothing to uninstall first). Map Forge and the Crusaders installer are unchanged; there is a new launcher, 1.0.12:
+
+**Which file do I need?**
+- **You have Test 34: BattleForBersiaMP_v1.6.2-test35_Update.bat (185 MB).** The large pictures of Test 34 have not changed.
+- You don't have Test 34: BattleForBersiaMP_v1.6.2-test35_Install.bat (575 MB), once.
+- The launcher picks the right one for you (1.0.11 or later).
+
+**Spells redrawn (Cinematic look)**
+- **Lightning**: thin branching bolts with a blue glow, for the chain lightning and the big strike from the sky.
+- **Ice**: clear broken pieces of ice and frosted ice spears.
+- **Blizzard**: a whirl of single snowflakes instead of a grey cloud.
+- **Meteor**: glowing rock with cracks, and finer flames.
+- **Vine**: roots of old bark with moss and a few leaves.
+- **Curse spells**: violet smoke instead of a black blot.
+
+**Extra Blood (Cinematic look)**
+- Hits throw drops, leave marks on the ground that spread and dry, and splash soldiers and their weapons.
+- **You can turn it off**: "Extra Blood" on the Multiplayer Options page, or in the launcher under Settings. Off means the game's own blood, as in Test 34.
+- It is your own choice and does not affect anyone else in the battle.
+
+All of this only changes the picture. Damage, ranges and timing are the same as before.
+
+Tests for Test 35:
+T35-1. Update from Test 34 with the small file or the launcher. Did it finish without problems?
+T35-2. Turn on Cinematic (F8) and cast the big spells: Blizzard, Lightning, Meteor, Vine and the curses. Does each one look right from start to end? A short video helps.
+T35-3. Fight a long battle with Extra Blood on. Does it look right, can you still tell the team colours apart, and is your frame rate as good as before?
+T35-4. Turn Extra Blood off on the Multiplayer Options page, then on again in the launcher. Does the game follow both?
+T35-5. Fight on snow and in rain with Extra Blood on. Do the marks look right?
+T35-6. DirectX 12: play a battle with lots of spells and Extra Blood on. Does it stay stable? Please send your netlog either way.
+T35-7. Everything in the Test 34, Test 33 and Test 32 lists below.
+
+Test 34 changes:
 
 **Which file do I need?**
 - **BattleForBersiaMP_v1.6.2-test34_Install.bat (567 MB): everyone needs this one the first time.** It is large because it holds all the new pictures.
