@@ -1,10 +1,49 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 36** (Test 36 players can only play online with other Test 36 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 37** (Test 37 players can only play online with other Test 37 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 36 (just run the new installer over Test 35, any older test or v1.6 - nothing to uninstall first). Map Forge and the Crusaders installer are unchanged; there is a new launcher, 1.1.0:
+New in v1.6.1 Test 37 (just run the new installer over Test 36, any older test or v1.6 - nothing to uninstall first). There is a new launcher, 1.2.0, and a new Map Forge with the new troops in its list. The Crusaders installer is unchanged:
+
+**Which file do I need?**
+- **You have Test 34, 35 or 36: BattleForBersiaMP_v1.6.2-test37_Update.bat (66 MB).** It only holds what is new.
+- Anything older: BattleForBersiaMP_v1.6.2-test37_Install.bat (612 MB), once.
+- The launcher picks the right one for you (1.0.11 or later).
+
+**Five new troops**
+- **Storm Lords** (human, after the Storm Riders): the elite of the storm riders, a support troop like them. Needs Melee 15, Frontal 12, Riding 15. Four looks.
+- **Dark Warblades** (dark elf, after the Dark Elf Guard): 12 heavy swordsmen with great swords. Needs Melee 14, Frontal 8. Two looks and five swords.
+- **Vellond Javelins** (dark elf, under the Dark Elf Archers): 20 javelin throwers who also fight with the javelin up close. Needs Melee 6, Ranged 8. Six looks.
+- **Ice Enchanters** (human tree, light elves): 12 casters who throw ice shards that can freeze soldiers for a moment. Needs Melee 3, Ice 15. Three looks.
+- **Storm Enchanters** (human tree, light elves): 12 casters whose lightning strikes at once and can jump to a second troop nearby. Needs Melee 3, Lightning 15. Three looks.
+- About the enchanters: how much their magic hurts depends on how weak the target is to ice or lightning, not on its armour against arrows. They are strong at a distance and weak in melee. If they are caught, some of them bring the staff down for a small Frost Nova or Storm Call. The symbol over a troop that is casting is a small staff instead of the bow.
+- To make room, the Unicorn Archers moved to the right on the human job tree.
+
+**Balance**
+- **Elf Rangers do less damage**: a little less normally, about a fifth less with Elemental Boost in single player and about a third less with it in online battles.
+
+**Looks**
+- Archers and Longbowmen: the arrow now lies over the bow hand instead of going through the knuckles.
+- Cinematic look: the other curses and Silence are redrawn too (violet smoke instead of black shapes).
+- Barracks: the second looks of the Unicorn Knights (Gilded Lancer Mail) and Unicorn Archers (Huntress Leathers) were missing from the shop. They are there now.
+
+**Joining games**
+- **Launcher: "Join"** next to an open public game. It starts the game and takes you to that lobby. Both of you need the same version.
+- **Title menu**: shows who is hosting a public game, with map, mode and players.
+
+Tests for Test 37:
+T37-1. Update from Test 34, 35 or 36 with the small file or the launcher. Did it finish without problems?
+T37-2. Get each of the five new troops in the Barracks and take them into a battle. Do the looks, team colours, weapons and voices fit? Screenshots help.
+T37-3. Ice and Storm Enchanters: watch a volley close up. Does the magic build up on the staff and leave from its gem? Does the shard or lightning land where the target is? Any drop in frame rate with several of these troops?
+T37-4. Let the enchanters get caught in melee. Do the bursts look right, and are the troops too strong or too weak?
+T37-5. Vellond Javelins: throw at foot soldiers, riders and something in the air, then fight up close.
+T37-6. Elf Rangers against the troops they used to wipe out, with and without Elemental Boost. About right now?
+T37-7. Launcher: press Join on somebody's open game. Do you arrive in the lobby with your army?
+T37-8. Play one longer online battle with the new troops on both sides. Any "out of sync" message? If so, please send the netlogs of everyone.
+T37-9. Everything in the Test 36, Test 35 and Test 34 lists below.
+
+Test 36 changes:
 
 **Which file do I need?**
 - **You have Test 35 or Test 34: BattleForBersiaMP_v1.6.2-test36_Update.bat (11 MB).** It now only holds what is new.
