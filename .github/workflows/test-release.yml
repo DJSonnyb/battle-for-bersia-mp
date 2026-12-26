@@ -51,7 +51,7 @@ jobs:
             [ -n "$EXTRA" ] && gh release upload "$TAG" $EXTRA --clobber --repo "$GITHUB_REPOSITORY"
             echo "official release $TAG: launcher and map editor brought up to date"; exit 0
           fi
-          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target main --latest \
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
             --title "$(cat stable/title.txt)" --notes-file stable/release_notes.md stable/*.bat $(ls stable/*.exe stable/*.html 2>/dev/null)
       - name: Launcher 1.4.0 in the last test release (its players are offered the newest version through it)
         env:
