@@ -1,10 +1,33 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 38** (Test 38 players can only play online with other Test 38 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 39** (Test 39 players can only play online with other Test 39 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 38 (just run the new installer over Test 37, any older test or v1.6 - nothing to uninstall first). This one is about the problems you reported on 25 and 26 December. Thank you for the logs, screenshots and the video. The launcher (1.2.0), the Map Forge and the Crusaders installer are unchanged:
+New in v1.6.1 Test 39 (just run the new installer over Test 38, any older test or v1.6 - nothing to uninstall first). A small one: items in the seamless story, and a new launcher (1.3.0) that makes testing and reporting much easier. The Map Forge and the Crusaders installer are unchanged:
+
+**Which file do I need?**
+- **You have Test 34 to 38: BattleForBersiaMP_v1.6.2-test39_Update.bat (66 MB).** It only holds what is new.
+- Anything older: BattleForBersiaMP_v1.6.2-test39_Install.bat (612 MB), once.
+- The launcher picks the right one for you (1.0.11 or later).
+
+**Launcher 1.3.0**
+- **What to test**: the first page shows the few things that matter in this test. Press Works or Problem when you have tried one.
+- **Report**: one button makes one file with everything needed (the netlogs of your last five game starts, settings, versions, your PC, the newest crash dump) and copies it. Go to Discord, press Ctrl+V, done. Nothing is sent by itself.
+- Something went wrong in a multiplayer game? Then every player of that game please sends one.
+
+**Fixed**
+- **Items in the seamless co-op story**: HP, attack, critical and element bonuses of your items did nothing there. They now work as in the campaign, for both players. Versus, Invasion and the normal co-op missions stay as they are: equipment is only for looks there.
+
+**Logs**
+- Starting the game again no longer wipes the log of the game before. The last four are kept beside it (KUF_netlog_1.txt to KUF_netlog_4.txt).
+
+Tests for Test 39:
+T39-1. Seamless story with an item that adds HP or attack: is the bonus there in the battle, for the host and for player 2?
+T39-2. Launcher: press "Something went wrong? Send a report", make one and paste it into Discord with Ctrl+V. Does it arrive as a file?
+T39-3. Everything in the Test 38 list below.
+
+Test 38 changes:
 
 **Which file do I need?**
 - **You have Test 34, 35, 36 or 37: BattleForBersiaMP_v1.6.2-test38_Update.bat (66 MB).** It only holds what is new.
@@ -657,3 +680,8 @@ T1-3. Resize a spawn area in the 3D view by dragging a corner square.
 T1-4. Place each castle gate. One closed and opened by a trigger (e.g. the "Gate opens" template), one with "Open at the start". Online with 2+ players: does each gate open for everyone at the same time, and can troops walk through once it is open (and not before)? Any desync? Please send KUF_netlog.txt from every PC if anything goes wrong.
 T1-5. Place the new props (well, bridge, rubble, standing stones): do they show in the game with their textures, at the right size and height? Do they look right from far away?
 T1-6. Everything else should be as in v1.6.
+
+<!-- test: Unicorn or Raptor Riders | Let them get knocked down often in a big fight. Does the game still freeze? -->
+<!-- test: Seamless co-op story | Play a mission to the end. Items, levels, conversations and orders: does it all feel right? -->
+<!-- test: Leinhart 1 or Walter 1 in co-op | Play it to the end. Any "out of sync", missing lines or an ending that comes too early? -->
+<!-- test: DirectX 12 and DirectX 9 | The same mission once with each. Does DirectX 12 still feel slower? -->
