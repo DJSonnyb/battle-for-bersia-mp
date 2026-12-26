@@ -1,10 +1,43 @@
-**REQUIRED TESTS FOR v1.6.1 TEST 37** (Test 37 players can only play online with other Test 37 players - everyone needs to update)
+**REQUIRED TESTS FOR v1.6.1 TEST 38** (Test 38 players can only play online with other Test 38 players - everyone needs to update)
 
 The official version is **v1.6** - use that for normal games. This test build is v1.6 plus:
 
 **Before installing, back up your saves** (the Documents\KUF2 Heroes folder).
 
-New in v1.6.1 Test 37 (just run the new installer over Test 36, any older test or v1.6 - nothing to uninstall first). There is a new launcher, 1.2.0, and a new Map Forge with the new troops in its list. The Crusaders installer is unchanged:
+New in v1.6.1 Test 38 (just run the new installer over Test 37, any older test or v1.6 - nothing to uninstall first). This one is about the problems you reported on 25 and 26 December. Thank you for the logs, screenshots and the video. The launcher (1.2.0), the Map Forge and the Crusaders installer are unchanged:
+
+**Which file do I need?**
+- **You have Test 34, 35, 36 or 37: BattleForBersiaMP_v1.6.2-test38_Update.bat (66 MB).** It only holds what is new.
+- Anything older: BattleForBersiaMP_v1.6.2-test38_Install.bat (612 MB), once.
+- The launcher picks the right one for you (1.0.11 or later).
+
+**Fixed**
+- **Hard freeze for both players with the Unicorn Knights, Unicorn Archers and Raptor Riders** (Beedle): it came when a rider got up after being knocked down.
+- **Out of sync in Leinhart 1** and other co-op missions with Urukubarr (Beedle).
+- **Walter 1 in co-op** (Swipez, Vichy): the mission could end before the last villagers came out, and some lines played right at the start that do not belong there.
+- **Conversations that ran into each other** in story and Crusaders missions: lines were cut off or skipped. In online battles a conversation is now finished before the next one starts.
+- **Half a second of delay on every order** in story missions started from a New Game. It now uses the real connection time, like every other battle.
+- **Vibration, music volume and other options that came back after every mission** (Vichy).
+
+**Seamless story: fairer levels**
+- Player 2's troops fought far above their real level, because their equipment was counted twice (a level 24 hero fought as 47). They now fight at their own level, and at most one level above the host's.
+- Enemies follow the host's real level when he is still low. Ellen 1 for example: host 3, player 2 4, orcs 6 (they were 3, 6 and 8).
+- Player 2 keeps the levels and EXP in his own story army. The limit only counts in the battle.
+
+**DirectX 12**
+- The game no longer runs ahead of the graphics card, which should take away the extra delay some of you felt compared to DirectX 9. This one needs your feedback.
+
+Tests for Test 38:
+T38-1. Unicorn Knights, Unicorn Archers or Raptor Riders: let them be knocked down often (charges, explosions, big creatures). Any freeze?
+T38-2. Leinhart 1 in co-op story, to the end. Any "out of sync" message? If so, please send the netlogs of both players.
+T38-3. Walter 1 in co-op, to the end. Do the conversations fit, one after the other? Does the mission wait for all three groups of fleeing villagers?
+T38-4. One of Gerald's Crusaders missions in co-op: are lines still cut off, or does a mission still end too early? Please note which mission and send the netlogs.
+T38-5. New Game, Ellen 1 in co-op: do orders react faster than in Test 37? Are the levels about right, too easy or too hard? Then the same with a story you are already further into.
+T38-6. The same mission once with DirectX 9 and once with DirectX 12. Does DirectX 12 still feel slower? Did the frame rate change? Please send both netlogs.
+T38-7. Switch vibration off and change the music volume, play a co-op mission, look again. Then close the game, start it and look once more. If they are back after a restart, please send the netlog.
+T38-8. Everything in the Test 37, Test 36 and Test 35 lists below.
+
+Test 37 changes:
 
 **Which file do I need?**
 - **You have Test 34, 35 or 36: BattleForBersiaMP_v1.6.2-test37_Update.bat (66 MB).** It only holds what is new.
