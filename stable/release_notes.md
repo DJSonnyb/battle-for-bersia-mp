@@ -1,22 +1,23 @@
-**Battle for Bersia MP v2.0.3** - online multiplayer for Kingdom Under Fire: Heroes (Steam PC)
+**Battle for Bersia MP v2.0.4** - online multiplayer for Kingdom Under Fire: Heroes (Steam PC)
 
-**You can only play online with other v2.0.3 players, so everyone needs to update.**
+**You can only play online with other v2.0.4 players, so everyone needs to update.**
 
 **How to install**
 - **Easiest: open the launcher and press Update.** It picks the right file for you.
-- By hand: BattleForBersiaMP_v2.0.3_Install.bat works for everyone. If you already have v2.0 to v2.0.2 or Test 34 to 39, the much smaller BattleForBersiaMP_v2.0.3_Update.bat is enough.
+- By hand: BattleForBersiaMP_v2.0.4_Install.bat works for everyone. If you already have v2.0 to v2.0.3 or Test 34 to 39, the much smaller BattleForBersiaMP_v2.0.4_Update.bat is enough.
 - Put the file in your KUF Heroes folder, close the game and run it. Nothing to uninstall first.
 
-**New faces (Cinematic look)**
-- **Everybody with a visible face has a new one:** heroes, officers, the King and the Pope, wizards, soldiers, dwarves, elves, dark elves and orcs. That is 41 faces, with real eyes, single locks of hair and proper beards.
-- **Gerald and Rupert** now look like their portraits: more battle-worn, and Gerald has the scar over his eye.
-- **Mouths move again when heroes speak.** With the new faces of v2.0.1 and v2.0.2 the lips stayed almost closed in the Cinematic look.
-- Common soldiers show their new face up close and the game's own from about 10 metres away. That keeps big battles fast.
-- Every other look keeps the game's own faces.
-
 **Fixed**
-- **Campaign and co-op story: battles would not load with Sand-Stalkers in either player's army.** The host got stuck while loading and player 2 lost at once. This happened in the "Unknown" battles in Leinhart's story, for example.
+- **The new foot troops stay on their target through a whole combo.** They only aimed once, when the attack started, so the later blows often hit thin air, like the Dark Warblades' slam. Now they keep turning with their enemy, stop when they reach him, and pick the next one if he falls. This goes for the Dark Warblades, Royal Knights, High Knights, Spellswords, Maulers, Sergeants, and for the Elf Rangers, javelin elves, enchanters and Cannoneers when they fight hand to hand.
+- **Raptor Riders, Unicorn Knights and Unicorn Archers hit again with their slashes and thrusts.** In a melee none of those blows landed; only the charge worked. Now they hit about as often as the game's own cavalry.
+- **Dust behind unicorns and raptors rises from their hooves and claws,** not from the middle of the body.
+- **Gerald's scar is where the Crusaders cover shows it:** above his right eye, through the eyebrow (Cinematic look).
 
-<!-- test: Faces | heroes and soldiers up close in Cinematic (F8), also while they talk -->
-<!-- test: Sand-Stalkers | co-op story, an Unknown battle with Sand-Stalkers in the army -->
-<!-- test: Speed | big battles in Cinematic run as fast as before -->
+**Help with the frame rate**
+- The log now notes how long each part of a frame takes. If big battles run slowly for you in the Cinematic look, please send a report from the launcher after one: it shows where the time goes.
+
+<!-- test: Combos | Dark Warblades, Royal Knights and Spellswords in a melee: later blows of a combo hit, no sliding or odd turning -->
+<!-- test: Cavalry | Raptor Riders and Unicorn Knights in a melee after the charge: enemies flinch when hit -->
+<!-- test: Gerald | scar above his right eye, up close in Cinematic (F8) -->
+<!-- test: Speed | a big battle in Cinematic for a few minutes, then send a report: the log now says where the time goes -->
+<!-- test: Dust | unicorns and raptors at a gallop: dust at the feet -->
