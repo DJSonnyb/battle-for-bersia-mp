@@ -1,15 +1,2 @@
-- New multiplayer screen: Hero Battle, Co-op Modes, Invasion, Versus and Custom Missions each have their own button. Host Game then offers only that mode's settings and maps, so no more pressing left and right through every game type.
-- Characters' mouths now move when they speak in the Crusaders missions.
-- Music no longer stops by itself in the Crusaders missions and on their world map.
-- Soldiers no longer start a mission covered in blood.
-- Story co-op: Thomas, Duane and other officers keep their proper level instead of jumping to 66. A campaign saved with the wrong levels keeps them.
-- Essex Forest no longer ends while enemies are still standing.
-- Blinding white sun and grey, glassy snow in some missions are gone. Glaring yellow grass on Dry Glade and four Crusaders missions is gone too.
-- Faces: skin matches the body for orcs, Cirith and Morene, orc and ogre eyes sit deeper, Walter looks like himself again, and helmets and headgear have no more holes.
-- Iddy's bow sounds are a little louder.
-- Campaign shops now also sell our extra looks: officer armours, Winged and Gold Paladin, Horned Orc and many more. They roll bonuses like any other item and cost 10 % more. This works in single player and in story co-op, for player 2 as well.
-- New heroes and units find their own gear in campaign shops: Isabella her swords and rods, Glenn his swords and pistols, the Dark Warblades their great swords, the Fencers their rapier, and so on. Lucretia's swords are gone from Isabella's list.
-- Urukubarr has four new looks: the Red, Pale and One-Eyed ogre hides, and his own War Plate with spiked shoulders, chest plate and armoured fists. Free in the multiplayer Barracks, sold in his shop in the campaign and in story co-op.
-- Changing a troop's job sends special gear back to the storehouse, and the troop starts with the new job's own equipment.
-- Story co-op, player 2: after a mission the result screen now closes into the world map, together with player 1's. The trip through the multiplayer menu in between is gone. If player 2 is done first, "Waiting for player 1" is shown.
-- Story co-op, player 2: the world map no longer reloads when player 1 walks a road that has just opened.
+- Characters blink. In the Cinematic look every detailed face, from heroes and officers to elves, dwarves and orcs, now blinks naturally and in its own rhythm. The fallen lie with their eyes closed.
+- Ellen has a new face, rebuilt from her original one, with and without her helmet.
