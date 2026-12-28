@@ -1,3 +1,3 @@
-- Battles sound fuller. Sword blows, hits, cries and bowshots are heard from about twice as far, and far more of them can play at once, so fights no longer go quiet when you turn the camera.
-- When a lot is going on, the nearest sounds now come first instead of whichever started first.
-- Sounds around heroes, and spells, no longer cut each other off in a big fight.
+- Story co-op: missions with a second half now go on into it. Kendal's Encablossa film and the run to the exit play again, and so do the second halves of Kendal's and Regnier's last battles.
+- Story co-op: films at the end of a mission play for both players (Ellen, Walter, Kendal, Regnier), and the host gets the ending of the campaign.
+- Fewer arrow whistles when many archers shoot at once.
