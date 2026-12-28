@@ -1,2 +1,3 @@
-- Characters blink. In the Cinematic look every detailed face, from heroes and officers to elves, dwarves and orcs, now blinks naturally and in its own rhythm. The fallen lie with their eyes closed.
-- Ellen has a new face, rebuilt from her original one, with and without her helmet.
+- Battles sound fuller. Sword blows, hits, cries and bowshots are heard from about twice as far, and far more of them can play at once, so fights no longer go quiet when you turn the camera.
+- When a lot is going on, the nearest sounds now come first instead of whichever started first.
+- Sounds around heroes, and spells, no longer cut each other off in a big fight.
