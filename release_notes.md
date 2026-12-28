@@ -1,3 +1,4 @@
-- Story co-op: missions with a second half now go on into it. Kendal's Encablossa film and the run to the exit play again, and so do the second halves of Kendal's and Regnier's last battles.
-- Story co-op: films at the end of a mission play for both players (Ellen, Walter, Kendal, Regnier), and the host gets the ending of the campaign.
-- Fewer arrow whistles when many archers shoot at once.
+Heroes' looks now carry over from the Barracks into battle.
+
+- **Fixed: a hero's look was lost in battle.** Urukubarr's four looks (Red, Pale and One-Eyed Ogre Hide, War Plate) and the special armours of Kendal, Regnier and Isabella showed in the Barracks, but the hero went into battle in his or her plain look. This happened in solo and online battles. Thanks to Beedle for the report.
+- **Fixed: Urukubarr's name.** He keeps his own name in battle in every look, instead of being called "Ogres".
