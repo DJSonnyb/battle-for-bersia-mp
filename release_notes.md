@@ -1,13 +1,13 @@
-**Rupert's neck and the officers' weapons**
+**Invasion with many troops, and troops per player on custom maps**
 
 Everybody in a game needs this version, as always.
 
-- **Rupert:** when he bent forward, you could see right through him between his neck and his collar. That gap is closed, and his neck no longer comes out under the collar. Walden's neck had a smaller fault of the same kind, which is fixed too.
-- **Leaders and officers without a weapon:** the game now checks them in every kind of troop and puts a missing weapon back in the hand. Before, the leaders of dark elf archers were left out, as Swipez saw in Rupert 5. We have not found out yet what makes the weapon disappear, so please keep reporting it.
+- **Invasion with more than 12 troops on the players' side:** the original game only has room for 12 in its list of the players' troops. Any more were written into other parts of the game's memory. On the built-in maps this happened to do no harm, but on a custom map it could crash the game. There is room for 128 now.
+- **Troops per player on custom maps:** whoever makes a map can now set how many troops each player brings, from 2 to 8 with the hero. It is in Bersia Map Forge, on the right under Sides and spawn areas. Maps without the setting stay at 8, and the built-in maps are as they were.
 
 If something is not right, please send KUF_netlog.txt from both players.
 
+<!-- test: Invasion levels | Invasion with 4 or more players: do everybody's troops still go up in level from wave to wave? -->
 <!-- test: Rupert's neck | Look at Rupert from behind and from the front while he fights. Is there no gap at the collar, and nothing sticking out? -->
+<!-- test: Troops per player | Map makers: set a custom map to 4 troops per player. Does everybody arrive with the hero and 3 troops? -->
 <!-- test: Officers' weapons | Rupert 5 and Rupert 4: do the dark elf leaders and officers keep their weapons, also after their special? -->
-<!-- test: Abilities | Enchanters, Sorceresses and Javelins in a battle: is Fire Arrow gone, and are their own abilities still there? -->
-<!-- test: Enemy HP | Host a co-op mission at +50% or more. Do enemies last longer, and does the lobby show it? -->
