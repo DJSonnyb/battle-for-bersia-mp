@@ -1,11 +1,8 @@
-**A check of the whole mod's code**
+**Enemy HP for co-op, and Rupert's hit stun**
 
-No new content this time. The code was gone through against the original game, and five faults came out that nobody had pinned down. Everybody in a game needs this version, as always.
+Everybody in a game needs this version, as always.
 
-- **Fewer games going out of step.** The mod puts a soldier back in his place when two PCs disagree about where he stands. Since v2.0.2 it often did not, when a joining player had a slower connection than the host. It works again.
-- **Nothing is carried over from the last battle.** Roguelike upgrades, a Scorpion Catapult's attack or the Battle Tank's next barrel could be remembered on one PC and not on the other, which could put the next game out of step.
-- **Co-op: player 2 watches the host** when all of his own troops are down, in every mission. After the first mission of an evening the camera often stayed where it was.
-- **Invasion Randomiser:** one enemy troop on Ice Storm and Ruin could not be attacked by an order. Now it can.
-- **Co-op Story:** player 2's army is safer. Before a new one is made, the old one is kept beside it as CoopStoryArmy_old.sav.
+- **Co-op Modes: Enemy HP.** The host can give every enemy more health, in missions and in the story: Normal, +25%, +50%, +75%, +100%, +150% or +200%. It counts for enemy troops, officers and leaders, and for reinforcements. The setting is in Create Game, where "Total Player" was (co-op is always two players), and the lobby shows it as "+50% EHP". Enemies do not hit harder, but fights take longer, so missions with a time limit can get very hard at the top settings. More damage dealt also means more SP and gold.
+- **Rupert** can no longer be held in hit stun without end when several enemies keep hitting him, Scorpions above all. He is held for 1.5 seconds at most, then has 1 second in which hits still hurt but do not stop him. Being knocked down or thrown is as in the original game: the shorter knock-down listed for v2.0.12 never took effect, and it is not in this version.
 
-If a game still goes out of sync, please send KUF_netlog.txt from both players.
+If something is not right, please send KUF_netlog.txt from both players.
