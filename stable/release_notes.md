@@ -1,13 +1,21 @@
-**Invasion with many troops, and troops per player on custom maps**
+**Co-op Story**
+- Player 2's end screen now shows the EXP each of his troops earned, and the gold. He was always paid; only the screen said 0.
+- Missions that run straight into a second half (Regnier and Kendal): player 2 keeps the troops he picked for the first half. Before, the first ones in his barracks were sent.
+- The four Crusaders campaigns: enemies are no longer raised far above a host whose hero is below what the mission expects (Regnier 1's Storm Riders were level 16, now 10 to 12). A strong host does not make them stronger.
 
-Everybody in a game needs this version, as always.
+**Troops**
+- Liches ask for Melee 10 and any element at 5, not Curse only, and can learn Fire, Lightning, Ice, Earth and Curse.
+- Ogres no longer roar and growl all through a fight. They still roar when a fight starts and when it ends.
+- Ogres take a little less damage from arrows (135%, was 160%).
+- Orc troops: Ranged is now listed under Melee, above the magic.
 
-- **Invasion with more than 12 troops on the players' side:** the original game only has room for 12 in its list of the players' troops. Any more were written into other parts of the game's memory. On the built-in maps this happened to do no harm, but on a custom map it could crash the game. There is room for 128 now.
-- **Troops per player on custom maps:** whoever makes a map can now set how many troops each player brings, from 2 to 8 with the hero. It is in Bersia Map Forge, on the right under Sides and spawn areas. Maps without the setting stay at 8, and the built-in maps are as they were.
+**Snow**
+- Snow maps are no longer washed out, and the ground does not sparkle.
+- Snow no longer settles on troops in patches.
 
-If something is not right, please send KUF_netlog.txt from both players.
+Everyone who plays together needs the same version: two players on different versions get out of sync messages.
 
-<!-- test: Invasion levels | Invasion with 4 or more players: do everybody's troops still go up in level from wave to wave? -->
-<!-- test: Rupert's neck | Look at Rupert from behind and from the front while he fights. Is there no gap at the collar, and nothing sticking out? -->
-<!-- test: Troops per player | Map makers: set a custom map to 4 troops per player. Does everybody arrive with the hero and 3 troops? -->
-<!-- test: Officers' weapons | Rupert 5 and Rupert 4: do the dark elf leaders and officers keep their weapons, also after their special? -->
+<!-- test: Player 2's end screen | Co-op Story: does player 2 see EXP for each troop, and the gold, after a won mission? -->
+<!-- test: Ogres in a fight | One roar or so when they meet the enemy, quiet in the fight, one at the end. Too quiet or still too loud? -->
+<!-- test: Liches | Pick any element at 5 and Melee 10: can the troop become Liches? -->
+<!-- test: Snow | Any snow map: is the ground still too bright, are the troops clean? -->
