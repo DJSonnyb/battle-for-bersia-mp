@@ -1,8 +1,8 @@
 **Cirith's campaign**
-- Cirith 2: the game no longer closes for both players shortly after Regnier arrives. He brings a lone Scorpion that the mission was set up wrongly for.
-- Cirith 1 in co-op story: player 2's new hero had no SP and could never gain any. Now the hero starts with what the level gives and gains SP as usual. This goes for every hero who has not fought yet.
+- Co-op story: finishing her last mission now finishes the campaign for the host. Before, it counted as an ordinary win: no credits, and the map with all battles did not open.
+- Cirith 1 in co-op: player 2's fifth troop no longer starts on the far side of the map. Player 2 brings a hero and three troops there, as many as the host has.
 
 Everyone who plays together needs the same version.
 
-<!-- test: Cirith 2 | Play on for a few minutes after Regnier has come: does the game stay open? -->
-<!-- test: Cirith 1, player 2 | A new story with a friend: does player 2's SP go up in the first mission? -->
+<!-- test: Cirith 1, player 2 | Start it in co-op with a full army: are all your troops next to your hero? -->
+<!-- test: Cirith's last mission | Finish it in co-op story: does the host get the credits afterwards? -->
