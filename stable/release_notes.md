@@ -1,32 +1,25 @@
-**v3.1 did not start, and v3.1.1 closed about five seconds into every battle. Both are fixed here. Nothing was wrong with your PC or your installation; just update.**
+**Everyone who plays together needs v3.2.** Games with v3.1.2 and older are not shown, and a player without the update cannot be started with.
 
-Everything below is what v3.1 should have brought.
+**New: Unit Size**
+- A new line in Create Game, in every mode except Ranked Versus: Normal, 2x, 5x or 10x soldiers in a troop, for your troops and the enemy's. At most 250 in one troop.
+- Each soldier has the same health as ever, so a bigger troop lasts longer. Bigger troops stand in deeper formations. Experience stays the same.
+- Support troops (Storm Riders, Storm Lords, Bomber Wing, Battaloon, Wyverns, Dirigible, Swamp Mammoth, Bone Dragon) and single creatures such as the Scorpion keep their numbers.
+- Ballistas, Catapults, Battle Tanks and Scorpion Catapults: twice as many, at 5x and 10x. Mortars and Cannoneers: 2x, 2x and 3x.
+- **10x can slow down big battles**, above all with the Cinematic look.
 
-**Everyone who plays together needs v3.1.2.** Games with v3.0 and older are not shown, and a player without the update cannot be started with.
+**New: Combo List**
+- Press Start in a battle: "Combo List" shows the combos and special moves of the hero you are playing, with their SP cost. All 16 heroes, in multiplayer and in the campaign.
+- Left / Right switches between the controller and your own keys.
 
-**New: eight players**
-- The lobby has eight places. Versus and Invasion take up to eight players, with teams 1 to 8 for a free-for-all.
-- Every 6-player Versus map and the Invasion maps have starting places for all eight. The small 4-player maps stay at four.
-- Team-mates now start next to each other.
-
-**New: Ranked Versus**
-- Its own button on the Multiplayer screen, with its own list of games: 1 v 1, 2 v 2, 3 v 3 and 4 v 4.
-- Every hero, officer and troop fights at level 50 with its own mix of skills, whatever its level in your Barracks. Two even teams, full damage, no re-spawns.
-- Ratings and a leaderboard are not in yet.
-
-**Looks**
-- The Thornback Scorpion now has its own KUF2 body and moves. It reaches as far and does as much damage a second as the Classic Scorpion.
-- The one-eyed ogre has his own face.
-- Sharper symbols in the battle display with the Cinematic look.
-
-**Fixes**
-- On some custom maps a player's team could be given to somebody else.
+**New: Troop List Size**
+- A slider in Options, Screen, under Brightness, for the troop list on the left of the battle. The - and = keys still work too.
 
 **Good to know**
-- Eight players have not been tried in a real online game yet. If something goes wrong, use "Something went wrong? Send a report" in the launcher, from every player.
+- All three are new and have not been tried in a full online game yet. If something goes wrong, use "Something went wrong? Send a report" in the launcher, from every player.
+- A move in the Combo List that does not do what it says? Tell us the hero and the line.
 - Coming from an older version? Keep a copy of Documents\KUF2 Heroes before you play.
 
-<!-- test: Ranked Versus | Host a 1 v 1 or 2 v 2 from the new button: do the troops show level 50, and does the battle end with the right winner? -->
-<!-- test: More than six players | Versus or Invasion with seven or eight: does everybody get in, start in a good place and stay in step? -->
-<!-- test: Thornback Scorpion | Put the armour on your Scorpions and fight: do they walk, strike and die properly? -->
-<!-- test: Teams | Play 2 v 2 or 3 v 3: are your team-mates beside you and your enemies enemies? -->
+<!-- test: Unit Size | Host Versus, Invasion or Co-op at 2x, 5x or 10x: right numbers, good formations, smooth enough? Send a report after a 10x battle, also a good one -->
+<!-- test: Combo List | Press Start in a battle and open it: does the page look right, and do your hero's moves do what it says? -->
+<!-- test: Troop List Size | Options, Screen: move the slider. Does the troop list in the next battle follow it? -->
+<!-- test: Ranked Versus | Host a 1 v 1 or 2 v 2: do the troops show level 50, and does the battle end with the right winner? -->
