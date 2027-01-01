@@ -1,8 +1,8 @@
-**v3.1 did not start: it stopped with "The mod is switched on in Fixes.ini, but the files of Battle for Bersia MP are not in this folder". Fixed here. Nothing was wrong with your installation; just update.**
+**v3.1 did not start, and v3.1.1 closed about five seconds into every battle. Both are fixed here. Nothing was wrong with your PC or your installation; just update.**
 
 Everything below is what v3.1 should have brought.
 
-**Everyone who plays together needs v3.1.1.** Games with v3.0 and older are not shown, and a player without the update cannot be started with.
+**Everyone who plays together needs v3.1.2.** Games with v3.0 and older are not shown, and a player without the update cannot be started with.
 
 **New: eight players**
 - The lobby has eight places. Versus and Invasion take up to eight players, with teams 1 to 8 for a free-for-all.
