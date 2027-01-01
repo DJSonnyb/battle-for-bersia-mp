@@ -5,7 +5,7 @@ A new look for the menus. Nothing in the battles has changed, and it plays toget
 - **New letters**, in the menus and in battle, easier to read.
 - The line you are on is now lit up, so you can see at once where you are.
 
-Prefer the old menus? Close the game, open `KUFH.ini` in Documents, folder `KUF2 Heroes`, and under `[BattleForBersia]` add the line `MenuLook=0`. Take it out again for the new ones. The title on the book stays.
+Prefer the old menus? In the launcher (1.5.1 or newer) open Settings and take the tick away from "New menu style". It counts from the next game start. The title on the book stays.
 
 The new letters are for the English game. Other languages get the new frames and keep their letters.
 
