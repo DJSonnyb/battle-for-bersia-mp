@@ -1,14 +1,21 @@
-**Map makers can now open and block ground with a trigger, and the lobby shows the right map.** Everybody in a game needs v3.5: it does not play together with older versions.
-
-**New for map makers (Bersia Map Forge)**
-- The trigger actions "Open an area" and "Block an area" now work. Open an area takes away the Block you painted there, and troops find the new way through. Block an area closes ground, and troops go round it.
-- Paint the Block, draw an area over it, and use the action when the way should open. Rocks or other props standing there stay until you remove them with "Remove a prop".
-- "Check paths" shows the map as at the start, or with everything opened.
-- The map maker warns you when there is nothing to open in an area, when it is too narrow for a troop, or when it lies over a castle wall.
-- Export your map again with the new map maker: older exports have no ways for troops through an area that opens later.
+**Fire is back on moving things, healing goes on when the host leaves an Invasion, and there are achievements for Ranked Versus.** Everybody in a game needs v3.6: it does not play together with older versions.
 
 **Fixed**
-- Lobby: whoever joined a game on a custom map saw "4P Colonock" and its picture, and two players too many. The page now shows the real map, its picture as soon as it has been downloaded, and any change the host makes.
+- Flames that move with something were missing with the Cinematic look: burning arrows, swords, and heroes' fire abilities such as Walter's. Fire abilities also had a dark red square around them.
+- Invasion: when the host left, healing and spells stopped working for everybody who stayed. They go on now.
+- Invasion with many spells at once: a heal no longer waits behind thousands of spell hits.
+- Saving over an old save or deleting one could close the game.
+- Ravenwall Gorge: the Battaloon flew through the keep's walls and the cliffs. On custom maps, flying troops now climb over what is in their way. The open, see-through end of the wall at the gateway has a tower now.
+- The line above the battle dialogue is gone, the SP lettering sits in the middle of its diamond, and the ratings beside Host Game stay inside their box.
 
-<!-- test: The map in the lobby | Join a game on a custom map you do not have. Does the lobby show its name at once, and its picture after the download? Then let the host pick another map: does yours change too? -->
-<!-- test: Open an area | Map Forge: Block across a path, an area over it, a trigger with "Open an area" after 30 seconds. Do troops go round before and straight through after? Send a report, also a good one -->
+**New**
+- 13 achievements for Ranked Versus, from your first ranked battle to first place on the leaderboard. Only battles that counted for the ratings count.
+- The map in battle and the icons on it are much sharper, and so is the job tree in the campaign.
+- Launcher 1.5.3: the new achievements, and "What to test" shows its whole text.
+
+If something goes wrong, please send a report with the launcher (REPORT page). Every player of that game should send one.
+
+<!-- test: Fire | Use fire arrows, and a hero with a fire ability such as Walter's special, with the Cinematic look. Are the flames there, and do they stay on the arrow or sword? -->
+<!-- test: Healing | Invasion with three players: the host leaves in the middle of the battle. Can the two others still heal and use spells? -->
+<!-- test: Map and Ravenwall Gorge | Open the large map in a battle: are the map and icons sharp and in the right place? On Ravenwall Gorge: does the Battaloon fly over the walls, and is the wall closed at the gateway? -->
+<!-- test: Saves | Save over an old save and delete another one. Does the game stay open, and is the list right afterwards? -->
